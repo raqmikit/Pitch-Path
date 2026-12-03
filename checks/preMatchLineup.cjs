@@ -42,5 +42,15 @@ for(const isHome of [true,false]){
 let due=s;for(let k=0;k<20;k++){const f=calendar.nextCalendarEvent(due);a.ok(f);due={...due,board:{...due.board,clock:{...due.board.clock,date:f.date,hour:f.kickoffHour}}};if(integration.isUserEvent(due,f))break;due=integration.simulateCompetitionMatch(due);}
 const fixture=integration.readyCompetitionEvent(due);a.ok(fixture&&integration.isUserEvent(due,fixture));
 const invalid=t.clearTacticalSlot(due,other);a.equal(integration.simulateCompetitionMatch(invalid),invalid);
+const keeperId=ids(due)[0];
+const noKeeper={...due,squad:due.squad.map(p=>p.role==='GK'?{...p,injuredRounds:3}:p)};
+a.equal(r.preparedMatchCareer(noKeeper),null);
+a.equal(integration.simulateCompetitionMatch(noKeeper),noKeeper);
+a.ok(r.reviewMatchLineup(noKeeper).unavailable.includes(due.squad.find(p=>p.id===keeperId).name));
+a.ok(!r.reviewMatchLineup(noKeeper).bench.some(p=>p.role==='GK'&&!p.injuredRounds));
+const noReserves={...due,squad:due.squad.map(p=>!p.isStarter||p.id===bench.id?{...p,injuredRounds:3}:p)};
+a.equal(integration.simulateCompetitionMatch(noReserves),noReserves);
+a.equal(r.preparedMatchCareer(noReserves),null);
+console.log('RC19 insufficient-roster PASS: no eligible goalkeeper or substitute, kickoff blocked without auto-selection or fabricated players');
 for(let seed=1;seed<=12;seed++){const result=m.simulateDetailedMatch(due,fixture,seed);a.ok(result.userScorers.every(x=>ids(due).includes(x.playerId)));}
 console.log('RC19 PREMATCH PASS: bench exchange, position swap, empty slot, manual refill, role warning, duplicate and injury guard, undo, formation preservation, cloud roundtrip, exact home/away live assignments and bench, instant match gate and scorer identity');

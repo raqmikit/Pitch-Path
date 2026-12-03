@@ -1,5 +1,17 @@
 const a=require('node:assert/strict'),out=process.argv[2],m=require(out+'/game/managerEngine.js'),i=require(out+'/game/competitionMatchIntegration.js'),c=require(out+'/game/unifiedCalendarEngine.js'),e=require(out+'/game/championsCareerEngine.js'),sCup=require(out+'/game/superCupEngine.js'),stats=require(out+'/game/competitionStatistics.js'),finance=require(out+'/game/competitionFinance.js'),cloud=require(out+'/lib/cloudRows.js');
-const fresh=(clubId='es-barcelona')=>m.createManagerCareer({...m.HANSI_FLICK_PRESET,clubId});
+// Competition-flow fixture: a deep 24+ player squad with additional eligible reserves.
+// Only these synthetic careers receive reserves; production roster generation is unchanged.
+const fresh=(clubId='es-barcelona')=>{
+ const state=m.createManagerCareer({...m.HANSI_FLICK_PRESET,clubId});
+ const roles=['GK','GK','DEF','DEF','DEF','MID','MID','MID','FWD','FWD'];
+ const used=new Set(state.squad.map(p=>p.shirtNumber));
+ const reserves=roles.map((role,j)=>{
+   const base=state.squad.find(p=>p.role===role);a.ok(base);
+   let shirt=40+j;while(used.has(shirt))shirt++;used.add(shirt);
+   return {...base,id:'qa-reserve-'+clubId+'-'+j,name:'QA reserve '+j,shirtNumber:shirt,age:24,stamina:100,chronicFatigue:0,injuredRounds:0,medical:undefined,isStarter:false,seasonApps:0,seasonGoals:0,seasonAssists:0};
+ });
+ return {...state,squad:[...state.squad,...reserves]};
+};
 const due=s=>{const f=c.nextCalendarEvent(s);a.ok(f);return {...s,board:{...s.board,clock:{...s.board.clock,date:f.date,hour:f.kickoffHour}}};};
 const lineup=require(out+'/game/preMatchLineup.js'),tactics=require(out+'/game/tacticsAndDevEngine.js');
 // Explicit actions by the synthetic coach, never an implicit repair by the match engine.
@@ -11,7 +23,7 @@ function chooseEligibleReplacements(s){
  for(const slot of before.advanced.slots.filter(x=>!x.playerId)){
    const current=lineup.reviewMatchLineup(s),role=current.meta.slots[slot.slotIndex].role;
    const eligible=current.bench.filter(p=>p.injuredRounds===0&&lineup.roleFit(p,role)!=='ineligible').sort((a,b)=>Number(b.role===role)-Number(a.role===role)||a.id.localeCompare(b.id));
-   a.ok(eligible.length,'synthetic coach requires a healthy replacement');
+   a.ok(eligible.length,'synthetic coach requires a healthy replacement at '+role+' slot '+slot.slotIndex+'; bench='+current.bench.map(p=>p.role+':'+p.injuredRounds).join(','));
    s=tactics.swapOrAssignPlayerToSlot(s,slot.slotIndex,eligible[0].id).state;
  }
  a.ok(lineup.reviewMatchLineup(s).valid,'manual replacements must restore valid lineup');
@@ -19,7 +31,7 @@ function chooseEligibleReplacements(s){
  return s;
 }
 const live=(s,f,homeGoals=3,awayGoals=1)=>({...m.simulateDetailedMatch(s,f,42),fixtureId:f.id,homeGoals,awayGoals,simulated:false,userScorers:[]});
-function play(s,type,score=[3,1]){s=due(s);const f=i.readyCompetitionEvent(s);a.equal(f.competitionType,type);a.ok(i.isUserEvent(s,f));const input=live(s,f,...score);a.equal(i.recordCompetitionMatch(s,{...input,fixtureId:'wrong'}),s);a.equal(i.recordCompetitionMatch(s,{...input,homeGoals:-1}),s);const n=i.recordCompetitionMatch(s,input);a.notEqual(n,s);a.equal(n.lastMatch.fixtureId,f.id);a.equal(n.lastMatch.homeGoals,score[0]);a.equal(n.lastMatch.awayGoals,score[1]);a.equal(n.coach.careerMatches,s.coach.careerMatches+1);a.equal(i.recordCompetitionMatch(n,input),n);const d=n.board.competitionMatchDetails.find(d=>d.fixtureId===f.id&&d.competitionId===f.competitionId);a.ok(d);a.equal(d.simulated,false);a.equal(d.attribution,'events');a.equal(d.homeGoals,score[0]);a.equal(d.awayGoals,score[1]);a.ok(stats.careerCompetitionResults(n).some(r=>r.id===f.id&&r.competitionId===f.competitionId&&r.homeGoals===score[0]&&r.awayGoals===score[1]));stats.validateCompetitionStatistics(n);const restored=cloud.hydrateCareerSnapshot(JSON.parse(JSON.stringify(cloud.buildCareerRow('rc15',n).state)));a.ok(restored.board.competitionMatchDetails.some(d=>d.key===n.board.competitionMatchDetails.find(d=>d.fixtureId===f.id).key));return [n,f];}
+function play(s,type,score=[3,1]){s=due(s);const f=i.readyCompetitionEvent(s);a.equal(f.competitionType,type);a.ok(i.isUserEvent(s,f));s=chooseEligibleReplacements(s);const input=live(s,f,...score);a.equal(i.recordCompetitionMatch(s,{...input,fixtureId:'wrong'}),s);a.equal(i.recordCompetitionMatch(s,{...input,homeGoals:-1}),s);const n=i.recordCompetitionMatch(s,input);a.notEqual(n,s);a.equal(n.lastMatch.fixtureId,f.id);a.equal(n.lastMatch.homeGoals,score[0]);a.equal(n.lastMatch.awayGoals,score[1]);a.equal(n.coach.careerMatches,s.coach.careerMatches+1);a.equal(i.recordCompetitionMatch(n,input),n);const d=n.board.competitionMatchDetails.find(d=>d.fixtureId===f.id&&d.competitionId===f.competitionId);a.ok(d);a.equal(d.simulated,false);a.equal(d.attribution,'events');a.equal(d.homeGoals,score[0]);a.equal(d.awayGoals,score[1]);a.ok(stats.careerCompetitionResults(n).some(r=>r.id===f.id&&r.competitionId===f.competitionId&&r.homeGoals===score[0]&&r.awayGoals===score[1]));stats.validateCompetitionStatistics(n);const restored=cloud.hydrateCareerSnapshot(JSON.parse(JSON.stringify(cloud.buildCareerRow('rc15',n).state)));a.ok(restored.board.competitionMatchDetails.some(d=>d.key===n.board.competitionMatchDetails.find(d=>d.fixtureId===f.id).key));return [n,f];}
 let s=fresh();a.equal(i.readyCompetitionEvent(s),undefined);a.equal(i.simulateCompetitionMatch(s),s);
 let seen=new Set();for(let step=0;step<30&&seen.size<3;step++){s=due(s);const f=i.readyCompetitionEvent(s);if(i.isUserEvent(s,f)&&!seen.has(f.competitionType)&&['league','cup','europe'].includes(f.competitionType)){const [n]=play(s,f.competitionType);s=n;seen.add(f.competitionType);}else {if(i.isUserEvent(s,f))s=chooseEligibleReplacements(s);const n=i.simulateCompetitionMatch(s);a.notEqual(n,s);s=n;}}
 a.deepEqual([...seen].sort(),['cup','europe','league']);
