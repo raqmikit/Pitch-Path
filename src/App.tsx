@@ -74,6 +74,8 @@ import {
   undoTacticsChange,
   upsertDevelopmentPlan,
 } from './game/tacticsAndDevEngine';
+import { preparedMatchCareer, reviewMatchLineup } from './game/preMatchLineup';
+import { ensureAdvancedTactics, clearTacticalSlot } from './game/tacticsAndDevEngine';
 import { FootballEngine3D } from './game/engine3d/renderer3d';
 import {
   CameraPreset,
@@ -557,6 +559,7 @@ export default function App() {
       playerClubId: isMatch && session ? session.playerClubId : homeClub.id,
       userSquad: isMatch && session && !session.isQuickMatch ? currentCareer.squad : undefined,
       userTactics: currentCareer.tactics,
+      userAdvancedTactics: isMatch && session && !session.isQuickMatch ? ensureAdvancedTactics(currentCareer) : undefined,
       weather: initialWeather,
       initialViewMode: session?.promotionView ?? '3d_play',
       matchDurationSeconds: 120,
@@ -686,13 +689,17 @@ export default function App() {
     const event=readyCompetitionEvent(career);
     if(!event){setFeedbackMsg("تقدم إلى موعد المباراة أولاً.");return;}
     if(!isUserEvent(career,event)){setFeedbackMsg("هذا حدث للأندية المنافسة؛ استخدم المحاكاة.");return;}
+    const prepared=preparedMatchCareer(career);
+    if(!prepared){setFeedbackMsg('لا يمكن بدء المباراة: '+reviewMatchLineup(career).blockers.join(' · '));return;}
+    if(prepared!==career&&!commitCareer(prepared))return;
     sound.playUiClick();setPaused(false);setMatchSummary(null);
     setActiveMatch({id:`career-${career.season}-${event.id}-${Date.now()}`,fixtureId:event.id,season:career.season,competitionId:event.competitionId,homeClub:toEngineClub(getWorldClubById(event.homeClubId)),awayClub:toEngineClub(getWorldClubById(event.awayClubId)),playerClubId:career.clubId,isQuickMatch:false,promotionView});setScreen('match');
-  },[career]);
+  },[career,commitCareer]);
 
   const handleSimulateCareerMatch = useCallback(() => {
     const event=readyCompetitionEvent(career);
     if(!event){setFeedbackMsg("تقدم إلى موعد المباراة أولاً.");return;}
+    if(isUserEvent(career,event)&&!preparedMatchCareer(career)){setFeedbackMsg('لا يمكن بدء المباراة: '+reviewMatchLineup(career).blockers.join(' · '));return;}
     sound.playUiClick();const updated=simulateCompetitionMatch(career);if(updated===career)return;
     const summary=isUserEvent(career,event)&&updated.lastMatch?.fixtureId===event.id?updated.lastMatch:undefined;
     if (commitCareer(updated,{feedback:"تمت محاكاة الحدث القادم",...(summary?{matchLogged:{season:career.season,summary}}:{})}) && summary) setMatchSummary(summary);
@@ -831,8 +838,10 @@ export default function App() {
   const handleToggleStarter = useCallback(
     (playerId: string) => {
       sound.playUiClick();
-      const updated = toggleSquadStarter(career, playerId);
-      commitCareer(updated);
+      const adv=ensureAdvancedTactics(career);
+      const slot=adv.slots.find(s=>s.playerId===playerId);
+      if(slot){commitCareer(clearTacticalSlot(career,slot.slotIndex));return;}
+      setFeedbackMsg('اختر مركز اللاعب المستهدف من الملعب أولاً.');
     },
     [career, commitCareer]
   );

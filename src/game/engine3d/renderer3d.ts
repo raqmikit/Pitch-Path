@@ -197,6 +197,7 @@ export class FootballEngine3D {
       userClubId: config.playerClubId,
       userSquad: config.userSquad,
       userTactics: config.userTactics,
+      userAdvancedTactics: config.userAdvancedTactics,
       weather: config.weather ?? 'night',
       matchDurationSeconds: config.matchDurationSeconds ?? 120,
       seed,

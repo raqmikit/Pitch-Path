@@ -1,4 +1,4 @@
-import { Club, FormationId, MatchEvent, DetailedMatchStats, SquadPlayer, TacticalSetup } from '../../types/career';
+import { Club, FormationId, MatchEvent, DetailedMatchStats, SquadPlayer, TacticalSetup, AdvancedTacticsState, TacticalSlotAssignment } from '../../types/career';
 
 /**
  * Official FIFA regulation pitch dimensions in meters.
@@ -76,6 +76,7 @@ export interface Vec3 {
 export interface SimPlayer3D {
   id: string;
   squadId?: string;
+  tacticalAssignment?: TacticalSlotAssignment;
   team: TeamSide;
   role: PlayerSlotRole;
   slotIndex: number; // 0..10
@@ -385,6 +386,7 @@ export interface Match3DEngineConfig {
   playerClubId: string;
   userSquad?: SquadPlayer[];
   userTactics?: TacticalSetup;
+  userAdvancedTactics?: AdvancedTacticsState;
   weather?: WeatherPreset;
   initialViewMode?: MatchViewMode;
   matchDurationSeconds?: number;

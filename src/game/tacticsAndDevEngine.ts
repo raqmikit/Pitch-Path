@@ -1118,6 +1118,12 @@ export function computeAdvancedTacticalBonuses(state: ManagerCareerState): {
     activeIds.add(player.id);
     const instruction = slot.instructions;
     const fitness = clamp(player.stamina / 100, 0, 1);
+    if (instruction?.shootFrequency === 'more') roleAtt += 0.2 * fitness;
+    if (instruction?.shootFrequency === 'less') roleAtt -= 0.15;
+    if (instruction?.dribbleFrequency === 'more') { roleAtt += 0.15 * fitness; rolePoss -= 0.08; }
+    if (instruction?.dribbleFrequency === 'less') rolePoss += 0.1;
+    if (instruction?.widthBehavior === 'stay_wider') roleAtt += 0.12;
+    if (instruction?.widthBehavior === 'cut_inside') rolePoss += 0.12;
     if (instruction?.pressIntensity === 'urgent') { rolePress += 0.5 * fitness; roleDef -= 0.3 * (1 - fitness); }
     if (instruction?.pressIntensity === 'less') rolePress -= 0.25;
     if (instruction?.passRisk === 'risky') { roleAtt += 0.25; rolePoss -= 0.2; }

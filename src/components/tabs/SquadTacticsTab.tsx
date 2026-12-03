@@ -579,7 +579,9 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                           } else if (phasePreview === 'out_of_possession') {
                             onUpdateAdvancedTactics({ outOfPossessionShape: f.id });
                           } else {
-                            onUpdateTactics({ formation: f.id });
+                            const invalid=adv.slots.filter((s,i)=>!getAllowedRolesForSlot(f.slots[i].role,f.slots[i].y).some(r=>r.id===s.roleId));
+                            if(invalid.length&&!window.confirm('تغيير الخطة سيعدّل الأدوار غير المتوافقة في '+invalid.length+' مركز. تبقى تعليمات المركز محفوظة قدر الإمكان. هل تعتمد تغيير الخطة؟'))return;
+                            setManualPlayerId(null);onUpdateTactics({ formation: f.id });
                           }
                         }}
                         title={f.styleTagAr}

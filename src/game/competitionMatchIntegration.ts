@@ -7,6 +7,7 @@ import {recordCompetitionDetail} from './competitionMatchDetails';
 import {travelPlan,travelRecord} from './travelCalendarEngine';
 import {afterMatchFitness} from './medicalEngine';
 import {advanceWorldSimulation} from "./worldSimulationEngine";
+import {preparedMatchCareer} from './preMatchLineup';
 import {isUnemployed} from './professionalCareer';
 export type CompetitionMatchInput=Pick<MatchSummary,'fixtureId'|'homeGoals'|'awayGoals'|'simulated'|'stats'|'events'|'managerRating'|'scorersSummaryAr'>&{userScorers?:Array<{playerId:string;playerName:string;isAssist?:boolean}>};
 export function readyCompetitionEvent(s:ManagerCareerState){const f=nextCalendarEvent(s),clock=s.board.clock;return !isUnemployed(s)&&f&&clock&&clock.date===currentCalendarDate(s)&&(clock.date>f.date||clock.date===f.date&&clock.hour>=f.kickoffHour)?f:undefined;}
@@ -25,4 +26,4 @@ export function recordCompetitionMatch(s:ManagerCareerState,input:CompetitionMat
  next={...next,coach,lastMatch:{...input,round:f.round,homeClubId:f.homeClubId,awayClubId:f.awayClubId,userClubId:s.clubId,outcome,seasonCompleted:false,events:deciding?[...input.events,{minute:90,team:home?'home':'away',type:'tactic',playerName:'ركلات الترجيح',detailAr:deciding}]:input.events}};
  return recordCompetitionDetail(s,next,f.competitionId,{...f,played:true,playedDate:date,homeGoals:input.homeGoals,awayGoals:input.awayGoals},input);
 }
-export function simulateCompetitionMatch(s:ManagerCareerState):ManagerCareerState{const f=readyCompetitionEvent(s);if(!f)return s;if(!isUserEvent(s,f))return advanceWorldSimulation(s,s.board.clock!.date,s.board.clock!.hour);const sim=simulateDetailedMatch(s,f,s.season*1301+f.round*97+s.coach.careerMatches*31+17);return recordCompetitionMatch(s,{...sim,fixtureId:f.id,simulated:true});}
+export function simulateCompetitionMatch(s:ManagerCareerState):ManagerCareerState{const f=readyCompetitionEvent(s);if(!f)return s;if(!isUserEvent(s,f))return advanceWorldSimulation(s,s.board.clock!.date,s.board.clock!.hour);const prepared=preparedMatchCareer(s);if(!prepared)return s;const sim=simulateDetailedMatch(prepared,f,s.season*1301+f.round*97+s.coach.careerMatches*31+17);const next=recordCompetitionMatch(prepared,{...sim,fixtureId:f.id,simulated:true});return next===prepared?s:next;}

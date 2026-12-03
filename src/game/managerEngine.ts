@@ -18,7 +18,7 @@ import { travelPlan, travelRecord } from "./travelCalendarEngine";
 import { afterMatchFitness, medicalStaffLevel, matchReadiness } from "./medicalEngine";
 import { trainingAbility, rollPlayerLifecycle, progressPlayer, individualAttributes } from './playerEngine';
 import { initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
-import { repairSavedTactics } from './tacticsAndDevEngine';
+import { repairSavedTactics, ensureAdvancedTactics, getFormationMeta } from './tacticsAndDevEngine';
 import { professionalCareer, trackProfessionalCareer, isUnemployed, endEmployment, reviewEmployment } from './professionalCareer';
 import {
   BankTransaction,
@@ -917,10 +917,12 @@ export function simulateDetailedMatch(
   const userScorers: Array<{ playerId: string; playerName: string; isAssist?: boolean }> = [];
   const scorersSummaryAr: string[] = [];
 
-  const userAttackers = state.squad
-    .filter((p) => p.isStarter && p.injuredRounds === 0 && (p.role === 'FWD' || p.role === 'MID'))
-    .sort((a, b) => b.ca - a.ca);
-  const fallbackPool = userAttackers.length > 0 ? userAttackers : state.squad.slice(0, 4);
+  const tacticalSlots=ensureAdvancedTactics(state).slots;
+  const formationSlots=getFormationMeta(state.tactics.formation).slots;
+  const designated=tacticalSlots.flatMap(s=>{const p=state.squad.find(x=>x.id===s.playerId&&x.injuredRounds===0);return p?[{p,role:formationSlots[s.slotIndex].role}]:[];});
+  const userAttackers=designated.filter(x=>x.role==='FWD'||x.role==='MID').map(x=>x.p).sort((a,b)=>b.ca-a.ca);
+  const fallbackPool=userAttackers.length?userAttackers:designated.length?designated.map(x=>x.p):state.squad.filter(p=>p.isStarter&&p.injuredRounds===0);
+  if(!fallbackPool.length)throw new Error('No eligible starting players for match');
 
   const pickClubStar = (clubId: string, idx: number) => {
     const c = getWorldClubById(clubId);

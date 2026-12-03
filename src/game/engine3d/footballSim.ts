@@ -1,4 +1,6 @@
 import { matchReadiness } from "../medicalEngine";
+import { getFormationMeta, TACTICAL_ROLES_BY_ID } from "../tacticsAndDevEngine";
+import type { AdvancedTacticsState } from "../../types/career";
 import {
   Club,
   DetailedMatchStats,
@@ -210,9 +212,13 @@ function buildTeamLineup(
   club: Club,
   tactics: TacticalSetup,
   rng: () => number,
-  squad?: SquadPlayer[]
+  squad?: SquadPlayer[],
+  advanced?: AdvancedTacticsState
 ): { starters: SimPlayer3D[]; bench: BenchSubPlayer[] } {
-  const slots = FORMATION_SLOTS[tactics.formation] ?? FORMATION_SLOTS['4-2-3-1']!;
+  const slots: FormationSlot[]=advanced?getFormationMeta(tactics.formation).slots.map((tpl,index)=>{
+    const assignment=advanced.slots[index];
+    return {role:tpl.role,x:tpl.role==='GK'?-49.2:-Math.max(2.2,Math.min(48,((assignment?.customY??tpl.y)-10)/80*47+2.2)),z:((assignment?.customX??tpl.x)-50)*0.6,defaultNum:index+1};
+  }):FORMATION_SLOTS[tactics.formation]??FORMATION_SLOTS['4-2-3-1']!;
   const dir = team === 'home' ? 1 : -1;
 
   // Map real career squad players into matching formation roles
@@ -244,7 +250,12 @@ function buildTeamLineup(
   };
 
   const starters: SimPlayer3D[] = slots.map((slot, idx) => {
-    const real = pickSquadPlayer(slot.role);
+    const assignment=advanced?.slots[idx];
+    const real=advanced?pool.find(p=>p.id===assignment?.playerId&&!usedIds.has(p.id)):pickSquadPlayer(slot.role);
+    if(advanced){
+      if(!real||!assignment||assignment.slotIndex!==idx||(real.role==='GK')!==(slot.role==='GK'))throw new Error('Invalid manual lineup at slot '+idx);
+      usedIds.add(real.id);
+    }
     const baseRating = real ? real.ca : clamp(Math.round(club.strength + (rng() - 0.5) * 8), 52, 95);
     const heightM =
       slot.role === 'GK'
@@ -267,12 +278,13 @@ function buildTeamLineup(
     return {
       id: `${team}-${idx}`,
       squadId: real?.id,
+      tacticalAssignment: assignment?{...assignment,instructions:assignment.instructions?{...assignment.instructions}:undefined}:undefined,
       team,
       role: slot.role,
       slotIndex: idx,
       name,
       shirtNumber: real?.shirtNumber ?? slot.defaultNum,
-      isCaptain: idx === 8 || (slot.role === 'DEF' && idx === 2),
+      isCaptain: advanced?real?.id===advanced.captainId:idx===8||(slot.role==='DEF'&&idx===2),
       isControlled: false,
       heightM,
       buildScale,
@@ -336,7 +348,7 @@ function buildTeamLineup(
   // Ensure bench always has at least 5 subs for tactical coach mode
   const fallbackRoles: PlayerSlotRole[] = ['FWD', 'MID', 'MID', 'DEF', 'GK'];
   let bIdx = 0;
-  while (bench.length < 5) {
+  while (!advanced && bench.length < 5) {
     const role = fallbackRoles[bIdx % fallbackRoles.length];
     bench.push({
       id: `${team}-sub-${bIdx}`,
@@ -382,6 +394,7 @@ export function createUnifiedMatchState(params: {
   userClubId: string;
   userSquad?: SquadPlayer[];
   userTactics?: TacticalSetup;
+  userAdvancedTactics?: AdvancedTacticsState;
   weather?: WeatherPreset;
   matchDurationSeconds?: number;
   seed?: number;
@@ -405,14 +418,16 @@ export function createUnifiedMatchState(params: {
     params.homeClub,
     homeTactics,
     rng,
-    userTeam === 'home' ? params.userSquad : undefined
+    userTeam === 'home' ? params.userSquad : undefined,
+    userTeam === 'home' ? params.userAdvancedTactics : undefined
   );
   const awayLineup = buildTeamLineup(
     'away',
     params.awayClub,
     awayTactics,
     rng,
-    userTeam === 'away' ? params.userSquad : undefined
+    userTeam === 'away' ? params.userSquad : undefined,
+    userTeam === 'away' ? params.userAdvancedTactics : undefined
   );
 
   const players = [...homeLineup.starters, ...awayLineup.starters];
@@ -1350,6 +1365,9 @@ function updateAIPlayer(
   const oppGoalX = dir === 1 ? PITCH_3D.halfLength : -PITCH_3D.halfLength;
   const ownGoalX = -oppGoalX;
   const isCarrier = state.ball.ownerId === p.id;
+  const instruction=p.tacticalAssignment?.instructions;
+  const role=p.tacticalAssignment?TACTICAL_ROLES_BY_ID[p.tacticalAssignment.roleId]:undefined;
+  const duty=p.tacticalAssignment?.duty;
 
   // 1. Goalkeeper AI
   if (p.role === 'GK') {
@@ -1404,7 +1422,7 @@ function updateAIPlayer(
     p.aiDecisionTimer -= dt;
 
     if (p.aiDecisionTimer <= 0) {
-      const shootRange = p.role === 'FWD' ? 27.5 : p.role === 'MID' ? 24.0 : 18.0;
+      const shootRange = (p.role === 'FWD' ? 27.5 : p.role === 'MID' ? 24.0 : 18.0)+(instruction?.shootFrequency==='more'?4:instruction?.shootFrequency==='less'?-4:0)+(role?.attackDelta??0)*2;
       const inBoxAngle = Math.abs(p.z) < 20.5;
 
       // Shoot if in range & reasonable angle
@@ -1448,7 +1466,7 @@ function updateAIPlayer(
       }
 
       const passThreshold =
-        tactics.tempo === 'fast' ? 0.36 : tactics.buildUp === 'short' ? 0.34 : 0.28;
+        clamp((tactics.tempo === 'fast' ? 0.36 : tactics.buildUp === 'short' ? 0.34 : 0.28)+(instruction?.dribbleFrequency==='less'?0.15:instruction?.dribbleFrequency==='more'?-0.13:0)+(role?.possessionDelta??0)*0.05,0.1,0.7);
       const shouldLookForPass =
         p.role === 'DEF' ||
         (distGoal > 26 && (nearestOpp < 3.6 || rng() < passThreshold)) ||
@@ -1473,7 +1491,7 @@ function updateAIPlayer(
           if (progress < -4 && nearestOpp > 3.0) continue; // Avoid pointless backward passes
           const userBonus = m.isControlled ? 5.0 : 0;
           const fwdBonus = m.role === 'FWD' ? 6.5 : m.role === 'MID' ? 2.5 : 0;
-          const val = progress * 1.45 + userBonus + fwdBonus - Math.abs(d - 20) * 0.14 + rng() * 3.0;
+          const val = progress * (instruction?.passRisk==='risky'?1.8:instruction?.passRisk==='safe'?0.8:1.45) + userBonus + fwdBonus - Math.abs(d - 20) * (instruction?.passRisk==='safe'?0.3:0.14) + rng() * 3.0;
           if (val > bestVal) {
             bestVal = val;
             bestMate = m;
@@ -1562,7 +1580,7 @@ function updateAIPlayer(
     // Consider standing/sliding tackle if close to opponent ball carrier (dt-scaled)
     if (oppHasBall && distToBall < 2.8 && distToBall > 0.95 && p.tackleCooldown <= 0) {
       const tackleRatePerSec =
-        (tactics.pressing === 'high' ? 0.9 : 0.5) * (p.defending / 76);
+        (tactics.pressing === 'high' ? 0.9 : 0.5) * (p.defending / 76)*(instruction?.markTighter?1.18:1)*(instruction?.pressIntensity==='urgent'?1.2:instruction?.pressIntensity==='less'?0.7:1);
       if (rng() < tackleRatePerSec * dt) {
         triggerSlideTackle(state, p, state.ball.x - p.x, state.ball.z - p.z);
         return;
@@ -1626,6 +1644,13 @@ function updateAIPlayer(
     p.aiIntent = 'hold_shape';
   }
 
+  if(duty==='attack'&&teamHasBall)targetX+=dir*2.5;
+  if(duty==='defend')targetX-=dir*2.5;
+  if(instruction?.positioning==='hold'){targetX=targetX*0.65+p.homeAnchorX*0.35;targetZ=targetZ*0.65+p.homeAnchorZ*0.35;}
+  if(instruction?.positioning==='roam')targetZ+=state.ball.z*0.18;
+  if(instruction?.widthBehavior==='stay_wider')targetZ*=1.18;
+  if(instruction?.widthBehavior==='cut_inside')targetZ*=0.75;
+  if(!teamHasBall&&instruction?.markTighter)targetZ=targetZ*0.85+state.ball.z*0.15;
   targetX = clamp(targetX, -PITCH_3D.halfLength + 6, PITCH_3D.halfLength - 6);
   targetZ = clamp(targetZ, -PITCH_3D.halfWidth + 3.5, PITCH_3D.halfWidth - 3.5);
   p.aiTargetX = targetX;
@@ -1948,7 +1973,7 @@ export function stepUnifiedMatch(
     const maxPressers = tactics.pressing === 'high' ? 2 : 1;
     const candidates = state.players
       .filter((p) => p.team === side && p.role !== 'GK' && (!p.isControlled || aiControlsUserTeam))
-      .map((p) => ({ id: p.id, d: dist2D(p.x, p.z, state.ball.x, state.ball.z) }))
+      .map((p) => ({ id: p.id, d: dist2D(p.x,p.z,state.ball.x,state.ball.z)*(p.tacticalAssignment?.instructions?.pressIntensity==='urgent'?0.8:p.tacticalAssignment?.instructions?.pressIntensity==='less'?1.4:1) - (p.tacticalAssignment?TACTICAL_ROLES_BY_ID[p.tacticalAssignment.roleId]?.pressDelta??0:0) }))
       .sort((a, b) => a.d - b.d)
       .slice(0, maxPressers);
     candidates.forEach((c) => pressers.add(c.id));
