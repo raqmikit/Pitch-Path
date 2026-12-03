@@ -2,7 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { ManagerCareerState, SquadPlayer } from '../../types/career';
 import { computePlayerDetailedAttrs, getWorldClubById } from '../../data/worldDatabase';
 import { computeAnalyticsOverview } from '../../game/managerEngine';
-import { nextOpponentReport, type knownClubForm } from '../../game/competitionHub';
+import { nextOpponentReport, tacticalIntelligence, type knownClubForm } from '../../game/competitionHub';
+import { reviewMatchLineup } from '../../game/preMatchLineup';
+import { matchReadiness } from '../../game/medicalEngine';
 import { BarChart3, Crosshair, Activity } from 'lucide-react';
 
 interface AnalyticsHubTabProps {
@@ -68,6 +70,12 @@ export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career }) => {
 
   const opponentReport = useMemo(() => nextOpponentReport(career), [career]);
   const nextOpp = opponentReport ? getWorldClubById(opponentReport.opponentId) : null;
+  const intelligence = useMemo(() => {
+    if(!opponentReport)return null;
+    const selected=reviewMatchLineup(career).ids;
+    const readiness=career.squad.filter(p=>selected.has(p.id)&&p.injuredRounds===0).map(matchReadiness);
+    return tacticalIntelligence(opponentReport.own,opponentReport.opponent,readiness,career.tactics.pressing);
+  },[career,opponentReport]);
 
   const maxXG = useMemo(() => {
     const peak = Math.max(
@@ -373,6 +381,24 @@ export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career }) => {
             <RecordedForm label="آخر نتائج الخصم" form={opponentReport.opponent}/>
             <RecordedForm label="المواجهات المباشرة المعروفة" form={opponentReport.headToHead}/>
           </div>
+          {intelligence&&<section data-testid="tactical-intelligence" className="rounded-lg border border-[var(--fcl-border)] bg-[var(--fcl-surface)] p-3 space-y-3">
+            <h4 className="font-bold text-base">الذكاء التكتيكي قبل المباراة</h4>
+            <p className="text-xs text-[var(--fcl-muted)]">مؤشرات وصفية من آخر خمس نتائج كحد أقصى؛ ليست تنبؤات أو كشفاً لخطة الخصم.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {([{label:'فريقك',p:intelligence.ownProfile},{label:'الخصم',p:intelligence.opponentProfile}]).map(({label,p})=><div key={label} className="rounded-lg border border-[var(--fcl-border)] p-3 text-xs space-y-1">
+                <h5 className="font-bold">{label} · {p.n}/5 مباريات</h5>
+                <p>{p.coverage==='insufficient'?'عينة غير كافية':'عينة محدودة'}</p>
+                <p>معدل التسجيل: {p.goalsPerMatch===null?'—':p.goalsPerMatch.toFixed(2)} · الاستقبال: {p.concededPerMatch===null?'—':p.concededPerMatch.toFixed(2)}</p>
+                <p>شباك نظيفة: {p.n?p.cleanSheets:'—'} · بلا تسجيل: {p.n?p.failedToScore:'—'}</p>
+              </div>)}
+            </div>
+            <p className="text-xs">جاهزية التشكيلة المختارة: {intelligence.selectedCount}/11 · أقل من 65%: {intelligence.lowReadiness}</p>
+            <div className="space-y-2">{intelligence.advice.map(a=><article key={a.id} data-testid={'tactical-advice-'+a.id} className="rounded-lg border border-[var(--fcl-border)] p-3 text-xs space-y-1">
+              <h5 className={a.priority==='caution'?'font-bold text-amber-500':'font-bold text-[var(--fcl-text)]'}>{a.priority==='caution'?'تنبيه':a.priority==='review'?'اقتراح للمراجعة':'معلومة'}</h5>
+              <p>{a.reason}</p><p className="font-semibold">{a.action}</p>
+            </article>)}</div>
+            <p className="text-xs text-[var(--fcl-muted)]">حدود تحليل تجريبية: 3 مباريات على الأقل، معدل هدفين أو أكثر، أو تكرار في 60% من العينة. التوصيات اختيارية ولا تعدّل التكتيك أو التشكيلة.</p>
+          </section>}
           <p className="text-xs text-[var(--fcl-muted)]">النتائج المؤكدة المؤرخة حتى {opponentReport.throughDate} من المسابقات المتاحة في حفظ الموسم الحالي فقط. غياب البيانات لا يعني ضعف الخصم؛ لا توجد توقعات مصطنعة أو تغييرات تكتيكية تلقائية.</p>
         </>:<p className="text-xs text-[var(--fcl-muted)]">لا توجد مباراة قادمة مؤكدة لفريقك.</p>}
       </section>

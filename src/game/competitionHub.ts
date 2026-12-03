@@ -88,3 +88,35 @@ export function nextOpponentReport(state:ManagerCareerState){
  const throughDate=currentCalendarDate(state);
  return {next,opponentId,throughDate,competitionIds:ids,own:knownClubForm(rows,state.clubId,throughDate),opponent:knownClubForm(rows,opponentId,throughDate),headToHead:knownClubForm(rows.filter(f=>involves(f,opponentId)),state.clubId,throughDate)};
 }
+
+/** RC20.1: descriptive score evidence, not a prediction of the opponent's
+ * formation, pressing, or individual behaviour. Advice never mutates tactics. */
+export function tacticalScoreProfile(form:ReturnType<typeof knownClubForm>){
+ const n=form.matches.length;
+ return {n,goalsPerMatch:n?form.gf/n:null,concededPerMatch:n?form.ga/n:null,
+  cleanSheets:form.matches.filter(m=>m.ga===0).length,failedToScore:form.matches.filter(m=>m.gf===0).length,
+  coverage:n<3?'insufficient' as const:'limited' as const};
+}
+export type TacticalAdvice={id:string;priority:'review'|'caution'|'info';reason:string;action:string};
+export function tacticalIntelligence(own:ReturnType<typeof knownClubForm>,opponent:ReturnType<typeof knownClubForm>,selectedReadiness:readonly number[],pressing:ManagerCareerState['tactics']['pressing']){
+ const ownProfile=tacticalScoreProfile(own),opponentProfile=tacticalScoreProfile(opponent);
+ const advice:TacticalAdvice[]=[];
+ const readiness=selectedReadiness.filter(n=>Number.isFinite(n)&&n>=0&&n<=100);
+ const lowReadiness=readiness.filter(n=>n<65).length;
+ if(readiness.length!==11)advice.push({id:'lineup',priority:'review',reason:'لا تتوفر جاهزية 11 لاعباً مختاراً.',action:'راجع التشكيلة اليدوية قبل تقييم شدة الضغط.'});
+ if(lowReadiness>0)advice.push({id:'fitness',priority:pressing==='high'?'caution':'review',reason:lowReadiness+' من اللاعبين المختارين جاهزيتهم أقل من 65%.',action:pressing==='high'?'راجع الضغط العالي وفكّر في تخفيضه أو إراحة اللاعبين المتعبين.':'راجع خيارات الاستشفاء والتبديل قبل المباراة.'});
+ if(opponentProfile.coverage==='insufficient')advice.push({id:'coverage',priority:'info',reason:'عينة الخصم أقل من 3 مباريات مؤكدة.',action:'لا تستنتج أسلوب لعب الخصم من عينة غير كافية.'});
+ else{
+  const n=opponentProfile.n;
+  if(opponent.gf>=2*n)advice.push({id:'defence',priority:'caution',reason:'الخصم سجّل بمعدل هدفين أو أكثر في '+n+' مباريات معروفة.',action:'راجع توازن الدفاع وتغطية المساحات قبل اعتماد خطة هجومية.'});
+  if(opponent.ga>=2*n)advice.push({id:'attack',priority:'review',reason:'الخصم استقبل بمعدل هدفين أو أكثر في '+n+' مباريات معروفة.',action:'فكّر في زيادة المبادرة الهجومية إذا سمحت جاهزية فريقك؛ لا تتوافر بيانات عن مواضع ضعفه.'});
+  if(opponentProfile.cleanSheets>=Math.ceil(n*0.6))advice.push({id:'patience',priority:'review',reason:'حافظ الخصم على شباكه في '+opponentProfile.cleanSheets+' من '+n+' مباريات.',action:'راجع تنوع حلول صناعة الفرص والتحلي بالصبر دون افتراض طريقة دفاع محددة.'});
+ }
+ if(ownProfile.coverage==='limited'){
+  const n=ownProfile.n;
+  if(ownProfile.failedToScore>=Math.ceil(n*0.6))advice.push({id:'own-attack',priority:'review',reason:'لم يسجل فريقك في '+ownProfile.failedToScore+' من '+n+' مباريات معروفة.',action:'راجع اختيار المهاجمين وتوازن التعليمات الهجومية.'});
+  if(own.ga>=2*n)advice.push({id:'own-defence',priority:'review',reason:'استقبل فريقك هدفين أو أكثر في المتوسط خلال '+n+' مباريات.',action:'راجع التغطية الدفاعية والجاهزية؛ النتائج وحدها لا تحدد سبب استقبال الأهداف.'});
+ }
+ if(!advice.length)advice.push({id:'neutral',priority:'info',reason:'لا توجد إشارة قوية وفق الحدود الحالية والعينة المحدودة.',action:'احتفظ بحرية اختيار الخطة وراجع ظروف المباراة.'});
+ return {ownProfile,opponentProfile,selectedCount:readiness.length,lowReadiness,advice};
+}

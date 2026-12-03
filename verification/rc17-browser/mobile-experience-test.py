@@ -93,6 +93,15 @@ with sync_playwright() as p:
     expect(page.get_by_test_id('opponent-intelligence').get_by_test_id('recorded-form')).to_have_count(3)
     assert compare(page,uid)['state']==initial['state']
     print('PASS RC20.0 opponent report and read-only navigation',flush=True)
+    for width,height,orientation in [(390,844,'portrait'),(844,390,'landscape')]:
+        page.set_viewport_size({'width':width,'height':height})
+        panel=page.get_by_test_id('tactical-intelligence')
+        expect(panel).to_be_visible()
+        expect(panel.get_by_test_id('tactical-advice-coverage')).to_be_visible()
+        fit(page,'tactical-intelligence-'+orientation)
+        capture(page,orientation+'-tactical-intelligence','[data-testid=tactical-intelligence]')
+        assert compare(page,uid)['state']==initial['state']
+    print('PASS RC20.1 tactical advice rendered on both phone orientations; save unchanged',flush=True)
     assert not layout_errors,('Visual player card clipping/overlap',layout_errors)
     print('PASS RC19.2 screenshot evidence and standard formation card geometry in both orientations',flush=True)
     goto('الإدارة والمالية')
