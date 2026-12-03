@@ -253,9 +253,9 @@ export const MatchHud: React.FC<MatchHudProps> = ({
             </div>
 
             <div className="flex items-center gap-2 px-3 py-1.5 bg-[#14231C] border-x border-white/10 font-mono-tabular font-extrabold text-xl text-white hud-text-stroke">
-              <span data-testid="score-home">{Math.round(hud.homeGoals)}</span>
+              <span data-testid="score-home">{Math.round(hud.homeGoals)}</span>{(hud.homeActivePlayers??11)<11&&<span className="text-xs text-red-400" aria-label="عدد لاعبي المضيف">{hud.homeActivePlayers}</span>}
               <span className="text-emerald-400/75 text-sm">-</span>
-              <span data-testid="score-away">{Math.round(hud.awayGoals)}</span>
+              <span data-testid="score-away">{Math.round(hud.awayGoals)}</span>{(hud.awayActivePlayers??11)<11&&<span className="text-xs text-red-400" aria-label="عدد لاعبي الضيف">{hud.awayActivePlayers}</span>}
             </div>
 
             <div className="flex items-center gap-2 pl-3 pr-2.5 py-1.5">

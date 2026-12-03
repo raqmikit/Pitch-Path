@@ -560,7 +560,7 @@ export function applyTacticalUpdate3D(
     const dir = team === 'home' ? 1 : -1;
     const teamPlayers = state.players.filter((p) => p.team === team);
     teamPlayers.forEach((p, idx) => {
-      const slot = slots[idx];
+      const slot = slots[p.slotIndex ?? idx];
       if (!slot) return;
       p.role = slot.role;
       p.homeAnchorX = slot.x * dir;
@@ -614,6 +614,38 @@ export function triggerTouchlineShout3D(state: UnifiedMatchState, shout: Touchli
   });
 }
 
+/** Shared live referee: remove dismissed players from every physics/AI query.
+ * Minimum seven is a model guard; abandonment adjudication is not yet modelled. */
+export function issueMatchCard(state:UnifiedMatchState,playerId:string,card:'yellow'|'red'){
+ const p=state.players.find(x=>x.id===playerId);
+ if(!p||state.phase==='fulltime')return null;
+ const second=card==='yellow'&&p.yellowCards>=1;
+ const dismissal=card==='red'?'direct':second?'second_yellow':null;
+ if(dismissal&&state.players.filter(x=>x.team===p.team).length<=7)return null;
+ const minute=Math.max(1,Math.round(state.clockMinute));
+ if(card==='yellow'){
+  p.yellowCards++;
+  if(p.team==='home')state.stats.homeYellowCards++;else state.stats.awayYellowCards++;
+  state.events.push({minute,team:p.team,type:'yellow',playerId:p.squadId,playerName:p.name,detailAr:'بطاقة صفراء: '+p.name});
+ }
+ if(dismissal){
+  state.events.push({minute,team:p.team,type:'red',dismissal,playerId:p.squadId,playerName:p.name,detailAr:(second?'طرد بعد إنذار ثانٍ: ':'طرد مباشر: ')+p.name});
+  (state.departedPlayers??=[]).push({...p});
+  state.players=state.players.filter(x=>x.id!==p.id);
+  if(state.ball.ownerId===p.id)state.ball.ownerId=null;
+  if(state.lastPassTargetId===p.id)state.lastPassTargetId=null;
+  state.ball.passReleaseEligibleOffsideIds=state.ball.passReleaseEligibleOffsideIds.filter(id=>id!==p.id);
+  if(p.role==='GK'){
+   const emergency=state.players.filter(x=>x.team===p.team).sort((a,b)=>b.goalkeeping-a.goalkeeping||a.id.localeCompare(b.id))[0];
+   if(emergency){emergency.role='GK';emergency.slotIndex=p.slotIndex;emergency.tacticalAssignment=undefined;emergency.homeAnchorX=p.homeAnchorX;emergency.homeAnchorZ=p.homeAnchorZ;emergency.x=p.x;emergency.z=p.z;}
+  }
+  if(p.isControlled){const replacement=state.players.find(x=>x.team===state.userTeam&&x.role!=='GK')??state.players.find(x=>x.team===state.userTeam);if(replacement)replacement.isControlled=true;}
+ }
+ state.bannerText=dismissal?'بطاقة حمراء':'بطاقة صفراء';
+ state.bannerSubtext=p.name;state.bannerTeamColor=dismissal?'#EF4444':'#F59E0B';state.bannerTimer=2.5;
+ return dismissal?'red' as const:'yellow' as const;
+}
+
 export function performSubstitution3D(
   state: UnifiedMatchState,
   outPlayerId: string,
@@ -625,6 +657,7 @@ export function performSubstitution3D(
   if (!outPlayer || !sub) return false;
 
   const oldName = outPlayer.name;
+  (state.departedPlayers??=[]).push({...outPlayer});
   sub.used = true;
   state.subsUsed++;
 
@@ -638,6 +671,8 @@ export function performSubstitution3D(
   outPlayer.dribbling = clamp(sub.ca, 48, 98);
   outPlayer.defending = clamp(sub.ca, 42, 98);
   outPlayer.yellowCards = 0;
+  outPlayer.goals=0;
+  outPlayer.assists=0;
 
   state.bannerText = 'تبديل تكتيكي';
   state.bannerSubtext = `دخول #${sub.shirtNumber} ${sub.name} ← خروج ${oldName}`;
@@ -2072,28 +2107,14 @@ export function stepUnifiedMatch(
           if (tackleFromBehind && rng() < 0.24) {
             if (opp.team === 'home') state.stats.homeFouls++;
             else state.stats.awayFouls++;
-            const minute = Math.max(1, Math.round(state.clockMinute));
-            const carded = rng() < 0.42;
-            if (carded) {
-              opp.yellowCards++;
-              if (opp.team === 'home') state.stats.homeYellowCards++;
-              else state.stats.awayYellowCards++;
-              state.events.push({
-                minute,
-                team: opp.team,
-                type: 'yellow',
-                playerId: opp.squadId,
-                playerName: opp.name,
-                detailAr: `بطاقة صفراء لـ ${opp.name} بعد تدخل متأخر على ${owner.name}.`,
-              });
-            }
+            const carded=rng()<0.42?issueMatchCard(state,opp.id,rng()<0.08?'red':'yellow'):null;
             setupSetPiece(
               state,
               'free_kick',
               owner.team,
               owner.x,
               owner.z,
-              carded ? 'خطأ وبطاقة صفراء!' : 'ركلة حرة مباشرة'
+              carded==='red'?'خطأ وطرد!':carded==='yellow'?'خطأ وبطاقة صفراء!':'ركلة حرة مباشرة'
             );
             return;
           }
@@ -2332,7 +2353,7 @@ export function buildMatchCompletionPayload(state: UnifiedMatchState): Match3DCo
   );
 
   const userScorers: Array<{ playerId: string; playerName: string; isAssist?: boolean }> = [];
-  for (const p of state.players) {
+  for (const p of [...(state.departedPlayers??[]),...state.players]) {
     if (p.team !== state.userTeam || !p.squadId) continue;
     for (let g = 0; g < p.goals; g++) {
       userScorers.push({ playerId: p.squadId, playerName: p.name });

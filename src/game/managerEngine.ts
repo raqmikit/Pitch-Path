@@ -856,6 +856,30 @@ export function simulateDetailedMatch(
   const homeClub = getWorldClubById(fixture.homeClubId);
   const awayClub = getWorldClubById(fixture.awayClubId);
   const userIsHome = fixture.homeClubId === state.clubId;
+  const tacticalSlots=ensureAdvancedTactics(state).slots;
+  const formationSlots=getFormationMeta(state.tactics.formation).slots;
+  const designated=tacticalSlots.flatMap(s=>{const p=state.squad.find(x=>x.id===s.playerId&&x.injuredRounds===0);return p?[{p,role:formationSlots[s.slotIndex].role}]:[];});
+  // Independent referee stream, before score generation. Aggregate model limits
+  // dismissals to one user player and weights disadvantage by remaining minutes.
+  const referee=seededRandom(seed^0x5ad31);
+  const cardEvents:MatchEvent[]=[];
+  const sentOff=new Map<string,number>();
+  const team=userIsHome?'home' as const:'away' as const;
+  const cautionChance=state.tactics.pressing==='high'?0.14:state.tactics.pressing==='medium'?0.10:0.07;
+  for(const {p} of designated){
+   const first=1+Math.floor(referee()*75);
+   if(!sentOff.size&&designated.length>=8&&referee()<0.004){
+    sentOff.set(p.id,first);cardEvents.push({minute:first,team,type:'red',dismissal:'direct',playerId:p.id,playerName:p.name,detailAr:'طرد مباشر: '+p.name});continue;
+   }
+   if(referee()<cautionChance){
+    cardEvents.push({minute:first,team,type:'yellow',playerId:p.id,playerName:p.name,detailAr:'إنذار: '+p.name});
+    if(!sentOff.size&&designated.length>=8&&referee()<0.06){
+     const minute=first+1+Math.floor(referee()*(90-first));sentOff.set(p.id,minute);
+     cardEvents.push({minute,team,type:'yellow',playerId:p.id,playerName:p.name,detailAr:'إنذار ثانٍ: '+p.name},{minute,team,type:'red',dismissal:'second_yellow',playerId:p.id,playerName:p.name,detailAr:'طرد بعد إنذار ثانٍ: '+p.name});
+    }
+   }
+  }
+  const numericalPenalty=[...sentOff.values()].reduce((n,minute)=>n+9*(90-minute)/90,0);
 
   const userSquadOvr = computeSquadOverall(state.squad);
   const tac = computeTacticalModifier(state.tactics, state.squad, state.coach, state.staff);
@@ -864,9 +888,9 @@ export function simulateDetailedMatch(
   const stressPenalty = state.personalLife.stress > 75 ? -1.8 : 0;
 
   const userAttack =
-    userSquadOvr + tac.attackBonus + advBonus.attackBonus * 0.65 + advBonus.setPieceBonus + moraleFactor + stressPenalty;
+    userSquadOvr + tac.attackBonus + advBonus.attackBonus * 0.65 + advBonus.setPieceBonus + moraleFactor + stressPenalty - numericalPenalty;
   const userDefense =
-    userSquadOvr + tac.defenseBonus + advBonus.defenseBonus * 0.65 + advBonus.pressBonus * 0.25 + moraleFactor * 0.6 + stressPenalty;
+    userSquadOvr + tac.defenseBonus + advBonus.defenseBonus * 0.65 + advBonus.pressBonus * 0.25 + moraleFactor * 0.6 + stressPenalty - numericalPenalty;
 
   // Dynamic AI opponent tactical adaptation factor
   const aiAdapt = ((seed % 7) - 3) * 0.35;
@@ -913,13 +937,11 @@ export function simulateDetailedMatch(
   const awayCorners = clamp(Math.round(awayShots * 0.42 + rand() * 3), 1, 12);
 
   // Pick realistic scorers & generate match events
-  const events: MatchEvent[] = [];
+  const events: MatchEvent[] = [...cardEvents];
   const userScorers: Array<{ playerId: string; playerName: string; isAssist?: boolean }> = [];
   const scorersSummaryAr: string[] = [];
 
-  const tacticalSlots=ensureAdvancedTactics(state).slots;
-  const formationSlots=getFormationMeta(state.tactics.formation).slots;
-  const designated=tacticalSlots.flatMap(s=>{const p=state.squad.find(x=>x.id===s.playerId&&x.injuredRounds===0);return p?[{p,role:formationSlots[s.slotIndex].role}]:[];});
+
   const userAttackers=designated.filter(x=>x.role==='FWD'||x.role==='MID').map(x=>x.p).sort((a,b)=>b.ca-a.ca);
   const fallbackPool=userAttackers.length?userAttackers:designated.length?designated.map(x=>x.p):state.squad.filter(p=>p.isStarter&&p.injuredRounds===0);
   if(!fallbackPool.length)throw new Error('No eligible starting players for match');
@@ -935,8 +957,10 @@ export function simulateDetailedMatch(
   for (let i = 0; i < homeGoals; i++) {
     const minute = clamp(Math.round(6 + ((i + 0.4 + rand() * 0.5) / Math.max(1, homeGoals)) * 82), 2, 92);
     if (userIsHome) {
-      const scorer = fallbackPool[Math.floor(rand() * Math.min(4, fallbackPool.length))];
-      const assister = fallbackPool[(Math.floor(rand() * fallbackPool.length) + 1) % fallbackPool.length];
+      const eligible=fallbackPool.filter(p=>(sentOff.get(p.id)??Infinity)>minute);
+      const pool=eligible.length?eligible:designated.map(x=>x.p).filter(p=>(sentOff.get(p.id)??Infinity)>minute);
+      const scorer = pool[Math.floor(rand() * Math.min(4, pool.length))];
+      const assister = pool[(Math.floor(rand() * pool.length) + 1) % pool.length];
       userScorers.push({ playerId: scorer.id, playerName: scorer.name });
       if (assister && assister.id !== scorer.id) {
         userScorers.push({ playerId: assister.id, playerName: assister.name, isAssist: true });
@@ -946,6 +970,7 @@ export function simulateDetailedMatch(
         minute,
         team: 'home',
         type: 'goal',
+        playerId: scorer.id,
         playerName: scorer.name,
         detailAr: `هدف رائع بتوقيع ${scorer.name} بعد هجمة منظمة!`,
       });
@@ -965,8 +990,10 @@ export function simulateDetailedMatch(
   for (let i = 0; i < awayGoals; i++) {
     const minute = clamp(Math.round(9 + ((i + 0.4 + rand() * 0.5) / Math.max(1, awayGoals)) * 80), 3, 93);
     if (!userIsHome) {
-      const scorer = fallbackPool[Math.floor(rand() * Math.min(4, fallbackPool.length))];
-      const assister = fallbackPool[(Math.floor(rand() * fallbackPool.length) + 1) % fallbackPool.length];
+      const eligible=fallbackPool.filter(p=>(sentOff.get(p.id)??Infinity)>minute);
+      const pool=eligible.length?eligible:designated.map(x=>x.p).filter(p=>(sentOff.get(p.id)??Infinity)>minute);
+      const scorer = pool[Math.floor(rand() * Math.min(4, pool.length))];
+      const assister = pool[(Math.floor(rand() * pool.length) + 1) % pool.length];
       userScorers.push({ playerId: scorer.id, playerName: scorer.name });
       if (assister && assister.id !== scorer.id) {
         userScorers.push({ playerId: assister.id, playerName: assister.name, isAssist: true });
@@ -976,6 +1003,7 @@ export function simulateDetailedMatch(
         minute,
         team: 'away',
         type: 'goal',
+        playerId: scorer.id,
         playerName: scorer.name,
         detailAr: `هدف حاسم خارج الديار بتوقيع ${scorer.name}!`,
       });
@@ -1032,14 +1060,6 @@ export function simulateDetailedMatch(
   const homeHighTurnovers = clamp(Math.round((18 - homePPDA) * 0.85 + rand() * 3), 2, 16);
   const awayHighTurnovers = clamp(Math.round((18 - awayPPDA) * 0.85 + rand() * 3), 2, 15);
 
-  // RC20.3: simulated cautions are generated by the match model itself, not by statistics.
-  // Draw after score and metrics calculation to preserve existing deterministic scores.
-  for(const {p} of designated){
-    if(rand()<(state.tactics.pressing==='high'?0.14:state.tactics.pressing==='medium'?0.10:0.07)){
-      events.push({minute:1+Math.floor(rand()*90),team:userIsHome?'home':'away',type:'yellow',playerId:p.id,playerName:p.name,detailAr:'إنذار في المحاكاة: '+p.name});
-    }
-  }
-  events.sort((a,b)=>a.minute-b.minute);
   return {
     homeGoals,
     awayGoals,

@@ -136,10 +136,10 @@ export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career, onGoTo
           </div>
           <section data-testid="discipline-panel" className="rounded-lg border border-[var(--fcl-border)] p-3 space-y-2 text-xs">
             <h4 className="font-bold text-sm">الانضباط والإيقافات</h4>
-            <p>حد الإنذارات: {preparation.discipline.limit} · الإيقاف مباراة واحدة في المسابقة نفسها.</p>
+            <p>حد الإنذارات: {preparation.discipline.limit} · التراكم أو الإنذار الثاني: مباراة واحدة؛ الطرد المباشر: مباراتان في المسابقة نفسها.</p>
             <p data-testid="discipline-suspended-count">الموقوفون: {preparation.discipline.suspendedIds.size}</p>
-            {preparation.discipline.players.length===0?<p>لا توجد إنذارات مسجلة في النظام الجديد لهذه المسابقة.</p>:preparation.discipline.players.map(p=><div key={p.playerId} className="rounded border border-[var(--fcl-border)] p-2"><b>{p.name}</b> · إنذارات {p.yellow} · {p.pending?'موقوف':'متاح'} · إيقافات منفذة {p.served}</div>)}
-            <p className="text-[var(--fcl-muted)]">قواعد محاكاة مبسطة، تبدأ من المباريات المسجلة بعد التحديث ولا ترحل بين المسابقات أو المواسم. الطرد المباشر والإنذار الثاني غير مطبقين بعد.</p>
+            {preparation.discipline.players.length===0?<p>لا توجد بطاقات مسجلة في النظام الجديد لهذه المسابقة.</p>:preparation.discipline.players.map(p=><div key={p.playerId} className="rounded border border-[var(--fcl-border)] p-2"><b>{p.name}</b> · إنذارات {p.yellow} · طرد مباشر {p.directReds} · طرد بإنذارين {p.secondYellowReds} · {p.pending?'موقوف '+p.pending+' مباراة':'متاح'} · إيقافات منفذة {p.served}</div>)}
+            <p className="text-[var(--fcl-muted)]">قواعد محاكاة مبسطة، تبدأ من المباريات المسجلة بعد التحديث ولا ترحل بين المسابقات أو المواسم. لا تُضاف إنذارات مباراة الطرد بإنذارين إلى التراكم. قواعد اللعبة ليست لوائح البطولات الرسمية.</p>
           </section>
           <p className="text-xs text-[var(--fcl-muted)]">لوحة مراجعة فقط: لا تغيّر التشكيلة أو التدريب. الإيقافات تدخل ضمن مراجعة أهلية التشكيلة الحالية.</p>
         </>:<p className="text-xs text-[var(--fcl-muted)]">لا توجد مباراة قادمة مؤكدة لفريقك.</p>}

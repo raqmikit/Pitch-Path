@@ -691,7 +691,8 @@ export interface MatchEvent {
   playerId?: string;
   minute: number;
   team: 'home' | 'away';
-  type: 'goal' | 'chance' | 'yellow' | 'save' | 'tactic';
+  type: 'goal' | 'chance' | 'yellow' | 'red' | 'save' | 'tactic';
+  dismissal?: 'direct' | 'second_yellow';
   playerName: string;
   detailAr: string;
 }

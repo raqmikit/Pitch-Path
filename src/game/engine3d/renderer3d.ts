@@ -1019,6 +1019,8 @@ export class FootballEngine3D {
   }
 
   private syncVisualsFromState(dt: number): void {
+    const active=new Set(this.state.players.map(p=>p.id));
+    for(const [id,rig] of this.characterRigs)rig.root.visible=active.has(id);
     const charge = this.shootCharging ? Math.min(1, this.shootChargeTime / 0.65) : 0;
     for (const p of this.state.players) {
       const rig = this.characterRigs.get(p.id);
@@ -1099,6 +1101,8 @@ export class FootballEngine3D {
   }
 
   private syncVisualsFromReplay(frame: ReplayFrame3D, dt: number): void {
+    const active=new Set(frame.players.map(p=>p.id));
+    for(const [id,rig] of this.characterRigs)rig.root.visible=active.has(id);
     for (const fp of frame.players) {
       const rig = this.characterRigs.get(fp.id);
       if (!rig) continue;
@@ -1546,6 +1550,8 @@ export class FootballEngine3D {
       stoppageMinutes: this.state.stoppageMinutes,
       half: this.state.half,
       phase: this.state.phase,
+      homeActivePlayers:this.state.players.filter(p=>p.team==='home').length,
+      awayActivePlayers:this.state.players.filter(p=>p.team==='away').length,
       userLineup: this.state.players.filter(p=>p.team===this.state.userTeam).map(p=>({slotIndex:p.slotIndex,playerId:p.squadId,role:p.role,assignment:p.tacticalAssignment})),
       controlledPlayerName: ctrl.name,
       controlledPlayerNumber: ctrl.shirtNumber,

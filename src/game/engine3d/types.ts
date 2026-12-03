@@ -295,6 +295,7 @@ export interface UnifiedMatchState {
   homeGoals: number;
   awayGoals: number;
   players: SimPlayer3D[];
+  departedPlayers?: SimPlayer3D[];
   userBench: BenchSubPlayer[];
   subsUsed: number;
   maxSubs: number;
@@ -324,6 +325,8 @@ export interface UnifiedMatchState {
 }
 
 export interface HudSnapshot3D {
+  homeActivePlayers?: number;
+  awayActivePlayers?: number;
   userLineup?: {slotIndex:number;playerId?:string;role:PlayerSlotRole;assignment?:TacticalSlotAssignment}[];
   homeGoals: number;
   awayGoals: number;
