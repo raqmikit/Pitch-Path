@@ -8,7 +8,7 @@ permissions:
 jobs:
   browser-validation:
     if: github.ref == 'refs/heads/rc17.3-browser-validation'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
       LOCAL_PROJECT_ID: pitch-rc173-${{ github.run_id }}-${{ github.run_attempt }}
