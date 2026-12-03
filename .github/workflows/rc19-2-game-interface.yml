@@ -231,6 +231,14 @@ jobs:
             *) exit 1 ;;
           esac
           git diff --exit-code
+      - name: Upload visual evidence (synthetic local career only)
+        if: always() && matrix.mode == 'squad'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc192-mobile-visual-evidence
+          path: /tmp/pitch-visual-evidence/
+          if-no-files-found: error
+          retention-days: 14
       - name: Stop only disposable project
         if: always()
         run: |

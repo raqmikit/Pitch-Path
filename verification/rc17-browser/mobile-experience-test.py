@@ -1,11 +1,49 @@
 """Mobile management acceptance: real touch browser and actual local cloud journal."""
-import pathlib,runpy
+import pathlib,runpy,os,base64,json
 from playwright.sync_api import sync_playwright,expect
 h=runpy.run_path(str(pathlib.Path(__file__).with_name('app-browser-test.py')))
 APP=h['APP'];button,ready,sign,create,session,context,compare=map(h.get,('button','ready','sign','create','session','context','compare'))
 def fit(page,tag):
     result=page.evaluate("""()=>({width:innerWidth,root:document.documentElement.scrollWidth,main:document.querySelector('.pp-main')?.getBoundingClientRect().width??0})""")
     assert result['root']<=result['width']+1 and result['main']<=result['width']+1,(tag,result)
+# Record screenshots of the actual rendered application, never generated mockups.
+evidence=pathlib.Path(os.environ.get('PITCH_VISUAL_EVIDENCE','/tmp/pitch-visual-evidence'))
+evidence.mkdir(parents=True,exist_ok=True)
+def capture(page,tag,selector=None):
+    page.evaluate("document.fonts.ready")
+    if selector:
+        target=page.locator(selector).first
+        expect(target).to_be_visible()
+        target.scroll_into_view_if_needed()
+        data=target.screenshot(path=str(evidence/(tag+'.jpg')),type='jpeg',quality=78,animations='disabled')
+    else:
+        page.evaluate("window.scrollTo(0,0)")
+        data=page.screenshot(path=str(evidence/(tag+'.jpg')),type='jpeg',quality=78,animations='disabled')
+    # JPEG evidence for review through the private Actions logs as well as the ZIP.
+    encoded=base64.b64encode(data).decode('ascii')
+    for i in range(0,len(encoded),4096):
+        print('PP_VISUAL '+tag+' '+str(i//4096)+' '+encoded[i:i+4096],flush=True)
+    print('PP_VISUAL_END '+tag+' '+str(len(encoded)),flush=True)
+
+def check_pitch_geometry(page,tag):
+    result=page.evaluate("""()=>{
+      const pitch=document.querySelector('[data-testid=manual-pitch]');
+      const p=pitch.getBoundingClientRect();
+      const slots=[...pitch.querySelectorAll('[data-testid^=manual-slot-]')].map(e=>{
+        const card=e.querySelector('[data-testid=game-player-card]')||e;const r=card.getBoundingClientRect();
+        return {id:e.getAttribute('data-testid'),x:r.x-p.x,y:r.y-p.y,w:r.width,h:r.height};
+      });
+      const clipped=slots.filter(r=>r.x< -1||r.y< -1||r.x+r.w>p.width+1||r.y+r.h>p.height+1).map(r=>r.id);
+      const overlaps=[];for(let i=0;i<slots.length;i++)for(let j=i+1;j<slots.length;j++){
+        const a=slots[i],b=slots[j],w=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),h=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+        if(w>2&&h>2)overlaps.push([a.id,b.id,Math.round(w),Math.round(h)]);
+      }
+      return {width:p.width,height:p.height,slots,clipped,overlaps};
+    }""")
+    (evidence/(tag+'-geometry.json')).write_text(json.dumps(result,indent=2))
+    print('PP_GEOMETRY '+tag+' '+json.dumps({k:v for k,v in result.items() if k!='slots'}),flush=True)
+    return result
+
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True,args=['--disable-dev-shm-usage','--enable-unsafe-swiftshader'])
     c,offline,forbidden,errors=context(browser,viewport={'width':360,'height':800},has_touch=True,is_mobile=True,device_scale_factor=1)
@@ -34,6 +72,24 @@ with sync_playwright() as p:
         for label in ['الرئيسية','البريد والرسائل','الأجندة واليوم','الفريق والتكتيك','تطوير اللاعبين','مركز التحليل','سوق الانتقالات','المسابقات','الإدارة والمالية','حياة المدرب','موسوعة العالم','الإعدادات والواقعية']:
             goto(label)
         expect(nav).to_be_visible()
+    layout_errors=[]
+    for width,height,orientation in [(390,844,'portrait'),(844,390,'landscape')]:
+        page.set_viewport_size({'width':width,'height':height})
+        goto('الرئيسية')
+        capture(page,orientation+'-home')
+        goto('الفريق والتكتيك')
+        capture(page,orientation+'-pitch','.pp-lineup-arena')
+        geometry=check_pitch_geometry(page,orientation+'-pitch')
+        if geometry['clipped'] or geometry['overlaps']:layout_errors.append((orientation,geometry['clipped'],geometry['overlaps']))
+        goto('المسابقات')
+        button(page,'المباريات والنتائج').tap()
+        capture(page,orientation+'-results','.pp-result-columns')
+        goto('سوق الانتقالات')
+        capture(page,orientation+'-market','.pp-market-card')
+        goto('الإدارة والمالية')
+        capture(page,orientation+'-campus','.pp-club-campus')
+    assert not layout_errors,('Visual player card clipping/overlap',layout_errors)
+    print('PASS RC19.2 screenshot evidence and standard formation card geometry in both orientations',flush=True)
     goto('الإدارة والمالية')
     expect(page.get_by_test_id('club-campus')).to_be_visible()
     goto('سوق الانتقالات')
