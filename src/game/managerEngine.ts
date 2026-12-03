@@ -1,3 +1,4 @@
+import { hasVerifiedDuplicate } from '../data/global/playerIdentity';
 import { CAREER_STORAGE_KEY, unwrapCareerStorage } from '../lib/careerSync';
 import {worldDomesticCalendar} from './worldDomesticCalendar';
 import {advanceDomesticBracket,simulateDomesticOpponent,projectDomesticCup,adoptLegacyDomesticCup,domesticTwoLeg,domesticWorldId,createDomesticEditions,initialDomesticEditions} from './unifiedDomesticCup';
@@ -407,7 +408,7 @@ function buildInitialTopScorers(leagueId: string, userClubId: string, userSquad:
 
 function buildTransferMarketForClub(_clubId: string, squad: SquadPlayer[]) {
   const ownedNames = new Set(squad.map((p) => p.name));
-  return GLOBAL_TRANSFER_TARGETS.filter((t) => !ownedNames.has(t.name)).slice(0, 25);
+  return GLOBAL_TRANSFER_TARGETS.filter((t) => !ownedNames.has(t.name) && !hasVerifiedDuplicate(squad,t)).slice(0, 25);
 }
 
 export function buildJobOffers(reputation: number, currentClubId: string): JobOffer[] {
@@ -1633,6 +1634,11 @@ export function buyTransferTarget(
   const target = state.transferMarket.find((t) => t.id === targetId);
   if (!target) {
     return { state, success: false, messageAr: 'اللاعب غير متاح في السوق حالياً.' };
+  }
+
+  // A stale transfer market must not create another copy of a verified identity.
+  if (hasVerifiedDuplicate(state.squad,target) || state.squad.some(p => p.id === `signed-${target.id}-${state.season}`)) {
+    return { state, success: false, messageAr: 'اللاعب موجود بالفعل في تشكيلتك.' };
   }
 
   const isFreeAgent = target.askingPrice <= 0;
