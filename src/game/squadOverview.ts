@@ -1,4 +1,4 @@
-import type { SquadPlayer, PlayerRole } from '../types/career';
+import type { SquadPlayer, PlayerRole, ManagerCareerState } from '../types/career';
 import { matchReadiness } from './medicalEngine';
 
 export type SquadStatus = 'all' | 'starter' | 'bench' | 'injured' | 'recovery' | 'rotation' | 'contract';
@@ -35,4 +35,20 @@ export function selectSquadPlayers(players: readonly SquadPlayer[], query: strin
   });
   const metric=(p:SquadPlayer)=>order==='readiness'?matchReadiness(p):order==='morale'?p.morale:order==='apps'?p.seasonApps:order==='goals'?p.seasonGoals:order==='contract'?-p.contractYears:0;
   return list.sort((a,b)=>metric(b)-metric(a)||a.name.localeCompare(b.name,'ar')||a.id.localeCompare(b.id));
+}
+
+import { ensureAdvancedTactics, getFormationMeta } from './tacticsAndDevEngine';
+// Read-only choices for the existing authoritative slot mutation engine.
+export function squadLineupChoices(state: ManagerCareerState, playerId: string) {
+  const player=state.squad.find(p=>p.id===playerId);
+  const slots=ensureAdvancedTactics(state).slots;
+  const meta=getFormationMeta(state.tactics.formation);
+  const slot=slots.find(s=>s.playerId===playerId);
+  const assigned=new Set(slots.map(s=>s.playerId));
+  const compatible=(p:SquadPlayer,index:number)=>p.injuredRounds===0 && (p.role==='GK')===(meta.slots[index]?.role==='GK');
+  return {
+    slot,
+    destinations:player&&player.injuredRounds===0?slots.filter(s=>s.slotIndex!==slot?.slotIndex&&compatible(player,s.slotIndex)):[],
+    replacements:slot?state.squad.filter(p=>!assigned.has(p.id)&&compatible(p,slot.slotIndex)):[],
+  };
 }

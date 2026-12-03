@@ -292,7 +292,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
       {/* SUB-TAB 1: INTERACTIVE PITCH + 18 FORMATIONS + DRAG & DROP + SQUAD    */}
       {/* ===================================================================== */}
       {subTab === 'overview' && (
-        <SquadOverview career={career} onOpenPlayer={setSelectedPlayerId} />
+        <SquadOverview career={career} onOpenPlayer={setSelectedPlayerId} onSwapSlotPlayer={onSwapSlotPlayer} onUpdateSlotInstruction={handleUpdateSlotInstruction} />
       )}
       {subTab === 'pitch' && (
         <>
