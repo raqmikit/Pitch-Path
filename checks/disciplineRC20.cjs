@@ -1,0 +1,15 @@
+const a=require('node:assert/strict'),out=process.argv[2],d=require(out+'/game/disciplineEngine.js'),m=require(out+'/game/managerEngine.js'),line=require(out+'/game/preMatchLineup.js'),t=require(out+'/game/tacticsAndDevEngine.js'),cal=require(out+'/game/unifiedCalendarEngine.js');
+const s=m.createUnifiedManagerCareer({...m.HANSI_FLICK_PRESET,clubId:'es-barcelona'}),fixture=cal.unifiedCalendar(s).find(x=>x.homeClubId===s.clubId||x.awayClubId===s.clubId),id=fixture.competitionId,p=line.reviewMatchLineup(s).advanced.slots[1].playerId,player=s.squad.find(x=>x.id===p),limit=d.yellowLimit(id,s.leagueId);
+const row=(n,y=1,comp=id,season=s.season,version=1)=>({key:JSON.stringify([season,comp,n]),season,clubId:s.clubId,competitionId:comp,disciplineVersion:version,players:y?[{playerId:p,name:player.name,yellow:y}]:[]});
+const cards=Array.from({length:limit},(_,i)=>row(i,2)),before=JSON.stringify(cards);
+a.equal(d.disciplineLedger(cards,s.season,s.clubId,id,s.leagueId).players[0].yellow,limit);
+a.equal(d.disciplineLedger([...cards,cards[0],row(90,1,'other')],s.season,s.clubId,id,s.leagueId).players[0].pending,1);
+a.equal(d.disciplineLedger([...cards,row(91,0)],s.season,s.clubId,id,s.leagueId).players[0].pending,0);
+a.equal(d.disciplineLedger(cards,s.season+1,s.clubId,id,s.leagueId).players.length,0);
+const old={...cards[0]};delete old.disciplineVersion;a.equal(d.disciplineLedger([old],s.season,s.clubId,id,s.leagueId).players.length,0);
+a.equal(JSON.stringify(cards),before);
+const banned={...s,board:{...s.board,competitionMatchDetails:cards}};
+a.ok(d.nextSuspensions(banned,id).has(p));a.ok(!d.nextSuspensions(banned,'other').has(p));a.equal(line.reviewMatchLineup(banned,id).valid,false);a.equal(line.preparedMatchCareer(banned),null);a.equal(t.swapOrAssignPlayerToSlot(banned,2,p).state,banned);
+const picked=t.autoPickSquadForMatch(banned,'best').state;a.ok(!line.reviewMatchLineup(picked,id).ids.has(p));
+const sim=m.simulateDetailedMatch(s,fixture,42);a.ok(sim.events.filter(x=>x.type==='yellow').every(x=>x.playerId&&line.reviewMatchLineup(s).ids.has(x.playerId)));
+console.log('PASS RC20.3 caution threshold, competition isolation, one-match service, season reset, old save compatibility, no duplicates, manual and automatic lineup eligibility');

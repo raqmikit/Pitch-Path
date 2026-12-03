@@ -1,6 +1,6 @@
 import type {ManagerCareerState,Fixture,DetailedMatchStats,MatchEvent} from '../types/career';
 export type PlayerMatchStat = {playerId:string; name:string; apps:number; goals:number; assists:number; yellow?:number};
-export type MatchDetail = {key:string; season:number; competitionId:string; fixtureId:string; clubId:string; home:string; away:string; homeGoals:number; awayGoals:number; simulated:boolean; attribution?:'events'|'score-simulation'; players:PlayerMatchStat[]; stats?:DetailedMatchStats; eventCoverage:boolean; scorerCoverage:boolean};
+export type MatchDetail = {key:string; season:number; competitionId:string; fixtureId:string; clubId:string; home:string; away:string; homeGoals:number; awayGoals:number; simulated:boolean; attribution?:'events'|'score-simulation'; players:PlayerMatchStat[]; stats?:DetailedMatchStats; eventCoverage:boolean; scorerCoverage:boolean; disciplineVersion?:1};
 export const count=(x:unknown):x is number=>typeof x==='number'&&Number.isSafeInteger(x)&&x>=0;
 export const resultKey=(r:{season:number;competitionId:string;id:string;home:string;away:string})=>JSON.stringify([r.season,r.competitionId,r.id,r.home,r.away]);
 export const detailKey=(d:Pick<MatchDetail,'season'|'competitionId'|'fixtureId'|'home'|'away'>)=>resultKey({...d,id:d.fixtureId});
@@ -8,14 +8,14 @@ export const validMetrics=(stats:unknown):stats is DetailedMatchStats=>!!stats&&
 // Capture only source-provided player identities, not the legacy synthetic scorer table.
 export function recordCompetitionDetail(before:ManagerCareerState,next:ManagerCareerState,competitionId:string,fixture:Fixture,input:{simulated:boolean;attribution?:MatchDetail['attribution'];stats?:DetailedMatchStats;events?:MatchEvent[];userScorers?:Array<{playerId:string;playerName:string;isAssist?:boolean}>}):ManagerCareerState{
  if(next===before||!fixture.played||!count(fixture.homeGoals)||!count(fixture.awayGoals)||!(fixture.homeClubId===before.clubId||fixture.awayClubId===before.clubId))return next;
- const d:MatchDetail={key:'',season:before.season,competitionId,fixtureId:fixture.id,clubId:before.clubId,home:fixture.homeClubId,away:fixture.awayClubId,homeGoals:fixture.homeGoals,awayGoals:fixture.awayGoals,simulated:input.simulated,attribution:input.attribution??'events',players:[],eventCoverage:input.events!==undefined,scorerCoverage:input.userScorers!==undefined,...(validMetrics(input.stats)?{stats:{...input.stats}}:{})};d.key=detailKey(d);
+ const d:MatchDetail={key:'',season:before.season,competitionId,fixtureId:fixture.id,clubId:before.clubId,home:fixture.homeClubId,away:fixture.awayClubId,homeGoals:fixture.homeGoals,awayGoals:fixture.awayGoals,simulated:input.simulated,attribution:input.attribution??'events',players:[],disciplineVersion:1,eventCoverage:input.events!==undefined,scorerCoverage:input.userScorers!==undefined,...(validMetrics(input.stats)?{stats:{...input.stats}}:{})};d.key=detailKey(d);
  const prior=next.board.competitionMatchDetails??[];if(prior.some(x=>x.key===d.key))return next;
  const players=new Map<string,PlayerMatchStat>();const squad=new Map(before.squad.map(p=>[p.id,p]));
  for(const p of before.squad)if(p.isStarter&&p.injuredRounds===0)players.set(p.id,{playerId:p.id,name:p.name,apps:1,goals:0,assists:0,...(d.eventCoverage?{yellow:0}:{})});
  const max=fixture.homeClubId===before.clubId?fixture.homeGoals:fixture.awayGoals;let goals=0,assists=0;
  for(const s of input.userScorers??[]){const p=squad.get(s.playerId);if(!p||p.injuredRounds>0)continue;const row=players.get(p.id)??{playerId:p.id,name:p.name,apps:1,goals:0,assists:0,...(d.eventCoverage?{yellow:0}:{})};if(s.isAssist){if(assists>=max)continue;assists++;row.assists++;}else{if(goals>=max)continue;goals++;row.goals++;}players.set(p.id,row);}
  d.scorerCoverage=goals===max; // true only when all goals were attributed; 0-0 is fully known.
- for(const e of input.events??[]){if(e.type!=='yellow'||e.team!==(fixture.homeClubId===before.clubId?'home':'away'))continue;const matching=[...squad.values()].filter(p=>p.name===e.playerName);if(matching.length!==1)continue;const p=matching[0];const row=players.get(p.id)??{playerId:p.id,name:p.name,apps:1,goals:0,assists:0,yellow:0};row.yellow=(row.yellow??0)+1;players.set(p.id,row);}
+ for(const e of input.events??[]){if(e.type!=='yellow'||e.team!==(fixture.homeClubId===before.clubId?'home':'away'))continue;const matching=e.playerId?[...squad.values()].filter(p=>p.id===e.playerId):[...squad.values()].filter(p=>p.name===e.playerName);if(matching.length!==1)continue;const p=matching[0];const row=players.get(p.id)??{playerId:p.id,name:p.name,apps:1,goals:0,assists:0,yellow:0};row.yellow=(row.yellow??0)+1;players.set(p.id,row);}
  d.players=[...players.values()];return {...next,board:{...next.board,competitionMatchDetails:[...prior,d]}};
 }
 // Score-only engines produce game-model scorer events at the moment of simulation.

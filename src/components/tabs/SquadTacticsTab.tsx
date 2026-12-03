@@ -170,7 +170,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
   const allowedRolesForCurrent=getAllowedRolesForSlot(baseSlotTpl.role,baseSlotTpl.y);
   const assignManual=(index:number,id:string)=>{onSwapSlotPlayer(index,id);setSelectedSlotIdx(index);setManualPlayerId(null);setDraggingPlayerId(null);};
   const clearManual=(index:number)=>{if(!adv.slots[index]?.playerId)return;onUpdateAdvancedTactics({slots:adv.slots.map(s=>s.slotIndex===index?{...s,playerId:null}:s)});setManualPlayerId(null);};
-  const compareBench=review.bench.filter(p=>p.injuredRounds===0&&roleFit(p,baseSlotTpl.role)!=='ineligible').sort((a,b)=>Number(b.role===baseSlotTpl.role)-Number(a.role===baseSlotTpl.role)||matchReadiness(b)-matchReadiness(a));
+  const compareBench=review.bench.filter(p=>p.injuredRounds===0&&!review.suspendedIds.has(p.id)&&roleFit(p,baseSlotTpl.role)!=='ineligible').sort((a,b)=>Number(b.role===baseSlotTpl.role)-Number(a.role===baseSlotTpl.role)||matchReadiness(b)-matchReadiness(a));
   const caLabel=(p:typeof career.squad[number])=>hideExact?`${Math.max(45,p.ca-2)}–${Math.min(99,p.ca+2)}`:String(p.ca);
 
   const handleUpdateSlotRole = (slotIdx: number, roleId: TacticalRoleId, duty?: RoleDuty) => {
@@ -437,14 +437,15 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
               <div data-testid="manual-bench" className="pp-bench-panel space-y-2">
                 <h3 className="font-bold text-sm">دكة البدلاء · {review.bench.length}</h3>
                 <p className="text-xs text-[var(--fcl-muted)]">{manualPlayerId?'المختار: '+career.squad.find(p=>p.id===manualPlayerId)?.name+' — اختر المركز':'اختر لاعباً ثم المركز على الملعب'}</p>
-                <div className="pp-bench-grid grid grid-cols-2 gap-2 sm:grid-cols-3">{review.bench.map(p=><button type="button" key={p.id} data-testid="manual-bench-player" data-player-id={p.id} aria-pressed={manualPlayerId===p.id} disabled={p.injuredRounds>0||phasePreview!=='base'||customDragMode} draggable={p.injuredRounds===0&&phasePreview==='base'&&!customDragMode} onDragStart={e=>{e.dataTransfer.setData('text/plain',p.id);setDraggingPlayerId(p.id);}} onDragEnd={()=>setDraggingPlayerId(null)} onClick={()=>setManualPlayerId(manualPlayerId===p.id?null:p.id)} className={`min-w-0 rounded-lg border p-2 text-right disabled:opacity-50 ${manualPlayerId===p.id?'border-amber-300 bg-amber-500/10':'border-[var(--fcl-border)] bg-[var(--fcl-surface)]'}`}><GamePlayerCard player={p} rating={caLabel(p)} fitness={p.stamina} injured={p.injuredRounds>0} primaryColor={cardClub.primaryColor} secondaryColor={cardClub.secondaryColor}/></button>)}</div>
+                <div className="pp-bench-grid grid grid-cols-2 gap-2 sm:grid-cols-3">{review.bench.map(p=><button type="button" key={p.id} data-testid="manual-bench-player" data-player-id={p.id} aria-pressed={manualPlayerId===p.id} disabled={p.injuredRounds>0||review.suspendedIds.has(p.id)||phasePreview!=='base'||customDragMode} draggable={p.injuredRounds===0&&!review.suspendedIds.has(p.id)&&phasePreview==='base'&&!customDragMode} onDragStart={e=>{e.dataTransfer.setData('text/plain',p.id);setDraggingPlayerId(p.id);}} onDragEnd={()=>setDraggingPlayerId(null)} onClick={()=>setManualPlayerId(manualPlayerId===p.id?null:p.id)} className={`min-w-0 rounded-lg border p-2 text-right disabled:opacity-50 ${manualPlayerId===p.id?'border-amber-300 bg-amber-500/10':'border-[var(--fcl-border)] bg-[var(--fcl-surface)]'}`}><GamePlayerCard player={p} rating={caLabel(p)} fitness={p.stamina} injured={p.injuredRounds>0} primaryColor={cardClub.primaryColor} secondaryColor={cardClub.secondaryColor}/></button>)}</div>
                 {manualPlayerId&&<button type="button" className="text-xs underline" onClick={()=>setManualPlayerId(null)}>إلغاء الاختيار</button>}
               </div>
               </div>
               <div data-testid="pre-match-review" className="rounded-lg border border-[var(--fcl-border)] p-3 space-y-2">
                 <div className="flex justify-between gap-2 text-sm font-bold"><span>مراجعة قبل المباراة</span><span data-testid="lineup-count">{review.filled}/11 · {review.vacancies} شاغر</span></div>
                 <p className={review.valid?'text-emerald-400 text-xs':'text-red-400 text-xs'}>{review.valid?'التشكيلة صالحة للمباراة':review.blockers.join(' · ')}</p>
-                <p className="text-xs">غير مؤهلين في المراكز: {review.unavailable.length} · إصابات الفريق: {career.squad.filter(p=>p.injuredRounds>0).length} · بيانات الإيقاف غير متاحة.</p>
+                <p className="text-xs">غير مؤهلين في المراكز: {review.unavailable.length} · إصابات الفريق: {career.squad.filter(p=>p.injuredRounds>0).length} · الموقوفون للمباراة القادمة: {review.suspendedIds.size}.</p>
+                {career.squad.filter(p=>review.suspendedIds.has(p.id)).map(p=><p key={p.id} className="text-xs text-amber-500">موقوف: {p.name}</p>)}
                 {review.warnings.map((w,i)=><p key={i} className="text-xs text-amber-300">{w}</p>)}
                 <button type="button" onClick={()=>{onUndoTactics();setManualPlayerId(null);}} disabled={!adv.undoStack?.length} className="text-xs underline disabled:opacity-40">تراجع عن آخر تعديل</button>
               </div>

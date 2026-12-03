@@ -1,8 +1,10 @@
+import {nextSuspensions} from './disciplineEngine';
 import type { ManagerCareerState, SquadPlayer, PlayerRole } from '../types/career';
 import { ensureAdvancedTactics, getFormationMeta } from './tacticsAndDevEngine';
 import { matchReadiness } from './medicalEngine';
 export const roleFit=(p:SquadPlayer,role:PlayerRole)=>p.role===role?'natural':(p.role==='GK')!==(role==='GK')?'ineligible':'out_of_position';
-export function reviewMatchLineup(state:ManagerCareerState){
+export function reviewMatchLineup(state:ManagerCareerState,competitionId?:string){
+  const suspendedIds=nextSuspensions(state,competitionId);
   const advanced=ensureAdvancedTactics(state),meta=getFormationMeta(state.tactics.formation);
   const raw=state.board.advancedTactics?.slots??advanced.slots;
   const selected=new Set<string>(),blockers:string[]=[],warnings:string[]=[],unavailable:string[]=[];
@@ -10,6 +12,7 @@ export function reviewMatchLineup(state:ManagerCareerState){
     if(!s.playerId)continue;
     const p=state.squad.find(x=>x.id===s.playerId);
     if(!p||p.injuredRounds>0||!meta.slots[s.slotIndex]||roleFit(p,meta.slots[s.slotIndex].role)==='ineligible')unavailable.push(p?.name??s.playerId);
+    if(suspendedIds.has(s.playerId))blockers.push('لاعب موقوف: '+(p?.name??s.playerId));
     if(selected.has(s.playerId))blockers.push('تكرار لاعب: '+(p?.name??s.playerId));
     selected.add(s.playerId);
   }
@@ -22,7 +25,7 @@ export function reviewMatchLineup(state:ManagerCareerState){
     if(roleFit(p,meta.slots[s.slotIndex].role)==='out_of_position')warnings.push(p.name+' خارج مركزه المعتاد');
     if(matchReadiness(p)<65)warnings.push(p.name+' جاهزية منخفضة '+matchReadiness(p)+'%');
   }
-  return {advanced,meta,filled:filled.length,vacancies,unavailable,blockers,warnings,valid:filled.length===11&&!blockers.length,ids,bench:state.squad.filter(p=>!ids.has(p.id))};
+  return {advanced,meta,filled:filled.length,vacancies,unavailable,blockers,warnings,valid:filled.length===11&&!blockers.length,ids,suspendedIds,bench:state.squad.filter(p=>!ids.has(p.id))};
 }
 export function preparedMatchCareer(state:ManagerCareerState):ManagerCareerState|null{
   const r=reviewMatchLineup(state);if(!r.valid)return null;

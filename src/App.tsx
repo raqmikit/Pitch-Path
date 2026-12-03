@@ -1,3 +1,4 @@
+import {disciplineForCompetition} from './game/disciplineEngine';
 import { CareerSync, careerStorageKey } from './lib/careerSync';
 import { CareerTabLease, CareerTabWriteError, GuestCareerWriter } from './lib/careerTabLease';
 import { settleCompetitionFinance } from './game/competitionFinance';
@@ -524,6 +525,7 @@ export default function App() {
     const isMatch = screen === 'match' && activeMatchRef.current !== null;
     const session = activeMatchRef.current;
     const currentCareer = careerRef.current;
+    const suspended=session?.competitionId?disciplineForCompetition(currentCareer,session.competitionId).suspendedIds:new Set<string>();
 
     const homeClub =
       isMatch && session
@@ -557,7 +559,7 @@ export default function App() {
       homeClub,
       awayClub,
       playerClubId: isMatch && session ? session.playerClubId : homeClub.id,
-      userSquad: isMatch && session && !session.isQuickMatch ? currentCareer.squad : undefined,
+      userSquad: isMatch && session && !session.isQuickMatch ? currentCareer.squad.filter(p=>!suspended.has(p.id)) : undefined,
       userTactics: currentCareer.tactics,
       userAdvancedTactics: isMatch && session && !session.isQuickMatch ? ensureAdvancedTactics(currentCareer) : undefined,
       weather: initialWeather,

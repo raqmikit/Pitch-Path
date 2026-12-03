@@ -2082,6 +2082,7 @@ export function stepUnifiedMatch(
                 minute,
                 team: opp.team,
                 type: 'yellow',
+                playerId: opp.squadId,
                 playerName: opp.name,
                 detailAr: `بطاقة صفراء لـ ${opp.name} بعد تدخل متأخر على ${owner.name}.`,
               });

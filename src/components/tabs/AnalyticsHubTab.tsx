@@ -74,8 +74,8 @@ export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career, onGoTo
   const preparation=useMemo(()=>matchPreparation(career,opponentReport),[career,opponentReport]);
   const intelligence = useMemo(() => {
     if(!opponentReport)return null;
-    const selected=reviewMatchLineup(career).ids;
-    const readiness=career.squad.filter(p=>selected.has(p.id)&&p.injuredRounds===0).map(matchReadiness);
+    const review=reviewMatchLineup(career,opponentReport.next.competitionId);
+    const readiness=career.squad.filter(p=>review.ids.has(p.id)&&p.injuredRounds===0&&!review.suspendedIds.has(p.id)).map(matchReadiness);
     return tacticalIntelligence(opponentReport.own,opponentReport.opponent,readiness,career.tactics.pressing);
   },[career,opponentReport]);
 
@@ -134,7 +134,14 @@ export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career, onGoTo
           <div className="flex flex-wrap gap-2">
             {([{tab:'squad',label:'مراجعة التشكيلة والتكتيك'},{tab:'development',label:'فتح التدريب والتطوير'},{tab:'dashboard',label:'العودة للمباراة القادمة'}] as const).map(a=><button key={a.tab} type="button" data-testid={'preparation-go-'+a.tab} onClick={()=>onGoToTab(a.tab)} className="rounded-lg border border-[var(--fcl-primary)] px-3 py-2 text-xs font-bold">{a.label}</button>)}
           </div>
-          <p className="text-xs text-[var(--fcl-muted)]">لوحة مراجعة فقط: لا تغيّر التشكيلة أو التدريب ولا تضيف شرطاً جديداً لبدء المباراة. الإيقافات ليست ضمن بيانات الأهلية الحالية.</p>
+          <section data-testid="discipline-panel" className="rounded-lg border border-[var(--fcl-border)] p-3 space-y-2 text-xs">
+            <h4 className="font-bold text-sm">الانضباط والإيقافات</h4>
+            <p>حد الإنذارات: {preparation.discipline.limit} · الإيقاف مباراة واحدة في المسابقة نفسها.</p>
+            <p data-testid="discipline-suspended-count">الموقوفون: {preparation.discipline.suspendedIds.size}</p>
+            {preparation.discipline.players.length===0?<p>لا توجد إنذارات مسجلة في النظام الجديد لهذه المسابقة.</p>:preparation.discipline.players.map(p=><div key={p.playerId} className="rounded border border-[var(--fcl-border)] p-2"><b>{p.name}</b> · إنذارات {p.yellow} · {p.pending?'موقوف':'متاح'} · إيقافات منفذة {p.served}</div>)}
+            <p className="text-[var(--fcl-muted)]">قواعد محاكاة مبسطة، تبدأ من المباريات المسجلة بعد التحديث ولا ترحل بين المسابقات أو المواسم. الطرد المباشر والإنذار الثاني غير مطبقين بعد.</p>
+          </section>
+          <p className="text-xs text-[var(--fcl-muted)]">لوحة مراجعة فقط: لا تغيّر التشكيلة أو التدريب. الإيقافات تدخل ضمن مراجعة أهلية التشكيلة الحالية.</p>
         </>:<p className="text-xs text-[var(--fcl-muted)]">لا توجد مباراة قادمة مؤكدة لفريقك.</p>}
       </section>
       {/* Top KPI Summary */}

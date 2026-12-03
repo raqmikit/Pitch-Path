@@ -1,3 +1,4 @@
+import {disciplineForCompetition} from './disciplineEngine';
 import {reviewMatchLineup,roleFit} from './preMatchLineup';
 import {matchReadiness} from './medicalEngine';
 import {ensureDevelopmentCenter} from './tacticsAndDevEngine';
@@ -128,8 +129,9 @@ export function tacticalIntelligence(own:ReturnType<typeof knownClubForm>,oppone
  * The existing kickoff gate remains authoritative; recommendations are optional. */
 export function matchPreparation(state:ManagerCareerState,report=nextOpponentReport(state)){
  if(!report)return null;
- const review=reviewMatchLineup(state);
- const selected=state.squad.filter(p=>review.ids.has(p.id)&&p.injuredRounds===0);
+ const review=reviewMatchLineup(state,report.next.competitionId);
+ const discipline=disciplineForCompetition(state,report.next.competitionId);
+ const selected=state.squad.filter(p=>review.ids.has(p.id)&&p.injuredRounds===0&&!discipline.suspendedIds.has(p.id));
  const low=selected.filter(p=>matchReadiness(p)<65).map(p=>({id:p.id,name:p.name,readiness:matchReadiness(p)}));
  const intensity=ensureDevelopmentCenter(state).weeklyIntensity;
  const intelligence=tacticalIntelligence(report.own,report.opponent,selected.map(matchReadiness),state.tactics.pressing);
@@ -137,8 +139,8 @@ export function matchPreparation(state:ManagerCareerState,report=nextOpponentRep
  const days=Math.max(0,Math.round((Date.parse(report.next.date+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/86400000));
  const replacements=review.advanced.slots.flatMap(s=>{
   const p=state.squad.find(x=>x.id===s.playerId),role=review.meta.slots[s.slotIndex]?.role;
-  if(!p||!role||matchReadiness(p)>=65)return [];
-  const candidates=review.bench.filter(x=>x.injuredRounds===0&&roleFit(x,role)==='natural'&&matchReadiness(x)>=65)
+  if(!p||!role||(matchReadiness(p)>=65&&!discipline.suspendedIds.has(p.id)))return [];
+  const candidates=review.bench.filter(x=>x.injuredRounds===0&&!discipline.suspendedIds.has(x.id)&&roleFit(x,role)==='natural'&&matchReadiness(x)>=65)
    .sort((a,b)=>matchReadiness(b)-matchReadiness(a)||b.ca-a.ca||a.id.localeCompare(b.id)).slice(0,3)
    .map(x=>({id:x.id,name:x.name,readiness:matchReadiness(x)}));
   return [{slot:s.slotIndex,player:p.name,candidates}];
@@ -148,5 +150,5 @@ export function matchPreparation(state:ManagerCareerState,report=nextOpponentRep
   selectedReady:selected.length,averageReadiness:selected.length?Math.round(selected.reduce((n,p)=>n+matchReadiness(p),0)/selected.length):null,
   low,intensity,trained:state.trainedThisRound,replacements,
   trainingAdvice:low.length?'recovery' as const:days<=1?'light' as const:'balanced' as const,
-  opponentSample:report.opponent.matches.length,advice:intelligence.advice};
+  opponentSample:report.opponent.matches.length,advice:intelligence.advice,discipline};
 }

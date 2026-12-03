@@ -1,3 +1,4 @@
+import {nextSuspensions} from './disciplineEngine';
 import { advanceMedical, afterTrainingFatigue, repairMedicalLineup, matchReadiness } from "./medicalEngine";
 import { progressPlayer, individualAttributes } from './playerEngine';
 import {
@@ -1255,6 +1256,7 @@ export function swapOrAssignPlayerToSlot(
 ): { state: ManagerCareerState; messageAr: string } {
   const player = state.squad.find((p) => p.id === incomingPlayerId);
   if (!player) return { state, messageAr: 'تعذر العثور على اللاعب.' };
+  if(nextSuspensions(state).has(player.id))return {state,messageAr:player.name+' موقوف في المباراة القادمة.'};
   if (player.injuredRounds > 0) {
     return { state, messageAr: `${player.name} مصاب لمدة ${player.injuredRounds} جولات ولا يمكن إشراكه أساسياً.` };
   }
@@ -1309,7 +1311,8 @@ export function autoPickSquadForMatch(
 ): { state: ManagerCareerState; messageAr: string } {
   const adv = ensureAdvancedTactics(state);
   const meta = getFormationMeta(state.tactics.formation);
-  const eligible = state.squad.filter((p) => p.injuredRounds === 0);
+  const suspended=nextSuspensions(state);
+  const eligible = state.squad.filter((p) => p.injuredRounds === 0&&!suspended.has(p.id));
 
   const scorePlayer = (p: SquadPlayer, role: PlayerRole) => {
     const roleMatch = p.role === role ? 35 : role === 'GK' || p.role === 'GK' ? -80 : 0;

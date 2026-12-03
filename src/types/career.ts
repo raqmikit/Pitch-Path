@@ -688,6 +688,7 @@ export interface TrophyRecord {
 }
 
 export interface MatchEvent {
+  playerId?: string;
   minute: number;
   team: 'home' | 'away';
   type: 'goal' | 'chance' | 'yellow' | 'save' | 'tactic';
