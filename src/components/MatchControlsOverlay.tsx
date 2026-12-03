@@ -107,7 +107,7 @@ export const VirtualJoystickCluster: React.FC<VirtualJoystickProps> = ({
   };
 
   return (
-    <div dir="ltr" className="pointer-events-auto flex items-end gap-1.5 sm:gap-2.5 select-none touch-none">
+    <div dir="ltr" className="pp-touch-move pointer-events-auto flex items-end gap-1.5 sm:gap-2.5 select-none touch-none">
       {/* 360° Analog Movement Stick */}
       <div
         ref={baseRef}
@@ -116,7 +116,7 @@ export const VirtualJoystickCluster: React.FC<VirtualJoystickProps> = ({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className={`relative w-[96px] h-[96px] sm:w-[126px] sm:h-[126px] rounded-full border-2 transition-colors cursor-grab active:cursor-grabbing ${
+        className={`pp-touch-stick relative w-[96px] h-[96px] sm:w-[126px] sm:h-[126px] rounded-full border-2 transition-colors cursor-grab active:cursor-grabbing ${
           dragging
             ? 'bg-[#0C2117]/94 border-emerald-400/80 shadow-[0_0_24px_rgba(16,185,129,0.28)]'
             : 'bg-[#08130D]/90 border-white/20 shadow-[0_6px_22px_rgba(0,0,0,0.55)]'
@@ -239,7 +239,7 @@ export const MatchActionButtonsPad: React.FC<ActionPadProps> = ({
   };
 
   return (
-    <div dir="ltr" className="pointer-events-auto flex flex-col items-end gap-1.5 select-none touch-none">
+    <div dir="ltr" className="pp-touch-actions pointer-events-auto flex flex-col items-end gap-1.5 select-none touch-none">
       {/* Pass Target Lock Indicator Chip */}
       {attacking && hud.passTargetNumber ? (
         <div

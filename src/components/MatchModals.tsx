@@ -30,7 +30,7 @@ export const PauseModal: React.FC<PauseModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="المباراة متوقفة مؤقتاً"
-      className="fixed inset-0 z-40 flex items-center justify-center bg-[#060C09]/88 p-4"
+      className="pp-game-dialog fixed inset-0 z-40 flex items-center justify-center bg-[#060C09]/88 p-4"
     >
       <div className="w-full max-w-md rounded-xl bg-[#0F1B15] border border-white/12 p-6 shadow-2xl">
         <div className="text-center">
@@ -200,7 +200,7 @@ export const PostMatchModal: React.FC<PostMatchModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="تقرير نهاية المباراة"
-      className="fixed inset-0 z-40 flex items-center justify-center bg-[#060C09]/85 backdrop-blur-sm p-4 overflow-y-auto"
+      className="pp-game-dialog fixed inset-0 z-40 flex items-center justify-center bg-[#060C09]/85 backdrop-blur-sm p-4 overflow-y-auto"
     >
       <div className="w-full max-w-2xl rounded-xl bg-[#0F1B15] border border-white/12 p-6 shadow-2xl my-auto">
         <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
@@ -318,7 +318,7 @@ export const SeasonRecapModal: React.FC<SeasonRecapModalProps> = ({ recap, onNex
       role="dialog"
       aria-modal="true"
       aria-label="حصيلة نهاية الموسم"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060C09]/90 backdrop-blur-sm p-4"
+      className="pp-game-dialog fixed inset-0 z-50 flex items-center justify-center bg-[#060C09]/90 backdrop-blur-sm p-4"
     >
       <div className="w-full max-w-xl rounded-xl bg-[#0F1B15] border border-emerald-400/25 p-6 shadow-2xl">
         <div className="flex items-center gap-4 border-b border-white/10 pb-4">

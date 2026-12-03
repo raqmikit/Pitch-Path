@@ -277,6 +277,7 @@ export const ManagerHub: React.FC<ManagerHubProps> = ({
   const handleSelectTab = (tab: HubTabId) => {
     setActiveTab(tab);
     setMobileMenuOpen(false);
+    window.scrollTo({top:0,behavior:'instant'});
   };
 
   const sidebarContent = (
@@ -386,7 +387,7 @@ export const ManagerHub: React.FC<ManagerHubProps> = ({
       {/* Mobile Drawer Overlay */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div ref={drawerRef} role="dialog" aria-modal="true" aria-label="قائمة التنقل" className="w-64 max-w-[82vw] h-full shadow-2xl">{sidebarContent}</div>
+          <div ref={drawerRef} role="dialog" aria-modal="true" aria-label="قائمة التنقل" className="pp-drawer w-72 max-w-[86vw] h-full shadow-2xl">{sidebarContent}</div>
           <button
             type="button"
             aria-label="إغلاق الخلفية"
@@ -471,10 +472,10 @@ export const ManagerHub: React.FC<ManagerHubProps> = ({
             <button
               type="button"
               onClick={() => { const event=nextCalendarEvent(career); if(!event){if(seasonReady(career))onOpenSeasonRecap();else if(career.pendingSeasonRecap)onAdvanceTime("matchday");return;} if(currentCalendarDate(career)>event.date || (currentCalendarDate(career)===event.date && clock.hour>=17))onSimulateMatch();else onAdvanceTime('matchday'); }}
-              className="h-9 px-3 rounded-lg bg-[#10B981] hover:bg-[#059669] text-[#05120B] text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              aria-label="متابعة" className="pp-advance h-9 px-3 rounded-lg bg-[#10B981] hover:bg-[#059669] text-[#05120B] text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <FastForward className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">متابعة</span>
+              <span>متابعة</span>
             </button>
 
             <button
@@ -670,8 +671,8 @@ export const ManagerHub: React.FC<ManagerHubProps> = ({
           )}
         </main>
         <nav className="pp-mobile-nav lg:hidden" aria-label="التنقل السريع">
-          {NAV_ITEMS.filter(item => ['dashboard','inbox','squad','agenda'].includes(item.id)).map(item => <button key={item.id} type="button" aria-current={activeTab === item.id ? 'page' : undefined} onClick={() => handleSelectTab(item.id)}><item.icon className="w-5 h-5"/><span>{item.label}</span>{item.id === 'inbox' && unreadCount > 0 && <b>{unreadCount}</b>}</button>)}
-          <button type="button" onClick={() => setMobileMenuOpen(true)} aria-expanded={mobileMenuOpen}><Menu className="w-5 h-5"/><span>المزيد</span></button>
+          {NAV_ITEMS.filter(item => ['dashboard','inbox','squad','agenda'].includes(item.id)).map(item => <button key={item.id} type="button" aria-label={item.label} aria-current={activeTab === item.id ? 'page' : undefined} onClick={() => handleSelectTab(item.id)}><item.icon className="w-5 h-5"/><span aria-hidden="true">{{dashboard:"الرئيسية",inbox:"البريد",squad:"الفريق",agenda:"الأجندة"}[item.id as "dashboard"|"inbox"|"squad"|"agenda"]}</span>{item.id === 'inbox' && unreadCount > 0 && <b>{unreadCount}</b>}</button>)}
+          <button type="button" aria-label="المزيد" onClick={() => setMobileMenuOpen(true)} aria-expanded={mobileMenuOpen}><Menu className="w-5 h-5"/><span>المزيد</span></button>
         </nav>
       </div>
     </div>

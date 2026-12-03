@@ -188,6 +188,7 @@ export const MatchHud: React.FC<MatchHudProps> = ({
 }) => {
   const [dockOpen, setDockOpen] = useState(false);
   const [padVisible, setPadVisible] = useState(true);
+  const [mobileRadarOpen,setMobileRadarOpen]=useState(false);
   const [dockTab, setDockTab] = useState<DockTabId>('view');
   const [selectedOutId, setSelectedOutId] = useState<string>('');
   const [selectedInId, setSelectedInId] = useState<string>('');
@@ -234,14 +235,14 @@ export const MatchHud: React.FC<MatchHudProps> = ({
   return (
     <div
       dir="ltr"
-      className="fixed inset-0 z-20 pointer-events-none select-none flex flex-col justify-between p-2.5 sm:p-4"
+      className="pp-match-hud fixed inset-0 z-20 pointer-events-none select-none flex flex-col justify-between p-2.5 sm:p-4"
     >
       {/* TOP ROW: Broadcast Scoreboard + Utility Controls */}
-      <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3">
+      <div className="pp-hud-top flex flex-wrap items-start justify-between gap-2 sm:gap-3">
         <div className="flex flex-col gap-1.5">
           {/* Broadcast Scoreboard */}
           <div
-            className="flex items-center bg-[#09120D]/94 border border-white/15 rounded-md overflow-hidden shadow-[0_6px_22px_rgba(0,0,0,0.55)]"
+            className="pp-hud-score flex items-center bg-[#09120D]/94 border border-white/15 rounded-md overflow-hidden shadow-[0_6px_22px_rgba(0,0,0,0.55)]"
             aria-label={`النتيجة ${homeClub.name} ${hud.homeGoals} - ${hud.awayGoals} ${awayClub.name}، الدقيقة ${hud.clockMinute}`}
           >
             <div className="flex items-center gap-2 pl-2.5 pr-3 py-1.5">
@@ -273,7 +274,7 @@ export const MatchHud: React.FC<MatchHudProps> = ({
           </div>
 
           {/* Micro Live Match Telemetry Strip (Possession + Shots + xG) */}
-          <div className="flex items-center gap-3 px-2.5 py-1 rounded bg-[#09120D]/90 border border-white/10 text-[11px] font-mono-tabular text-emerald-100/85 w-fit">
+          <div className="pp-hud-telemetry flex items-center gap-3 px-2.5 py-1 rounded bg-[#09120D]/90 border border-white/10 text-[11px] font-mono-tabular text-emerald-100/85 w-fit">
             <span>
               POSS <strong className="text-emerald-400">{hud.possessionHomePct}%</strong>-{awayPossPct}%
             </span>
@@ -315,7 +316,7 @@ export const MatchHud: React.FC<MatchHudProps> = ({
         </div>
 
         {/* Top-Right Utility Action Buttons */}
-        <div className="flex items-center gap-1 sm:gap-1.5 pointer-events-auto">
+        <div className="pp-hud-actions flex items-center gap-1 sm:gap-1.5 pointer-events-auto">
           {hud.hasReplayAvailable && !hud.isReplayActive && (
             <button
               type="button"
@@ -509,7 +510,7 @@ export const MatchHud: React.FC<MatchHudProps> = ({
           <div
             dir="rtl"
             data-testid="match-control-dock"
-            className="pointer-events-auto self-center w-full max-w-3xl rounded-lg bg-[#09120D]/96 border border-emerald-400/35 shadow-[0_12px_32px_rgba(0,0,0,0.7)] p-3"
+            className="pp-match-dock pointer-events-auto self-center w-full max-w-3xl rounded-lg bg-[#09120D]/96 border border-emerald-400/35 shadow-[0_12px_32px_rgba(0,0,0,0.7)] p-3"
           >
             {/* Dock Tabs */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2 mb-2.5">
@@ -881,14 +882,14 @@ export const MatchHud: React.FC<MatchHudProps> = ({
         {(() => {
           const showTouchPad = hud.viewMode === '3d_play' && padVisible && !hud.isReplayActive;
           return (
-            <div className="grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-end gap-2 sm:gap-3">
+            <div className="pp-hud-deck grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-end gap-2 sm:gap-3">
               {/* Left Cluster: Active Controlled Player Card + Virtual Analog Movement Stick */}
               <div className="col-start-1 row-start-2 md:col-start-1 md:row-start-1 justify-self-start flex flex-col items-start gap-2">
                 <div
                   dir="rtl"
                   className={`${
                     showTouchPad ? 'hidden md:block min-w-[218px] px-3 py-2' : 'block min-w-[215px] sm:min-w-[240px] px-3.5 py-2.5'
-                  } bg-[#09120D]/94 border border-white/14 rounded-md shadow-[0_6px_20px_rgba(0,0,0,0.55)]`}
+                  } pp-hud-player bg-[#09120D]/94 border border-white/14 rounded-md shadow-[0_6px_20px_rgba(0,0,0,0.55)]`}
                 >
                   <div className="flex items-baseline justify-between gap-2 mb-1">
                     <div className="flex items-baseline gap-1.5 min-w-0">
@@ -952,16 +953,17 @@ export const MatchHud: React.FC<MatchHudProps> = ({
               </div>
 
               {/* Center Cluster: Interactive 3D Tactical Radar + 3D Camera/Pitch Navigator */}
-              <div className="col-span-2 row-start-1 md:col-span-1 md:col-start-2 md:row-start-1 justify-self-center">
-                {hud.viewMode !== '2d_tactical' && (
-                  <Navigator3DRadarPanel
+              <div className="pp-hud-radar col-span-2 row-start-1 md:col-span-1 md:col-start-2 md:row-start-1 justify-self-center" data-expanded={mobileRadarOpen}>
+                {hud.viewMode !== '2d_tactical' && (<>
+                  <button type="button" className="pp-mobile-radar-toggle" aria-expanded={mobileRadarOpen} onClick={()=>setMobileRadarOpen(v=>!v)}>{mobileRadarOpen?"إغلاق الخريطة":"الخريطة"}</button>
+                  <div className="pp-radar-content"><Navigator3DRadarPanel
                     hud={hud}
                     minimapCanvasRef={minimapCanvasRef}
                     onMinimapClick={onMinimapNavigate}
                     onNudgeCamera={onNudgeCameraNav}
                     onResetCamera={onResetCameraNav}
                     onClearWaypoint={onClearWaypoint}
-                  />
+                  /></div></>
                 )}
               </div>
 

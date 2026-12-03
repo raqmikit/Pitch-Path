@@ -120,3 +120,115 @@
  .pp-main input[type=search] { font-size:16px; }
  .pp-main [role=tablist] button { min-height:44px; }
 }
+
+/* RC19.1 mobile experience: preserve desktop layouts and every existing action. */
+.pp-workspace,.pp-title,.pp-wizard { min-height:100dvh; }
+.pp-workspace .pp-main > *, .pp-main .grid > *, .pp-main .flex > * { min-width:0; }
+.pp-main .overflow-x-auto { max-width:100%; overscroll-behavior-x:contain; }
+.pp-main .overflow-x-auto table { border-collapse:collapse; }
+.pp-mobile-radar-toggle { display:none; }
+@media (max-width:1023px) {
+ .pp-workspace { min-height:100dvh; }
+ .pp-command { padding-top:calc(8px + env(safe-area-inset-top)); }
+ .pp-mobile-nav { padding-inline:max(6px,env(safe-area-inset-left),env(safe-area-inset-right)); box-shadow:0 -8px 24px #0003; }
+ .pp-mobile-nav button { min-height:54px; font-size:11px; border-radius:10px; line-height:1.25; }
+ .pp-mobile-nav button[aria-current=page] { background:color-mix(in srgb,var(--fcl-primary) 12%,transparent); }
+ .pp-mobile-nav b { background:var(--fcl-danger); color:white; border-radius:999px; padding:1px 4px; }
+ .pp-drawer { height:100dvh; max-height:100dvh; padding-top:env(safe-area-inset-top); padding-bottom:env(safe-area-inset-bottom); }
+ .pp-drawer nav button { min-height:46px; }
+ .pp-main { padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+}
+@media (max-width:600px) {
+ .pp-command { padding-inline:12px; gap:6px; }
+ .pp-command > div:first-child { gap:8px; }
+ .pp-command > div:nth-child(2) { display:grid; grid-template-columns:minmax(0,1.5fr) 44px 44px minmax(0,1fr); gap:6px; }
+ .pp-command > div:nth-child(2)>button:not(.hidden), .pp-command > div:nth-child(2)>div>button, .pp-command input, .pp-command [aria-label="فتح القائمة"] { min-height:44px; }
+ .pp-command > div:nth-child(2)>div { min-width:0; }
+ .pp-command > div:nth-child(2)>div>button { width:100%; padding-inline:6px; }
+ .pp-command .pp-advance { justify-content:center; padding-inline:6px; }
+ .pp-command input { font-size:16px; }
+ .pp-main { padding-inline:10px; padding-top:12px; }
+ .pp-main section { padding-inline:min(12px,3vw); }
+ .pp-section-heading { padding:12px; gap:6px; }
+ .pp-section-heading h1 { font-size:1.3rem; }
+ .pp-main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea), .pp-wizard :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea), .pp-auth input { min-width:0; max-width:100%; min-height:44px; font-size:16px; }
+ .pp-main button:not([data-testid^="manual-slot-"]) { min-height:44px; height:auto; }
+ .pp-main .overflow-x-auto table { min-width:max-content; }
+ .pp-main .overflow-x-auto :is(td,th) { white-space:nowrap; }
+ .pp-main [role=tablist] { flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain; padding:3px; scroll-padding-inline:6px; }
+ .pp-main [role=tablist] button { flex:none; white-space:nowrap; font-size:12px; }
+ .pp-main [role=tablist] button[aria-selected=true] { scroll-margin-inline:8px; }
+ .pp-main [data-testid="manual-pitch"] { aspect-ratio: 4 / 5.7; min-height:365px; }
+ .pp-main [data-testid^="manual-slot-"] { width:clamp(44px,17vw,64px); min-height:44px; }
+ .pp-main [data-testid^="manual-slot-"] > div:first-child { width:32px; height:32px; }
+ .pp-main [data-testid^="manual-slot-"] > span { max-width:100%; white-space:nowrap; }
+ .pp-main [data-testid="manual-bench-player"] { min-height:70px; font-size:12px; }
+ .pp-main [data-testid="manual-slot-editor"] select { width:100%; }
+ .pp-main [data-testid="manual-slot-editor"] button { min-width:44px; }
+ .pp-title { padding:calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom)); gap:14px; overflow-y:auto; overscroll-behavior:contain; }
+ .pp-title > .pp-title-top { flex-wrap:wrap; gap:6px; }
+ .pp-title .pp-title-auth { max-width:100%; }
+ .pp-title .pp-title-auth > div { min-width:0; max-width:100%; }
+ .pp-title .pp-title-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+ .pp-title .pp-title-actions button { width:100%; min-height:48px; white-space:normal; padding-inline:8px; }
+ .pp-title h1 { font-size:clamp(1.8rem,8vw,2.5rem); }
+ .pp-title button { min-height:44px; }
+ .pp-wizard header>div { min-height:64px; height:auto; gap:8px; padding-block:8px; }
+ .pp-wizard header>div>div { white-space:normal; font-size:16px; }
+ .pp-wizard main { padding:12px; }
+ .pp-wizard main section>div:last-child { flex-wrap:wrap; gap:8px; }
+ .pp-wizard main section>div:last-child>button { flex:1 1 140px; min-height:44px; height:auto; padding:10px; }
+ .pp-wizard button { min-height:44px; }
+}
+@media (max-width:767px), (max-height:500px) and (max-width:1023px) {
+ .pp-title { overflow-y:auto; gap:12px; }
+ .pp-match-hud { padding: max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left)); }
+ .pp-hud-top { gap:4px; }
+ .pp-hud-score { max-width:100%; min-width:0; }
+ .pp-hud-score > div { padding:4px 6px; gap:4px; min-width:0; }
+ .pp-hud-score > div > span { font-size:12px; }
+ .pp-hud-score [data-testid^="score-"] { font-size:18px; }
+ .pp-hud-telemetry { flex-wrap:wrap; gap:5px; font-size:10px; }
+ .pp-hud-actions { flex-wrap:wrap; gap:4px; max-width:100%; }
+ .pp-hud-actions button { min-height:44px; min-width:44px; padding-inline:6px; }
+ .pp-match-dock { position:absolute; z-index:5; inset-inline:8px; bottom:max(8px,env(safe-area-inset-bottom)); width:auto; max-width:none; max-height:60dvh; overflow:auto; overscroll-behavior:contain; }
+ .pp-match-dock button,.pp-match-dock select { min-height:44px; }
+ .pp-match-dock select { max-width:100%; font-size:16px; }
+ .pp-hud-deck { position:relative; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4px; }
+ .pp-hud-deck > div { min-width:0; max-width:100%; }
+ .pp-hud-player { min-width:0!important; max-width:100%; padding:6px!important; }
+ .pp-hud-player span { min-width:0; }
+ .pp-mobile-radar-toggle { display:block; pointer-events:auto; min-height:44px; min-width:44px; padding:4px 12px; border-radius:8px; background:#09120ded; color:white; border:1px solid #ffffff30; margin:0 auto 4px; font-size:12px; }
+ .pp-hud-radar:not([data-expanded=true]) .pp-radar-content { display:none; }
+ .pp-hud-radar[data-expanded=true] .pp-radar-content { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); z-index:4; width:min(200px,90vw); }
+ .pp-touch-move { gap:4px; }
+ .pp-touch-move button { min-width:44px; min-height:44px; }
+ .pp-touch-actions { max-width:100%; }
+ .pp-touch-actions>div:last-child { grid-template-columns:repeat(3,minmax(44px,1fr)); gap:4px; }
+ .pp-touch-actions>div:last-child button { width:100%; min-height:44px; padding:2px; }
+ .pp-touch-stick { width:clamp(80px,23vw,100px); height:clamp(80px,23vw,100px); flex-shrink:0; }
+ .pp-game-dialog,.pp-auth { align-items:flex-start; overflow-y:auto; padding:calc(8px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); overscroll-behavior:contain; }
+ .pp-game-dialog>div,.pp-auth>section { margin-block:auto; min-width:0; max-width:100%; padding:14px; }
+ .pp-game-dialog button,.pp-auth button { min-height:44px; white-space:normal; }
+ .pp-game-dialog :is(select,input),.pp-auth input { max-width:100%; min-width:0; }
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:1023px) {
+ .pp-command { position:relative; }
+ .pp-title { padding:10px 14px; }
+ .pp-title .pp-title-actions { display:flex; flex-wrap:wrap; }
+ .pp-title .pp-title-actions button { width:auto; }
+ .pp-hud-telemetry { display:none; }
+ .pp-hud-deck { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+ .pp-hud-deck>div:first-child { grid-column:1; grid-row:1; }
+ .pp-hud-deck>div:nth-child(2) { grid-column:2; grid-row:1; align-self:end; }
+ .pp-hud-deck>div:last-child { grid-column:3; grid-row:1; }
+ .pp-touch-stick { width:82px; height:82px; }
+ .pp-touch-actions>div:last-child button { min-height:44px; }
+}
+@media (max-width:360px) {
+ .pp-main [data-testid="manual-pitch"] { min-height:390px; }
+ .pp-hud-deck { gap:2px; }
+ .pp-touch-actions>div:last-child { gap:2px; }
+ .pp-touch-stick { width:76px; height:76px; }
+ .pp-touch-move { gap:2px; }
+}

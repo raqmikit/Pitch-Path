@@ -163,7 +163,7 @@ export const CareerSetupWizard: React.FC<CareerSetupWizardProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#0A110E] text-[#F1F5F2] flex flex-col">
+    <div className="pp-wizard min-h-screen bg-[#0A110E] text-[#F1F5F2] flex flex-col">
       {/* Top Header */}
       <header className="sticky top-0 z-30 bg-[#0A110E]/95 backdrop-blur-md border-b border-white/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">

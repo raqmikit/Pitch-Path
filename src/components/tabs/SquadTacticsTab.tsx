@@ -419,7 +419,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                         }
                       }}
                       onClick={()=>{setSelectedSlotIdx(idx);if(customDragMode||phasePreview!=='base')return;if(manualPlayerId&&manualPlayerId!==player?.id){assignManual(idx,manualPlayerId);return;}setManualPlayerId(player&&manualPlayerId!==player.id?player.id:null);}}
-                      style={{ left: `${px}%`, top: `${py}%` }}
+                      style={{ left: `clamp(22px, ${px}%, calc(100% - 22px))`, top: `clamp(30px, ${py}%, calc(100% - 30px))` }}
                       className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-20 cursor-pointer transition-transform ${
                         player&&manualPlayerId===player.id?'scale-110 z-20 ring-2 ring-amber-300 rounded-lg':isSelected?'scale-105 z-20':'z-10 hover:scale-105'
                       }`}

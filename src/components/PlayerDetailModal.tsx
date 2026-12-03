@@ -54,7 +54,7 @@ export const PlayerDetailModal: React.FC<PlayerDetailModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`ملف اللاعب ${player.name}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060C09]/85 backdrop-blur-sm p-4 overflow-y-auto"
+      className="pp-game-dialog fixed inset-0 z-50 flex items-center justify-center bg-[#060C09]/85 backdrop-blur-sm p-4 overflow-y-auto"
     >
       <div className="w-full max-w-3xl rounded-xl bg-[#0F1B15] border border-white/12 p-5 sm:p-6 shadow-2xl my-auto">
         {/* Header */}

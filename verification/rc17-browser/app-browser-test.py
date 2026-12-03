@@ -63,8 +63,8 @@ def theme(page):
     b=page.get_by_role('button',name=re.compile('التبديل للوضع (الفاتح|الداكن)'))
     expect(b).to_be_visible()
     b.click()
-def context(browser):
-    c=browser.new_context(viewport={'width':1440,'height':960},service_workers='block')
+def context(browser, **overrides):
+    c=browser.new_context(**({'viewport':{'width':1440,'height':960},'service_workers':'block'}|overrides))
     offline={'rest':False}
     forbidden=[]
     errors=[]

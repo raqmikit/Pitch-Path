@@ -32,7 +32,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   const savedLeague = savedCareer ? getLeagueById(savedCareer.leagueId) : null;
 
   return (
-    <div className="fixed inset-0 z-20 flex flex-col justify-between p-6 sm:p-10 pointer-events-none select-none">
+    <div className="pp-title fixed inset-0 z-20 flex flex-col justify-between p-6 sm:p-10 pointer-events-none select-none">
       {/* Editorial Contrast Scrim over live 2D pitch */}
       <div
         aria-hidden="true"
@@ -40,12 +40,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       />
 
       {/* Top Bar: Auth Sign-In / Sign-Out + Mute */}
-      <div className="flex items-center justify-between gap-4 pointer-events-auto">
+      <div className="pp-title-top flex items-center justify-between gap-4 pointer-events-auto">
         <div className="text-xs font-semibold text-emerald-200/80 tracking-wide">
           FOOTBALL COACH LIFE · FCL
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="pp-title-auth flex items-center gap-2.5">
           {authUser ? (
             <div className="flex items-center gap-2 bg-[#0B1410]/85 border border-emerald-400/25 rounded-lg px-3 py-1.5">
               <span className="text-xs font-semibold text-emerald-100 max-w-[160px] truncate">
@@ -123,7 +123,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="pp-title-actions mt-6 flex flex-wrap items-center gap-3">
           {savedCareer ? (
             <>
               <button
