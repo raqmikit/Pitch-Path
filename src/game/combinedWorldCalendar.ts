@@ -5,7 +5,7 @@ import {worldDomesticCalendar} from './worldDomesticCalendar';
 import {worldEuropeanCalendar} from './worldEuropeanCalendar';
 import {resolveGlobalConflicts,type Reservation} from './globalConflictEngine';
 import {superCupDate} from "./superCupCareer";
-import {addDays} from './seasonDates';
+import {addDays,isCalendarDate,isSeasonCalendarDate} from './seasonDates';
 import type {ManagerCareerState} from '../types/career';
 // Resolve each cup round only after every tie in its preceding round.
 export function resolveDomesticCupRounds<T extends Reservation & {competitionId:string;round:number}>(cups:readonly T[],fixed:readonly Reservation[]=[]):T[]{
@@ -42,11 +42,11 @@ export function combinedWorldCalendar(state:ManagerCareerState){
  const european=worldEuropeanCalendar(state).map(f=>({id:f.id,competitionId:f.competitionId,round:f.round,home:f.homeClubId,away:f.awayClubId,date:f.date,kickoffHour:f.kickoffHour,played:f.played}));
  const saved=state.board.calendarSchedule;
  const dates=saved?.season===state.season&&saved.clubId===state.clubId?saved.dates:{};
- const valid=(d:unknown):d is string=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d));
+ const valid=(d:unknown):d is string=>isSeasonCalendarDate(d,state.season);
  if(activeUnified){const localIds=new Map((state.board.domesticCups??[]).flatMap(c=>c.ties.map(t=>[domesticWorldId(c.season,t.id),t.id] as const)));for(const m of cups){const id=localIds.get(m.id);if(!m.played&&id&&valid(dates[id])&&dates[id]>m.date)m.date=dates[id];}}
  const userLeague=new Map(state.fixtures.filter(f=>f.played||f.homeClubId===state.clubId||f.awayClubId===state.clubId).map(f=>[JSON.stringify([state.season,state.leagueId,f.round,f.homeClubId,f.awayClubId]),f]));
  const leagueEvents=worldCalendar(world).map(f=>({...f,...(locks[f.id]?{date:locks[f.id],played:true}:{})}));
- const fixedLeague=leagueEvents.flatMap(f=>{const local=userLeague.get(f.id);const date=local?.played?local.playedDate:local?dates[local.id]:undefined;return locks[f.id]?[{...f,date:locks[f.id],played:true}]:valid(date)?[{...f,date,played:!!local?.played}]:[];});
+ const fixedLeague=leagueEvents.flatMap(f=>{const local=userLeague.get(f.id);const date=local?.played?local.playedDate:local?dates[local.id]:undefined;return locks[f.id]?[{...f,date:locks[f.id],played:true}]:(local?.played?isCalendarDate(date):valid(date))?[{...f,date:date!,played:!!local?.played}]:[];});
  const fixedEuropean=european.filter(f=>f.played||((f.home===state.clubId||f.away===state.clubId)&&valid(dates[f.id]))).map(f=>({...f,date:f.played?f.date:dates[f.id]}));
  const fixedReservations=resolveGlobalConflicts([...fixedLeague,...fixedEuropean],[...cups.filter(f=>f.played),...playedPromotion]);
  const leagueIds=new Set(fixedLeague.map(f=>f.id));

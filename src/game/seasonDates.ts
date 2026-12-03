@@ -5,3 +5,7 @@ export function leagueDate(season:number,round:number):string { const r=Math.max
 
 // Reject impossible ISO days instead of accepting Date.parse's silent normalization.
 export function isCalendarDate(value:unknown):value is string { return typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value; }
+
+// Pending fixture and career-clock projections share the accepted season window.
+export const seasonCalendarHorizon=(season:number)=>addDays(seasonStart(season),730);
+export function isSeasonCalendarDate(value:unknown,season:number):value is string { return isCalendarDate(value)&&value>=addDays(seasonStart(season),-6)&&value<=seasonCalendarHorizon(season); }

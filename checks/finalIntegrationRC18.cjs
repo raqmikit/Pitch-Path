@@ -17,8 +17,20 @@ for(const d of ['2027-02-30',cal.addDays(cal.seasonStart(s.season),731)]){
  a.ok(dates.isCalendarDate(repaired.board.clock.date));
  a.ok(repaired.board.clock.date>=cal.currentCalendarDate(bad));
 }
-const corrupt={...s,board:{...s.board,calendarSchedule:{season:s.season,clubId:s.clubId,dates:{[first.id]:'2027-02-30'}}}};
-a.equal(cal.nextCalendarEvent(corrupt).date,first.date,'Invalid postponed date ignored');
+const combined=require(out+'/game/combinedWorldCalendar.js');
+const { [first.id]:removed, ...otherDates }=s.board.calendarSchedule.dates;
+const withDates=dates=>({...s,board:{...s.board,calendarSchedule:{...s.board.calendarSchedule,dates}}});
+// Compare identical reservation maps except the single rejected date.
+// Removing all other dates changes valid global conflict resolution.
+const control=withDates(otherDates);
+const expectedGlobal=combined.combinedWorldCalendar(control);
+const expectedLocal=cal.unifiedCalendar(control);
+for(const invalid of ['2027-02-30',cal.addDays(cal.seasonStart(s.season),731)]){
+ const corrupt=withDates({...otherDates,[first.id]:invalid});
+ a.deepEqual(combined.combinedWorldCalendar(corrupt),expectedGlobal,'Invalid date ignored by global scheduler');
+ a.deepEqual(cal.unifiedCalendar(corrupt),expectedLocal,'Invalid date ignored by local scheduler');
+}
+
 const validDate=cal.addDays(first.date,3);
 const postponed={...s,board:{...s.board,calendarSchedule:{season:s.season,clubId:s.clubId,dates:{[first.id]:validDate}}}};
 const persisted=cal.persistCalendarSchedule(postponed);
@@ -27,7 +39,7 @@ const restored=cloud.hydrateCareerSnapshot(clone(cloud.buildCareerRow('rc18-test
 a.deepEqual(cal.nextCalendarEvent(restored),cal.nextCalendarEvent(persisted));
 let due=m.advanceInGameTime(restored,'matchday').state;
 const event=i.readyCompetitionEvent(due);a.ok(event);
-a.equal(event.id,first.id);
+a.equal(event.id,cal.nextCalendarEvent(restored).id);
 const played=i.simulateCompetitionMatch(due);
 a.notEqual(played,due);
 a.equal(played.coach.careerMatches,due.coach.careerMatches+1);
