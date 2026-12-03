@@ -1243,6 +1243,7 @@ export default function App() {
         <div
           ref={viewportRef}
           data-testid="engine-3d-viewport"
+           data-user-lineup={JSON.stringify(hud.userLineup??[])}
           className="fixed inset-0 z-10 overflow-hidden bg-[#07110C]"
         />
       )}

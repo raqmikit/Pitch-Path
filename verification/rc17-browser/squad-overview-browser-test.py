@@ -95,6 +95,47 @@ with sync_playwright() as p:
     expect(region).to_be_visible()
     expect(cards).to_have_count(len(players))
     assert compare(page,uid)['state']==latest['state']
+    # Manual pitch actions on phone, then desktop drag/drop. Do not autopick.
+    page.get_by_role('tab',name='التشكيلة والملعب (18 خطة)',exact=True).click()
+    pitch=page.get_by_test_id('manual-pitch')
+    bench=page.get_by_test_id('manual-bench')
+    expect(pitch).to_be_visible()
+    expect(bench).to_be_visible()
+    slot=page.get_by_test_id('manual-slot-1')
+    pid0=slot.get_attribute('data-player-id')
+    assert pid0
+    button(page.get_by_test_id('manual-slot-editor'),'إخلاء المركز إلى الدكة').count() # select the desired slot first
+    slot.click()
+    button(page.get_by_test_id('manual-slot-editor'),'إخلاء المركز إلى الدكة').click()
+    vacant=compare(page,uid)
+    assert slots(vacant)[1]['playerId'] is None
+    expect(page.get_by_test_id('lineup-count')).to_contain_text('10/11')
+    expect(bench.locator('[data-player-id="'+pid0+'"]')).to_be_visible()
+    bench.locator('[data-player-id="'+pid0+'"]').click()
+    slot.click()
+    filled=compare(page,uid);invariant(filled)
+    assert slots(filled)[1]['playerId']==pid0
+    expect(bench.locator('[data-player-id="'+pid0+'"]')).to_have_count(0)
+    slot2=page.get_by_test_id('manual-slot-2')
+    pid2=slot2.get_attribute('data-player-id')
+    slot.click();slot2.click()
+    swapped=compare(page,uid);invariant(swapped)
+    assert slots(swapped)[2]['playerId']==pid0 and slots(swapped)[1]['playerId']==pid2
+    button(page.get_by_test_id('pre-match-review'),'تراجع عن آخر تعديل').click()
+    undone=compare(page,uid);invariant(undone)
+    assert slots(undone)[1]['playerId']==pid0 and slots(undone)[2]['playerId']==pid2
+    page.set_viewport_size({'width':1440,'height':960})
+    # Drag a healthy non-GK substitute into the selected field slot.
+    source=next(p for p in undone['state']['squad'] if not p['isStarter'] and p['role']!='GK' and not p['injuredRounds'])
+    bench.locator('[data-player-id="'+source['id']+'"]').drag_to(slot)
+    dropped=compare(page,uid);invariant(dropped)
+    assert slots(dropped)[1]['playerId']==source['id']
+    expect(bench.locator('[data-player-id="'+pid0+'"]')).to_be_visible()
+    # Navigate away and back; verify same manual roster from cloud.
+    button(page,'الرئيسية').click()
+    button(page,'الفريق والتكتيك').click()
+    expect(page.get_by_test_id('manual-slot-1')).to_have_attribute('data-player-id',source['id'])
+    assert compare(page,uid)['state']==dropped['state']
     assert not forbidden+forbidden2 and not errors+errors2
-    print('PASS Squad Hub real roster, filters, bench replacement, position swap, seven instructions, mobile rendering and fresh-device cloud restore',flush=True)
+    print('PASS Squad Hub filters, existing seven instructions, fresh-device cloud restore, phone tap/clear/refill/swap/undo, desktop drag and navigation persistence',flush=True)
     c.close();browser.close()

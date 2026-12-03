@@ -324,6 +324,7 @@ export interface UnifiedMatchState {
 }
 
 export interface HudSnapshot3D {
+  userLineup?: {slotIndex:number;playerId?:string;role:PlayerSlotRole;assignment?:TacticalSlotAssignment}[];
   homeGoals: number;
   awayGoals: number;
   clockMinute: number;

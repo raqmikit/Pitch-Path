@@ -25,10 +25,43 @@ with sync_playwright() as p:
         button(dashboard,'التقدم إلى موعد المباراة').click()
         compare(page,uid)
     expect(play).to_be_visible(timeout=60000)
+    # Manual edit before kickoff; use an actual eligible bench player.
+    button(page,'الفريق والتكتيك').click()
+    pitch=page.get_by_test_id('manual-pitch')
+    expect(pitch).to_be_visible()
+    initial=compare(page,uid)
+    bench=page.get_by_test_id('manual-bench')
+    available=next(p for p in initial['state']['squad'] if not p['isStarter'] and p['role']!='GK' and not p['injuredRounds'])
+    slot=page.get_by_test_id('manual-slot-1')
+    outgoing=slot.get_attribute('data-player-id')
+    assert outgoing and outgoing!=available['id']
+    slot.click()
+    button(page.get_by_test_id('manual-slot-editor'),'إخلاء المركز إلى الدكة').click()
+    incomplete=compare(page,uid)
+    assert incomplete['state']['board']['advancedTactics']['slots'][1]['playerId'] is None
+    button(page,'الرئيسية').click()
+    expect(play).to_be_visible()
+    play.click()
+    expect(page.get_by_test_id('engine-3d-viewport')).to_have_count(0)
+    assert compare(page,uid)['state']==incomplete['state']
+    button(page,'الفريق والتكتيك').click()
+    bench.locator('[data-player-id="'+available['id']+'"]').click()
+    page.get_by_test_id('manual-slot-1').click()
+    page.get_by_test_id('manual-slot-editor').get_by_label('شدة الضغط',exact=True).select_option('urgent')
     before=compare(page,uid)
+    expected=before['state']['board']['advancedTactics']['slots']
+    assert expected[1]['playerId']==available['id'] and expected[1]['instructions']['pressIntensity']=='urgent'
+    button(page,'الرئيسية').click()
+    expect(play).to_be_visible()
     play.click()
     viewport=page.get_by_test_id('engine-3d-viewport')
     expect(viewport).to_be_visible(timeout=60000)
+    page.wait_for_function("""()=>JSON.parse(document.querySelector('[data-testid=engine-3d-viewport]')?.getAttribute('data-user-lineup')||'[]').length===11""",timeout=60000)
+    import json
+    observed=sorted(json.loads(viewport.get_attribute('data-user-lineup')),key=lambda x:x['slotIndex'])
+    assert [x['playerId'] for x in observed]==[x['playerId'] for x in expected]
+    assert observed[1]['assignment']['instructions']['pressIntensity']=='urgent'
+    assert [x['assignment']['roleId'] for x in observed]==[x['roleId'] for x in expected]
     canvas=viewport.get_by_test_id('pitch-canvas')
     tactical=viewport.get_by_test_id('tactical-2d-canvas')
     if mode=='2d':

@@ -1546,6 +1546,7 @@ export class FootballEngine3D {
       stoppageMinutes: this.state.stoppageMinutes,
       half: this.state.half,
       phase: this.state.phase,
+      userLineup: this.state.players.filter(p=>p.team===this.state.userTeam).map(p=>({slotIndex:p.slotIndex,playerId:p.squadId,role:p.role,assignment:p.tacticalAssignment})),
       controlledPlayerName: ctrl.name,
       controlledPlayerNumber: ctrl.shirtNumber,
       controlledPlayerRole: ctrl.role,

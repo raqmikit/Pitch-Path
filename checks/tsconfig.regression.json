@@ -26,6 +26,8 @@
     "../src/game/competitionHub.ts",
     "../src/game/competitionMatchIntegration.ts",
     "../src/game/squadOverview.ts",
+    "../src/game/preMatchLineup.ts",
+    "../src/game/engine3d/footballSim.ts",
     "../src/server/legacyCloudWrite.ts"
   ]
 }

@@ -129,3 +129,5 @@ node checks/careerTabLeaseRC17.cjs "$out"
 node checks/finalIntegrationRC18.cjs "$out"
 
 node checks/squadOverview.cjs "$out"
+
+node checks/preMatchLineup.cjs "$out"
