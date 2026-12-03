@@ -30,6 +30,8 @@ import {
   getFormationMeta,
 } from '../../game/tacticsAndDevEngine';
 import { reviewMatchLineup, roleFit } from '../../game/preMatchLineup';
+import { GamePlayerCard } from '../GamePlayerCard';
+import { getWorldClubById } from '../../data/worldDatabase';
 import { PlayerDetailModal } from '../PlayerDetailModal';
 import { SquadOverview } from './SquadOverview';
 import {
@@ -126,6 +128,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
   const formationMeta = getFormationMeta(activeFormationId);
 
   const hideExact = Boolean(career.board.experienceSettings?.hideExactAttributes);
+  const cardClub=getWorldClubById(career.clubId);
   const selectedPlayer = selectedPlayerId
     ? career.squad.find((p) => p.id === selectedPlayerId) ?? null
     : null;
@@ -304,9 +307,9 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
       )}
       {subTab === 'pitch' && (
         <>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="pp-tactical-workspace grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Left/Start Column: Interactive Drag & Drop Football Pitch */}
-            <section className="lg:col-span-5 rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-4 sm:p-5 space-y-3">
+            <section className="pp-tactical-main lg:col-span-5 rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-4 sm:p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="font-display font-bold text-lg text-[var(--fcl-text)]">
@@ -345,6 +348,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                 ))}
               </div>
 
+              <div className="pp-lineup-arena">
               {/* Pitch Surface */}
               <div
                 ref={pitchRef}
@@ -352,7 +356,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                 onPointerMove={handlePitchPointerMove}
                 onPointerUp={() => setDraggingSlotMove(null)}
                 onPointerLeave={() => setDraggingSlotMove(null)}
-                data-testid="manual-pitch" className="relative w-full max-w-[460px] aspect-[4/5] mx-auto rounded-xl overflow-hidden border border-emerald-400/30 bg-[#14532D] select-none"
+                data-testid="manual-pitch" className="pp-card-pitch relative w-full max-w-[460px] aspect-[4/5] mx-auto rounded-xl overflow-hidden border border-emerald-400/30 bg-[#14532D] select-none"
               >
                 {/* Mowed grass stripes & crisp markings */}
                 <svg viewBox="0 0 100 125" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" aria-hidden="true">
@@ -420,52 +424,29 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                       }}
                       onClick={()=>{setSelectedSlotIdx(idx);if(customDragMode||phasePreview!=='base')return;if(manualPlayerId&&manualPlayerId!==player?.id){assignManual(idx,manualPlayerId);return;}setManualPlayerId(player&&manualPlayerId!==player.id?player.id:null);}}
                       style={{ left: `clamp(22px, ${px}%, calc(100% - 22px))`, top: `clamp(30px, ${py}%, calc(100% - 30px))` }}
-                      className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-20 cursor-pointer transition-transform ${
+                      className={`pp-pitch-card absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-20 cursor-pointer transition-transform ${
                         player&&manualPlayerId===player.id?'scale-110 z-20 ring-2 ring-amber-300 rounded-lg':isSelected?'scale-105 z-20':'z-10 hover:scale-105'
                       }`}
                     >
-                      <div
-                        className={`relative w-9 h-9 rounded-full flex items-center justify-center font-mono-tabular text-xs font-extrabold shadow-lg border-2 ${
-                          isSelected
-                            ? 'bg-[#10B981] text-[#05120B] border-white'
-                            : player && player.stamina < 62
-                              ? 'bg-[#08130D] text-amber-300 border-amber-400'
-                              : 'bg-[#08130D] text-white border-[#10B981]'
-                        }`}
-                      >
-                        {player?.shirtNumber ?? '+'}
-                        {isCap && (
-                          <span
-                            title="قائد الفريق"
-                            className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-amber-400 text-[#05120B] text-[9px] font-black flex items-center justify-center"
-                          >
-                            C
-                          </span>
-                        )}
-                      </div>
-                      <span className="mt-0.5 px-1.5 py-0.5 rounded bg-[#07130D]/90 text-[10px] font-bold text-white truncate max-w-full">
-                        {player ? player.name.split(' ')[0] : tpl.lineLabelAr}
-                      </span>
-                      <span className="text-[9px] font-semibold text-emerald-200/90 truncate max-w-full bg-black/50 px-1 rounded">
-                        {player?`${tpl.role} · ${player.stamina}%${roleFit(player,review.meta.slots[idx].role)==='out_of_position'?' ⚠':''}`:'شاغر'}
-                      </span>
+                      {player?<GamePlayerCard player={player} rating={caLabel(player)} fitness={player.stamina} injured={player.injuredRounds>0} captain={Boolean(isCap)} position={tpl.role} warning={roleFit(player,review.meta.slots[idx].role)==='out_of_position'} primaryColor={cardClub.primaryColor} secondaryColor={cardClub.secondaryColor}/>:<span className="pp-empty-slot"><b>+</b><span>{tpl.lineLabelAr}</span></span>}
                     </button>
                   );
                 })}
               </div>
 
+              <div data-testid="manual-bench" className="pp-bench-panel space-y-2">
+                <h3 className="font-bold text-sm">دكة البدلاء · {review.bench.length}</h3>
+                <p className="text-xs text-[var(--fcl-muted)]">{manualPlayerId?'المختار: '+career.squad.find(p=>p.id===manualPlayerId)?.name+' — اختر المركز':'اختر لاعباً ثم المركز على الملعب'}</p>
+                <div className="pp-bench-grid grid grid-cols-2 gap-2 sm:grid-cols-3">{review.bench.map(p=><button type="button" key={p.id} data-testid="manual-bench-player" data-player-id={p.id} aria-pressed={manualPlayerId===p.id} disabled={p.injuredRounds>0||phasePreview!=='base'||customDragMode} draggable={p.injuredRounds===0&&phasePreview==='base'&&!customDragMode} onDragStart={e=>{e.dataTransfer.setData('text/plain',p.id);setDraggingPlayerId(p.id);}} onDragEnd={()=>setDraggingPlayerId(null)} onClick={()=>setManualPlayerId(manualPlayerId===p.id?null:p.id)} className={`min-w-0 rounded-lg border p-2 text-right disabled:opacity-50 ${manualPlayerId===p.id?'border-amber-300 bg-amber-500/10':'border-[var(--fcl-border)] bg-[var(--fcl-surface)]'}`}><GamePlayerCard player={p} rating={caLabel(p)} fitness={p.stamina} injured={p.injuredRounds>0} primaryColor={cardClub.primaryColor} secondaryColor={cardClub.secondaryColor}/></button>)}</div>
+                {manualPlayerId&&<button type="button" className="text-xs underline" onClick={()=>setManualPlayerId(null)}>إلغاء الاختيار</button>}
+              </div>
+              </div>
               <div data-testid="pre-match-review" className="rounded-lg border border-[var(--fcl-border)] p-3 space-y-2">
                 <div className="flex justify-between gap-2 text-sm font-bold"><span>مراجعة قبل المباراة</span><span data-testid="lineup-count">{review.filled}/11 · {review.vacancies} شاغر</span></div>
                 <p className={review.valid?'text-emerald-400 text-xs':'text-red-400 text-xs'}>{review.valid?'التشكيلة صالحة للمباراة':review.blockers.join(' · ')}</p>
                 <p className="text-xs">غير مؤهلين في المراكز: {review.unavailable.length} · إصابات الفريق: {career.squad.filter(p=>p.injuredRounds>0).length} · بيانات الإيقاف غير متاحة.</p>
                 {review.warnings.map((w,i)=><p key={i} className="text-xs text-amber-300">{w}</p>)}
                 <button type="button" onClick={()=>{onUndoTactics();setManualPlayerId(null);}} disabled={!adv.undoStack?.length} className="text-xs underline disabled:opacity-40">تراجع عن آخر تعديل</button>
-              </div>
-              <div data-testid="manual-bench" className="space-y-2">
-                <h3 className="font-bold text-sm">دكة البدلاء · {review.bench.length}</h3>
-                <p className="text-xs text-[var(--fcl-muted)]">{manualPlayerId?'المختار: '+career.squad.find(p=>p.id===manualPlayerId)?.name+' — اختر المركز':'اختر لاعباً ثم المركز على الملعب'}</p>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{review.bench.map(p=><button type="button" key={p.id} data-testid="manual-bench-player" data-player-id={p.id} aria-pressed={manualPlayerId===p.id} disabled={p.injuredRounds>0||phasePreview!=='base'||customDragMode} draggable={p.injuredRounds===0&&phasePreview==='base'&&!customDragMode} onDragStart={e=>{e.dataTransfer.setData('text/plain',p.id);setDraggingPlayerId(p.id);}} onDragEnd={()=>setDraggingPlayerId(null)} onClick={()=>setManualPlayerId(manualPlayerId===p.id?null:p.id)} className={`min-w-0 rounded-lg border p-2 text-right disabled:opacity-50 ${manualPlayerId===p.id?'border-amber-300 bg-amber-500/10':'border-[var(--fcl-border)] bg-[var(--fcl-surface)]'}`}><strong className="block text-xs break-words">#{p.shirtNumber} {p.name}</strong><span className="block text-[11px]">{ROLE_LABELS[p.role]} · CA {caLabel(p)} · {p.stamina}%</span><span className="block text-[11px]">{p.injuredRounds>0?'مصاب '+p.injuredRounds+' جولة':'جاهزية '+matchReadiness(p)+'%'}</span></button>)}</div>
-                {manualPlayerId&&<button type="button" className="text-xs underline" onClick={()=>setManualPlayerId(null)}>إلغاء الاختيار</button>}
               </div>
               <div data-testid="manual-slot-editor" className="rounded-lg border border-[var(--fcl-border)] p-3 space-y-3">
                 <h3 className="font-bold text-sm">{baseSlotTpl.lineLabelAr} · {selectedSlotIdx+1}</h3>
@@ -526,7 +507,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
             </section>
 
             {/* Right Column: 18 Formations Catalog + Phase Shapes + Core Tactics + Presets */}
-            <section className="lg:col-span-7 rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5 space-y-5">
+            <section className="pp-formation-panel lg:col-span-7 rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5 space-y-5">
               {/* 18 Formations Selector */}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -561,7 +542,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                <div className="pp-formation-grid grid grid-cols-3 sm:grid-cols-6 gap-1.5">
                   {filteredFormations.map((f) => {
                     const active =
                       phasePreview === 'in_possession'
@@ -585,13 +566,13 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                           }
                         }}
                         title={f.styleTagAr}
-                        className={`h-10 rounded-lg font-mono-tabular font-bold text-xs border transition-colors cursor-pointer ${
+                        aria-pressed={active} className={`pp-formation-choice rounded-lg font-mono-tabular font-bold text-xs border transition-colors cursor-pointer ${
                           active
                             ? 'bg-[#10B981] text-[#05120B] border-[#10B981]'
                             : 'bg-[var(--fcl-surface)] text-[var(--fcl-text)] border-[var(--fcl-border)] hover:border-[#10B981]/50'
                         }`}
                       >
-                        {f.id}
+                        <svg viewBox="0 0 100 72" aria-hidden="true"><rect x="4" y="4" width="92" height="64" rx="3" fill="#123b31" stroke="#a4e5bd" strokeWidth="1"/><path d="M4 36H96 M30 4V16H70V4 M30 68V56H70V68" stroke="#a4e5bd" fill="none"/><circle cx="50" cy="36" r="9" stroke="#a4e5bd" fill="none"/>{f.slots.map((slot,i)=><circle key={i} cx={4+slot.x*.92} cy={4+slot.y*.64} r="3.1" fill={slot.role==='GK'?'#f6cf61':slot.role==='DEF'?'#76dbfa':slot.role==='MID'?'#90efa5':'#ff9287'}/>)}</svg><span>{f.id}</span>
                       </button>
                     );
                   })}

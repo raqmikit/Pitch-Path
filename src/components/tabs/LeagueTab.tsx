@@ -315,7 +315,7 @@ export const LeagueTab: React.FC<LeagueTabProps> = ({
                 </div>
 
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm text-right border-collapse">
+                  <table className="pp-league-table w-full text-sm text-right border-collapse">
                     <thead>
                       <tr className="border-b border-white/10 text-xs text-[var(--fcl-muted)]">
                         <th className="py-2.5 pr-2 pl-2 font-semibold">#</th>

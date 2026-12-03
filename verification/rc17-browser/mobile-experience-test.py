@@ -12,6 +12,10 @@ with sync_playwright() as p:
     page=c.new_page();page.goto(APP,wait_until='domcontentloaded');ready(page);fit(page,'title')
     sign(page,True);uid=session(page)['uid'];create(page,'Mobile QA')
     initial=compare(page,uid)
+    expect(page.get_by_test_id('game-launcher').get_by_role('button')).to_have_count(6)
+    button(page,'فتح الفريق والتكتيك').tap()
+    expect(page.get_by_test_id('manual-pitch').get_by_test_id('game-player-card')).to_have_count(11)
+    assert compare(page,uid)['state']==initial['state']
     nav=page.get_by_role('navigation',name='التنقل السريع')
     drawer=page.get_by_role('dialog',name='قائمة التنقل')
     expect(nav).to_be_visible()
@@ -30,6 +34,14 @@ with sync_playwright() as p:
         for label in ['الرئيسية','البريد والرسائل','الأجندة واليوم','الفريق والتكتيك','تطوير اللاعبين','مركز التحليل','سوق الانتقالات','المسابقات','الإدارة والمالية','حياة المدرب','موسوعة العالم','الإعدادات والواقعية']:
             goto(label)
         expect(nav).to_be_visible()
+    goto('الإدارة والمالية')
+    expect(page.get_by_test_id('club-campus')).to_be_visible()
+    goto('سوق الانتقالات')
+    expect(page.locator('.pp-market-card').first.get_by_test_id('game-player-card')).to_be_visible()
+    goto('المسابقات')
+    button(page,'المباريات والنتائج').tap()
+    expect(page.get_by_test_id('competition-result-columns')).to_be_visible()
+    assert compare(page,uid)['state']==initial['state']
     page.set_viewport_size({'width':360,'height':800})
     goto('الفريق والتكتيك')
     pitch=page.get_by_test_id('manual-pitch');expect(pitch).to_be_visible()

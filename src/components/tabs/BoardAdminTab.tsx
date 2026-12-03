@@ -1,5 +1,6 @@
 import { competitionFinanceReport } from '../../game/competitionFinance';
 import React from 'react';
+import { Building2, Dumbbell, HeartPulse, GraduationCap, Search } from 'lucide-react';
 import { medicalStaffLevel, medicalSupport } from '../../game/medicalEngine';
 import { ManagerCareerState, StaffState } from '../../types/career';
 import { getWorldClubById } from '../../data/worldDatabase';
@@ -78,6 +79,10 @@ export const BoardAdminTab: React.FC<BoardAdminTabProps> = ({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section className="pp-club-campus lg:col-span-12" data-testid="club-campus">
+       <div className="pp-campus-art"><svg viewBox="0 0 320 180" role="img" aria-label="رسم توضيحي لمرافق النادي"><defs><linearGradient id="campusgrass" x2="0" y2="1"><stop stopColor="#285a40"/><stop offset="1" stopColor="#102c26"/></linearGradient></defs><path d="M0 65 160 5 320 65 160 180Z" fill="url(#campusgrass)"/><path d="M31 87 116 48 252 109 164 150Z" fill="#657887"/><ellipse cx="137" cy="95" rx="78" ry="42" fill="#142b42" stroke="#a5bed0" strokeWidth="9"/><ellipse cx="137" cy="95" rx="61" ry="30" fill="#367b4a"/><path d="M98 82 144 68 179 102 133 116Z M121 75 156 109" fill="none" stroke="#fff" strokeWidth="1.5"/>{[0,1,2].map(i=><g key={i} transform={`translate(${183+i*32} ${32+i*14})`}><path d="M0 8 26 0 41 12 16 20Z" fill="#a6c4d5"/><path d="M0 8V30L16 42V20Z" fill="#516e83"/><path d="M16 20 41 12V33L16 42Z" fill="#7896aa"/></g>)}</svg><strong>{club.stadium}</strong><small>رسم رمزي للمرافق — ليس نموذجاً ثلاثي الأبعاد للملعب</small></div>
+       <div className="pp-campus-grid">{[{label:'مركز التدريب',level:career.board.trainingFacilityLevel,Icon:Dumbbell},{label:'أكاديمية الشباب',level:career.board.youthAcademyLevel,Icon:GraduationCap},{label:'المركز الطبي',level:medicalStaffLevel(career.staff.medicalCenterLevel),Icon:HeartPulse},{label:'الكشافة',level:career.staff.scoutLevel,Icon:Search},{label:'الطاقم الفني',level:career.staff.assistantLevel,Icon:Building2}].map(({label,level,Icon})=><div key={label}><Icon/><b>{label}</b><span aria-label={level+' من 5'}>{'★'.repeat(Math.max(0,Math.min(5,level)))}<i>{'☆'.repeat(Math.max(0,5-Math.min(5,level)))}</i></span><small>المستوى {level}/5</small></div>)}</div>
+      </section>
       {/* Main: Board, Infrastructure & Staff */}
       <div className="lg:col-span-7 space-y-6">
         <section className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5">

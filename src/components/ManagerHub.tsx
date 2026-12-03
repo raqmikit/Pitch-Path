@@ -378,7 +378,7 @@ export const ManagerHub: React.FC<ManagerHubProps> = ({
     <button onClick={onBackToTitle}>القائمة الرئيسية</button>
   </main>;
   return (
-    <div dir="rtl" className="pp-workspace min-h-screen bg-[var(--fcl-bg)] text-[var(--fcl-text)] flex">
+    <div dir="rtl" className="pp-workspace pp-game-shell min-h-screen bg-[var(--fcl-bg)] text-[var(--fcl-text)] flex">
       {/* Desktop Right Sidebar (RTL first flex child appears on the right) */}
       <aside className="hidden lg:block w-60 shrink-0 sticky top-0 h-screen z-30">
         {sidebarContent}

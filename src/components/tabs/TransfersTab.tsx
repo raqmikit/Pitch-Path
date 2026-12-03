@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ManagerCareerState, PlayerRole, TransferDealType } from '../../types/career';
+import { GamePlayerCard } from '../GamePlayerCard';
 import { formatMoneyAr } from '../../game/managerEngine';
 
 interface TransfersTabProps {
@@ -180,7 +181,7 @@ export const TransfersTab: React.FC<TransfersTabProps> = ({
             لا يوجد لاعبون مطابقون للفلاتر الحالية. يمكنك تعديل البحث أو استكشاف اللاعبين الأحرار.
           </p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="pp-market-grid grid grid-cols-1 md:grid-cols-2 gap-4">
             {targets.map((t) => {
               const isFree = t.askingPrice <= 0;
               const finalPrice = isFree
@@ -201,10 +202,11 @@ export const TransfersTab: React.FC<TransfersTabProps> = ({
               return (
                 <div
                   key={t.id}
-                  className="rounded-xl bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-4 flex flex-col justify-between gap-3"
+                  className="pp-market-card rounded-xl bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-4 flex flex-col justify-between gap-3"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div>
+                    <GamePlayerCard player={{...t,shirtNumber:0}} rating={caDisplay}/>
+                    <div className="min-w-0 flex-1">
                       <div className="font-display font-bold text-lg text-[var(--fcl-text)]">
                         {t.name}
                       </div>

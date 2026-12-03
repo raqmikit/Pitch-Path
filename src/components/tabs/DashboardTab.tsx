@@ -10,6 +10,9 @@ import {
   sortLeagueTable,
 } from '../../game/managerEngine';
 import { CloudMatchLog } from '../../lib/careerCloudService';
+import { GamePlayerCard } from '../GamePlayerCard';
+import { reviewMatchLineup } from '../../game/preMatchLineup';
+import { Trophy, Users, ArrowLeftRight, Building2, CalendarDays, Dumbbell } from 'lucide-react';
 import { ClubCrest } from '../ClubCrest';
 import { HubTabId } from '../ManagerHub';
 
@@ -54,14 +57,20 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
   const homeClub = nextFixture ? getWorldClubById(nextFixture.homeClubId) : null;
   const awayClub = nextFixture ? getWorldClubById(nextFixture.awayClubId) : null;
 
+  const review=reviewMatchLineup(career);
+  const captain=career.squad.find(p=>p.id===review.advanced.captainId)??career.squad[0];
+  const cards=[{id:'squad',title:'الفريق والتكتيك',sub:review.filled+'/11 · جاهزية '+avgStamina+'%',Icon:Users},{id:'league',title:'المسابقات',sub:league.nameAr+' · #'+myRank,Icon:Trophy},{id:'transfers',title:'الانتقالات',sub:formatMoneyAr(career.board.transferBudget),Icon:ArrowLeftRight},{id:'board',title:'النادي والمرافق',sub:club.stadium,Icon:Building2},{id:'agenda',title:'الأجندة',sub:nextFixture?.date??'لا أحداث قادمة',Icon:CalendarDays},{id:'development',title:'تطوير اللاعبين',sub:'مركز التدريب '+career.board.trainingFacilityLevel+'/5',Icon:Dumbbell}] as const;
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div className="pp-game-dashboard grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section data-testid="game-launcher" className="pp-launcher lg:col-span-12">
+        {cards.map(({id,title,sub,Icon})=><button key={id} type="button" aria-label={'فتح '+title} onClick={()=>onGoToTab(id)} className={'pp-game-tile pp-tile-'+id}><Icon aria-hidden="true"/><span><strong>{title}</strong><small>{sub}</small></span>{id==='squad'&&captain&&<GamePlayerCard player={captain} rating={career.board.experienceSettings?.hideExactAttributes?`${Math.max(45,captain.ca-2)}–${Math.min(99,captain.ca+2)}`:String(captain.ca)} fitness={captain.stamina} primaryColor={club.primaryColor} secondaryColor={club.secondaryColor}/>}</button>)}
+      </section>
       {/* Main Column */}
       <div className="lg:col-span-8 space-y-6">
         {/* Next Match / Season Recap Card */}
         <section
           aria-label="المباراة القادمة"
-          className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5 sm:p-6"
+          className="pp-match-hero rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5 sm:p-6"
         >
           {career.pendingSeasonRecap && seasonReady(career) ? (
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -129,6 +138,7 @@ export const DashboardTab: React.FC<DashboardTabProps> = ({
                 </div>
               </div>
 
+              {(nextFixture.homeClubId===career.clubId||nextFixture.awayClubId===career.clubId)&&<div className="pp-preview-lineup" data-testid="match-lineup-preview"><div><h3>التشكيلة المعتمدة · {career.tactics.formation}</h3><div className="pp-preview-pitch" aria-label="تشكيلة ناديك">{review.advanced.slots.map((s,i)=>{const p=career.squad.find(x=>x.id===s.playerId);const tpl=review.meta.slots[i];return <span key={i} className="pp-preview-token" style={{left:(s.customX??tpl.x)+'%',top:(s.customY??tpl.y)+'%'}} title={p?.name??'شاغر'}>{p?.shirtNumber??'+'}</span>;})}</div></div><div className="pp-preview-opponent"><ClubCrest club={nextFixture.homeClubId===career.clubId?awayClub:homeClub} size={56}/><strong>{nextFixture.homeClubId===career.clubId?awayClub.name:homeClub.name}</strong><small>تشكيلة الخصم غير معلنة قبل المحاكاة</small></div><button type="button" onClick={()=>onGoToTab('squad')} className="pp-preview-action">مراجعة التشكيلة · {review.filled}/11</button></div>}
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="text-xs text-[var(--fcl-muted)]">
                   جاهزية التشكيلة:{' '}
