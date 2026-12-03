@@ -1,4 +1,4 @@
-"""Actual squad page on isolated Supabase. Read-only overview interactions."""
+"""Actual Squad Hub filters and mutations, including lazy tactics initialization and cloud restore."""
 import pathlib, runpy
 from playwright.sync_api import sync_playwright, expect
 h=runpy.run_path(str(pathlib.Path(__file__).with_name('app-browser-test.py')))
@@ -34,7 +34,13 @@ with sync_playwright() as p:
         ids=[s['playerId'] for s in slots(snapshot)]
         assert len(ids)==11 and all(ids) and len(set(ids))==11
         assert set(ids)=={p['id'] for p in snapshot['state']['squad'] if p['isStarter']}
-    invariant(before)
+    # The career wizard deliberately persists no advancedTactics until the first
+    # tactical edit. Do not require a read-only visit to create a cloud revision.
+    assert compare(page,uid)['state']==before['state']
+    initial_starters=[p['id'] for p in players if p['isStarter']]
+    assert len(initial_starters)==len(set(initial_starters))==11
+    if before['state']['board'].get('advancedTactics') is not None:
+        invariant(before)
     starter=next(p for p in players if p['isStarter'] and p['role']!='GK')
     button(card(starter['id']),'إدارة المركز والتشكيلة').click()
     replacement=card(starter['id']).get_by_label('البديل من الدكة',exact=True)
@@ -44,6 +50,8 @@ with sync_playwright() as p:
     button(card(starter['id']),'إلى الدكة مع البديل').click()
     replaced=compare(page,uid);invariant(replaced)
     assert replaced['base']!=before['base']
+    assert slots(replaced), 'First actual Squad Hub action must persist advanced tactics'
+    assert starter['id'] not in {s['playerId'] for s in slots(replaced)}
     assert not next(p for p in replaced['state']['squad'] if p['id']==starter['id'])['isStarter']
     assert next(p for p in replaced['state']['squad'] if p['id']==pid)['isStarter']
     # Explicitly bring the outgoing player back in, then swap two occupied field slots.
@@ -53,11 +61,13 @@ with sync_playwright() as p:
     dest.select_option(str(index))
     button(editor,'تأكيد الإشراك').click()
     selected=compare(page,uid);invariant(selected)
+    assert selected['base']!=replaced['base']
     assert slots(selected)[index]['playerId']==starter['id']
     other=next(s['slotIndex'] for s in slots(selected) if s['slotIndex']!=index and s['slotIndex']!=0)
     editor.get_by_label('المركز المستهدف',exact=True).select_option(str(other))
     button(editor,'تأكيد تغيير المركز').click()
     moved=compare(page,uid);invariant(moved)
+    assert moved['base']!=selected['base']
     assert slots(moved)[other]['playerId']==starter['id']
     assert slots(moved)[index]['playerId']==slots(selected)[other]['playerId']
     instructions={'shootFrequency':('التسديد','more'),'dribbleFrequency':('المراوغة','less'),'passRisk':('مخاطرة التمرير','risky'),'positioning':('التمركز','roam'),'widthBehavior':('العرض','stay_wider'),'pressIntensity':('شدة الضغط','urgent')}

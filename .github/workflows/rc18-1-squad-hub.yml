@@ -3,6 +3,12 @@ on:
   push:
     branches: ['rc18.1-squad-hub']
   workflow_dispatch:
+    inputs:
+      full_season_only:
+        description: 'Optional independent full-season browser validation (instant simulation)'
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: read
 jobs:
@@ -55,10 +61,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [season, 2d, 3d, squad]
+        mode: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.full_season_only && '["season"]' || '["2d","3d","squad"]') }}
     if: github.ref == 'refs/heads/rc18.1-squad-hub'
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: ${{ matrix.mode == 'season' && 120 || 30 }}
     env:
       LOCAL_PROJECT_ID: pitch-squad-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.mode }}
     steps:
