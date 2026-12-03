@@ -1,0 +1,54 @@
+/** GFDB-05: reference membership editions and read-only projection of existing career state. */
+import {WORLD_CLUBS,WORLD_LEAGUES} from '../worldDatabase';
+import {auditFootballDatabase,AUDIT_SEASON,AUDIT_SOURCES,DFB3_SOURCE} from '../footballAudit';
+import {getClubReference} from './clubs';
+import {getCompetition} from './competitions';
+import {validateWorldCareer,type WorldCareer} from '../../game/worldCareerEngine';
+import type {DataQuality} from './governance';
+export interface ClubSeasonMembership {
+ readonly clubId:string;readonly competitionId:string;readonly edition:string|null;
+ readonly tier:number;readonly evidence:DataQuality;readonly source:string;readonly checkedOn:string|null;
+}
+const legacyAudit=auditFootballDatabase();
+const historicByLeague=new Map(legacyAudit.leagues.filter(l=>l.membershipStatus==='verified-2025/26').map(l=>[l.leagueId,l]));
+export const LEGACY_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze(WORLD_CLUBS.map(c=>{
+ const h=historicByLeague.get(c.leagueId);
+ return Object.freeze({clubId:c.id,competitionId:c.leagueId,edition:h?AUDIT_SEASON:null,tier:c.tier,evidence:h?'HISTORICAL' as const:'UNKNOWN' as const,source:h?(h.source??'legacy:src/data/footballAudit.ts'):'legacy:src/data/worldDatabase.ts',checkedOn:null});
+}));
+// Official Premier League list for 2026/27; explicit mapping to pre-existing stable IDs.
+// This is reference data only; the engine's existing initial membership remains unchanged.
+const premier2026=[
+ 'en-bournemouth','en-arsenal','en-astonvilla','en-brentford','en-brighton-hove-albion',
+ 'en-chelsea','en-coventry','en-crystal-palace','en-everton','en-fulham','en-hull-city',
+ 'en-ipswich-town','en-leeds','en-liverpool','en-mancity','en-manutd','en-newcastle',
+ 'en-nottingham-forest','en-sunderland','en-tottenham'
+] as const;
+const premierSource='https://www.premierleague.com/en/news/4365156/new-to-the-premier-league-heres-all-you-need-to-know';
+export const PREMIER_2026_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze(premier2026.map(clubId=>{
+ const c=getClubReference(clubId);
+ if(!c||c.associationId!=='fa-eng')throw Error('Missing official club mapping: '+clubId);
+ return Object.freeze({clubId,competitionId:'en-premier',edition:'2026/27',tier:1,evidence:'VERIFIED' as const,source:premierSource,checkedOn:'2026-12-03'});
+}));
+export const REFERENCE_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze([...LEGACY_MEMBERSHIPS,...PREMIER_2026_MEMBERSHIPS]);
+const editionKey=(competitionId:string,edition:string|null)=>JSON.stringify([competitionId,edition]);
+const editionIndex=new Map<string,ClubSeasonMembership[]>();
+const historyIndex=new Map<string,ClubSeasonMembership[]>();
+for(const row of REFERENCE_MEMBERSHIPS){
+ const key=editionKey(row.competitionId,row.edition), list=editionIndex.get(key)??[];list.push(row);editionIndex.set(key,list);
+ const history=historyIndex.get(row.clubId)??[];history.push(row);historyIndex.set(row.clubId,history);
+}
+export const membershipsForEdition=(id:string,edition:string):readonly ClubSeasonMembership[]=>Object.freeze([...(editionIndex.get(editionKey(id,edition))??[])]);
+export const membershipHistoryForClub=(id:string):readonly ClubSeasonMembership[]=>Object.freeze([...(historyIndex.get(id)??[])]);
+export interface CareerClubMembership {readonly careerId:string;readonly clubId:string;readonly leagueId:string;readonly season:number;readonly tier:number;readonly evidence:'GENERATED'}
+/** Uses existing validation and promotion state, never invents a second career simulation. */
+export function projectCareerMemberships(careerId:string,world:WorldCareer):readonly CareerClubMembership[]{
+ if(!careerId.trim())throw Error('Invalid career ID');
+ const validated=validateWorldCareer(world);
+ return Object.freeze(validated.map(c=>{
+  const club=getClubReference(c.id),competition=getCompetition(c.leagueId);
+  if(!club||!competition||competition.kind!=='league'||competition.governingId!==club.associationId)throw Error('Invalid career reference: '+c.id);
+  return Object.freeze({careerId,clubId:c.id,leagueId:c.leagueId,season:world.season,tier:c.tier,evidence:'GENERATED' as const});
+ }));
+}
+export function legacyMembershipForClub(id:string):ClubSeasonMembership|undefined{return LEGACY_MEMBERSHIPS.find(r=>r.clubId===id);}
+export const MEMBERSHIP_EVIDENCE_SOURCES=Object.freeze({historicalPremier:AUDIT_SOURCES.premier,historicalGerman:DFB3_SOURCE,currentPremier:premierSource,currentPremierTransition:'https://www.premierleague.com/en/news/4673099/the-202627-premier-league-season-officially-starts'});
