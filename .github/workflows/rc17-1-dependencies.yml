@@ -1,0 +1,62 @@
+name: RC17.1 Dependency Recovery
+on:
+  push:
+    branches: ['rc17.1-dependency-recovery']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover-and-verify:
+    if: github.ref == 'refs/heads/rc17.1-dependency-recovery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: '.nvmrc'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Verify runtime and registry
+        run: |
+          node --version
+          npm --version
+          node -e 'const [major,minor]=process.versions.node.split(".").map(Number); if(major!==22||minor<12)process.exit(1)'
+          npm ping --fetch-retries=1 --fetch-timeout=30000
+      - name: Generate genuine npm lockfile without changing manifest
+        run: |
+          if [ ! -f package-lock.json ]; then
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --fetch-retries=1 --fetch-timeout=30000
+          fi
+          git diff --exit-code -- package.json
+          node --input-type=commonjs <<'NODE'
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+          const l=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          assert.ok(l.lockfileVersion>=2 && l.packages?.['']);
+          const sort=o=>Object.fromEntries(Object.entries(o||{}).sort(([a],[b])=>a.localeCompare(b)));
+          for(const k of ['dependencies','devDependencies','optionalDependencies','peerDependencies'])assert.deepEqual(sort(l.packages[''][k]),sort(p[k]),k);
+          console.log('Lockfile root declarations match package.json');
+          NODE
+      - name: Clean installation
+        run: |
+          npm ci --include=dev --no-audit --no-fund
+          git diff --exit-code -- package.json
+      - name: TypeScript check
+        run: npm run lint
+      - name: Full regression suite
+        run: npm run test:regression
+      - name: Production build (no deployment)
+        run: npm run build
+      - name: Validate local build artifact
+        run: node checks/deployArtifact.cjs
+      - name: Preserve generated lockfile for review
+        if: always() && hashFiles('package-lock.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc17.1-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 14
