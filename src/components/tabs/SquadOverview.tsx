@@ -8,8 +8,8 @@ const roles:Record<PlayerRole,string>={GK:'حارس',DEF:'دفاع',MID:'وسط'
 const statuses:[SquadStatus,string][]=[['all','الجميع'],['starter','الأساسيون'],['bench','الاحتياط'],['injured','المصابون'],['recovery','العائدون من الإصابة'],['rotation','جاهزية منخفضة'],['contract','عقود تنتهي قريباً']];
 const orders:[SquadOrder,string][]=[['readiness','الجاهزية'],['morale','المعنويات'],['apps','المشاركات'],['goals','الأهداف'],['contract','أقرب انتهاء عقد'],['name','الاسم']];
 const field='w-full min-w-0 rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] px-3 py-2 text-sm text-[var(--fcl-text)]';
-type OverviewActions={career:ManagerCareerState;onOpenPlayer:(id:string)=>void;onSwapSlotPlayer:(index:number,id:string)=>void;onUpdateSlotInstruction:(index:number,patch:Partial<PlayerIndividualInstructions>)=>void};
-export function SquadOverview({career,onOpenPlayer,onSwapSlotPlayer,onUpdateSlotInstruction}:OverviewActions){
+type OverviewActions={career:ManagerCareerState;onOpenPlayer:(id:string)=>void;onSwapSlotPlayer:(index:number,id:string)=>void;onUpdateSlotInstruction:(index:number,patch:Partial<PlayerIndividualInstructions>)=>void;onClearSlot:(index:number)=>void};
+export function SquadOverview({career,onOpenPlayer,onSwapSlotPlayer,onUpdateSlotInstruction,onClearSlot}:OverviewActions){
   const [editing,setEditing]=useState<string|null>(null);
   const [query,setQuery]=useState('');
   const [role,setRole]=useState<PlayerRole|'all'>('all');
@@ -44,7 +44,7 @@ export function SquadOverview({career,onOpenPlayer,onSwapSlotPlayer,onUpdateSlot
         <p className="text-xs break-words">{p.isLoan?'لاعب معار':'العقد: '+p.contractYears+' سنة'}{expiringContract(p)?' · قرب انتهاء العقد':''}</p>
         <p className={'text-xs break-words '+(p.injuredRounds>0||needsRotation(p)?'text-amber-400':'text-[var(--fcl-muted)]')}>{rehabilitationStatus(p)}{needsRotation(p)?' · يُستحسن تقييم الراحة':''}</p>
         <button type="button" aria-expanded={editing===p.id} onClick={()=>setEditing(editing===p.id?null:p.id)} className="w-full rounded-lg border border-emerald-500/40 px-3 py-2 text-sm font-bold text-emerald-400">{p.isStarter?'إدارة المركز والتشكيلة':'إشراك في التشكيلة'}</button>
-        {editing===p.id&&<LineupEditor key={p.id} career={career} playerId={p.id} onSwap={onSwapSlotPlayer} onInstruction={onUpdateSlotInstruction}/>}
+        {editing===p.id&&<LineupEditor key={p.id} career={career} playerId={p.id} onSwap={onSwapSlotPlayer} onInstruction={onUpdateSlotInstruction} onClear={onClearSlot}/>}
       </article>)}
     </div>
     {!players.length&&<p className="text-center text-sm py-8 text-[var(--fcl-muted)]">لا يوجد لاعب يطابق الفلاتر الحالية.</p>}
@@ -52,7 +52,7 @@ export function SquadOverview({career,onOpenPlayer,onSwapSlotPlayer,onUpdateSlot
 }
 
 const actionStyle='w-full rounded-lg bg-emerald-700 px-3 py-2 text-xs font-bold text-white disabled:opacity-40';
-function LineupEditor({career,playerId,onSwap,onInstruction}:{career:ManagerCareerState;playerId:string;onSwap:OverviewActions['onSwapSlotPlayer'];onInstruction:OverviewActions['onUpdateSlotInstruction']}){
+function LineupEditor({career,playerId,onSwap,onInstruction,onClear}:{career:ManagerCareerState;playerId:string;onSwap:OverviewActions['onSwapSlotPlayer'];onInstruction:OverviewActions['onUpdateSlotInstruction'];onClear:OverviewActions['onClearSlot']}){
   const [destination,setDestination]=useState('');
   const [replacement,setReplacement]=useState('');
   const choices=squadLineupChoices(career,playerId);
@@ -67,6 +67,7 @@ function LineupEditor({career,playerId,onSwap,onInstruction}:{career:ManagerCare
     <label className="block text-xs">المركز المستهدف<select aria-label="المركز المستهدف" className={field} value={target?destination:''} onChange={e=>setDestination(e.target.value)}><option value="">اختر المركز</option>{choices.destinations.map(s=><option key={s.slotIndex} value={s.slotIndex}>{slotName(s.slotIndex)} — {name(s.playerId)}</option>)}</select></label>
     <button type="button" className={actionStyle} disabled={!target} onClick={()=>{if(target){onSwap(target.slotIndex,playerId);setDestination('');}}}>{slot?'تأكيد تغيير المركز':'تأكيد الإشراك'}</button>
     {slot&&<>
+      <button type="button" className={actionStyle} onClick={()=>onClear(slot.slotIndex)}>إخلاء المركز إلى الدكة</button>
       <label className="block text-xs">البديل من الدكة<select aria-label="البديل من الدكة" className={field} value={substitute?replacement:''} onChange={e=>setReplacement(e.target.value)}><option value="">اختر البديل</option>{choices.replacements.map(p=><option key={p.id} value={p.id}>{p.name} · {roles[p.role]}</option>)}</select></label>
       <button type="button" className={actionStyle} disabled={!substitute} onClick={()=>{if(substitute){onSwap(slot.slotIndex,substitute.id);setReplacement('');}}}>إلى الدكة مع البديل</button>
       {!choices.replacements.length&&<p className="text-xs text-amber-400">لا يوجد بديل مؤهل لهذا المركز.</p>}

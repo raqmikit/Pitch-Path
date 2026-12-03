@@ -1,4 +1,4 @@
-import { advanceMedical, afterTrainingFatigue, repairMedicalLineup } from "./medicalEngine";
+import { advanceMedical, afterTrainingFatigue, repairMedicalLineup, matchReadiness } from "./medicalEngine";
 import { progressPlayer, individualAttributes } from './playerEngine';
 import {
   AdvancedTacticsState,
@@ -640,7 +640,8 @@ export function buildSlotsForFormation(
   const meta = getFormationMeta(formation);
   const starters = squad.filter((p) => p.isStarter && p.injuredRounds === 0);
   const fallbackPool = squad.filter((p) => p.injuredRounds === 0);
-  const pool = [...starters, ...fallbackPool.filter((p) => !p.isStarter)];
+  const previousIds=existingSlots?new Set(existingSlots.map(s=>s.playerId)):null;
+  const pool=previousIds?fallbackPool.filter(p=>previousIds.has(p.id)):starters;
 
   const assignedIds = new Set<string>();
   const slots: TacticalSlotAssignment[] = meta.slots.map((tpl, idx) => {
@@ -1261,6 +1262,7 @@ export function swapOrAssignPlayerToSlot(
   if ((player.role === 'GK') !== keeperSlot) return { state, messageAr: 'لا يمكن تبديل حارس المرمى بلاعب ميدان.' };
   const existingSlotIdx = slots.findIndex((s) => s.playerId === incomingPlayerId);
   const displacedPlayerId = targetSlot.playerId;
+  if(existingSlotIdx===targetSlotIndex)return {state,messageAr:'اللاعب يشغل المركز بالفعل.'};
 
   if (existingSlotIdx >= 0) {
     // Swap two starters on the pitch
@@ -1272,9 +1274,14 @@ export function swapOrAssignPlayerToSlot(
   }
 
   const next = applyAdvancedTacticsPatch(state, { slots });
-  return { state: next, messageAr: `تم تعيين ${player.name} في التشكيلة الأساسية.` };
+  return { state: next, messageAr: `تم تعيين ${player.name} في التشكيلة الأساسية.${player.role!==getFormationMeta(state.tactics.formation).slots[targetSlotIndex].role?' تنبيه: خارج مركزه المعتاد.':''} الدور والتعليمات يتبعان المركز.` };
 }
 
+export function clearTacticalSlot(state:ManagerCareerState,index:number):ManagerCareerState{
+  const adv=ensureAdvancedTactics(state);
+  if(!adv.slots[index]?.playerId)return state;
+  return applyAdvancedTacticsPatch(state,{slots:adv.slots.map(s=>s.slotIndex===index?{...s,playerId:null}:s)});
+}
 export function moveSlotCustomPosition(
   state: ManagerCareerState,
   slotIndex: number,
@@ -1301,7 +1308,7 @@ export function autoPickSquadForMatch(
   const scorePlayer = (p: SquadPlayer, role: PlayerRole) => {
     const roleMatch = p.role === role ? 35 : role === 'GK' || p.role === 'GK' ? -80 : 0;
     if (strategy === 'rotate') {
-      return roleMatch + p.stamina * 0.9 + p.ca * 0.55;
+      return roleMatch + matchReadiness(p) * 1.2 + p.ca * 0.1;
     }
     if (strategy === 'youth') {
       return roleMatch + (p.age <= 22 ? 22 : 0) + p.pa * 0.65 + p.ca * 0.45 + p.stamina * 0.25;

@@ -29,6 +29,7 @@ import {
   getAllowedRolesForSlot,
   getFormationMeta,
 } from '../../game/tacticsAndDevEngine';
+import { reviewMatchLineup, roleFit } from '../../game/preMatchLineup';
 import { PlayerDetailModal } from '../PlayerDetailModal';
 import { SquadOverview } from './SquadOverview';
 import {
@@ -104,6 +105,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
   const [formationFilter, setFormationFilter] = useState<'all' | '4_def' | '3_def' | '5_def'>('all');
   const [presetName, setPresetName] = useState('');
   const [customDragMode, setCustomDragMode] = useState(false);
+  const [manualPlayerId,setManualPlayerId]=useState<string|null>(null);
   const [draggingPlayerId, setDraggingPlayerId] = useState<string | null>(null);
   const [draggingSlotMove, setDraggingSlotMove] = useState<number | null>(null);
   const pitchRef = useRef<HTMLDivElement | null>(null);
@@ -127,7 +129,8 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
   const selectedPlayer = selectedPlayerId
     ? career.squad.find((p) => p.id === selectedPlayerId) ?? null
     : null;
-  const starters = career.squad.filter((p) => p.isStarter);
+  const review=useMemo(()=>reviewMatchLineup(career),[career]);
+  const starters=career.squad.filter(p=>review.ids.has(p.id));
   const squadOvr = computeSquadOverall(career.squad);
 
   const displayedSquad = useMemo(() => {
@@ -160,7 +163,12 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
   const currentSlotPlayer = currentSlot?.playerId
     ? career.squad.find((p) => p.id === currentSlot.playerId) ?? null
     : null;
-  const allowedRolesForCurrent = getAllowedRolesForSlot(currentSlotTpl.role, currentSlotTpl.y);
+  const baseSlotTpl=review.meta.slots[selectedSlotIdx]??review.meta.slots[0];
+  const allowedRolesForCurrent=getAllowedRolesForSlot(baseSlotTpl.role,baseSlotTpl.y);
+  const assignManual=(index:number,id:string)=>{onSwapSlotPlayer(index,id);setSelectedSlotIdx(index);setManualPlayerId(null);setDraggingPlayerId(null);};
+  const clearManual=(index:number)=>{if(!adv.slots[index]?.playerId)return;onUpdateAdvancedTactics({slots:adv.slots.map(s=>s.slotIndex===index?{...s,playerId:null}:s)});setManualPlayerId(null);};
+  const compareBench=review.bench.filter(p=>p.injuredRounds===0&&roleFit(p,baseSlotTpl.role)!=='ineligible').sort((a,b)=>Number(b.role===baseSlotTpl.role)-Number(a.role===baseSlotTpl.role)||matchReadiness(b)-matchReadiness(a));
+  const caLabel=(p:typeof career.squad[number])=>hideExact?`${Math.max(45,p.ca-2)}–${Math.min(99,p.ca+2)}`:String(p.ca);
 
   const handleUpdateSlotRole = (slotIdx: number, roleId: TacticalRoleId, duty?: RoleDuty) => {
     const roleDef = TACTICAL_ROLES_BY_ID[roleId];
@@ -292,7 +300,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
       {/* SUB-TAB 1: INTERACTIVE PITCH + 18 FORMATIONS + DRAG & DROP + SQUAD    */}
       {/* ===================================================================== */}
       {subTab === 'overview' && (
-        <SquadOverview career={career} onOpenPlayer={setSelectedPlayerId} onSwapSlotPlayer={onSwapSlotPlayer} onUpdateSlotInstruction={handleUpdateSlotInstruction} />
+        <SquadOverview career={career} onOpenPlayer={setSelectedPlayerId} onSwapSlotPlayer={onSwapSlotPlayer} onUpdateSlotInstruction={handleUpdateSlotInstruction} onClearSlot={clearManual} />
       )}
       {subTab === 'pitch' && (
         <>
@@ -307,7 +315,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                   <p className="text-[11px] text-[var(--fcl-muted)]">
                     {customDragMode
                       ? 'وضع التخصيص الحر: اسحب أي لاعب لتعديل موقعه على الملعب'
-                      : 'اسحب أي لاعب من الجدول أو بين المراكز للتبديل الفوري'}
+                      : 'اختر لاعباً ثم اضغط المركز المطلوب، أو اسحبه على الحاسوب'}
                   </p>
                 </div>
                 <span className="font-mono-tabular text-xs font-extrabold text-[#10B981]">
@@ -344,10 +352,10 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                 onPointerMove={handlePitchPointerMove}
                 onPointerUp={() => setDraggingSlotMove(null)}
                 onPointerLeave={() => setDraggingSlotMove(null)}
-                className="relative w-full aspect-[4/5] max-h-[430px] mx-auto rounded-xl overflow-hidden border border-emerald-400/30 bg-[#14532D] select-none"
+                data-testid="manual-pitch" className="relative w-full max-w-[460px] aspect-[4/5] mx-auto rounded-xl overflow-hidden border border-emerald-400/30 bg-[#14532D] select-none"
               >
                 {/* Mowed grass stripes & crisp markings */}
-                <svg viewBox="0 0 100 125" className="absolute inset-0 w-full h-full" aria-hidden="true">
+                <svg viewBox="0 0 100 125" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" aria-hidden="true">
                   {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
                     <rect
                       key={i}
@@ -393,17 +401,16 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                     <button
                       key={idx}
                       type="button"
-                      draggable={!customDragMode && Boolean(player)}
-                      onDragStart={() => {
-                        if (player) setDraggingPlayerId(player.id);
-                      }}
+                      data-testid={`manual-slot-${idx}`} data-player-id={player?.id??''}
+                      aria-label={`${tpl.lineLabelAr}: ${player?.name??'شاغر'}`} aria-pressed={isSelected}
+                      draggable={!customDragMode&&phasePreview==='base'&&Boolean(player)}
+                      onDragStart={e=>{if(player){e.dataTransfer.setData('text/plain',player.id);setDraggingPlayerId(player.id);}}}
+                      onDragEnd={()=>setDraggingPlayerId(null)}
                       onDragOver={(e) => e.preventDefault()}
                       onDrop={(e) => {
                         e.preventDefault();
-                        if (draggingPlayerId) {
-                          onSwapSlotPlayer(idx, draggingPlayerId);
-                          setDraggingPlayerId(null);
-                        }
+                        const id=e.dataTransfer.getData('text/plain')||draggingPlayerId;
+                        if(id&&phasePreview==='base')assignManual(idx,id);
                       }}
                       onPointerDown={() => {
                         setSelectedSlotIdx(idx);
@@ -411,10 +418,10 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                           setDraggingSlotMove(idx);
                         }
                       }}
-                      onClick={() => setSelectedSlotIdx(idx)}
+                      onClick={()=>{setSelectedSlotIdx(idx);if(customDragMode||phasePreview!=='base')return;if(manualPlayerId&&manualPlayerId!==player?.id){assignManual(idx,manualPlayerId);return;}setManualPlayerId(player&&manualPlayerId!==player.id?player.id:null);}}
                       style={{ left: `${px}%`, top: `${py}%` }}
                       className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center text-center w-20 cursor-pointer transition-transform ${
-                        isSelected ? 'scale-110 z-20' : 'z-10 hover:scale-105'
+                        player&&manualPlayerId===player.id?'scale-110 z-20 ring-2 ring-amber-300 rounded-lg':isSelected?'scale-105 z-20':'z-10 hover:scale-105'
                       }`}
                     >
                       <div
@@ -426,7 +433,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                               : 'bg-[#08130D] text-white border-[#10B981]'
                         }`}
                       >
-                        {player?.shirtNumber ?? idx + 1}
+                        {player?.shirtNumber ?? '+'}
                         {isCap && (
                           <span
                             title="قائد الفريق"
@@ -440,13 +447,39 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                         {player ? player.name.split(' ')[0] : tpl.lineLabelAr}
                       </span>
                       <span className="text-[9px] font-semibold text-emerald-200/90 truncate max-w-full bg-black/50 px-1 rounded">
-                        {roleDef ? roleDef.nameAr.split(' ')[0] : tpl.role}
+                        {player?`${tpl.role} · ${player.stamina}%${roleFit(player,review.meta.slots[idx].role)==='out_of_position'?' ⚠':''}`:'شاغر'}
                       </span>
                     </button>
                   );
                 })}
               </div>
 
+              <div data-testid="pre-match-review" className="rounded-lg border border-[var(--fcl-border)] p-3 space-y-2">
+                <div className="flex justify-between gap-2 text-sm font-bold"><span>مراجعة قبل المباراة</span><span data-testid="lineup-count">{review.filled}/11 · {review.vacancies} شاغر</span></div>
+                <p className={review.valid?'text-emerald-400 text-xs':'text-red-400 text-xs'}>{review.valid?'التشكيلة صالحة للمباراة':review.blockers.join(' · ')}</p>
+                <p className="text-xs">غير مؤهلين في المراكز: {review.unavailable.length} · إصابات الفريق: {career.squad.filter(p=>p.injuredRounds>0).length} · بيانات الإيقاف غير متاحة.</p>
+                {review.warnings.map((w,i)=><p key={i} className="text-xs text-amber-300">{w}</p>)}
+                <button type="button" onClick={()=>{onUndoTactics();setManualPlayerId(null);}} disabled={!adv.undoStack?.length} className="text-xs underline disabled:opacity-40">تراجع عن آخر تعديل</button>
+              </div>
+              <div data-testid="manual-bench" className="space-y-2">
+                <h3 className="font-bold text-sm">دكة البدلاء · {review.bench.length}</h3>
+                <p className="text-xs text-[var(--fcl-muted)]">{manualPlayerId?'المختار: '+career.squad.find(p=>p.id===manualPlayerId)?.name+' — اختر المركز':'اختر لاعباً ثم المركز على الملعب'}</p>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{review.bench.map(p=><button type="button" key={p.id} data-testid="manual-bench-player" data-player-id={p.id} aria-pressed={manualPlayerId===p.id} disabled={p.injuredRounds>0||phasePreview!=='base'||customDragMode} draggable={p.injuredRounds===0&&phasePreview==='base'&&!customDragMode} onDragStart={e=>{e.dataTransfer.setData('text/plain',p.id);setDraggingPlayerId(p.id);}} onDragEnd={()=>setDraggingPlayerId(null)} onClick={()=>setManualPlayerId(manualPlayerId===p.id?null:p.id)} className={`min-w-0 rounded-lg border p-2 text-right disabled:opacity-50 ${manualPlayerId===p.id?'border-amber-300 bg-amber-500/10':'border-[var(--fcl-border)] bg-[var(--fcl-surface)]'}`}><strong className="block text-xs break-words">#{p.shirtNumber} {p.name}</strong><span className="block text-[11px]">{ROLE_LABELS[p.role]} · CA {caLabel(p)} · {p.stamina}%</span><span className="block text-[11px]">{p.injuredRounds>0?'مصاب '+p.injuredRounds+' جولة':'جاهزية '+matchReadiness(p)+'%'}</span></button>)}</div>
+                {manualPlayerId&&<button type="button" className="text-xs underline" onClick={()=>setManualPlayerId(null)}>إلغاء الاختيار</button>}
+              </div>
+              <div data-testid="manual-slot-editor" className="rounded-lg border border-[var(--fcl-border)] p-3 space-y-3">
+                <h3 className="font-bold text-sm">{baseSlotTpl.lineLabelAr} · {selectedSlotIdx+1}</h3>
+                <p className="text-xs">{currentSlotPlayer?currentSlotPlayer.name+' · '+ROLE_LABELS[currentSlotPlayer.role]+' · CA '+caLabel(currentSlotPlayer)+' · لياقة '+currentSlotPlayer.stamina+'%':'مركز شاغر'}</p>
+                <p className="text-xs text-amber-300">الدور والتعليمات يتبعان المركز؛ عند التبديل يتلقى اللاعب دور وتعليمات المركز الجديد. اللعب خارج المركز المعتاد مسموح مع تنبيه.</p>
+                <button type="button" disabled={!currentSlotPlayer||phasePreview!=='base'} onClick={()=>clearManual(selectedSlotIdx)} className="rounded border border-amber-500 px-3 py-2 text-xs disabled:opacity-40">إخلاء المركز إلى الدكة</button>
+                <h4 className="text-xs font-bold">مقارنة البدلاء</h4>
+                <div className="space-y-1 max-h-48 overflow-y-auto">{compareBench.map(p=><div key={p.id} className="flex items-center justify-between gap-2 rounded bg-[var(--fcl-surface)] p-2 text-xs"><span>{p.name} · {ROLE_LABELS[p.role]} · CA {caLabel(p)} · {p.stamina}% · {p.role===baseSlotTpl.role?'مناسب':'خارج المركز'}</span><button type="button" disabled={phasePreview!=='base'} onClick={()=>assignManual(selectedSlotIdx,p.id)} className="shrink-0 rounded border border-emerald-500 px-2 py-1 disabled:opacity-40">إشراك</button></div>)}</div>
+                {currentSlotPlayer&&<fieldset className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"><legend>الدور والتعليمات المؤثرة في المحاكاة</legend>
+                <label>الدور<select aria-label="دور المركز" className="block w-full rounded bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-2" value={currentSlot.roleId} onChange={e=>handleUpdateSlotRole(selectedSlotIdx,e.target.value as TacticalRoleId)}>{allowedRolesForCurrent.map(r=><option key={r.id} value={r.id}>{r.nameAr}</option>)}</select></label>
+                <label>الواجب<select aria-label="واجب المركز" className="block w-full rounded bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-2" value={currentSlot.duty} onChange={e=>handleUpdateSlotRole(selectedSlotIdx,currentSlot.roleId,e.target.value as RoleDuty)}>{TACTICAL_ROLES_BY_ID[currentSlot.roleId].allowedDuties.map(d=><option key={d} value={d}>{ROLE_DUTY_LABELS_AR[d]}</option>)}</select></label>
+                {([['passRisk','مخاطرة التمرير',[['safe','آمن'],['normal','عادي'],['risky','مخاطرة']]],['positioning','التمركز',[['hold','ثبات'],['normal','عادي'],['roam','حرية']]],['pressIntensity','شدة الضغط',[['less','أقل'],['normal','عادي'],['urgent','مكثف']]]] as const).map(([key,label,options])=><label key={key}>{label}<select aria-label={label} className="block w-full rounded bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-2" value={currentSlot.instructions?.[key]??'normal'} onChange={e=>{if(options.some((o:readonly [string,string])=>o[0]===e.target.value))handleUpdateSlotInstruction(selectedSlotIdx,{[key]:e.target.value} as Partial<PlayerIndividualInstructions>);}}>{options.map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>)}
+                <label><input type="checkbox" aria-label="رقابة لصيقة" checked={currentSlot.instructions?.markTighter??false} onChange={e=>handleUpdateSlotInstruction(selectedSlotIdx,{markTighter:e.target.checked})}/> رقابة لصيقة</label></fieldset>}
+              </div>
               {/* Pitch Quick Actions: Auto-Pick, Custom Move, Captain */}
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <div className="flex flex-wrap gap-1.5">
@@ -456,14 +489,14 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                     className="h-8 px-2.5 rounded-lg bg-[#10B981]/15 hover:bg-[#10B981]/25 border border-[#10B981]/35 text-[11px] font-bold text-[#10B981] inline-flex items-center gap-1 cursor-pointer"
                   >
                     <Sparkles className="w-3 h-3" />
-                    <span>اختيار المساعد (أقوى 11)</span>
+                    <span>الأقوى — اختياري</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onAutoPickSquad('rotate')}
                     className="h-8 px-2.5 rounded-lg bg-[var(--fcl-surface)] hover:bg-[var(--fcl-elevated)] border border-[var(--fcl-border)] text-[11px] font-bold text-[var(--fcl-text)] cursor-pointer"
                   >
-                    تدوير للإرهاق
+                    الأفضل لياقة — اختياري
                   </button>
                   <button
                     type="button"
@@ -763,7 +796,8 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                       <tr
                         key={p.id}
                         draggable={!isInjured}
-                        onDragStart={() => setDraggingPlayerId(p.id)}
+                        onDragStart={e=>{e.dataTransfer.setData('text/plain',p.id);setDraggingPlayerId(p.id);}}
+                        onDragEnd={()=>setDraggingPlayerId(null)}
                         className={p.isStarter ? 'bg-[#10B981]/8' : ''}
                       >
                         <td className="py-2.5 pl-3 font-mono-tabular text-[#10B981] font-bold">
@@ -826,10 +860,10 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
                             <button
                               type="button"
                               disabled={isInjured}
-                              onClick={() => onToggleStarter(p.id)}
+                              onClick={()=>{const slot=adv.slots.find(s=>s.playerId===p.id);if(slot)clearManual(slot.slotIndex);else assignManual(selectedSlotIdx,p.id);}}
                               className="px-2 py-1 rounded bg-[var(--fcl-surface)] hover:bg-[var(--fcl-elevated)] border border-[var(--fcl-border)] text-[11px] font-semibold text-[var(--fcl-text)] cursor-pointer disabled:opacity-35"
                             >
-                              {p.isStarter ? 'للدكة' : 'أساسي'}
+                              {review.ids.has(p.id)?'للدكة':'في المركز المختار'}
                             </button>
                             <button
                               type="button"
