@@ -18,10 +18,11 @@ jobs:
           persist-credentials: false
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: '2.122.1'
       - name: Verify safety harness and Docker
         run: |
           supabase --version
+          test "$(supabase --version)" = '2.122.1'
           docker info --format '{{.ServerVersion}}'
           python verification/rc17-gates/test-harness-safety.py
       - name: Initialize disposable local project with base and six migrations
