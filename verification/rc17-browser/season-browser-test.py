@@ -1,0 +1,129 @@
+"""RC17.4: genuine UI season progression, no injected game state, loopback only.
+Runs the accepted RC17.3 suite first, then continues that synthetic account.
+All game mutations use real UI buttons. API requests are read-only assertions.
+"""
+import pathlib, runpy, re
+from playwright.sync_api import sync_playwright, expect
+
+helpers=runpy.run_path(str(pathlib.Path(__file__).with_name('app-browser-test.py')))
+APP,API,KEY=map(helpers.get,('APP','API','KEY'))
+button,ready,sign,session,context,compare,journal=map(helpers.get,('button','ready','sign','session','context','compare','journal'))
+def logs(page,uid):
+    token=session(page)['token']
+    response=page.context.request.get(API+'/rest/v1/match_logs',params={'owner_id':'eq.'+uid,'select':'match_id,season,round,home_club_id,away_club_id,home_goals,away_goals'},headers={'apikey':KEY,'Authorization':'Bearer '+token},timeout=30000)
+    assert response.ok, 'Match log read HTTP '+str(response.status)
+    rows=response.json()
+    assert len({r['match_id'] for r in rows})==len(rows), 'Duplicate cloud match IDs'
+    return rows
+def ledger(state):
+    entries=state['board'].get('competitionFinance',[])
+    ids=[e['id'] for e in entries]
+    assert len(ids)==len(set(ids)), 'Duplicate finance credits'
+    return set(ids)
+def match_detail(state,summary):
+    matches=[d for d in state['board'].get('competitionMatchDetails',[]) if d['fixtureId']==summary['fixtureId']]
+    assert len(matches)==1, 'Match statistics missing or duplicated'
+    assert (matches[0]['homeGoals'],matches[0]['awayGoals'])==(summary['homeGoals'],summary['awayGoals'])
+def assert_saved_match(page,uid,before,after):
+    state=after['state']; summary=state['lastMatch']
+    assert state['coach']['careerMatches']==before['state']['coach']['careerMatches']+1
+    assert summary['fixtureId']
+    match_detail(state,summary)
+    rows=logs(page,uid)
+    assert len(rows)==state['coach']['careerMatches'], 'One persisted match per completed career match required'
+    assert any((r['season'],r['round'],r['home_club_id'],r['away_club_id'],r['home_goals'],r['away_goals'])==(state['season'],summary['round'],summary['homeClubId'],summary['awayClubId'],summary['homeGoals'],summary['awayGoals']) for r in rows), 'Real score missing from cloud'
+    assert ledger(before['state']).issubset(ledger(state))
+    return summary
+def visible(loc):
+    return loc.count()>0 and loc.first.is_visible()
+with sync_playwright() as p:
+    browser=p.chromium.launch(headless=True,args=['--disable-dev-shm-usage'])
+    c,offline,forbidden,errors=context(browser)
+    page=c.new_page();page.goto(APP,wait_until='domcontentloaded');ready(page);sign(page)
+    uid=session(page)['uid']; first=compare(page,uid)
+    assert first['state']['season']==1 and first['state']['coach']['careerMatches']==0
+    button(page,'متابعة المسيرة').click()
+    dashboard=page.get_by_role('region',name='المباراة القادمة')
+    expect(dashboard).to_be_visible(timeout=60000)
+    print('PASS RC17.4 cloud-restored career entered through actual UI',flush=True)
+    state=first; played=0; advanced=0; used_live=False; completed=False
+    for step in range(240):
+        if visible(page.locator('.pp-job-screen')):
+            raise AssertionError('Career dismissed before season completion; inspect deterministic scenario')
+        recap=page.get_by_role('dialog',name='حصيلة نهاية الموسم')
+        if visible(recap):
+            assert state['state']['pendingSeasonRecap'], 'Season modal without recap'
+            assert all(f['played'] for f in state['state']['fixtures']), 'Season rollover before fixtures completed'
+            assert played>=state['state']['totalRounds'], 'Incomplete managed match coverage'
+            button(recap,'انطلاق الموسم 2').click()
+            next_state=compare(page,uid)
+            assert next_state['state']['season']==2 and next_state['state']['currentRound']==1
+            assert next_state['state']['coach']['careerMatches']==state['state']['coach']['careerMatches']
+            assert any(h['season']==1 for h in next_state['state']['board']['competitionHistory'])
+            assert any(h['season']==1 for h in next_state['state']['board']['competitionStatisticsHistory'])
+            assert len(logs(page,uid))==played
+            ledger(next_state['state'])
+            state=next_state; completed=True
+            print('PASS UI season rollover, archived results/statistics, durable cloud state',flush=True)
+            break
+        report=page.get_by_role('dialog',name='تقرير نهاية المباراة')
+        if visible(report):
+            report.get_by_role('button',name=re.compile('^(متابعة المسيرة|عرض حصيلة الموسم)$')).click()
+            continue
+        expect(dashboard).to_be_visible(timeout=60000)
+        season_button=button(dashboard,'عرض حصيلة الموسم')
+        if visible(season_button):
+            season_button.click();continue
+        advance=button(dashboard,'التقدم إلى موعد المباراة')
+        world=button(dashboard,'استكمال الموسم العالمي')
+        simulate=button(dashboard,'محاكاة تكتيكية فورية')
+        live=button(dashboard,'قيادة المباراة 2D')
+        before=state
+        if visible(advance) or visible(world):
+            (advance if visible(advance) else world).click()
+            state=compare(page,uid)
+            assert state['base']!=before['base'], 'Calendar advance did not save'
+            assert state['state']['coach']['careerMatches']==before['state']['coach']['careerMatches'], 'Calendar advance played managed match without consent'
+            assert state['state']['board']['clock']['date']>=before['state']['board']['clock']['date']
+            advanced+=1
+        elif visible(simulate):
+            if visible(live) and not used_live:
+                live.click()
+                pause=page.get_by_role('button',name='إيقاف مؤقت (P)')
+                expect(pause).to_be_visible(timeout=60000)
+                pause.click()
+                modal=page.get_by_role('dialog',name='المباراة متوقفة مؤقتاً')
+                button(modal,'محاكاة باقي الدقائق فوراً').click()
+                expect(report).to_be_visible(timeout=120000)
+                used_live=True
+            else:
+                simulate.click()
+            state=compare(page,uid)
+            assert state['base']!=before['base'], 'Match action did not advance saved revision'
+            if state['state']['coach']['careerMatches']!=before['state']['coach']['careerMatches']:
+                summary=assert_saved_match(page,uid,before,state)
+                played+=1
+                if played==1:
+                    print('PASS actual managed match, score/statistics/finance and one cloud log',flush=True)
+                    report.get_by_role('button',name=re.compile('^(متابعة المسيرة|عرض حصيلة الموسم)$')).click()
+                    page.reload(wait_until='domcontentloaded');ready(page)
+                    assert compare(page,uid)['state']==state['state']
+                    assert len(logs(page,uid))==1
+                    button(page,'متابعة المسيرة').click()
+                    print('PASS reload after match preserves result and does not duplicate rewards/log',flush=True)
+                elif played%5==0:
+                    print(f'RC17.4 managed matches persisted: {played}',flush=True)
+        else:
+            raise AssertionError('No valid UI action for season progression')
+    assert completed, 'Season not completed within 240 UI actions'
+    assert used_live and played>0 and advanced>0
+    c.close()
+    d,off2,forbidden2,errors2=context(browser)
+    q=d.new_page();q.goto(APP,wait_until='domcontentloaded');ready(q);sign(q)
+    restored=compare(q,uid)
+    assert restored['state']==state['state'] and restored['base']==state['base']
+    assert len(logs(q,uid))==played
+    assert not forbidden+forbidden2, 'Forbidden external API requests'
+    assert not errors+errors2, 'Unhandled browser errors: '+str(errors+errors2)
+    print(f'PASS RC17.4 fresh-device season 2 restore: {played} managed matches, {advanced} calendar advances',flush=True)
+    d.close();browser.close()
