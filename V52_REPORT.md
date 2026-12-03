@@ -1,0 +1,3 @@
+# V5.2 — English playable roster preview
+Expanded the actual WorldDatabase used by the career wizard, from 32 English clubs to 92. Historical 2025/26 reference membership, manually assembled, not independently verified; not 2026/27. Existing English club IDs and metadata retained where available; new club stadiums, colors, strengths, budgets and squads are placeholders/simulation estimates. Existing career compatibility not tested. No SQL changes. Other nine countries, official cup rules, UEFA integration and full build remain unfinished. Do not deploy as final.
+Tests: TypeScript compilation of worldDatabase and competitionEngine; four division counts, fixture counts, squad minimum size, global unique IDs passed.

@@ -1,0 +1,20 @@
+PASS: league schedules (6 sizes), standings, 36-club pot draw invariants
+PASS: 144 fixtures, 8 rounds, pot balance, ranking, knockout, 189 matches, impossible draw rejection
+PASS europa 189
+PASS conference 153
+PASS: five seasons, 108 unique qualifiers per season, three 36-club fields, cup fallback, seeding, rolling coefficients, invalid inputs
+Season 1 clubs 737 divisions 43 moves 94 PASS
+Season 2 clubs 737 divisions 43 moves 94 PASS
+Season 3 clubs 737 divisions 43 moves 94 PASS
+Season 4 clubs 737 divisions 43 moves 94 PASS
+Season 5 clubs 737 divisions 43 moves 94 PASS
+Total moves 470 exchange routes 33
+12 split scenarios PASS
+Single and two-leg ties PASS
+Season 1 clubs 737 moves 94 PASS
+Season 2 clubs 737 moves 94 PASS
+Season 3 clubs 737 moves 94 PASS
+Invalid membership rejected; JSON roundtrip PASS
+Football audit PASS
+Full build attempted: npm run build -> vite: not found (dependencies not installed).
+Manager odd-league round count corrected at three sites; full application verification pending.

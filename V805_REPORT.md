@@ -1,0 +1,2 @@
+# V8.0 RC5 — Rehabilitation
+Cumulative RC4 archive. Medical records now carry optional rehabilitation progress; injured players progress to 70% on clearance, then 100% over two recovery rounds. Supervised rehab or recovery week adds 4 stamina during injury and applies a 0.65 injury-risk multiplier when available. Rehab plans also reduce chronic fatigue. Squad UI displays treatment, rehabilitation or gradual return. No SQL changes. No tests executed. Round-based simulation; no real dates, medical clearance remains advisory after injury, no separate medical center yet.

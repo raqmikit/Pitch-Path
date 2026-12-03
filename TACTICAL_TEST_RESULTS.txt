@@ -1,0 +1,131 @@
+TAP version 13
+# Subtest: legacy save initializes without inventing past history
+ok 1 - legacy save initializes without inventing past history
+  ---
+  duration_ms: 3.761435
+  type: 'test'
+  ...
+# Subtest: duplicate or invalid result cannot increment career
+ok 2 - duplicate or invalid result cannot increment career
+  ---
+  duration_ms: 10.311515
+  type: 'test'
+  ...
+# Subtest: contract renewal is gated and persisted through JSON
+ok 3 - contract renewal is gated and persisted through JSON
+  ---
+  duration_ms: 1.002495
+  type: 'test'
+  ...
+# Subtest: club move archives previous spell
+ok 4 - club move archives previous spell
+  ---
+  duration_ms: 1.450526
+  type: 'test'
+  ...
+# Subtest: invalid interview input rejected
+ok 5 - invalid interview input rejected
+  ---
+  duration_ms: 0.571658
+  type: 'test'
+  ...
+# Subtest: 20 seasons preserve history and match totals
+ok 6 - 20 seasons preserve history and match totals
+  ---
+  duration_ms: 56.755708
+  type: 'test'
+  ...
+# Subtest: expiry blocks club matches and rehire restores employment
+ok 7 - expiry blocks club matches and rehire restores employment
+  ---
+  duration_ms: 0.768193
+  type: 'test'
+  ...
+# Subtest: resignation and dismissal are idempotent; waiting preserves history
+ok 8 - resignation and dismissal are idempotent; waiting preserves history
+  ---
+  duration_ms: 0.404077
+  type: 'test'
+  ...
+# Subtest: auto pick unique players and goalkeeper separation
+ok 9 - auto pick unique players and goalkeeper separation
+  ---
+  duration_ms: 5.116178
+  type: 'test'
+  ...
+# Subtest: reject outfield player in goal
+ok 10 - reject outfield player in goal
+  ---
+  duration_ms: 1.223386
+  type: 'test'
+  ...
+# Subtest: clear duplicate assignments
+ok 11 - clear duplicate assignments
+  ---
+  duration_ms: 1.18606
+  type: 'test'
+  ...
+# Subtest: empty lineup clears starter flags
+ok 12 - empty lineup clears starter flags
+  ---
+  duration_ms: 0.716836
+  type: 'test'
+  ...
+# Subtest: urgent pressing changes tactical modifier
+ok 13 - urgent pressing changes tactical modifier
+  ---
+  duration_ms: 2.048945
+  type: 'test'
+  ...
+# Subtest: injured player cannot be assigned
+ok 14 - injured player cannot be assigned
+  ---
+  duration_ms: 0.530937
+  type: 'test'
+  ...
+# Subtest: Advanced Tactical System & Player Development Engine
+    # Subtest: provides all 18 formations with 11 valid slots each and all 41 tactical roles
+    ok 1 - provides all 18 formations with 11 valid slots each and all 41 tactical roles
+      ---
+      duration_ms: 0.89322
+      type: 'test'
+      ...
+    # Subtest: detects tactical conflicts when contradictory instructions are enabled
+    ok 2 - detects tactical conflicts when contradictory instructions are enabled
+      ---
+      duration_ms: 4.801676
+      type: 'test'
+      ...
+    # Subtest: supports drag/drop slot swap, blocks injured players, custom move, auto-pick, presets, and undo/redo
+    ok 3 - supports drag/drop slot swap, blocks injured players, custom move, auto-pick, presets, and undo/redo
+      ---
+      duration_ms: 2.722125
+      type: 'test'
+      ...
+    # Subtest: computes 9-zone smart tactical analysis and match engine tactical bonuses
+    ok 4 - computes 9-zone smart tactical analysis and match engine tactical bonuses
+      ---
+      duration_ms: 1.89243
+      type: 'test'
+      ...
+    # Subtest: manages IDP plans, position training, mentoring, load monitoring, and realistic multi-round growth
+    ok 5 - manages IDP plans, position training, mentoring, load monitoring, and realistic multi-round growth
+      ---
+      duration_ms: 3.084038
+      type: 'test'
+      ...
+    1..5
+ok 15 - Advanced Tactical System & Player Development Engine
+  ---
+  duration_ms: 14.628765
+  type: 'suite'
+  ...
+1..15
+# tests 19
+# suites 1
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 139.132017

@@ -1,0 +1,1 @@
+RC4: persistent attribute values and seasonal positive CA budget (5/4/2/1 by age), skill budget 3x CA budget, focused growth on team/individual training, match and season progression. Legacy players derive initial attributes. No SQL change. Tests/build deferred by request. Retirement and full integration remain pending.

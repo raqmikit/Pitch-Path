@@ -1,0 +1,6 @@
+Remaining regression checks, freshly compiled:
+World European calendar PASS: 396 league-phase fixtures, 135 knockout legs, cutoff, clock and JSON
+Global domestic conflict PASS: 13297 fixtures, both clubs, rest and deterministic restore
+Actual travel dates PASS
+Combined European planning calendar PASS
+European individual fixture PASS

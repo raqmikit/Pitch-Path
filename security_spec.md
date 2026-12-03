@@ -1,0 +1,2 @@
+# Supabase security V4.2
+Server verifies bearer tokens with Supabase Auth /auth/v1/user. Owner is derived from verified user ID, never request body. Writes require confirmed email. Server-only secret is used for REST and atomic save RPC. RLS remains enabled; no public private-table write policies. Public leaderboard exposes sports fields. Existing owner IDs remain untouched. Live isolation and recovery tests are pending.

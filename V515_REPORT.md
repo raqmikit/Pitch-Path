@@ -1,0 +1,2 @@
+# V5.15 Champions League preview
+Adds independent seeded bounded draw, eight matchdays, association constraints, league ranking and simplified seeded knockout. Test uses synthetic unique associations; impossible all-same association rejected. Realistic association mixes not validated; bounded search can fail even for feasible inputs. Official bracket draw, remaining tie-breakers, home/away sequence constraints, calendar dates, qualification, extra time and career integration remain pending. No SQL changes or deployment. Full app build not tested.

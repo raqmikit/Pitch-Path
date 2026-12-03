@@ -1,0 +1,1 @@
+Turkey expansion: provisional historical candidate clubs, not verified 2025/26 registrations. Third-tier group membership and even division eligibility need official validation. All Turkish promotion/relegation disabled; squads and metadata simulated. Targeted TypeScript compilation and independent schedule/squad tests only. No cup, UEFA integration, full build or SQL changes.

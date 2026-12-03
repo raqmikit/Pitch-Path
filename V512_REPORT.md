@@ -1,0 +1,2 @@
+# V5.12 Domestic Cup Engine preview
+Adds deterministic single-elimination draws, preliminary byes, validated scores and penalties, round progression and champion for ten countries. All modeled clubs enter by default; callers can exclude ineligible clubs. This is not official cup eligibility, calendar, seeding, extra-time simulation or career/UI integration. No database changes. Targeted compilation and tests only; no full build/browser test. Rollback: use V5.11 archive.

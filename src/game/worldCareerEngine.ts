@@ -1,0 +1,92 @@
+import {validateDomesticOverrides} from './unifiedDomesticCup';
+import { resolveGlobalConflicts } from "./globalConflictEngine";
+import { leagueRules, rankLeague } from './leagueRulesEngine';
+import { worldDivisionCalendar, worldCalendarThrough, type WorldCalendarFixture } from "./worldCalendarEngine";
+import { qualifyAdvanced, type QualificationOptions, type Qualified } from "./uefaQualificationEngine";
+import { WORLD_CLUBS, WORLD_LEAGUES } from '../data/worldDatabase';
+import { leagueFixtures, standings, Result } from './competitionEngine';
+import { seasonPromotion, completedRanking } from './promotionEngine';
+import { CUP_NAMES } from './domesticCupEngine';
+import { worldDomesticCalendar } from './worldDomesticCalendar';
+const divisions= WORLD_LEAGUES.filter(d=>Object.prototype.hasOwnProperty.call(CUP_NAMES,d.countryId));
+const base= WORLD_CLUBS.filter(c=>divisions.some(d=>d.id===c.leagueId));
+export type WorldCareer={version:1;season:number;membership:Record<string,string>;competitionBudgets?:Record<string,number>;simulationDates?:Record<string,string>; leagueScoreOverrides?:Record<string,[number,number]>; worldPromotionScores?:import("./promotionEngine").PromotionScores; domesticCupOverrides?:Record<string,import("../types/career").DomesticCupState[]>; superCupOverrides?:Record<string,import("./superCupEngine").SuperCup>;lastSeason?:{champions:Record<string,string>;cups:Record<string,string>;moves:number; promotionPlayoffs?:ReturnType<typeof seasonPromotion>["playoffs"]; rankings?:Record<string,string[]>; cupFinalists?:Record<string,string[]>; europeanQualified?:Qualified[]; europeanChampions?:QualificationOptions["titleHolders"]}};
+// Competition-adjusted transfer funds. Old saves fall back to catalogue budgets.
+export function worldClubBudget(world:WorldCareer|undefined,clubId:string):number {
+ const value=world?.competitionBudgets?.[clubId];
+ return Number.isSafeInteger(value)?value!:WORLD_CLUBS.find(c=>c.id===clubId)?.transferBudget??0;
+}
+export function initialWorldCareer(season=1):WorldCareer{return {version:1,season,membership:Object.fromEntries(base.map(c=>[c.id,c.leagueId]))};}
+// Stateless deterministic results: the date is the simulation cursor, not a second save clock.
+export function worldLeagueResults(world:WorldCareer, leagueId:string, throughDate:string,hour=17,calendar?:readonly WorldCalendarFixture[]):Result[]{
+ const ids=clubsInWorldLeague(world,leagueId); if(ids.length<2)return [];
+ const strength=new Map(base.map(c=>[c.id,c.strength]));
+ return worldCalendarThrough((calendar??worldCalendar(world)).filter(f=>f.competitionId===leagueId).map(f=>world.simulationDates?.[f.id]?{...f,date:world.simulationDates[f.id]}:f),throughDate,hour).map(({round,home,away})=>{
+ const f={round,home,away};
+ const override=world.leagueScoreOverrides?.[JSON.stringify([world.season,leagueId,round,home,away])];
+ if(override)return {...f,homeGoals:override[0],awayGoals:override[1]};
+ let seed=2166136261; for(const ch of `${world.season}:${leagueId}:${f.round}:${f.home}:${f.away}`)seed=Math.imul(seed^ch.charCodeAt(0),16777619)>>>0;
+ const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const delta=((strength.get(f.home)??65)-(strength.get(f.away)??65))/22;
+ const goals=(adv:number)=>Math.max(0,Math.min(7,Math.floor(random()*4+adv)));
+ return {...f,homeGoals:goals(delta+0.35),awayGoals:goals(-delta)};
+ });
+}
+export function worldLeagueTable(world:WorldCareer,leagueId:string,date:string,hour=17,calendar?:readonly WorldCalendarFixture[]){const ids=clubsInWorldLeague(world,leagueId);if(ids.length<2)return [];const results=worldLeagueResults(world,leagueId,date,hour,calendar);return rankLeague(standings(ids,results),results,leagueRules(divisions.find(d=>d.id===leagueId)?.countryId??""));}
+export function finishWorldSeason(world:WorldCareer, actual?:{leagueId:string;results:Result[];cupWinners?:Record<string,string>;cupFinalists?:Record<string,string[]>; europeanAccess?:QualificationOptions; promotionScores?:import("./promotionEngine").PromotionScores; calendar?:readonly WorldCalendarFixture[]}):WorldCareer{
+ const clubs=validateWorldCareer(world);
+ const rankings:Record<string,string[]>={},champions:Record<string,string>={},cups:Record<string,string>={},cupFinalists:Record<string,string[]>={};
+ for(const d of divisions){const ids=clubs.filter(c=>c.leagueId===d.id).map(c=>c.id);const results=actual?.leagueId===d.id?actual.results:worldLeagueResults(world,d.id,"9999-12-31",17,actual?.calendar);completedRanking(ids,results);rankings[d.id]=rankLeague(standings(ids,results),results,leagueRules(d.countryId)).map(r=>r.id);champions[d.id]=rankings[d.id][0];}
+ for(const cup of worldDomesticCalendar(world.season,"9999-12-31",17,actual?.calendar,world)){if(!cup.champion)throw Error('Incomplete world cup');cups[cup.country]=cup.champion;cupFinalists[cup.country]=cup.finalists;}
+ const associations=['england','spain','germany','italy','france','portugal','netherlands','belgium','turkey','greece'];
+ for(const [country,id] of Object.entries(actual?.cupWinners??{})) if(clubs.some(c=>c.id===id&&c.countryId===country)) cups[country]=id;
+ const europeanQualified=qualifyAdvanced(associations.map((association,i)=>{
+ const top=divisions.find(d=>d.countryId===association&&d.tier===1)!;
+ const ranking=[...rankings[top.id]];
+ const cupWinner=cups[association];
+ if(!ranking.includes(cupWinner)) ranking.push(cupWinner);
+ for(const d of divisions.filter(d=>d.countryId===association&&d.tier>1).sort((a,b)=>a.tier-b.tier)) for(const id of rankings[d.id]) if(!ranking.includes(id)) ranking.push(id);
+ const slots=i<6?4:3;
+ return {association,ranking,cupWinner,access:{ucl:slots,uel:slots,uecl:slots}};
+ }),actual?.europeanAccess);
+ const next=seasonPromotion(clubs,divisions,rankings,world.season,id=>base.find(c=>c.id===id)?.strength??65,{...world.worldPromotionScores,...actual?.promotionScores});return {version:1,season:world.season+1,membership:Object.fromEntries(next.clubs.map(c=>[c.id,c.leagueId])),...(world.competitionBudgets?{competitionBudgets:{...world.competitionBudgets}}:{}),lastSeason:{champions,cups,rankings,cupFinalists:{...cupFinalists,...actual?.cupFinalists},moves:next.moves.length,promotionPlayoffs:next.playoffs,europeanQualified,...(actual?.europeanAccess?.titleHolders?{europeanChampions:actual.europeanAccess.titleHolders}:{})}};
+}
+export function normalizeCareerResults(ids: string[], fixtures: {homeClubId:string;awayClubId:string;played:boolean;homeGoals:number|null;awayGoals:number|null}[]):Result[]{
+ const expected=leagueFixtures(ids);const byPair=new Map(fixtures.map(f=>[JSON.stringify([f.homeClubId,f.awayClubId]),f]));
+ if(fixtures.length!==expected.length||byPair.size!==expected.length)throw Error("Invalid career fixtures");
+ return expected.map(f=>{const r=byPair.get(JSON.stringify([f.home,f.away]));if(!r||!r.played||r.homeGoals===null||r.awayGoals===null)throw Error("Incomplete career season");return {...f,homeGoals:r.homeGoals,awayGoals:r.awayGoals};});
+}
+export function clubsInWorldLeague(world:WorldCareer,id:string){return base.filter(c=>world.membership[c.id]===id).map(c=>c.id);}
+
+// Resolve live membership for covered divisions; retain catalogue for other countries.
+export function careerLeagueClubs(world:WorldCareer|undefined,id:string){
+ const division=divisions.find(d=>d.id===id);
+ if(!world||!division)return WORLD_CLUBS.filter(c=>c.leagueId===id);
+ return base.filter(c=>world.membership[c.id]===id).map(c=>({...c,leagueId:id,tier:division.tier,transferBudget:worldClubBudget(world,c.id)}));
+}
+
+export function validateWorldCareer(world:WorldCareer){
+ if(!world || !world.membership || typeof world.membership!=="object" || world.version!==1||!Number.isSafeInteger(world.season)||world.season<1||Object.keys(world.membership).length!==base.length)throw Error('Invalid world');
+ if(world.competitionBudgets!==undefined&&(!world.competitionBudgets||typeof world.competitionBudgets!=="object"||Array.isArray(world.competitionBudgets)||Object.entries(world.competitionBudgets).some(([id,v])=>!Object.prototype.hasOwnProperty.call(world.membership,id)||!Number.isSafeInteger(v))))throw Error('Invalid world competition budgets');
+ if(world.simulationDates!==undefined){if(!world.simulationDates||typeof world.simulationDates!=="object"||Array.isArray(world.simulationDates))throw Error("Invalid world simulation dates");for(const [id,date] of Object.entries(world.simulationDates)){let key:unknown;try{key=JSON.parse(id);}catch{throw Error("Invalid world simulation fixture");}if(!Array.isArray(key)||key[0]!==world.season||(key.length!==3&&key.length!==5)||typeof date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date+"T00:00:00Z").toISOString().slice(0,10)!==date)throw Error("Invalid world simulation fixture");}}
+ if(world.leagueScoreOverrides!==undefined){if(!world.leagueScoreOverrides||typeof world.leagueScoreOverrides!=="object"||Array.isArray(world.leagueScoreOverrides))throw Error("Invalid world league scores");for(const [id,score] of Object.entries(world.leagueScoreOverrides)){let k:unknown;try{k=JSON.parse(id);}catch{throw Error("Invalid world league score key");}if(!Array.isArray(k)||k.length!==5||k[0]!==world.season||typeof k[1]!=="string"||!Number.isSafeInteger(k[2])||k[2]<1||typeof k[3]!=="string"||typeof k[4]!=="string"||k[3]===k[4]||world.membership[k[3]]!==k[1]||world.membership[k[4]]!==k[1]||!world.simulationDates?.[id]||!Array.isArray(score)||score.length!==2||!score.every(n=>Number.isSafeInteger(n)&&n>=0))throw Error("Invalid world league score");}}
+ if(world.worldPromotionScores!==undefined){const scores=world.worldPromotionScores;if(!scores||typeof scores!=="object"||Array.isArray(scores))throw Error("Invalid world playoff scores");for(const [id,r] of Object.entries(scores)){if(!id.startsWith(`promotion:${world.season}:`)||!r||typeof r.home!=="string"||typeof r.away!=="string"||r.home===r.away||!world.membership[r.home]||world.membership[r.home]!==world.membership[r.away]||!id.startsWith(`promotion:${world.season}:${world.membership[r.home]}:`)||!['1','2','3'].includes(id.split(':').pop()!)||![r.homeGoals,r.awayGoals].every(n=>Number.isSafeInteger(n)&&n>=0)||!r.playedDate||!/^\d{4}-\d{2}-\d{2}$/.test(r.playedDate)||!Number.isFinite(Date.parse(r.playedDate))||new Date(r.playedDate+'T00:00:00Z').toISOString().slice(0,10)!==r.playedDate||(r.homeGoals===r.awayGoals?(!Array.isArray(r.penalties)||r.penalties.length!==2||!r.penalties.every(n=>Number.isSafeInteger(n)&&n>=0)||r.penalties[0]===r.penalties[1]):r.penalties!==undefined))throw Error("Invalid world playoff score");}}
+ if(world.domesticCupOverrides!==undefined)validateDomesticOverrides(world.season,world.domesticCupOverrides);
+ if(world.superCupOverrides!==undefined){
+  const cups=world.superCupOverrides;if(!cups||typeof cups!=="object"||Array.isArray(cups))throw Error('Invalid world Super Cups');
+  for(const [country,cup] of Object.entries(cups)){
+   if(!cup||cup.country!==country||cup.season!==world.season||![1,2].includes(cup.round)||!Array.isArray(cup.entrants)||cup.entrants.length<2||new Set(cup.entrants).size!==cup.entrants.length||!Array.isArray(cup.matches)||!cup.matches.length||cup.history!==undefined&&!Array.isArray(cup.history)||cup.champion!==undefined&&!cup.entrants.includes(cup.champion))throw Error('Invalid world Super Cup');
+   const ids=new Set<string>();for(const m of [...(cup.history??[]),...cup.matches]){if(!m||typeof m.id!=="string"||ids.has(m.id)||m.home===m.away||!cup.entrants.includes(m.home)||!cup.entrants.includes(m.away)||m.winner!==undefined&&(m.winner!==m.home&&m.winner!==m.away||![m.homeGoals,m.awayGoals].every(n=>Number.isSafeInteger(n)&&n!>=0)||!m.playedDate||!/^\d{4}-\d{2}-\d{2}$/.test(m.playedDate)||!Number.isFinite(Date.parse(m.playedDate))))throw Error('Invalid world Super Cup result');ids.add(m.id);}
+  }
+ }
+ const clubs=base.map(c=>{const d=divisions.find(d=>d.id===world.membership[c.id]);if(!d||d.countryId!==c.countryId)throw Error('Invalid membership');return {...c,leagueId:d.id,tier:d.tier};});
+ for(const d of divisions)if(clubs.filter(c=>c.leagueId===d.id).length!==base.filter(c=>c.leagueId===d.id).length)throw Error('Invalid division size');
+ return clubs;
+}
+
+export function previewCareerPromotion(world:WorldCareer,leagueId:string,results:Result[],scores:import("./promotionEngine").PromotionScores={},calendar?:readonly WorldCalendarFixture[]) {const clubs=validateWorldCareer(world);const rankings=Object.fromEntries(divisions.map(d=>{const ids=clubsInWorldLeague(world,d.id);const rs=d.id===leagueId?results:worldLeagueResults(world,d.id,"9999-12-31",17,calendar);completedRanking(ids,rs);return [d.id,rankLeague(standings(ids,rs),rs,leagueRules(d.countryId)).map(r=>r.id)];}));return seasonPromotion(clubs,divisions,rankings,world.season,id=>base.find(c=>c.id===id)?.strength??65,{...world.worldPromotionScores,...scores}).playoffs;}
+
+const calendarCache=new WeakMap<WorldCareer,{signature:string;events:ReturnType<typeof worldDivisionCalendar>}>();
+export function worldCalendar(world:WorldCareer){const signature=JSON.stringify([world.season,world.membership]);const cached=calendarCache.get(world);if(cached?.signature===signature)return cached.events.map(f=>({...f}));validateWorldCareer(world);const cups=worldDomesticCalendar(world.season,"9999-12-31",17,undefined,world).flatMap(c=>c.events);const events=resolveGlobalConflicts(divisions.flatMap(d=>worldDivisionCalendar(world.season,d.id,clubsInWorldLeague(world,d.id))),cups).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));calendarCache.set(world,{signature,events});return events.map(f=>({...f}));}
+
+export function worldCompetitionCalendar(world:WorldCareer,date:string,hour=17,calendar?:readonly WorldCalendarFixture[]){const leagues=worldCalendar(world);const ids=new Set(leagues.map(f=>f.id));return [...(calendar?calendar.filter(f=>ids.has(f.id)):leagues),...worldDomesticCalendar(world.season,date,hour,calendar,world).flatMap(c=>c.events)].sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));}

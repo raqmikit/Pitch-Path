@@ -1,0 +1,12 @@
+const a=require('node:assert/strict'),out=process.argv[2];
+const e=require(out+'/game/worldCareerEngine.js'),m=require(out+'/game/managerEngine.js'),cal=require(out+'/game/unifiedCalendarEngine.js');
+const w=e.initialWorldCareer(),p=e.finishWorldSeason(w).lastSeason.promotionPlayoffs[0],results=e.worldLeagueResults(w,p.lower,'9999-12-31'),f=p.matches[0];
+const base={home:f.home,away:f.away,homeGoals:0,awayGoals:0};
+for(const score of [base,{...base,penalties:[-1,2]},{...base,penalties:[2.5,1]},{...base,penalties:[4,4]},{...base,homeGoals:1,penalties:[5,4]},{...base,homeGoals:-1}])a.throws(()=>e.previewCareerPromotion(w,p.lower,results,{[f.id]:score}));
+let s=m.createManagerCareer({...m.HANSI_FLICK_PRESET,clubId:f.home});
+const byPair=new Map(results.map(r=>[r.home+'|'+r.away,r]));
+s={...s,fixtures:s.fixtures.map(x=>({...x,played:true,homeGoals:byPair.get(x.homeClubId+'|'+x.awayClubId).homeGoals,awayGoals:byPair.get(x.homeClubId+'|'+x.awayClubId).awayGoals})),pendingSeasonRecap:{},board:{...s.board,domesticCups:[],superCup:undefined}};
+const events=cal.promotionCalendar(s);a.equal(events.length,1);a.equal(events[0].id,f.id);a.equal(events[0].played,false);
+s={...s,board:{...s.board,promotionScores:{[f.id]:{...base,penalties:[5,4]}}}};
+const after=cal.promotionCalendar(s);a.equal(after.length,2);a.equal(after[0].played,true);a.equal(after[1].played,false);a.deepEqual(cal.promotionCalendar(JSON.parse(JSON.stringify(s))),after);
+const final=after[1];s.board.promotionScores[final.id]={home:final.home,away:final.away,homeGoals:3,awayGoals:0};a.ok(cal.promotionCalendar(s).every(x=>x.played));const next=e.finishWorldSeason(w,{leagueId:p.lower,results,promotionScores:s.board.promotionScores});a.equal(next.membership[f.home],p.upper);e.validateWorldCareer(next);console.log('Promotion final PASS: invalid shootouts, calendar progression, JSON restore, actual promotion');

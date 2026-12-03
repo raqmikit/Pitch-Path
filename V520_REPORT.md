@@ -1,0 +1,2 @@
+# V5.20 QA preview
+Cumulative V5.19 baseline. Added reproducible regression runner checks/regression.sh; all eight existing checks passed. Corrected manager season round counts for odd-sized leagues at creation, job change and rollover. Full build blocked by missing Vite/dependencies. Manager integration, official roster verification, live Supabase and browser testing remain incomplete. No SQL or deployment changes. Not release-ready.

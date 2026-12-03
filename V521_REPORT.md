@@ -1,0 +1,2 @@
+# V5.21 integration correction
+Manager season rollover now uses world membership and completed actual league results for matching European careers. Normalization maps legacy fixture pairs onto canonical fixtures. Incomplete matching seasons do not advance. Targeted manager compilation and regression checks pass. Job changes, expired contracts, legacy/mismatched worlds, UEFA and cup UI integration remain incomplete. npm registry DNS EAI_AGAIN; Vite unavailable; full build and cloud tests blocked. No SQL changes. Not for production deployment.

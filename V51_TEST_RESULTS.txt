@@ -1,0 +1,1 @@
+PASS: league schedules (6 sizes), standings, 36-club pot draw invariants

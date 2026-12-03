@@ -1,0 +1,2 @@
+# V5.1 competition engine prototype
+Additive to V5.0 catalogue. Standalone round-robin schedule, generic standings (points/GD/GF), 36-team four-pot opponent assignment. European draw is unscheduled and lacks association restrictions; not official UEFA implementation. No verified 2026–27 rosters added. No UI or career integration, no database migration. Existing files retained. Tests: see V51_TEST_RESULTS.txt. Full application build not performed. Do not deploy as finished update. Rollback: retain current V4.4 deployment; no database changes.

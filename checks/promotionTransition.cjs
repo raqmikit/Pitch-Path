@@ -1,0 +1,14 @@
+const a=require('node:assert/strict'),out=process.argv[2];
+const e=require(out+'/game/worldCareerEngine.js'),m=require(out+'/game/managerEngine.js'),cal=require(out+'/game/unifiedCalendarEngine.js');
+const w=e.initialWorldCareer(),p=e.finishWorldSeason(w).lastSeason.promotionPlayoffs[0],results=e.worldLeagueResults(w,p.lower,'9999-12-31'),f=p.matches[0];
+const base={home:f.home,away:f.away,homeGoals:0,awayGoals:0};
+for(const score of [base,{...base,penalties:[-1,2]},{...base,penalties:[2.5,1]},{...base,penalties:[4,4]},{...base,homeGoals:1,penalties:[5,4]},{...base,homeGoals:-1}])a.throws(()=>e.previewCareerPromotion(w,p.lower,results,{[f.id]:score}));
+let s=m.createManagerCareer({...m.HANSI_FLICK_PRESET,clubId:f.home});
+const byPair=new Map(results.map(r=>[r.home+'|'+r.away,r]));
+s={...s,fixtures:s.fixtures.map(x=>({...x,played:true,homeGoals:byPair.get(x.homeClubId+'|'+x.awayClubId).homeGoals,awayGoals:byPair.get(x.homeClubId+'|'+x.awayClubId).awayGoals})),pendingSeasonRecap:{},board:{...s.board,domesticCups:[],superCup:undefined}};
+const before=cal.nextCalendarEvent(s);a.equal(before.competitionType,'promotion');a.equal(cal.seasonReady(s),false);a.equal(m.advanceManagerSeason(s),s);
+s={...s,board:{...s.board,promotionScores:{[f.id]:{...base,penalties:[5,4]}}}};
+a.equal(cal.seasonReady(s),false);a.equal(m.advanceManagerSeason(s),s);
+const final=cal.nextCalendarEvent(s);a.equal(final.stage,'final');
+s={...s,board:{...s.board,promotionScores:{...s.board.promotionScores,[final.id]:{home:final.home,away:final.away,homeGoals:final.home===s.clubId?3:0,awayGoals:final.away===s.clubId?3:0}}}};
+s=JSON.parse(JSON.stringify(s));if(cal.worldSeasonCompletionDate(s)){a.equal(cal.seasonReady(s),false);a.equal(m.advanceManagerSeason(s),s);s=m.advanceInGameTime(s,"matchday").state;}a.equal(cal.seasonReady(s),true);const next=m.advanceManagerSeason(s);a.equal(next.season,s.season+1);a.equal(next.leagueId,p.upper);a.equal(next.worldCareer.membership[s.clubId],p.upper);a.equal(next.board.promotionScores,undefined);a.equal(next.pendingSeasonRecap,null);a.equal(m.advanceManagerSeason(next),next);e.validateWorldCareer(next.worldCareer);console.log('Promotion transition PASS: semifinal and final gates, JSON restoration, actual rollover, no duplicate rollover');

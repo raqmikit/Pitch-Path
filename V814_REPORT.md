@@ -1,0 +1,2 @@
+# V8.1 RC4 — European league-phase integration
+Extends the existing Champions career engine to Europa and Conference, with separate saved fixture states, unique competition IDs, calendar dates and simulation dispatch. Initial entrants use disjoint strength-ranked domestic slices, not official qualification. Existing UCL state remains supported. Draw fallback is not UEFA compliant. Knockouts, world-wide chronological simulation, conflict resolution, medical effects and cloud round-trip verification remain pending. No tests or deployment performed; no SQL changes.

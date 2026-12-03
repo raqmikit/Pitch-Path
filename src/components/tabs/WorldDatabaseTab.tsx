@@ -1,0 +1,365 @@
+import { combinedWorldCalendar } from '../../game/combinedWorldCalendar';
+import { currentCalendarDate } from "../../game/unifiedCalendarEngine";
+import { worldLeagueTable, careerLeagueClubs } from '../../game/worldCareerEngine';
+import { EUROPE_CATALOG, EUROPEAN_FORMATS } from '../../data/europeCatalog';
+import React, { useMemo, useState } from 'react';
+import { ContinentId, ManagerCareerState } from '../../types/career';
+import {
+  DATA_SOURCES_CATALOG,
+  HISTORICAL_ERAS,
+  WORLD_CLUBS,
+  WORLD_CONTINENTS,
+  WORLD_COUNTRIES,
+  WORLD_LEAGUES,
+  getCountriesByContinent,
+  getDomesticCupDefsByCountry,
+  getLeaguesByCountry,
+} from '../../data/worldDatabase';
+import { formatMoneyAr } from '../../game/managerEngine';
+import { ClubCrest } from '../ClubCrest';
+
+interface WorldDatabaseTabProps {
+  career: ManagerCareerState;
+  onApplyQuickMod: (patch: { bonusBudget?: number; bonusReputation?: number }) => void;
+}
+
+export const WorldDatabaseTab: React.FC<WorldDatabaseTabProps> = ({
+  career,
+  onApplyQuickMod,
+}) => {
+  const [continentId, setContinentId] = useState<ContinentId>(career.continentId);
+  const countries = useMemo(() => getCountriesByContinent(continentId), [continentId]);
+  const [countryId, setCountryId] = useState<string>(
+    countries.some((c) => c.id === career.countryId) ? career.countryId : countries[0].id
+  );
+
+  const effectiveCountryId = countries.some((c) => c.id === countryId)
+    ? countryId
+    : countries[0].id;
+  const leagues = useMemo(() => getLeaguesByCountry(effectiveCountryId), [effectiveCountryId]);
+  const [leagueId, setLeagueId] = useState<string>(leagues[0]?.id ?? career.leagueId);
+  const effectiveLeagueId = leagues.some((l) => l.id === leagueId)
+    ? leagueId
+    : (leagues[0]?.id ?? career.leagueId);
+
+  const selectedLeague = leagues.find((l) => l.id === effectiveLeagueId) ?? leagues[0];
+  const clubs = useMemo(() => careerLeagueClubs(career.worldCareer, effectiveLeagueId), [effectiveLeagueId, career.worldCareer]);
+  const [copiedJson, setCopiedJson] = useState(false);
+
+  const handleExportSnapshot = () => {
+    const payload = {
+      schema: 'FCL-Master-Mod-v2',
+      exportedAt: new Date().toISOString(),
+      eraId: career.board.eraId ?? '2026',
+      coach: `${career.coach.firstName} ${career.coach.lastName}`,
+      clubId: career.clubId,
+      leagueId: career.leagueId,
+      squadCount: career.squad.length,
+      transferBudget: career.board.transferBudget,
+    };
+    try {
+      void navigator.clipboard?.writeText(JSON.stringify(payload, null, 2));
+      setCopiedJson(true);
+      setTimeout(() => setCopiedJson(false), 2500);
+    } catch {
+      setCopiedJson(true);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* World Database Summary Header */}
+      <section
+        aria-label="إحصائيات موسوعة العالم الكروي"
+        className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="text-xs font-bold text-emerald-400">FCL MASTER DATABASE &amp; MOD EDITOR</div>
+            <h2 className="mt-0.5 font-display font-bold text-2xl text-[var(--fcl-text)]">
+              موسوعة العالم الكروي ومحرّر البيانات
+            </h2>
+            <p className="text-xs text-[var(--fcl-muted)] mt-1">
+              استكشف الاتحادات القارية، الدول، قوانين الدوريات والدرجات، الأندية والنجوم، ومصادر البيانات المرخصة.
+            </p>
+          </div>
+          <div className="grid grid-cols-4 gap-3 text-center font-mono-tabular">
+            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] px-3 py-2">
+              <div className="text-lg font-extrabold text-emerald-400">{WORLD_CONTINENTS.length}</div>
+              <div className="text-[11px] text-[var(--fcl-muted)]">اتحادات</div>
+            </div>
+            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] px-3 py-2">
+              <div className="text-lg font-extrabold text-[var(--fcl-text)]">{WORLD_COUNTRIES.length}</div>
+              <div className="text-[11px] text-[var(--fcl-muted)]">دولة</div>
+            </div>
+            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] px-3 py-2">
+              <div className="text-lg font-extrabold text-sky-300">{WORLD_LEAGUES.length}</div>
+              <div className="text-[11px] text-[var(--fcl-muted)]">دوري</div>
+            </div>
+            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] px-3 py-2">
+              <div className="text-lg font-extrabold text-amber-300">{WORLD_CLUBS.length}</div>
+              <div className="text-[11px] text-[var(--fcl-muted)]">نادٍ</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5 space-y-3">
+        <h2 className="font-bold text-xl">الموسوعة الأوروبية — V5.0 Preview</h2>
+        <p className="text-sm text-[var(--fcl-muted)]">دليل مرجعي قيد التحقق، لا يغير الدوريات القابلة للعب أو المسيرة الحالية.</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {EUROPE_CATALOG.map(([id,country,first,second,third,cup]) => <article key={id} className="rounded-lg border border-[var(--fcl-border)] p-3 min-w-0">
+            <h3 className="font-bold text-emerald-400">{country}</h3>
+            {[first,second,third].map((name,i)=><p key={name} className="text-sm break-words">{i+1}. {name}</p>)}
+            <p className="text-sm text-amber-300">{cup}</p>
+          </article>)}
+        </div>
+        <h3 className="font-bold">البطولات الأوروبية — النظام المرجعي</h3>
+        {EUROPEAN_FORMATS.map(f=><p key={f.name} className="text-sm">{f.name}: {f.clubs} نادياً، {f.matches} مباريات لكل نادٍ، 8 تأهل مباشر، 16 ملحق، 12 إقصاء.</p>)}
+      </section>
+
+      {/* Interactive Hierarchical Explorer */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <section
+          aria-label="مستكشف القارات والدول والدوريات"
+          className="lg:col-span-8 rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5 space-y-4"
+        >
+          {/* 1. Continents */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {WORLD_CONTINENTS.map((cont) => (
+              <button
+                key={cont.id}
+                type="button"
+                onClick={() => {
+                  setContinentId(cont.id);
+                  const nextCountries = getCountriesByContinent(cont.id);
+                  if (nextCountries[0]) {
+                    setCountryId(nextCountries[0].id);
+                    const nextLeagues = getLeaguesByCountry(nextCountries[0].id);
+                    if (nextLeagues[0]) setLeagueId(nextLeagues[0].id);
+                  }
+                }}
+                className={`rounded-lg p-2.5 text-right border transition-colors cursor-pointer ${
+                  continentId === cont.id
+                    ? 'bg-emerald-500/18 border-emerald-400/50 text-[var(--fcl-text)]'
+                    : 'bg-[#0A130E] border-white/8 text-emerald-100/75 hover:border-white/20'
+                }`}
+              >
+                <div className="text-xs font-bold">{cont.order}. {cont.nameAr}</div>
+                <div className="text-[11px] text-emerald-300 font-mono-tabular">{cont.confederation}</div>
+              </button>
+            ))}
+          </div>
+
+          {/* 2. Countries */}
+          <div className="flex flex-wrap gap-2">
+            {countries.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => {
+                  setCountryId(c.id);
+                  const ls = getLeaguesByCountry(c.id);
+                  if (ls[0]) setLeagueId(ls[0].id);
+                }}
+                className={`h-9 px-3.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                  effectiveCountryId === c.id
+                    ? 'bg-emerald-500 text-[#05120B] border-emerald-400 font-bold'
+                    : 'bg-[#0A130E] text-emerald-100/80 border-white/10 hover:border-white/25'
+                }`}
+              >
+                {c.nameAr} ({c.code}) · {c.languageAr}
+              </button>
+            ))}
+          </div>
+
+          {/* 3. Leagues & Rules */}
+          <div className="flex flex-wrap gap-2">
+            {leagues.map((l) => (
+              <button
+                key={l.id}
+                type="button"
+                onClick={() => setLeagueId(l.id)}
+                className={`h-9 px-3.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                  effectiveLeagueId === l.id
+                    ? 'bg-sky-400/20 text-sky-200 border-sky-400/50'
+                    : 'bg-[#0A130E] text-emerald-100/75 border-white/8'
+                }`}
+              >
+                {l.nameAr} · {l.tierLabelAr}
+                {l.transfermarktCode ? ` (${l.transfermarktCode})` : ''}
+              </button>
+            ))}
+          </div>
+
+          {getDomesticCupDefsByCountry(effectiveCountryId).length > 0 && (
+            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[#F59E0B]/30 p-3.5 space-y-2">
+              <div className="text-xs font-bold text-[#F59E0B]">
+                {'الكؤوس المحلية المتاحة في المحاكاة'}
+              </div>
+              <div className={`grid grid-cols-1 ${getDomesticCupDefsByCountry(effectiveCountryId).length > 1 ? 'sm:grid-cols-2' : ''} gap-2.5 text-xs`}>
+                {getDomesticCupDefsByCountry(effectiveCountryId).map((cup) => (
+                  <div
+                    key={cup.id}
+                    className="rounded-md bg-[var(--fcl-card)] border border-[var(--fcl-border)] px-3 py-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-[var(--fcl-text)]">{cup.nameAr}</span>
+                      <span className="font-mono-tabular text-[11px] font-bold text-[#F59E0B]">
+                        {cup.code}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-[var(--fcl-muted)] mt-0.5">{cup.venueAr}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {selectedLeague && (
+            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs text-emerald-100/75">
+              <span>
+                السمعة: <strong className="text-[var(--fcl-text)] font-mono-tabular">{selectedLeague.reputation}/100</strong> ·
+                جائزة البطل: <strong className="text-emerald-300 font-mono-tabular">{formatMoneyAr(selectedLeague.prizeMoneyChampion)}</strong>
+              </span>
+              <span>
+                التقنية: <strong className="text-[var(--fcl-text)]">VAR مفعل</strong> ·
+                مقاعد الصعود/القاري: <strong className="text-sky-300 font-mono-tabular">{selectedLeague.promotionSpots || selectedLeague.continentalSpots}</strong> ·
+                الهبوط: <strong className="text-rose-300 font-mono-tabular">{selectedLeague.relegationSpots}</strong>
+              </span>
+            </div>
+          )}
+
+          {career.worldCareer && <p className="text-xs text-[var(--fcl-muted)]">الموسم {career.worldCareer.season} · {clubs.length} نادياً · العضوية الحالية للدوريات المدعومة</p>}
+          {career.worldCareer && effectiveLeagueId !== career.leagueId && (()=>{
+            const date=currentCalendarDate(career);
+            const rows=worldLeagueTable(career.worldCareer,effectiveLeagueId,date,career.board.clock?.hour??8,combinedWorldCalendar(career));
+            if(!rows.length)return null;
+            return <div className="overflow-x-auto rounded-lg border border-[var(--fcl-border)] p-3">
+              <h3 className="font-bold text-sm mb-2">ترتيب الدوري حتى {date}</h3>
+              <table className="w-full text-xs text-center"><thead><tr><th>#</th><th>النادي</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>+/-</th><th>نقاط</th></tr></thead><tbody>{rows.map((r,i)=><tr key={r.id} className="border-t border-[var(--fcl-border)]"><td>{i+1}</td><td className="text-start py-2">{clubs.find(c=>c.id===r.id)?.name??r.id}</td><td>{r.played}</td><td>{r.wins}</td><td>{r.draws}</td><td>{r.losses}</td><td>{r.gf-r.ga}</td><td>{r.points}</td></tr>)}</tbody></table>
+            </div>;
+          })()}
+          {/* 4. Clubs List */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {clubs.map((cl) => (
+              <div
+                key={cl.id}
+                className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-3.5 flex items-start gap-3"
+              >
+                <ClubCrest club={cl} size={38} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="font-bold text-sm text-[var(--fcl-text)] truncate">{cl.name}</div>
+                    <span className="font-mono-tabular text-xs font-bold text-emerald-300 shrink-0">
+                      قوة {cl.strength}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-[var(--fcl-muted)] mt-0.5 truncate">
+                    {cl.city} · ملعب {cl.stadium} · ميزانية {formatMoneyAr(cl.transferBudget)}
+                  </div>
+                  {cl.starPlayers.length > 0 && (
+                    <div className="text-[11px] text-amber-200/85 mt-1 truncate">
+                      النجوم: {cl.starPlayers.slice(0, 3).map((s) => s.name).join(' · ')}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Right: Data Sources Pipeline, Historical Eras & Mod Editor */}
+        <div className="lg:col-span-4 space-y-6">
+          <section
+            aria-label="محرر التعديلات والباتشات"
+            className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5 space-y-3"
+          >
+            <h3 className="font-display font-bold text-lg text-[var(--fcl-text)]">
+              محرر البيانات والباتشات (FCL Editor)
+            </h3>
+            <p className="text-xs text-[var(--fcl-muted)]">
+              صدّر لقطة بيانات مسيرتك بصيغة JSON أو اختبر سيناريوهات المالك المستثمر وتطوير السمعة.
+            </p>
+            <div className="space-y-2 pt-1">
+              <button
+                type="button"
+                onClick={handleExportSnapshot}
+                className="w-full h-9 px-4 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#05120B] font-bold text-xs cursor-pointer"
+              >
+                {copiedJson ? 'تم نسخ ملف المسيرة JSON إلى الحافظة!' : 'تصدير بيانات المسيرة (JSON Mod)'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onApplyQuickMod({ bonusBudget: 25_000_000 })}
+                className="w-full h-9 px-4 rounded-lg bg-[#16271F] hover:bg-[#1E3329] border border-white/12 text-[var(--fcl-text)] font-semibold text-xs cursor-pointer"
+              >
+                سيناريو مستثمر جديد (+25 م€ لميزانية النادي)
+              </button>
+              <button
+                type="button"
+                onClick={() => onApplyQuickMod({ bonusReputation: 8 })}
+                className="w-full h-9 px-4 rounded-lg bg-[#16271F] hover:bg-[#1E3329] border border-white/12 text-[var(--fcl-text)] font-semibold text-xs cursor-pointer"
+              >
+                ترقية سمعة المدرب (+8 سمعة للاختبار)
+              </button>
+            </div>
+          </section>
+
+          <section
+            aria-label="الحقب التاريخية"
+            className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5"
+          >
+            <h3 className="font-display font-bold text-lg text-[var(--fcl-text)]">الحقب التاريخية المدعومة</h3>
+            <p className="text-xs text-[var(--fcl-muted)] mt-0.5">
+              الحقبة الحالية للمسيرة: <strong className="text-emerald-300">{career.board.eraId ?? '2026'}</strong>
+            </p>
+            <ul className="mt-3 space-y-2">
+              {HISTORICAL_ERAS.map((era) => (
+                <li
+                  key={era.id}
+                  className={`rounded-lg px-3 py-2 text-xs border ${
+                    (career.board.eraId ?? '2026') === era.id
+                      ? 'bg-emerald-500/12 border-emerald-400/35 text-[var(--fcl-text)]'
+                      : 'bg-[#0A130E] border-white/8 text-emerald-100/75'
+                  }`}
+                >
+                  <div className="font-bold">{era.titleAr}</div>
+                  <div className="text-[11px] text-[var(--fcl-muted)] mt-0.5">{era.subtitleAr}</div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section
+            aria-label="مصادر البيانات وجودتها"
+            className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5"
+          >
+            <h3 className="font-display font-bold text-lg text-[var(--fcl-text)]">مصادر البيانات وتصنيف الجودة</h3>
+            <ul className="mt-3 divide-y divide-white/8 text-xs">
+              {DATA_SOURCES_CATALOG.map((src) => (
+                <li key={src.name} className="py-2.5 flex items-start justify-between gap-2">
+                  <div>
+                    <div className="font-bold text-[var(--fcl-text)]">{src.name}</div>
+                    <div className="text-[11px] text-[var(--fcl-muted)]">{src.typeAr}</div>
+                  </div>
+                  <span
+                    className={`font-mono-tabular text-[10px] font-bold shrink-0 ${
+                      src.quality === 'VERIFIED'
+                        ? 'text-emerald-300'
+                        : src.quality === 'ESTIMATED'
+                          ? 'text-amber-300'
+                          : 'text-sky-300'
+                    }`}
+                  >
+                    {src.quality}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+};

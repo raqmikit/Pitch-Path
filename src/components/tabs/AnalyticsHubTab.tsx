@@ -1,0 +1,384 @@
+import React, { useMemo, useState } from 'react';
+import { ManagerCareerState, SquadPlayer } from '../../types/career';
+import { computePlayerDetailedAttrs, getWorldClubById } from '../../data/worldDatabase';
+import { computeAnalyticsOverview, getNextUserFixture } from '../../game/managerEngine';
+import { BarChart3, Crosshair, Activity } from 'lucide-react';
+
+interface AnalyticsHubTabProps {
+  career: ManagerCareerState;
+}
+
+const RADAR_AXES = ['التسديد', 'التمرير', 'المراوغة', 'الدفاع', 'السرعة', 'الرؤية'] as const;
+
+function getPlayerRadarValues(player: SquadPlayer): number[] {
+  const d = computePlayerDetailedAttrs(player);
+  return [
+    d.technical[0]?.value ?? player.ca, // Finishing
+    d.technical[1]?.value ?? player.ca, // Passing
+    d.technical[2]?.value ?? player.ca, // Dribbling
+    d.technical[4]?.value ?? player.ca, // Tackling
+    d.physical[0]?.value ?? player.ca, // Pace
+    d.mental[1]?.value ?? player.ca, // Vision
+  ];
+}
+
+function buildRadarPolygon(values: number[], cx: number, cy: number, radius: number): string {
+  return values
+    .map((val, i) => {
+      const angle = (Math.PI * 2 * i) / values.length - Math.PI / 2;
+      const r = (Math.max(20, Math.min(100, val)) / 100) * radius;
+      const x = cx + Math.cos(angle) * r;
+      const y = cy + Math.sin(angle) * r;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    })
+    .join(' ');
+}
+
+export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career }) => {
+  const analytics = useMemo(() => computeAnalyticsOverview(career), [career]);
+  const sortedSquad = useMemo(() => [...career.squad].sort((a, b) => b.ca - a.ca), [career.squad]);
+  const defaultOutfield = useMemo(() => {
+    const outfield = sortedSquad.filter((p) => p.role !== 'GK');
+    return outfield.length >= 2 ? outfield : sortedSquad;
+  }, [sortedSquad]);
+
+  const [playerAId, setPlayerAId] = useState<string>(() => defaultOutfield[0]?.id ?? '');
+  const [playerBId, setPlayerBId] = useState<string>(() => defaultOutfield[1]?.id ?? defaultOutfield[0]?.id ?? '');
+
+  const playerA = sortedSquad.find((p) => p.id === playerAId) ?? sortedSquad[0];
+  const playerB = sortedSquad.find((p) => p.id === playerBId) ?? sortedSquad[1] ?? sortedSquad[0];
+
+  const radarA = useMemo(() => (playerA ? getPlayerRadarValues(playerA) : [70, 70, 70, 70, 70, 70]), [playerA]);
+  const radarB = useMemo(() => (playerB ? getPlayerRadarValues(playerB) : [70, 70, 70, 70, 70, 70]), [playerB]);
+
+  const nextFixture = getNextUserFixture(career);
+  const nextOpp = nextFixture
+    ? getWorldClubById(
+        nextFixture.homeClubId === career.clubId ? nextFixture.awayClubId : nextFixture.homeClubId
+      )
+    : null;
+
+  const maxXG = useMemo(() => {
+    const peak = Math.max(
+      2.5,
+      ...analytics.xgSeries.map((pt) => Math.max(pt.xgFor, pt.xgAgainst))
+    );
+    return Number((peak + 0.4).toFixed(1));
+  }, [analytics.xgSeries]);
+
+  // SVG xG Line Chart coordinates
+  const chartW = 540;
+  const chartH = 190;
+  const padX = 34;
+  const padY = 20;
+  const plotW = chartW - padX * 2;
+  const plotH = chartH - padY * 2;
+
+  const xgPoints = analytics.xgSeries.map((pt, idx) => {
+    const x =
+      analytics.xgSeries.length === 1
+        ? padX + plotW / 2
+        : padX + (idx / (analytics.xgSeries.length - 1)) * plotW;
+    const yFor = padY + plotH - (pt.xgFor / maxXG) * plotH;
+    const yAgainst = padY + plotH - (pt.xgAgainst / maxXG) * plotH;
+    return { ...pt, x, yFor, yAgainst };
+  });
+
+  const xgForPath = xgPoints.map((p) => `${p.x.toFixed(1)},${p.yFor.toFixed(1)}`).join(' ');
+  const xgAgainstPath = xgPoints.map((p) => `${p.x.toFixed(1)},${p.yAgainst.toFixed(1)}`).join(' ');
+
+  return (
+    <div className="space-y-6">
+      {/* Top KPI Summary */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-4">
+          <div className="text-xs text-[var(--fcl-muted)]">معدل الأهداف المتوقعة (xG)</div>
+          <div className="mt-1 font-mono-tabular font-extrabold text-2xl text-[#10B981]">
+            {analytics.avgXGFor.toFixed(2)}
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--fcl-muted)]">لصالح فريقك / مباراة</div>
+        </div>
+        <div className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-4">
+          <div className="text-xs text-[var(--fcl-muted)]">معدل الأهداف المستقبلة (xGA)</div>
+          <div className="mt-1 font-mono-tabular font-extrabold text-2xl text-[#EF4444]">
+            {analytics.avgXGAgainst.toFixed(2)}
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--fcl-muted)]">ضد مرماك / مباراة</div>
+        </div>
+        <div className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-4">
+          <div className="text-xs text-[var(--fcl-muted)]">نسبة الفوز على أرضك</div>
+          <div className="mt-1 font-mono-tabular font-extrabold text-2xl text-[#38BDF8]">
+            {analytics.homeWinRate}%
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--fcl-muted)]">مباريات المضيف</div>
+        </div>
+        <div className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-4">
+          <div className="text-xs text-[var(--fcl-muted)]">نسبة الفوز خارج الديار</div>
+          <div className="mt-1 font-mono-tabular font-extrabold text-2xl text-[#F59E0B]">
+            {analytics.awayWinRate}%
+          </div>
+          <div className="mt-1 text-[11px] text-[var(--fcl-muted)]">مباريات الضيف</div>
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* xG vs xGA Trend SVG Chart */}
+        <section
+          aria-label="منحنى الأهداف المتوقعة xG"
+          className="lg:col-span-7 rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5 flex flex-col justify-between"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2">
+              <BarChart3 className="w-5 h-5 text-[#38BDF8]" />
+              <div>
+                <h2 className="font-display font-bold text-lg text-[var(--fcl-text)]">
+                  اتجاه الأداء الهجومي والدفاعي (xG مقابل xGA)
+                </h2>
+                <p className="text-xs text-[var(--fcl-muted)]">
+                  آخر {analytics.xgSeries.length} مواجهات مسجلة في محرك التحليل
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4 text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 text-[#10B981]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
+                xG لصالحك
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#EF4444]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" />
+                xGA ضدك
+              </span>
+            </div>
+          </div>
+
+          <div dir="ltr" className="w-full overflow-x-auto">
+            <svg
+              viewBox={`0 0 ${chartW} ${chartH + 24}`}
+              className="w-full h-auto min-w-[340px]"
+              role="img"
+              aria-label="رسم بياني لمقارنة xG و xGA"
+            >
+              {[0, 0.25, 0.5, 0.75, 1].map((ratio) => {
+                const y = padY + plotH - ratio * plotH;
+                const val = (ratio * maxXG).toFixed(1);
+                return (
+                  <g key={ratio}>
+                    <line
+                      x1={padX}
+                      y1={y}
+                      x2={chartW - padX}
+                      y2={y}
+                      stroke="currentColor"
+                      strokeOpacity="0.12"
+                      strokeDasharray="3 3"
+                    />
+                    <text
+                      x={padX - 6}
+                      y={y + 4}
+                      textAnchor="end"
+                      fill="currentColor"
+                      fillOpacity="0.55"
+                      fontSize="10"
+                      className="font-mono-tabular"
+                    >
+                      {val}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {xgPoints.length > 1 && (
+                <>
+                  <polyline
+                    fill="none"
+                    stroke="#10B981"
+                    strokeWidth="2.5"
+                    strokeLinejoin="round"
+                    points={xgForPath}
+                  />
+                  <polyline
+                    fill="none"
+                    stroke="#EF4444"
+                    strokeWidth="2.5"
+                    strokeDasharray="5 3"
+                    strokeLinejoin="round"
+                    points={xgAgainstPath}
+                  />
+                </>
+              )}
+
+              {xgPoints.map((pt, i) => (
+                <g key={`${pt.round}-${i}`}>
+                  <circle cx={pt.x} cy={pt.yFor} r="4.5" fill="#10B981" />
+                  <circle cx={pt.x} cy={pt.yAgainst} r="4" fill="#EF4444" />
+                  <text
+                    x={pt.x}
+                    y={chartH + 14}
+                    textAnchor="middle"
+                    fill="currentColor"
+                    fillOpacity="0.65"
+                    fontSize="10"
+                  >
+                    {pt.round === 0 ? pt.opponentShort : `ج${pt.round} ${pt.opponentShort}`}
+                  </text>
+                </g>
+              ))}
+            </svg>
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-[var(--fcl-border)] flex items-start gap-2.5 text-xs text-[var(--fcl-muted)]">
+            <Activity className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+            <span>{analytics.pressStyleNoteAr}</span>
+          </div>
+        </section>
+
+        {/* Interactive 2-Player SVG Radar Comparison */}
+        <section
+          aria-label="مقارنة رادارية بين لاعبين"
+          className="lg:col-span-5 rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <Crosshair className="w-5 h-5 text-[#10B981]" />
+            <h2 className="font-display font-bold text-lg text-[var(--fcl-text)]">
+              مقارنة رادارية بين لاعبي الفريق
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 mb-4">
+            <label className="text-[11px] font-bold text-[#10B981] block">
+              اللاعب الأول
+              <select
+                aria-label="اختيار اللاعب الأول للمقارنة"
+                value={playerA?.id ?? ''}
+                onChange={(e) => setPlayerAId(e.target.value)}
+                className="mt-1 w-full h-9 rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] px-2 text-xs text-[var(--fcl-text)] font-semibold"
+              >
+                {sortedSquad.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} ({p.role})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="text-[11px] font-bold text-[#38BDF8] block">
+              اللاعب الثاني
+              <select
+                aria-label="اختيار اللاعب الثاني للمقارنة"
+                value={playerB?.id ?? ''}
+                onChange={(e) => setPlayerBId(e.target.value)}
+                className="mt-1 w-full h-9 rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] px-2 text-xs text-[var(--fcl-text)] font-semibold"
+              >
+                {sortedSquad.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} ({p.role})
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <div className="flex justify-center">
+            <svg viewBox="0 0 260 230" className="w-full max-w-[260px] h-auto" role="img" aria-label="رادار مقارنة اللاعبين">
+              {[0.33, 0.66, 1].map((scale) => (
+                <polygon
+                  key={scale}
+                  points={buildRadarPolygon([100, 100, 100, 100, 100, 100], 130, 115, 78 * scale)}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity="0.16"
+                />
+              ))}
+
+              {RADAR_AXES.map((label, i) => {
+                const angle = (Math.PI * 2 * i) / RADAR_AXES.length - Math.PI / 2;
+                const lx = 130 + Math.cos(angle) * 98;
+                const ly = 115 + Math.sin(angle) * 95;
+                const ex = 130 + Math.cos(angle) * 78;
+                const ey = 115 + Math.sin(angle) * 78;
+                return (
+                  <g key={label}>
+                    <line x1={130} y1={115} x2={ex} y2={ey} stroke="currentColor" strokeOpacity="0.14" />
+                    <text
+                      x={lx}
+                      y={ly + 4}
+                      textAnchor="middle"
+                      fill="currentColor"
+                      fillOpacity="0.8"
+                      fontSize="10"
+                      fontWeight="700"
+                    >
+                      {label}
+                    </text>
+                  </g>
+                );
+              })}
+
+              <polygon
+                points={buildRadarPolygon(radarA, 130, 115, 78)}
+                fill="#10B981"
+                fillOpacity="0.28"
+                stroke="#10B981"
+                strokeWidth="2"
+              />
+              <polygon
+                points={buildRadarPolygon(radarB, 130, 115, 78)}
+                fill="#38BDF8"
+                fillOpacity="0.24"
+                stroke="#38BDF8"
+                strokeWidth="2"
+              />
+            </svg>
+          </div>
+
+          {playerA && playerB && (
+            <div className="mt-2 grid grid-cols-3 gap-1 text-center text-[11px] font-mono-tabular border-t border-[var(--fcl-border)] pt-3">
+              <div className="text-[#10B981] font-bold truncate">{playerA.name.split(' ')[0]}</div>
+              <div className="text-[var(--fcl-muted)]">المحور</div>
+              <div className="text-[#38BDF8] font-bold truncate">{playerB.name.split(' ')[0]}</div>
+              {RADAR_AXES.map((axis, idx) => (
+                <React.Fragment key={axis}>
+                  <div className="font-bold text-[var(--fcl-text)]">{radarA[idx]}</div>
+                  <div className="text-[var(--fcl-muted)]">{axis}</div>
+                  <div className="font-bold text-[var(--fcl-text)]">{radarB[idx]}</div>
+                </React.Fragment>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
+
+      {/* Tactical Scouting Report for Next Opponent */}
+      {nextOpp && (
+        <section className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5">
+          <h3 className="font-display font-bold text-lg text-[var(--fcl-text)]">
+            تقرير تحليل الخصم القادم: {nextOpp.name}
+          </h3>
+          <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-3.5">
+              <div className="text-[var(--fcl-muted)]">قوة التشكيلة ومستوى النادي</div>
+              <div className="mt-1 font-mono-tabular font-extrabold text-xl text-[var(--fcl-text)]">
+                {nextOpp.strength} / 99
+              </div>
+              <div className="mt-1 text-[var(--fcl-muted)]">ملعب {nextOpp.stadium} · {nextOpp.city}</div>
+            </div>
+            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-3.5">
+              <div className="text-[var(--fcl-muted)]">أبرز نجوم الخصم للمراقبة</div>
+              <div className="mt-1.5 font-bold text-[var(--fcl-text)]">
+                {nextOpp.starPlayers.slice(0, 3).map((s) => s.name).join(' · ') || 'تشكيلة جماعية متوازنة'}
+              </div>
+              <div className="mt-1 text-[#F59E0B]">يُنصح برقابة لصيقة على صانع اللعب</div>
+            </div>
+            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-3.5">
+              <div className="text-[var(--fcl-muted)]">توصية المحلل التكتيكي</div>
+              <div className="mt-1.5 font-semibold text-[var(--fcl-text)] leading-relaxed">
+                {nextOpp.strength >= 82
+                  ? 'خصم قوي جداً — حافظ على تقارب الخطوط واستغل التحولات السريعة خلف الأظهرة.'
+                  : 'أفضلية فنية لفريقك — اعتمد الضغط العالي وبناء اللعب القصير لفرض السيطرة مبكراً.'}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+};

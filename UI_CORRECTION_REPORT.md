@@ -1,0 +1,1 @@
+V3.1: Inbox search, unread filtering, empty-filter reader correction, selected message accessibility and scoped responsive CSS. Six filter assertions passed; two TypeScript transpilation checks passed (not full type checking). npm run build blocked: vite not found. Browser and Supabase not tested. No database changes. Other internal pages not comprehensively redesigned.

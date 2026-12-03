@@ -1,0 +1,1 @@
+RC5: deterministic retirement at season rollover; outfield ages 34–40, GK 37–43; archives in career JSON, same-role reserve promotion, retirement news. Corrected seasonal participation denominator to totalRounds. No automatic replacement recruitment or global AI retirement. No tests run by request. No SQL changes.

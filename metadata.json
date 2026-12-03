@@ -1,0 +1,6 @@
+{
+  "name": "Numéro 10 — Football Carrière",
+  "description": "Jeu de football carrière 2D : créez votre prodige, progressez à l'entraînement, disputez vos matchs en direct sur le terrain, signez dans les plus grands clubs et remportez des trophées.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

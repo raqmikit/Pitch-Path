@@ -1,0 +1,8 @@
+const assert=require('node:assert/strict');const path=require('node:path');const e=require(path.join(process.argv[2],'game/playerEngine.js'));
+const p={age:20,role:'MID',ca:70,pa:85,seasonApps:30,shirtNumber:5,stamina:90,injuredRounds:0};
+assert.equal(e.seasonAbility(p,38),72);assert.equal(e.seasonAbility({...p,seasonApps:0},38),70);assert.equal(e.seasonAbility({...p,ca:84},38),85);assert.equal(e.seasonAbility({...p,age:35},38),68);assert.equal(e.seasonAbility({...p,age:32,role:'GK'},38),70);const interval=Math.max(4,5+(e.playerPersonality(p).professionalism>=80?-1:e.playerPersonality(p).professionalism<45?1:0));assert.equal(e.trainingAbility(p,false,interval*2-p.shirtNumber,4),71);assert.equal(e.trainingAbility({...p,injuredRounds:1},false,5,4),70);assert.equal(e.trainingAbility(p,true,5,4),70);assert.equal(e.applyAbilityChange({...p,ca:45},-2),45);assert.equal(e.applyAbilityChange({...p,ca:90,pa:85},1),90);assert.equal(e.playerDevelopmentOutlook(p,38).headroom,15);console.log('Player engine PASS (11 assertions)');
+
+const full={...p,id:"test",marketValue:1000000,contractYears:3,seasonGoals:2,seasonAssists:3};const next=e.advancePlayerSeason(full,1,38);assert.equal(next.age,21);assert.equal(next.developmentHistory[0].apps,30);assert.equal(next.seasonApps,0);assert.ok(next.marketValue>full.marketValue);assert.deepEqual(e.playerPersonality(full),e.playerPersonality({...full,age:30}));
+
+for (const id of [undefined,null,123,"player-123"]) { const a=e.individualAttributes({...p,id}); assert.equal(Object.keys(a).length,19); assert.deepEqual(a,e.individualAttributes({...p,id})); assert.ok(Number.isFinite(e.playerDevelopmentOutlook({...p,id},38).projectedCA)); }
+console.log("Player identity fallback PASS");

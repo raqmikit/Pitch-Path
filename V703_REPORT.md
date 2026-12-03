@@ -1,0 +1,2 @@
+# V7.0 RC3 — Individual attributes
+Shared deterministic 19-attribute model in playerEngine, consumed by world database detail and tactical/3D attribute adapter. Intrinsic attributes separate from transient fatigue/morale. Existing CA/PA and save schema retained. Attributes are derived, not individually persisted or trainable yet. No SQL or dependency changes. Tests deferred at user request; no build or runtime verification.

@@ -1,0 +1,12 @@
+es-laliga 20 380 PASS
+es-segunda 22 462 PASS
+es-primera-a 20 380 PASS
+es-primera-b 20 380 PASS
+de-bundesliga 18 306 PASS
+de-bundesliga2 18 306 PASS
+de-liga3 20 380 PASS
+en-premier 20 380 PASS
+en-championship 24 552 PASS
+en-league1 24 552 PASS
+en-league2 24 552 PASS
+Unique IDs PASS

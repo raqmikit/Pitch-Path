@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const {auditFootballDatabase}=require(process.argv[2]);const a=auditFootballDatabase();assert.deepEqual(a.errors,[]);assert.equal(a.clubs,737);assert.equal(a.leagues.length,43);assert.equal(a.verifiedClubs,40);assert.equal(a.leagues.reduce((s,r)=>s+r.fixtures,0),12570);console.log(JSON.stringify(a,null,2));

@@ -1,0 +1,25 @@
+
+> react-example@6.0.0-rc.3 test:regression
+> bash checks/regression.sh
+
+PASS: league schedules (6 sizes), standings, 36-club pot draw invariants
+PASS: 144 fixtures, 8 rounds, pot balance, ranking, knockout, 189 matches, impossible draw rejection
+PASS europa 189
+PASS conference 153
+PASS: five seasons, 108 unique qualifiers per season, three 36-club fields, cup fallback, seeding, rolling coefficients, invalid inputs
+Season 1 clubs 737 divisions 43 moves 94 PASS
+Season 2 clubs 737 divisions 43 moves 94 PASS
+Season 3 clubs 737 divisions 43 moves 94 PASS
+Season 4 clubs 737 divisions 43 moves 94 PASS
+Season 5 clubs 737 divisions 43 moves 94 PASS
+Total moves 470 exchange routes 33
+12 split scenarios PASS
+Single and two-leg ties PASS
+Season 1 clubs 737 moves 94 PASS
+Season 2 clubs 737 moves 94 PASS
+Season 3 clubs 737 moves 94 PASS
+Invalid membership rejected; JSON roundtrip PASS
+Football audit PASS
+Cloud JSON roundtrip PASS: 737 clubs, 10 cup winners, 46 rounds, 552 fixtures; invalid membership rejected; legacy accepted
+Career fixture normalization and actual-result world rollover PASS
+Live membership PASS: 94 changed clubs

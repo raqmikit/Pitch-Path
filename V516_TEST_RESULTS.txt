@@ -1,0 +1,3 @@
+PASS europa 189
+PASS conference 153
+PASS: 144 fixtures, 8 rounds, pot balance, ranking, knockout, 189 matches, impossible draw rejection

@@ -1,0 +1,8 @@
+12 split scenarios PASS
+Single and two-leg ties PASS
+Season 1 clubs 737 divisions 43 moves 94 PASS
+Season 2 clubs 737 divisions 43 moves 94 PASS
+Season 3 clubs 737 divisions 43 moves 94 PASS
+Season 4 clubs 737 divisions 43 moves 94 PASS
+Season 5 clubs 737 divisions 43 moves 94 PASS
+Total moves 470 exchange routes 33

@@ -1,0 +1,1 @@
+PASS: 737 clubs, 43 groups, 12570 fixtures, 20 historical memberships verified; no structural errors

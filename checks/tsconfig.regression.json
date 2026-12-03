@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "skipLibCheck": true,
+    "rootDir": "../src",
+    "types": []
+  },
+  "files": [
+    "../src/game/competitionEngine.ts",
+    "../src/game/domesticCupEngine.ts",
+    "../src/game/promotionEngine.ts",
+    "../src/game/playoffEngine.ts",
+    "../src/game/championsLeagueEngine.ts",
+    "../src/game/europeanCupsEngine.ts",
+    "../src/game/uefaQualificationEngine.ts",
+    "../src/game/worldCareerEngine.ts",
+    "../src/data/footballAudit.ts",
+    "../src/lib/cloudRows.ts",
+    "../src/game/managerEngine.ts",
+    "../src/game/superCupEngine.ts",
+    "../src/game/competitionRegistry.ts",
+    "../src/game/advancedQualification.ts",
+    "../src/game/combinedWorldCalendar.ts",
+    "../src/game/competitionHub.ts",
+    "../src/game/competitionMatchIntegration.ts",
+    "../src/server/legacyCloudWrite.ts"
+  ]
+}

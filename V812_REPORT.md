@@ -1,0 +1,2 @@
+# V8.1 RC2
+Cumulative RC1. Unified calendar lists pending league fixtures and current domestic cup ties; cup windows at 20/40/60/80% of league season, offsets +1/+2 days. UI cup actions gated by next event; career match buttons dispatch cup simulation when due. Cup clock advances after simulation. Existing cup format remains 16 teams; cup matches are simulated, not 3D. Other clubs' cup ties appear in calendar. No European integration, full conflict resolution, medical cup accounting or full season validation. No tests run; Netlify pending. No SQL changes.

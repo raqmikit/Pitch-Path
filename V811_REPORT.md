@@ -1,0 +1,2 @@
+# V8.1 RC1 — Calendar foundation
+Derived from V8.0 RC8 full archive. Adds deterministic UTC season dates, date-aware league clock, upcoming league calendar, travel date reuse, clock reset on season/job change. Date is nested in existing board.clock payload. No SQL changes. Domestic and European fixtures are not integrated yet; existing independent competition actions remain. Dates are synthetic, not official; direct match actions may bypass the clock. No runtime/build tests executed.

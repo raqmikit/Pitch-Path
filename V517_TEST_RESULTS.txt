@@ -1,0 +1,1 @@
+PASS: five seasons, 108 unique qualifiers per season, three 36-club fields, cup fallback, seeding, rolling coefficients, invalid inputs

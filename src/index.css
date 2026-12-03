@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cairo", "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Cairo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cairo", system-ui, sans-serif;
+}
+
+:root {
+  --fcl-bg: #0b1220;
+  --fcl-card: #162334;
+  --fcl-surface: #0f1a2a;
+  --fcl-elevated: #1e2f46;
+  --fcl-border: rgba(148, 163, 184, 0.16);
+  --fcl-text: #f1f5f9;
+  --fcl-muted: #94a3b8;
+  --fcl-primary: #10b981;
+  --fcl-analysis: #38bdf8;
+  --fcl-warning: #f59e0b;
+  --fcl-danger: #ef4444;
+}
+
+:root.light-theme {
+  --fcl-bg: #f1f5f9;
+  --fcl-card: #ffffff;
+  --fcl-surface: #f8fafc;
+  --fcl-elevated: #e2e8f0;
+  --fcl-border: rgba(15, 23, 42, 0.12);
+  --fcl-text: #0f172a;
+  --fcl-muted: #475569;
+  --fcl-primary: #059669;
+  --fcl-analysis: #0284c7;
+  --fcl-warning: #d97706;
+  --fcl-danger: #dc2626;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--fcl-bg);
+    color: var(--fcl-text);
+    overflow-x: hidden;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-stroke {
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(0, 0, 0, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* V3 workspace: scoped to management screens, not match HUD. */
+.pp-workspace { background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--fcl-primary) 8%, transparent), transparent 45%), var(--fcl-bg); }
+.pp-section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px; padding:20px; border:1px solid var(--fcl-border); border-radius:16px; background:var(--fcl-card); flex-wrap:wrap; }
+.pp-section-heading h1 { font-size:clamp(1.35rem, 3vw, 2rem); font-weight:800; margin:4px 0 0; }
+.pp-eyebrow { font-size:11px; color:var(--fcl-muted); letter-spacing:.04em; }
+.pp-season { color:var(--fcl-primary); font-size:12px; font-weight:700; }
+.pp-mobile-nav { display:none; }
+.pp-job-screen { max-width:900px; margin-inline:auto; }
+.pp-job-screen button { min-height:44px; padding:8px 16px; border:1px solid var(--fcl-border); border-radius:10px; background:var(--fcl-card); color:var(--fcl-text); }
+.pp-job-screen button:disabled { opacity:.5; cursor:not-allowed; }
+@media (max-width:1023px) {
+ .pp-mobile-nav { display:flex; position:fixed; bottom:0; inset-inline:0; z-index:25; background:var(--fcl-surface); border-top:1px solid var(--fcl-border); padding:6px 4px calc(6px + env(safe-area-inset-bottom)); }
+ .pp-mobile-nav button { position:relative; flex:1; min-width:0; min-height:48px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:3px; font-size:10px; color:var(--fcl-muted); }
+ .pp-mobile-nav button[aria-current=page] { color:var(--fcl-primary); font-weight:800; }
+ .pp-mobile-nav b { position:absolute; top:0; inset-inline-end:10%; font-size:10px; color:var(--fcl-danger); }
+ .pp-main { padding-bottom:calc(90px + env(safe-area-inset-bottom)); }
+}
+@media (max-width:600px) {
+ .pp-command { height:auto; min-height:64px; flex-wrap:wrap; padding-block:8px; gap:8px; }
+ .pp-command > div:first-child { flex-basis:100%; max-width:none; }
+ .pp-command > div:nth-child(2) { flex-wrap:wrap; justify-content:space-between; width:100%; }
+ .pp-section-heading { padding:14px; margin-bottom:16px; }
+ .pp-main { min-width:0; overflow-wrap:anywhere; }
+}
+
+/* V3.1: management-only responsive content safeguards */
+.pp-main section, .pp-main article { min-width:0; }
+.pp-main button:focus-visible, .pp-main a:focus-visible { outline:2px solid var(--fcl-primary); outline-offset:2px; }
+@media (max-width:600px) {
+ .pp-main section { padding-inline: min(16px, 4vw); }
+ .pp-main button { white-space:normal; overflow-wrap:anywhere; }
+ .pp-main input[type=search] { font-size:16px; }
+ .pp-main [role=tablist] button { min-height:44px; }
+}

@@ -1,0 +1,4 @@
+Season 1 clubs 737 moves 94 PASS
+Season 2 clubs 737 moves 94 PASS
+Season 3 clubs 737 moves 94 PASS
+Invalid membership rejected; JSON roundtrip PASS

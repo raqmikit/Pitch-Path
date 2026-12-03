@@ -1,0 +1,10 @@
+Original files: 459
+Missing original files: 0
+Changed original files:
+CHANGELOG.md
+checks/regression.sh
+package.json
+src/App.tsx
+src/game/managerEngine.ts
+src/lib/careerCloudService.ts
+Supabase SQL, auth configuration, .env.example, Netlify config and package dependencies unchanged.

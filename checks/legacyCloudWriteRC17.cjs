@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+const {rejectLegacyCloudWrite}=require(process.argv[2]+'/server/legacyCloudWrite.js');
+const response={code:0,body:null,status(code){this.code=code;return this},json(body){this.body=body;return this}};
+rejectLegacyCloudWrite({body:{state:{version:2}}},response);assert.equal(response.code,409);assert.equal(response.body.ok,false);assert.equal(response.body.code,'ATOMIC_COMMIT_REQUIRED');
+rejectLegacyCloudWrite({body:{season:1,summary:{homeGoals:2}}},response);assert.equal(response.code,409);console.log('PASS legacy write handler returns explicit non-success without any DB client');
+const source=fs.readFileSync(path.join(__dirname,'../server.ts'),'utf8');assert.match(source,/app\.put\('\/api\/supabase\/career', requireSupabaseAuth, requireVerifiedEmail, rejectLegacyCloudWrite\)/);assert.match(source,/app\.post\('\/api\/supabase\/match-logs', requireSupabaseAuth, requireVerifiedEmail, rejectLegacyCloudWrite\)/);assert.doesNotMatch(source,/\b(?:upsertSupabaseCareer|insertSupabaseMatchLog)\s*\(/);assert.match(source,/app\.get\('\/api\/supabase\/career'/);assert.match(source,/app\.get\('\/api\/supabase\/match-logs'/);console.log('PASS route wiring source: legacy writes guarded, read endpoints retained (not live Express)');

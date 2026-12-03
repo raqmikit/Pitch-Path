@@ -1,0 +1,12 @@
+england 92 91 PASS
+germany 56 55 PASS
+spain 82 81 PASS
+italy 100 99 PASS
+france 53 52 PASS
+portugal 56 55 PASS
+belgium 61 60 PASS
+netherlands 56 55 PASS
+turkey 75 74 PASS
+greece 106 105 PASS
+Cup matches 727
+League regression 43 12570 PASS

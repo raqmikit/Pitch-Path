@@ -1,0 +1,8 @@
+// Historical 2025/26 reference roster; not a verified 2026/27 dataset.
+// Existing IDs retained; new IDs are stable. Values other than names are simulation estimates.
+export const ENGLAND_ROSTER: Record<string, string[]> = {
+'en-premier': ['en-arsenal','en-astonvilla','Bournemouth','Brentford','Brighton & Hove Albion','en-burnley','en-chelsea','Crystal Palace','Everton','Fulham','en-leeds','en-liverpool','en-mancity','en-manutd','en-newcastle','Nottingham Forest','en-sunderland','en-tottenham','West Ham United','Wolverhampton Wanderers'],
+'en-championship': ['Birmingham City','Blackburn Rovers','Bristol City','Charlton Athletic','en-coventry','Derby County','Hull City','Ipswich Town','Leicester City','en-middlesbrough','Millwall','en-norwich','Oxford United','Portsmouth','Preston North End','Queens Park Rangers','en-sheffutd','Sheffield Wednesday','Southampton','Stoke City','Swansea City','Watford','en-westbrom','Wrexham'],
+'en-league1': ['AFC Wimbledon','en-barnsley','en-blackpool','en-bolton','Bradford City','Burton Albion','en-cardiff','Doncaster Rovers','Exeter City','en-huddersfield','en-lincoln','Luton Town','Mansfield Town','Northampton Town','Peterborough United','Plymouth Argyle','Port Vale','en-reading','Rotherham United','Stevenage','Stockport County','Wycombe Wanderers','en-wigan','Leyton Orient'],
+'en-league2': ['Accrington Stanley','Barnet','Barrow','Bristol Rovers','en-bromley','en-cambridge','Cheltenham Town','en-chesterfield','Colchester United','Crawley Town','Crewe Alexandra','Fleetwood Town','en-gillingham','Grimsby Town','Harrogate Town','en-mkdons','Newport County','en-nottscounty','Oldham Athletic','en-salford','Shrewsbury Town','Swindon Town','Tranmere Rovers','en-walsall']
+};

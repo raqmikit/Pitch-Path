@@ -1,0 +1,1 @@
+RC8.1: knockout state persisted in European career, nine calendar windows, deterministic round simulation. Regression passed. Limitations: AI-only rounds after user elimination, title rollover, UI bracket, fitness and extra time not integrated; no deployment test.

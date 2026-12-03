@@ -1,0 +1,2 @@
+# V5.13 promotion preview
+Independent balanced exchange engine with complete fixture validation, explicit ranked exchanges and parallel group routing. Five simulated seasons tested. Preview policy is not official: two direct exchanges between single groups, one per parallel group route, no reserve eligibility, playoffs or geographic reassignment. No career/UI/cloud integration, no full build/browser test. No SQL changes. Rollback to V5.12.

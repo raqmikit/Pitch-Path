@@ -1,0 +1,44 @@
+PASS: league schedules (6 sizes), standings, 36-club pot draw invariants
+PASS: 144 fixtures, 8 rounds, pot balance, ranking, knockout, 189 matches, impossible draw rejection
+PASS europa 189
+PASS conference 153
+PASS: five seasons, 108 unique qualifiers per season, three 36-club fields, cup fallback, seeding, rolling coefficients, invalid inputs
+PASS: advanced title holders, performance places, rebalancing, unique fields and invalid options
+Season 1 clubs 737 divisions 43 moves 94 PASS
+Season 2 clubs 737 divisions 43 moves 94 PASS
+Season 3 clubs 737 divisions 43 moves 94 PASS
+Season 4 clubs 737 divisions 43 moves 94 PASS
+Season 5 clubs 737 divisions 43 moves 94 PASS
+Total moves 470 exchange routes 33
+12 split scenarios PASS
+Single and two-leg ties PASS
+Season 1 clubs 737 moves 108 PASS
+Season 2 clubs 737 moves 108 PASS
+Season 3 clubs 737 moves 108 PASS
+Invalid membership rejected; JSON roundtrip PASS
+Football audit PASS
+Cloud JSON roundtrip PASS: 737 clubs, 10 cup winners, 46 rounds, 552 fixtures; invalid membership rejected; legacy accepted
+Career fixture normalization and actual-result world rollover PASS
+Live membership PASS: 108 changed clubs
+Player engine PASS (11 assertions)
+Player identity fallback PASS
+League rules PASS
+Domestic career coverage PASS
+Domestic rules PASS
+Two-leg career cup full progression and JSON roundtrip PASS
+Super cup qualification and knockout PASS
+Super cup career integration PASS
+PASS: recorded champions, performance evidence, qualifying rounds 2–64 clubs
+ucl draw validation, determinism, fallback PASS
+europa draw validation, determinism, fallback PASS
+conference draw validation, determinism, fallback PASS
+European phase PASS
+Career knockout progression PASS
+European knockout PASS: 45 legs, 23 ties, 5 stages, JSON roundtrip
+European world PASS: 135 knockout matches, 3 champions, titleholder qualification, clock preserved
+Knockout final PASS: invalid legs, shootout orientation, eliminated user, 45 matches, idempotence
+Promotion career: 3 seasons, deterministic playoffs, balanced membership PASS
+Promotion playoff dates, unique IDs, bracket and persistence PASS
+Playable promotion score overrides, bracket progression and membership PASS
+Promotion final PASS: invalid shootouts, calendar progression, JSON restore, actual promotion
+Promotion transition PASS: semifinal and final gates, JSON restoration, actual rollover, no duplicate rollover

@@ -1,0 +1,270 @@
+TAP version 13
+# Subtest: World database covers all 4 requested continents with countries, leagues, divisions, and 8 clubs per league
+ok 1 - World database covers all 4 requested continents with countries, leagues, divisions, and 8 clubs per league
+  ---
+  duration_ms: 1.743698
+  type: 'test'
+  ...
+# Subtest: Hansi Flick preset creates FC Barcelona career with 4-2-3-1 high pressing and authentic squad
+ok 2 - Hansi Flick preset creates FC Barcelona career with 4-2-3-1 high pressing and authentic squad
+  ---
+  duration_ms: 1.866482
+  type: 'test'
+  ...
+# Subtest: simulateDetailedMatch produces consistent FM stats with possession summing to 100%
+ok 3 - simulateDetailedMatch produces consistent FM stats with possession summing to 100%
+  ---
+  duration_ms: 2.741255
+  type: 'test'
+  ...
+# Subtest: Transfers buy & sell update squad list and transfer budget accurately
+ok 4 - Transfers buy & sell update squad list and transfer budget accurately
+  ---
+  duration_ms: 0.815224
+  type: 'test'
+  ...
+# Subtest: Training, youth promotion, tactics, board requests, staff upgrades, press, and personal life work end-to-end
+ok 5 - Training, youth promotion, tactics, board requests, staff upgrades, press, and personal life work end-to-end
+  ---
+  duration_ms: 1.367604
+  type: 'test'
+  ...
+# Subtest: Full season produces recap and advances cleanly to Season 2, and job offers switch clubs
+ok 6 - Full season produces recap and advances cleanly to Season 2, and job offers switch clubs
+  ---
+  duration_ms: 19.953306
+  type: 'test'
+  ...
+# Subtest: GDD v2.1: Loan deals (18%), Free Agents (0€), and blocking sale of loaned players work accurately
+ok 7 - GDD v2.1: Loan deals (18%), Free Agents (0€), and blocking sale of loaned players work accurately
+  ---
+  duration_ms: 0.517707
+  type: 'test'
+  ...
+# Subtest: GDD v2.1: 1-on-1 talks, 24h daily schedule, job interview, financial report, detailed player attrs & PPDA analytics
+ok 8 - GDD v2.1: 1-on-1 talks, 24h daily schedule, job interview, financial report, detailed player attrs & PPDA analytics
+  ---
+  duration_ms: 1.057277
+  type: 'test'
+  ...
+# Subtest: FCL UX v3: Inbox generation & resolution, Agenda clock/slots, Realism settings, Analytics xG, Bank ledger & Global search
+ok 9 - FCL UX v3: Inbox generation & resolution, Agenda clock/slots, Realism settings, Analytics xG, Bank ledger & Global search
+  ---
+  duration_ms: 1.917739
+  type: 'test'
+  ...
+# Subtest: England Transfermarkt Pyramid (GB1–GB4), Multi-Tier Promotion/Relegation, FA Cup (FAC) & EFL Cup (CGB)
+ok 10 - England Transfermarkt Pyramid (GB1–GB4), Multi-Tier Promotion/Relegation, FA Cup (FAC) & EFL Cup (CGB)
+  ---
+  duration_ms: 2.950225
+  type: 'test'
+  ...
+# Subtest: Morocco Competitions: Botola Pro Inwi (MAR1, 16 clubs), Botola Pro 2 (MAR2, 16 clubs), Promotion/Relegation & Coupe du Trône (MARP)
+ok 11 - Morocco Competitions: Botola Pro Inwi (MAR1, 16 clubs), Botola Pro 2 (MAR2, 16 clubs), Promotion/Relegation & Coupe du Trône (MARP)
+  ---
+  duration_ms: 1.327493
+  type: 'test'
+  ...
+# Subtest: legacy save initializes without inventing past history
+ok 12 - legacy save initializes without inventing past history
+  ---
+  duration_ms: 3.930951
+  type: 'test'
+  ...
+# Subtest: duplicate or invalid result cannot increment career
+ok 13 - duplicate or invalid result cannot increment career
+  ---
+  duration_ms: 9.507834
+  type: 'test'
+  ...
+# Subtest: contract renewal is gated and persisted through JSON
+ok 14 - contract renewal is gated and persisted through JSON
+  ---
+  duration_ms: 1.053883
+  type: 'test'
+  ...
+# Subtest: club move archives previous spell
+ok 15 - club move archives previous spell
+  ---
+  duration_ms: 1.114884
+  type: 'test'
+  ...
+# Subtest: invalid interview input rejected
+ok 16 - invalid interview input rejected
+  ---
+  duration_ms: 0.589625
+  type: 'test'
+  ...
+# Subtest: 20 seasons preserve history and match totals
+ok 17 - 20 seasons preserve history and match totals
+  ---
+  duration_ms: 64.687945
+  type: 'test'
+  ...
+# Subtest: expiry blocks club matches and rehire restores employment
+ok 18 - expiry blocks club matches and rehire restores employment
+  ---
+  duration_ms: 0.730227
+  type: 'test'
+  ...
+# Subtest: resignation and dismissal are idempotent; waiting preserves history
+ok 19 - resignation and dismissal are idempotent; waiting preserves history
+  ---
+  duration_ms: 0.407612
+  type: 'test'
+  ...
+# Subtest: auto pick unique players and goalkeeper separation
+ok 20 - auto pick unique players and goalkeeper separation
+  ---
+  duration_ms: 5.381609
+  type: 'test'
+  ...
+# Subtest: reject outfield player in goal
+ok 21 - reject outfield player in goal
+  ---
+  duration_ms: 0.7924
+  type: 'test'
+  ...
+# Subtest: clear duplicate assignments
+ok 22 - clear duplicate assignments
+  ---
+  duration_ms: 1.002075
+  type: 'test'
+  ...
+# Subtest: empty lineup clears starter flags
+ok 23 - empty lineup clears starter flags
+  ---
+  duration_ms: 0.680842
+  type: 'test'
+  ...
+# Subtest: urgent pressing changes tactical modifier
+ok 24 - urgent pressing changes tactical modifier
+  ---
+  duration_ms: 1.67823
+  type: 'test'
+  ...
+# Subtest: injured player cannot be assigned
+ok 25 - injured player cannot be assigned
+  ---
+  duration_ms: 0.346641
+  type: 'test'
+  ...
+# Subtest: saved duplicate and missing players repaired without filling empty slots
+ok 26 - saved duplicate and missing players repaired without filling empty slots
+  ---
+  duration_ms: 0.847772
+  type: 'test'
+  ...
+# Subtest: formation undo and redo restore exact slots including empty positions
+ok 27 - formation undo and redo restore exact slots including empty positions
+  ---
+  duration_ms: 2.303738
+  type: 'test'
+  ...
+# Subtest: Advanced Tactical System & Player Development Engine
+    # Subtest: provides all 18 formations with 11 valid slots each and all 41 tactical roles
+    ok 1 - provides all 18 formations with 11 valid slots each and all 41 tactical roles
+      ---
+      duration_ms: 0.710197
+      type: 'test'
+      ...
+    # Subtest: detects tactical conflicts when contradictory instructions are enabled
+    ok 2 - detects tactical conflicts when contradictory instructions are enabled
+      ---
+      duration_ms: 3.322568
+      type: 'test'
+      ...
+    # Subtest: supports drag/drop slot swap, blocks injured players, custom move, auto-pick, presets, and undo/redo
+    ok 3 - supports drag/drop slot swap, blocks injured players, custom move, auto-pick, presets, and undo/redo
+      ---
+      duration_ms: 3.667536
+      type: 'test'
+      ...
+    # Subtest: computes 9-zone smart tactical analysis and match engine tactical bonuses
+    ok 4 - computes 9-zone smart tactical analysis and match engine tactical bonuses
+      ---
+      duration_ms: 1.306311
+      type: 'test'
+      ...
+    # Subtest: manages IDP plans, position training, mentoring, load monitoring, and realistic multi-round growth
+    ok 5 - manages IDP plans, position training, mentoring, load monitoring, and realistic multi-round growth
+      ---
+      duration_ms: 2.450849
+      type: 'test'
+      ...
+    1..5
+ok 28 - Advanced Tactical System & Player Development Engine
+  ---
+  duration_ms: 12.390191
+  type: 'suite'
+  ...
+# Subtest: buildManagerCareerMutableFields enforces blueprint length, integer, and array bounds
+ok 29 - buildManagerCareerMutableFields enforces blueprint length, integer, and array bounds
+  ---
+  duration_ms: 5.161178
+  type: 'test'
+  ...
+# Subtest: buildHallOfFameMutableFields excludes PII and respects coachName and reputation constraints
+ok 30 - buildHallOfFameMutableFields excludes PII and respects coachName and reputation constraints
+  ---
+  duration_ms: 0.760151
+  type: 'test'
+  ...
+# Subtest: buildMatchLogFields enforces terminal completed status and bounds
+ok 31 - buildMatchLogFields enforces terminal completed status and bounds
+  ---
+  duration_ms: 0.227051
+  type: 'test'
+  ...
+# Subtest: buildManagerCareerMutableFields recovers cleanly from partial/legacy localStorage saves
+ok 32 - buildManagerCareerMutableFields recovers cleanly from partial/legacy localStorage saves
+  ---
+  duration_ms: 1.347573
+  type: 'test'
+  ...
+# Subtest: CAREER_ALLOWED_KEYS and HOF_ALLOWED_KEYS match payload builders exactly
+ok 33 - CAREER_ALLOWED_KEYS and HOF_ALLOWED_KEYS match payload builders exactly
+  ---
+  duration_ms: 0.876846
+  type: 'test'
+  ...
+# Subtest: normalizeSupabaseRestUrl accepts valid HTTPS supabase.co URLs and rejects SSRF targets
+ok 34 - normalizeSupabaseRestUrl accepts valid HTTPS supabase.co URLs and rejects SSRF targets
+  ---
+  duration_ms: 0.961894
+  type: 'test'
+  ...
+# Subtest: getSupabaseRestConfig returns null when server env vars are missing
+ok 35 - getSupabaseRestConfig returns null when server env vars are missing
+  ---
+  duration_ms: 0.660571
+  type: 'test'
+  ...
+# Subtest: isSafeUid blocks filter injection characters and accepts legacy owner IDs
+ok 36 - isSafeUid blocks filter injection characters and accepts legacy owner IDs
+  ---
+  duration_ms: 0.184287
+  type: 'test'
+  ...
+# Subtest: buildCareerRow, buildHallOfFameRow, and buildMatchLogRow enforce owner binding and exclude PII
+ok 37 - buildCareerRow, buildHallOfFameRow, and buildMatchLogRow enforce owner binding and exclude PII
+  ---
+  duration_ms: 3.686875
+  type: 'test'
+  ...
+1..37
+# tests 41
+# suites 1
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 220.143788
+
+> react-example@0.0.0 build
+> vite build
+
+sh: 1: vite: not found
+
+PASS syntax transpilation: 66 source files (not full typecheck).

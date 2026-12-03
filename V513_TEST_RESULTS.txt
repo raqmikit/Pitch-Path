@@ -1,0 +1,7 @@
+Season 1 clubs 737 divisions 43 moves 94 PASS
+Season 2 clubs 737 divisions 43 moves 94 PASS
+Season 3 clubs 737 divisions 43 moves 94 PASS
+Season 4 clubs 737 divisions 43 moves 94 PASS
+Season 5 clubs 737 divisions 43 moves 94 PASS
+Total moves 470 exchange routes 33
+PASS: league schedules (6 sizes), standings, 36-club pot draw invariants

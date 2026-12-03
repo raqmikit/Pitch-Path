@@ -1,0 +1,2 @@
+# RC4 Super Cup Engine
+Cumulative RC3.3 plus standalone qualification and knockout engine, provisional policies for nine countries. Two/four entrants, deduplication and league-ranking fallback, winner validation, JSON roundtrip tests. Not yet wired to career, calendar, UI or world rollover. No first-season historical data, official rule verification, match score simulation or Supabase changes. Semifinal results not retained in current state. Netlify build not run.

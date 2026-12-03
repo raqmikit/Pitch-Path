@@ -1,0 +1,13 @@
+PASS syntax src/App.tsx
+PASS syntax src/components/AuthDialog.tsx
+PASS syntax src/lib/supabaseAuth.ts
+PASS syntax src/lib/careerCloudService.ts
+PASS syntax src/server/supabaseAuthMiddleware.ts
+PASS syntax server.ts
+PASS syntax src/server/supabaseRest.ts
+PASS auth 401 undefined
+PASS auth 401 undefined
+PASS auth 200 true
+PASS auth 200 false
+PASS auth 401 undefined
+PASS auth 503 undefined

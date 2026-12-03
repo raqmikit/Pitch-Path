@@ -1,0 +1,3 @@
+# V3.0 UI/UX preview
+Baseline: V2.1 Career Correction. Existing 12 hub tabs and handlers retained. Added responsive mobile command bar and fixed quick navigation, active section heading, season context, keyboard drawer focus/escape and scroll lock, search click/keyboard support, unemployment button styling. No database changes. No new dependencies.
+Known limitations: browser rendering, touch and keyboard interaction not tested; full build blocked (vite missing). Existing 2D/3D callbacks in App point to same handler; left unchanged pending match-engine phase. Individual tabs not redesigned. No claim of full accessibility compliance.

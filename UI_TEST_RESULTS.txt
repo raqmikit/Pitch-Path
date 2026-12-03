@@ -1,0 +1,5 @@
+PASS TSX transpilation (syntax only)
+PASS existing tab conditions retained
+PASS existing direct callback bindings retained
+BLOCKED full build: vite not found
+NOT TESTED browser, accessibility, mobile interaction

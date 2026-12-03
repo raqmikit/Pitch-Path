@@ -1,0 +1,12 @@
+TypeScript regression compilation PASS
+Calendar persistence PASS: cloud JSON, stale season isolation, time advancement
+RC10 calendar PASS
+Promotion calendar PASS
+World European calendar PASS: 396 league-phase fixtures, 135 knockout legs
+Combined European planning calendar PASS
+European individual fixture PASS
+Global domestic conflict PASS: 13297 fixtures
+Actual travel dates PASS
+World calendar PASS: 12570 fixtures
+World domestic calendar PASS: 727 matches
+Promotion restore PASS

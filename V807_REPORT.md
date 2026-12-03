@@ -1,0 +1,1 @@
+RC7: synthetic dated league calendar, previous played fixture rest days, limited city coordinates and estimated fallback, transport/time/cost estimates, fatigue and transfer budget integration, agenda display. No official dates, cup calendar, time zones, actual routing or tests. Costs charged to existing transfer budget (may become negative). No SQL changes.

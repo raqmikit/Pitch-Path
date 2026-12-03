@@ -1,0 +1,2 @@
+# V5.22 Career & UI integration preview
+Live membership resolver used by WorldDatabaseTab, club move fixtures/table/scorers and next-season scorers. Catalogue fallback for uncovered divisions. Tests: see V522_TEST_RESULTS.txt. Manager engine TypeScript compilation passed. React build/browser and cloud tests deferred to Netlify/Supabase. Club changes still reset fixtures; cross-country season synchronization, continental competitions and official roster validation remain incomplete. No SQL changes.

@@ -1,0 +1,1 @@
+RC6: Integrates retirement archive UI, removes retired-player development references at rollover, uses intrinsic attributes in engine proxy, and aligns development forecast with annual cap. No build or runtime tests performed by request. World-wide player persistence and automatic recruitment remain out of scope. No SQL changes.

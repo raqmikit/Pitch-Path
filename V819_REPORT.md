@@ -1,0 +1,2 @@
+# V8.1 RC9
+Cumulative RC8. Dashboard next event now uses unified calendar. Global Continue advances to next event or simulates when ready. Agenda adds club-only upcoming/history and competition filters, including stored scores. Cup history dates are reconstructed from calendar windows, not immutable event logs. Background cup events can still appear on dashboard; non-league matches remain simulation only. No build, runtime tests, deployment or SQL changes.

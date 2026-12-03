@@ -1,0 +1,395 @@
+{
+  "season": "2025/26",
+  "clubs": 737,
+  "leagues": [
+    {
+      "leagueId": "es-laliga",
+      "country": "spain",
+      "tier": 1,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "es-segunda",
+      "country": "spain",
+      "tier": 2,
+      "clubs": 22,
+      "fixtures": 462,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "en-premier",
+      "country": "england",
+      "tier": 1,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "verified-2025/26",
+      "source": "https://www.premierleague.com/en/news/4373817/get-to-know-all-the-2025-26-premier-league-clubs-with-video-guides"
+    },
+    {
+      "leagueId": "en-championship",
+      "country": "england",
+      "tier": 2,
+      "clubs": 24,
+      "fixtures": 552,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "en-league1",
+      "country": "england",
+      "tier": 3,
+      "clubs": 24,
+      "fixtures": 552,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "en-league2",
+      "country": "england",
+      "tier": 4,
+      "clubs": 24,
+      "fixtures": 552,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "fr-ligue1",
+      "country": "france",
+      "tier": 1,
+      "clubs": 18,
+      "fixtures": 306,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "fr-ligue2",
+      "country": "france",
+      "tier": 2,
+      "clubs": 18,
+      "fixtures": 306,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "de-bundesliga",
+      "country": "germany",
+      "tier": 1,
+      "clubs": 18,
+      "fixtures": 306,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "de-bundesliga2",
+      "country": "germany",
+      "tier": 2,
+      "clubs": 18,
+      "fixtures": 306,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "it-seriea",
+      "country": "italy",
+      "tier": 1,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "gr-super",
+      "country": "greece",
+      "tier": 1,
+      "clubs": 14,
+      "fixtures": 182,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "gr-super2-north",
+      "country": "greece",
+      "tier": 2,
+      "clubs": 10,
+      "fixtures": 90,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "gr-super2-south",
+      "country": "greece",
+      "tier": 2,
+      "clubs": 10,
+      "fixtures": 90,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "gr-gamma-1",
+      "country": "greece",
+      "tier": 3,
+      "clubs": 12,
+      "fixtures": 132,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "gr-gamma-2",
+      "country": "greece",
+      "tier": 3,
+      "clubs": 12,
+      "fixtures": 132,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "gr-gamma-3",
+      "country": "greece",
+      "tier": 3,
+      "clubs": 12,
+      "fixtures": 132,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "gr-gamma-4",
+      "country": "greece",
+      "tier": 3,
+      "clubs": 12,
+      "fixtures": 132,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "gr-gamma-5",
+      "country": "greece",
+      "tier": 3,
+      "clubs": 12,
+      "fixtures": 132,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "gr-gamma-6",
+      "country": "greece",
+      "tier": 3,
+      "clubs": 12,
+      "fixtures": 132,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "tr-super",
+      "country": "turkey",
+      "tier": 1,
+      "clubs": 18,
+      "fixtures": 306,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "tr-first",
+      "country": "turkey",
+      "tier": 2,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "tr-second-white",
+      "country": "turkey",
+      "tier": 3,
+      "clubs": 19,
+      "fixtures": 342,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "tr-second-red",
+      "country": "turkey",
+      "tier": 3,
+      "clubs": 18,
+      "fixtures": 306,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "nl-eredivisie",
+      "country": "netherlands",
+      "tier": 1,
+      "clubs": 18,
+      "fixtures": 306,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "nl-eerste",
+      "country": "netherlands",
+      "tier": 2,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "nl-tweede",
+      "country": "netherlands",
+      "tier": 3,
+      "clubs": 18,
+      "fixtures": 306,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "be-pro",
+      "country": "belgium",
+      "tier": 1,
+      "clubs": 16,
+      "fixtures": 240,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "be-challenger",
+      "country": "belgium",
+      "tier": 2,
+      "clubs": 17,
+      "fixtures": 272,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "be-national-vv",
+      "country": "belgium",
+      "tier": 3,
+      "clubs": 16,
+      "fixtures": 240,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "be-national-acff",
+      "country": "belgium",
+      "tier": 3,
+      "clubs": 12,
+      "fixtures": 132,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "pt-primeira",
+      "country": "portugal",
+      "tier": 1,
+      "clubs": 18,
+      "fixtures": 306,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "pt-segunda",
+      "country": "portugal",
+      "tier": 2,
+      "clubs": 18,
+      "fixtures": 306,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "pt-liga3-a",
+      "country": "portugal",
+      "tier": 3,
+      "clubs": 10,
+      "fixtures": 90,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "pt-liga3-b",
+      "country": "portugal",
+      "tier": 3,
+      "clubs": 10,
+      "fixtures": 90,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "it-serieb",
+      "country": "italy",
+      "tier": 2,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "it-seriec-a",
+      "country": "italy",
+      "tier": 3,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "it-seriec-b",
+      "country": "italy",
+      "tier": 3,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "it-seriec-c",
+      "country": "italy",
+      "tier": 3,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "fr-national",
+      "country": "france",
+      "tier": 3,
+      "clubs": 17,
+      "fixtures": 272,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "es-primera-a",
+      "country": "spain",
+      "tier": 3,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "es-primera-b",
+      "country": "spain",
+      "tier": 3,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    },
+    {
+      "leagueId": "de-liga3",
+      "country": "germany",
+      "tier": 3,
+      "clubs": 20,
+      "fixtures": 380,
+      "membershipStatus": "unverified",
+      "source": null
+    }
+  ],
+  "errors": [],
+  "verifiedClubs": 20
+}

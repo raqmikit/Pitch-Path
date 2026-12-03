@@ -1,0 +1,2 @@
+# V2 preview audit
+Baseline: V1.0-preview ZIP. Existing managerEngine has job offers, interview, board confidence, staff, news, calendar and personal life. Missing persistent contract term and per-club historical spells. Match recording accepted already-played fixtures; national offer could be accepted repeatedly. Implemented targeted fixes without replacing existing engines. Existing world simulation still resets league on club move; unemployment, dismissal and global calendar are deferred.

@@ -1,0 +1,25 @@
+=== promotionTransition ===
+Promotion transition PASS: semifinal and final gates, JSON restoration, actual rollover, no duplicate rollover
+=== promotionRelease ===
+Promotion fitness PASS: scorer, assist, yellow, apps, fitness, career totals, league isolation, JSON, duplicate rejection
+Promotion restore PASS: cloud row, local storage, dates, stats, fitness, duplicate rejection, corrupt snapshots, account isolation
+Promotion release PASS: actual semifinal and final, restore, rollover, archived scores and statistics, cloud roundtrip
+=== worldCareer ===
+Season 1 clubs 737 moves 108 PASS
+Season 2 clubs 737 moves 108 PASS
+Season 3 clubs 737 moves 108 PASS
+Invalid membership rejected; JSON roundtrip PASS
+=== cloudWorld ===
+Cloud JSON roundtrip PASS: 737 clubs, 10 cup winners, 46 rounds, 552 fixtures; invalid membership rejected; legacy accepted
+=== careerRollover ===
+Career fixture normalization and actual-result world rollover PASS
+=== competitionFinance ===
+Competition finance PASS: participation, result, tickets, broadcast, idempotence, JSON
+Domestic finance and cloud ledger PASS
+Consolidated finance report PASS
+Opponent accounting projection PASS
+Persistent AI accounting PASS
+=== competitionWorldFinance ===
+World finance PASS: AI budget, legacy replay, hire without double credit, season carry, 736 league prizes, nine global cups, cloud snapshot
+European knockout finance PASS: 9 wins, champion award once
+Super cup finance PASS: entry, two matches, champion, idempotence

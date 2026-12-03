@@ -1,0 +1,34 @@
+Original files: 478
+Preserved: 478
+Deleted: 0
+Changed (4):
+CHANGELOG.md
+checks/regression.sh
+src/App.tsx
+src/lib/careerSync.ts
+Added:
+RC17_RECOVERY_REPORT.md
+checks/careerSyncRecoveryRC17.cjs
+verification/ENVIRONMENT.md
+verification/build-final.exit
+verification/build-final.log
+verification/build.exit
+verification/build.log
+verification/core-after.log
+verification/core-before.log
+verification/lint.exit
+verification/lint.log
+verification/npm-ci.exit
+verification/npm-ci.log
+verification/npm-lock.exit
+verification/npm-lock.log
+verification/recovery-after.log
+verification/recovery-before.log
+verification/regression-compile.log
+verification/regression-driver.log
+verification/regression-final.exit
+verification/regression-final.log
+verification/run-regression-parallel.py
+verification/syntax.exit
+verification/syntax.log
+verification/archive-integrity.txt

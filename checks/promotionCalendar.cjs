@@ -1,0 +1,16 @@
+const a=require('node:assert/strict'),out=process.argv[2];
+const e=require(out+'/game/worldCareerEngine.js'),m=require(out+'/game/managerEngine.js'),cal=require(out+'/game/unifiedCalendarEngine.js');
+const w=e.initialWorldCareer(),p=e.finishWorldSeason(w).lastSeason.promotionPlayoffs[0],results=e.worldLeagueResults(w,p.lower,'9999-12-31'),f=p.matches[0];
+const base={home:f.home,away:f.away,homeGoals:0,awayGoals:0};
+for(const score of [base,{...base,penalties:[-1,2]},{...base,penalties:[2.5,1]},{...base,penalties:[4,4]},{...base,homeGoals:1,penalties:[5,4]},{...base,homeGoals:-1}])a.throws(()=>e.previewCareerPromotion(w,p.lower,results,{[f.id]:score}));
+let s=m.createManagerCareer({...m.HANSI_FLICK_PRESET,clubId:f.home});
+const byPair=new Map(results.map(r=>[r.home+'|'+r.away,r]));
+s={...s,fixtures:s.fixtures.map(x=>({...x,played:true,homeGoals:byPair.get(x.homeClubId+'|'+x.awayClubId).homeGoals,awayGoals:byPair.get(x.homeClubId+'|'+x.awayClubId).awayGoals})),pendingSeasonRecap:{},board:{...s.board,domesticCups:[],superCup:undefined}};
+const before=cal.nextCalendarEvent(s);a.equal(before.competitionType,'promotion');a.equal(cal.seasonReady(s),false);a.equal(m.advanceManagerSeason(s),s);
+const input={fixtureId:before.id,homeGoals:before.homeClubId===s.clubId?2:0,awayGoals:before.awayClubId===s.clubId?2:0,simulated:false,stats:{},events:[],managerRating:7,scorersSummaryAr:[]};
+const late=cal.addDays(before.date,2);s={...s,board:{...s.board,clock:{...s.board.clock,date:late,hour:20}}};
+const next=m.recordPromotionMatch(s,input);a.equal(next.board.clock.date,late);a.equal(next.board.clock.hour,20);a.equal(next.board.promotionScores[before.id].playedDate,late);
+const final=cal.nextCalendarEvent(next);a.equal(final.stage,'final');a.equal(final.date,cal.addDays(late,7));a.equal(cal.nextCalendarEvent(JSON.parse(JSON.stringify(next))).date,final.date);
+const advanced=m.advanceInGameTime(next,'matchday');a.equal(advanced.state.board.clock.date,final.date);a.equal(advanced.readyForMatch,true);a.equal(cal.seasonReady(next),false);
+a.equal(cal.unifiedCalendar(next,true).find(x=>x.id===before.id).date,late);
+console.log('Promotion calendar PASS: no clock rewind, delayed final, JSON, matchday gate and played history');

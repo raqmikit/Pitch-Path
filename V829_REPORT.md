@@ -1,0 +1,2 @@
+# RC9 Promotion & Relegation
+Cumulative from rc83. Added country-specific simulation exchange counts for single-group adjacent tiers, deterministic four-club promotion playoffs for eligible single-group routes, and persisted playoff results in lastSeason. Multi-group routes retain balanced preview exchanges. Actual league rankings are preserved; only a copy is adjusted for promotion selection. No official rulebook verification, playable playoff calendar/UI, database migration or deployment test. Regression suite passed including three-season deterministic promotion test.
