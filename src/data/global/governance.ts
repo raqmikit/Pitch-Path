@@ -27,23 +27,33 @@ export interface NationalAssociationReference {
  readonly id:string; readonly fifaCode:string; readonly territoryLabelEn:string;
  readonly confederationId:ConfederationId; readonly fifaMember:true;
  readonly membershipSourceUrl:string; readonly confederationSourceUrl:string; readonly checkedOn:string;
- readonly membershipQuality:'VERIFIED'; readonly fifaCodeQuality:'UNKNOWN';
+ readonly membershipQuality:'VERIFIED'; readonly fifaCodeQuality:'UNKNOWN'|'VERIFIED';
+ readonly profileSourceUrl:string|null; readonly profileCheckedOn:string|null;
  readonly officialName:string|null; readonly nameAr:string|null;
  readonly foundedOn:string|null; readonly joinedFifaOn:string|null;
  readonly territoryId:string|null; readonly website:string|null;
 }
+// Preserve published IDs even when the external FIFA code changes.
+const verifiedProfiles:Readonly<Record<string,{code:string;officialName:string;nameAr:string;website:string;source:string}>>=Object.freeze({
+ KVX:{code:'KOS',officialName:'Football Federation of Kosovo',nameAr:'اتحاد كوسوفو لكرة القدم',website:'https://www.ffk-kosova.com',source:'https://inside.fifa.com/associations/KOS'},
+ SIN:{code:'SGP',officialName:'Football Association of Singapore',nameAr:'اتحاد سنغافورة لكرة القدم',website:'https://www.fas.org.sg',source:'https://inside.fifa.com/associations/SGP/organisation'},
+ GER:{code:'GER',officialName:'German Football Association',nameAr:'الاتحاد الألماني لكرة القدم',website:'https://www.dfb.de',source:'https://inside.fifa.com/associations/GER'},
+ ITA:{code:'ITA',officialName:'Italian Football Federation',nameAr:'الاتحاد الإيطالي لكرة القدم',website:'https://www.figc.it',source:'https://inside.fifa.com/associations/ITA'},
+});
 export const FIFA_ASSOCIATIONS:readonly NationalAssociationReference[]=Object.freeze(
  (Object.keys(membershipSeeds) as ConfederationId[]).flatMap(confederationId=>membershipSeeds[confederationId].split('|').map(seed=>{
- const [fifaCode,territoryLabelEn]=seed.split(':');
- return Object.freeze({id:'fa-'+fifaCode.toLowerCase(),fifaCode,territoryLabelEn,confederationId,fifaMember:true as const,membershipSourceUrl:FIFA_SOURCE,confederationSourceUrl:FIFA_TEAM_SOURCE,checkedOn:MEMBERSHIP_CHECK_DATE,membershipQuality:'VERIFIED' as const,fifaCodeQuality:'UNKNOWN' as const,officialName:null,nameAr:null,foundedOn:null,joinedFifaOn:null,territoryId:null,website:null});
+ const [legacyCode,territoryLabelEn]=seed.split(':');
+ const profile=verifiedProfiles[legacyCode]; const fifaCode=profile?.code??legacyCode;
+ return Object.freeze({id:'fa-'+legacyCode.toLowerCase(),fifaCode,territoryLabelEn,confederationId,fifaMember:true as const,membershipSourceUrl:FIFA_SOURCE,confederationSourceUrl:FIFA_TEAM_SOURCE,checkedOn:MEMBERSHIP_CHECK_DATE,membershipQuality:'VERIFIED' as const,fifaCodeQuality:profile?'VERIFIED' as const:'UNKNOWN' as const,profileSourceUrl:profile?.source??null,profileCheckedOn:profile?MEMBERSHIP_CHECK_DATE:null,officialName:profile?.officialName??null,nameAr:profile?.nameAr??null,foundedOn:null,joinedFifaOn:legacyCode==='KVX'?'2016-05-13':null,territoryId:null,website:profile?.website??null});
  })));
 const byId=new Map(FIFA_ASSOCIATIONS.map(a=>[a.id,a]));
 const byCode=new Map(FIFA_ASSOCIATIONS.map(a=>[a.fifaCode,a]));
 export const getAssociation=(id:string):NationalAssociationReference|undefined=>byId.get(id);
 export const getAssociationByFifaCode=(code:string):NationalAssociationReference|undefined=>byCode.get(code.trim().toUpperCase());
+export const getAssociationByLegacyCode=(code:string):NationalAssociationReference|undefined=>{const key=code.trim().toUpperCase(); return byCode.get(key)??byId.get('fa-'+key.toLowerCase());};
 export const getFifaMembers=(id:ConfederationId):readonly NationalAssociationReference[]=>FIFA_ASSOCIATIONS.filter(a=>a.confederationId===id);
 // Membership scope deliberately excludes non-FIFA confederation members. No geography inferred.
 // Legacy country identifiers remain unchanged. This adapter maps codes, not geopolitical states.
 export function associationForLegacyCountry(country:{readonly code:string}):NationalAssociationReference|undefined {
- return getAssociationByFifaCode(country.code);
+ return getAssociationByLegacyCode(country.code);
 }
