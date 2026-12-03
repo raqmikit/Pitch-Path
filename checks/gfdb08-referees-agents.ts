@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {OFFICIALS,AGENTS,assignReferenceCrew,unknownRepresentation} from '../src/data/global/refereesAgents';
+import {getAssociation} from '../src/data/global/governance';
+assert.equal(OFFICIALS.length,5);
+assert.equal(new Set(OFFICIALS.map(r=>r.id)).size,5);
+for(const r of OFFICIALS){assert.ok(getAssociation(r.associationId));assert.ok(Object.isFrozen(r.roles));assert.equal(r.strictness,null);}
+const crew=[{officialId:'ref-mar-jayed',role:'referee' as const},{officialId:'ref-mar-brinsi',role:'assistant' as const},{officialId:'ref-mar-el-fariq',role:'video' as const}];
+const before=JSON.stringify(crew);
+const result=assignReferenceCrew('es-barcelona','es-realmadrid',2026,crew,true);
+assert.equal(result.length,3);assert.ok(result.every(r=>r.quality==='GENERATED'&&Object.isFrozen(r)));
+assert.throws(()=>assignReferenceCrew('es-barcelona','es-realmadrid',2027,crew));
+assert.throws(()=>assignReferenceCrew('es-barcelona','es-barcelona',2026,crew));
+assert.throws(()=>assignReferenceCrew('es-barcelona','es-realmadrid',2026,[...crew,crew[0]]));
+assert.throws(()=>assignReferenceCrew('es-barcelona','es-realmadrid',2026,[{officialId:'ref-mar-brinsi',role:'referee'}]));
+assert.equal(JSON.stringify(crew),before);
+assert.equal(AGENTS.length,0);
+const representation=unknownRepresentation('unverified-agent','unverified-player','player');
+assert.equal(representation.fee,null);assert.equal(representation.quality,'UNKNOWN');
+assert.throws(()=>unknownRepresentation('','player','player'));
+console.log(JSON.stringify({phase:'GFDB-08',verifiedOfficials:OFFICIALS.length,verifiedAgents:AGENTS.length,crewValidation:true,realAppointments:0},null,2));
