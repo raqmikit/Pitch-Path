@@ -1,0 +1,93 @@
+name: Pitch Path Android preview
+on:
+  push:
+    branches: [android-capacitor-preview]
+    paths: [.github/workflows/android-preview.yml]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build the game for an offline Android preview
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          auth = pathlib.Path('src/lib/supabaseAuth.ts')
+          source = auth.read_text()
+          source, count = re.subn(
+              r"createClient\('https://[^']+\.supabase\.co',\s*'[^']+'\)",
+              "createClient('https://offline.pitchpath.invalid', 'offline-preview', { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }, global: { fetch: async () => { throw new Error('Cloud is disabled in this preview'); } } })",
+              source,
+          )
+          assert count == 1, 'Review the cloud configuration before packaging'
+          auth.write_text(source)
+          pathlib.Path('src/components/AuthDialog.tsx').write_text("""export function AuthDialog({onClose}:{onClose:()=>void}) {
+            return <section role="dialog" aria-modal="true" aria-label="نسخة Android التجريبية" dir="rtl" className="fixed inset-0 z-[9999] grid place-items-center bg-black/80 p-4 text-white">
+              <div className="rounded-xl bg-slate-900 p-5"><h2>نسخة Android التجريبية</h2><p>الحفظ في هذه النسخة محلي فقط. الحسابات والمزامنة السحابية غير متاحة.</p><button type="button" onClick={onClose}>إغلاق</button></div>
+            </section>;
+          }
+          """)
+          PY
+          npm ci --include=dev --no-audit --no-fund
+          npm run lint
+          npm run build
+          test -s dist/index.html
+          node checks/deployArtifact.cjs
+          if grep -RIqE 'https://[a-zA-Z0-9-]+\.supabase\.co|sb_(publishable|secret)_[a-zA-Z0-9_-]+' dist/assets; then
+            echo 'Unexpected Supabase endpoint or credential in Android web assets' >&2
+            exit 1
+          fi
+          git diff --exit-code -- package.json package-lock.json
+      - name: Package the local game assets in a Capacitor Android application
+        run: |
+          root="$GITHUB_WORKSPACE"
+          work="$RUNNER_TEMP/pitch-path-android"
+          mkdir -p "$work"
+          cd "$work"
+          printf '%s\n' '{"name":"pitch-path-android-preview","version":"0.1.0","private":true}' > package.json
+          npm install --save-exact --no-audit --no-fund @capacitor/core@8.0.0 @capacitor/cli@8.0.0 @capacitor/android@8.0.0
+          cp -a "$root/dist" "$work/dist"
+          printf '%s\n' '{"appId":"com.raqmikit.pitchpath.preview","appName":"Pitch Path Preview","webDir":"dist","server":{"androidScheme":"https"}}' > capacitor.config.json
+          ./node_modules/.bin/cap add android
+          ./node_modules/.bin/cap sync android
+          cmp dist/index.html android/app/src/main/assets/public/index.html
+          sed -i '/<uses-permission android:name="android.permission.INTERNET"/d' android/app/src/main/AndroidManifest.xml
+          if grep -q android.permission.INTERNET android/app/src/main/AndroidManifest.xml; then exit 1; fi
+          compile_sdk="$(sed -nE 's/^[[:space:]]*compileSdkVersion[[:space:]]*=[[:space:]]*([0-9]+).*/\1/p' android/variables.gradle)"
+          test -n "$compile_sdk"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-$compile_sdk" "build-tools;36.0.0"
+          cd android
+          ./gradlew --no-daemon :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | tee "$RUNNER_TEMP/pitch-path-badging.txt"
+          grep -q "name='com.raqmikit.pitchpath.preview'" "$RUNNER_TEMP/pitch-path-badging.txt"
+          if "$ANDROID_HOME/build-tools/36.0.0/aapt" dump permissions "$apk" | grep -q android.permission.INTERNET; then
+            echo 'Offline preview unexpectedly has Internet permission' >&2
+            exit 1
+          fi
+          mkdir "$RUNNER_TEMP/android-artifacts"
+          cp "$apk" "$RUNNER_TEMP/android-artifacts/Pitch-Path-Android-Preview.apk"
+          cp "$RUNNER_TEMP/pitch-path-badging.txt" "$RUNNER_TEMP/android-artifacts/"
+          cd "$RUNNER_TEMP/android-artifacts"
+          sha256sum Pitch-Path-Android-Preview.apk > SHA256SUMS.txt
+          git -C "$root" rev-parse HEAD > SOURCE-COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pitch-Path-Android-Preview
+          path: ${{ runner.temp }}/android-artifacts/
+          if-no-files-found: error
+          retention-days: 14
