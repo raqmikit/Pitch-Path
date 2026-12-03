@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { ManagerCareerState, SquadPlayer } from '../../types/career';
 import { computePlayerDetailedAttrs, getWorldClubById } from '../../data/worldDatabase';
-import { computeAnalyticsOverview, getNextUserFixture } from '../../game/managerEngine';
+import { computeAnalyticsOverview } from '../../game/managerEngine';
+import { nextOpponentReport, type knownClubForm } from '../../game/competitionHub';
 import { BarChart3, Crosshair, Activity } from 'lucide-react';
 
 interface AnalyticsHubTabProps {
@@ -34,6 +35,20 @@ function buildRadarPolygon(values: number[], cx: number, cy: number, radius: num
     .join(' ');
 }
 
+
+function RecordedForm({label,form}:{label:string;form:ReturnType<typeof knownClubForm>}) {
+ const labels={W:'فوز',D:'تعادل',L:'خسارة'};
+ return <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-3 space-y-2" data-testid="recorded-form">
+  <h4 className="font-bold text-sm">{label}</h4>
+  {form.matches.length===0?<p className="text-xs text-[var(--fcl-muted)]">لا توجد نتائج مؤكدة مؤرخة في السجل المتاح.</p>:<>
+   <p className="text-xs">العينة: {form.matches.length}/5 · فوز {form.wins} · تعادل {form.draws} · خسارة {form.losses}</p>
+   <p className="text-xs">له {form.gf} أهداف · عليه {form.ga} أهداف</p>
+   <div className="flex flex-wrap gap-1">{form.matches.map(m=><span key={m.competitionId+':'+m.id} title={labels[m.outcome]} className={'rounded px-2 py-1 text-xs font-bold '+(m.outcome==='W'?'bg-emerald-700 text-white':m.outcome==='L'?'bg-red-700 text-white':'bg-slate-600 text-white')}>{labels[m.outcome]}</span>)}</div>
+   <ul className="space-y-1 text-xs">{form.matches.map(m=><li key={m.competitionId+':'+m.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-t border-[var(--fcl-border)] pt-2"><span className="min-w-0 break-words">{getWorldClubById(m.opponentId).name} <small className="block text-[var(--fcl-muted)]">{m.date} · {m.home?'داخل الأرض':'خارج الأرض'}</small></span><b dir="ltr">{m.gf} – {m.ga}</b></li>)}</ul>
+  </>}
+ </div>;
+}
+
 export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career }) => {
   const analytics = useMemo(() => computeAnalyticsOverview(career), [career]);
   const sortedSquad = useMemo(() => [...career.squad].sort((a, b) => b.ca - a.ca), [career.squad]);
@@ -51,12 +66,8 @@ export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career }) => {
   const radarA = useMemo(() => (playerA ? getPlayerRadarValues(playerA) : [70, 70, 70, 70, 70, 70]), [playerA]);
   const radarB = useMemo(() => (playerB ? getPlayerRadarValues(playerB) : [70, 70, 70, 70, 70, 70]), [playerB]);
 
-  const nextFixture = getNextUserFixture(career);
-  const nextOpp = nextFixture
-    ? getWorldClubById(
-        nextFixture.homeClubId === career.clubId ? nextFixture.awayClubId : nextFixture.homeClubId
-      )
-    : null;
+  const opponentReport = useMemo(() => nextOpponentReport(career), [career]);
+  const nextOpp = opponentReport ? getWorldClubById(opponentReport.opponentId) : null;
 
   const maxXG = useMemo(() => {
     const peak = Math.max(
@@ -347,38 +358,24 @@ export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career }) => {
         </section>
       </div>
 
-      {/* Tactical Scouting Report for Next Opponent */}
-      {nextOpp && (
-        <section className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5">
-          <h3 className="font-display font-bold text-lg text-[var(--fcl-text)]">
-            تقرير تحليل الخصم القادم: {nextOpp.name}
-          </h3>
-          <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-3.5">
-              <div className="text-[var(--fcl-muted)]">قوة التشكيلة ومستوى النادي</div>
-              <div className="mt-1 font-mono-tabular font-extrabold text-xl text-[var(--fcl-text)]">
-                {nextOpp.strength} / 99
-              </div>
-              <div className="mt-1 text-[var(--fcl-muted)]">ملعب {nextOpp.stadium} · {nextOpp.city}</div>
-            </div>
-            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-3.5">
-              <div className="text-[var(--fcl-muted)]">أبرز نجوم الخصم للمراقبة</div>
-              <div className="mt-1.5 font-bold text-[var(--fcl-text)]">
-                {nextOpp.starPlayers.slice(0, 3).map((s) => s.name).join(' · ') || 'تشكيلة جماعية متوازنة'}
-              </div>
-              <div className="mt-1 text-[#F59E0B]">يُنصح برقابة لصيقة على صانع اللعب</div>
-            </div>
-            <div className="rounded-lg bg-[var(--fcl-surface)] border border-[var(--fcl-border)] p-3.5">
-              <div className="text-[var(--fcl-muted)]">توصية المحلل التكتيكي</div>
-              <div className="mt-1.5 font-semibold text-[var(--fcl-text)] leading-relaxed">
-                {nextOpp.strength >= 82
-                  ? 'خصم قوي جداً — حافظ على تقارب الخطوط واستغل التحولات السريعة خلف الأظهرة.'
-                  : 'أفضلية فنية لفريقك — اعتمد الضغط العالي وبناء اللعب القصير لفرض السيطرة مبكراً.'}
-              </div>
-            </div>
+      {/* RC20.0: evidence-based report, read-only and competition-aware */}
+      <section data-testid="opponent-intelligence" className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-4 space-y-3">
+        <h3 className="font-display font-bold text-lg">تقرير الخصم القادم</h3>
+        {opponentReport && nextOpp ? <>
+          <div className="rounded-lg bg-[var(--fcl-surface)] p-3">
+            <h4 className="font-bold break-words">{nextOpp.name}</h4>
+            <p className="text-xs text-[var(--fcl-muted)]">{opponentReport.next.competitionName} · {opponentReport.next.date} · {opponentReport.next.homeClubId===career.clubId?'داخل الأرض':'خارج الأرض'}</p>
+            <p className="text-xs mt-2">القوة المرجعية للنادي: {nextOpp.strength}/99 · نجوم قاعدة البيانات: {nextOpp.starPlayers.slice(0,3).map(p=>p.name).join(' · ')||'غير متاح'}</p>
+            <p className="text-xs text-[var(--fcl-muted)]">هذه بيانات مرجعية وليست تشكيلة الخصم الفعلية.</p>
           </div>
-        </section>
-      )}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <RecordedForm label="آخر نتائج فريقك" form={opponentReport.own}/>
+            <RecordedForm label="آخر نتائج الخصم" form={opponentReport.opponent}/>
+            <RecordedForm label="المواجهات المباشرة المعروفة" form={opponentReport.headToHead}/>
+          </div>
+          <p className="text-xs text-[var(--fcl-muted)]">النتائج المؤكدة المؤرخة حتى {opponentReport.throughDate} من المسابقات المتاحة في حفظ الموسم الحالي فقط. غياب البيانات لا يعني ضعف الخصم؛ لا توجد توقعات مصطنعة أو تغييرات تكتيكية تلقائية.</p>
+        </>:<p className="text-xs text-[var(--fcl-muted)]">لا توجد مباراة قادمة مؤكدة لفريقك.</p>}
+      </section>
     </div>
   );
 };

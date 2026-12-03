@@ -63,3 +63,28 @@ export function hubRules(state:ManagerCareerState,id:string):string[]{
  if(id.startsWith('super-')){const r=SUPER_CUP_RULES[id.slice(6)];return [`${r?.size??0} أندية · خروج المغلوب`,'التأهل حسب نتائج الموسم السابق في النموذج'];}
  if(id==='promotion')return ['ملحق الصعود وفق القواعد المطبقة على الدرجة','نتيجة المباراة تحدد التأهل؛ ركلات الترجيح منفصلة عن الأهداف'];return [];
 }
+
+/** RC20.0: only use known completed results with a reliable date; never forecast
+ * form or invent results for competitions not covered by the saved career. */
+export function knownClubForm(rows:readonly HubMatch[],clubId:string,throughDate:string,limit=5){
+ const seen=new Set<string>();
+ const matches=rows.filter(f=>involves(f,clubId)&&f.played&&!f.dateEstimated&&!!f.date&&f.date<=throughDate&&Number.isSafeInteger(f.homeGoals)&&Number.isSafeInteger(f.awayGoals)&&f.homeGoals!>=0&&f.awayGoals!>=0)
+ .sort((a,b)=>b.date!.localeCompare(a.date!)||b.round-a.round||a.competitionId.localeCompare(b.competitionId)||a.id.localeCompare(b.id))
+ .filter(f=>{const key=JSON.stringify([f.competitionId,f.id]);if(seen.has(key))return false;seen.add(key);return true;})
+ .slice(0,Math.max(0,limit)).map(f=>{
+  const home=f.homeClubId===clubId,gf=(home?f.homeGoals:f.awayGoals)!,ga=(home?f.awayGoals:f.homeGoals)!;
+  return {id:f.id,competitionId:f.competitionId,date:f.date!,opponentId:home?f.awayClubId:f.homeClubId,home,gf,ga,outcome:gf>ga?'W' as const:gf<ga?'L' as const:'D' as const};
+ });
+ return {matches,wins:matches.filter(f=>f.outcome==='W').length,draws:matches.filter(f=>f.outcome==='D').length,losses:matches.filter(f=>f.outcome==='L').length,gf:matches.reduce((n,f)=>n+f.gf,0),ga:matches.reduce((n,f)=>n+f.ga,0)};
+}
+export function nextOpponentReport(state:ManagerCareerState){
+ const calendar=unifiedCalendar(state,true);
+ const next=calendar.find(f=>!f.played&&involves(f,state.clubId));
+ if(!next)return null;
+ const opponentId=next.homeClubId===state.clubId?next.awayClubId:next.homeClubId;
+ const entries=hubCompetitions(state,calendar);
+ const ids=[...new Set(entries.map(e=>e.id))];
+ const rows=ids.flatMap(id=>hubMatches(state,id,calendar));
+ const throughDate=currentCalendarDate(state);
+ return {next,opponentId,throughDate,competitionIds:ids,own:knownClubForm(rows,state.clubId,throughDate),opponent:knownClubForm(rows,opponentId,throughDate),headToHead:knownClubForm(rows.filter(f=>involves(f,opponentId)),state.clubId,throughDate)};
+}

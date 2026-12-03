@@ -88,6 +88,11 @@ with sync_playwright() as p:
         capture(page,orientation+'-market','.pp-market-card')
         goto('الإدارة والمالية')
         capture(page,orientation+'-campus','.pp-club-campus')
+    goto('مركز التحليل')
+    expect(page.get_by_test_id('opponent-intelligence')).to_be_visible()
+    expect(page.get_by_test_id('opponent-intelligence').get_by_test_id('recorded-form')).to_have_count(3)
+    assert compare(page,uid)['state']==initial['state']
+    print('PASS RC20.0 opponent report and read-only navigation',flush=True)
     assert not layout_errors,('Visual player card clipping/overlap',layout_errors)
     print('PASS RC19.2 screenshot evidence and standard formation card geometry in both orientations',flush=True)
     goto('الإدارة والمالية')

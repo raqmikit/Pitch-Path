@@ -131,3 +131,5 @@ node checks/finalIntegrationRC18.cjs "$out"
 node checks/squadOverview.cjs "$out"
 
 node checks/preMatchLineup.cjs "$out"
+
+node checks/opponentIntelligence.cjs "$out"
