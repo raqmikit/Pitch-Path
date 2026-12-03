@@ -79,7 +79,7 @@ function LineupEditor({career,playerId,onSwap,onInstruction}:{career:ManagerCare
           ['positioning','التمركز',[['hold','ثبات'],['normal','عادي'],['roam','حرية الحركة']]],
           ['widthBehavior','العرض',[['cut_inside','الدخول للعمق'],['normal','عادي'],['stay_wider','البقاء واسعاً']]],
           ['pressIntensity','شدة الضغط',[['less','أقل'],['normal','عادي'],['urgent','مكثف']]],
-        ] as const).map(([key,label,options])=><label key={key} className="block text-xs">{label}<select aria-label={label} className={field} value={slot.instructions?.[key]??'normal'} onChange={e=>{if(options.some(([v])=>v===e.target.value))onInstruction(slot.slotIndex,{[key]:e.target.value} as Partial<PlayerIndividualInstructions>);}}>{options.map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>)}
+        ] as const).map(([key,label,options])=><label key={key} className="block text-xs">{label}<select aria-label={label} className={field} value={slot.instructions?.[key]??'normal'} onChange={e=>{if(options.some((option: readonly [string, string])=>option[0]===e.target.value))onInstruction(slot.slotIndex,{[key]:e.target.value} as Partial<PlayerIndividualInstructions>);}}>{options.map(([v,t])=><option key={v} value={v}>{t}</option>)}</select></label>)}
         <label className="flex items-center gap-2 text-xs"><input type="checkbox" aria-label="رقابة لصيقة" checked={slot.instructions?.markTighter??false} onChange={e=>onInstruction(slot.slotIndex,{markTighter:e.target.checked})}/> رقابة لصيقة</label>
       </fieldset>
     </>}
