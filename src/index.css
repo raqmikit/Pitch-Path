@@ -303,3 +303,22 @@
 @media(min-width:1024px){.pp-tactical-main {grid-column:span 7 / span 7;}.pp-formation-panel {grid-column:span 5 / span 5;}}
 @media(max-width:699px){.pp-launcher {grid-template-columns:repeat(2,minmax(0,1fr));}.pp-game-tile {min-height:88px;padding:10px;gap:7px;}.pp-game-tile>svg {width:25px;height:25px;}.pp-game-tile strong {font-size:13px;}.pp-game-tile small {font-size:10px;}.pp-game-tile>.pp-player-card {display:none;}.pp-club-campus {grid-template-columns:minmax(0,1fr);}.pp-card-pitch {min-height:440px!important;aspect-ratio:4/6!important;}.pp-pitch-card .pp-player-card {padding:2px;border-radius:6px 6px 10px 10px;}.pp-pitch-card .pp-player-portrait>div {width:26px!important;height:26px!important;}.pp-pitch-card .pp-player-name,.pp-pitch-card .pp-player-meta,.pp-pitch-card .pp-player-card-top {font-size:8px;}.pp-pitch-card .pp-player-card-top b {font-size:9px;}.pp-market-card .pp-player-card {width:60px;}}
 @media(orientation:landscape) and (min-width:700px) and (max-width:1023px){.pp-tactical-workspace {grid-template-columns:minmax(0,1fr);}.pp-lineup-arena {grid-template-columns:minmax(0,1fr) minmax(140px,30%);}.pp-card-pitch{max-width:460px;}.pp-launcher{grid-template-columns:repeat(3,minmax(0,1fr));}}
+
+/* RC19.2 visual correction: retain touch targets and compact the pitch cards
+   at wider viewport widths, where adjacent forward slots are closely spaced. */
+@media(min-width:700px) {
+ .pp-pitch-card {width:clamp(44px,12%,60px)!important;}
+ .pp-pitch-card .pp-player-card {padding:2px;border-radius:7px 7px 11px 11px;}
+ .pp-pitch-card .pp-player-portrait>div {width:30px!important;height:30px!important;}
+ .pp-pitch-card .pp-player-name,.pp-pitch-card .pp-player-meta,.pp-pitch-card .pp-player-card-top {font-size:9px;}
+ .pp-pitch-card .pp-player-card-top b {font-size:10px;padding:1px 2px;}
+}
+/* Keep long bilingual club names inside their own match-summary columns. */
+.pp-match-hero > .mt-5.flex.items-center.justify-between > div {min-width:0;}
+.pp-match-hero > .mt-5.flex.items-center.justify-between .truncate {white-space:normal;overflow-wrap:anywhere;text-overflow:clip;max-width:100%;}
+@media(max-width:639px) {
+ .pp-match-hero > .mt-5.flex.items-center.justify-between {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;padding-inline:8px;}
+ .pp-match-hero > .mt-5.flex.items-center.justify-between > div > div {max-width:100%;}
+ .pp-match-hero > .mt-5.flex.items-center.justify-between .truncate {font-size:13px;line-height:1.3;}
+ .pp-match-hero > .mt-5.flex.items-center.justify-between > div:nth-child(2) {padding-inline:2px;}
+}
