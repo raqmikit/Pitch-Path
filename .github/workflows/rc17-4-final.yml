@@ -1,0 +1,226 @@
+name: RC17.4 Final Build and Season Validation
+on:
+  push:
+    branches: ['rc17.4-final-validation']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clean-build-validation:
+    if: github.ref == 'refs/heads/rc17.4-final-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: '.nvmrc'
+      - name: Verify exact tracked lockfile and clean installation
+        run: |
+          node --version
+          npm --version
+          node -e 'const [major,minor]=process.versions.node.split(".").map(Number); if(major!==22||minor<12)process.exit(1)'
+          git ls-files --error-unmatch package-lock.json
+          npm ci --include=dev --no-audit --no-fund
+          git diff --exit-code -- package.json package-lock.json
+      - name: TypeScript full check
+        run: npm run lint
+      - name: Complete cumulative regression suite
+        run: npm run test:regression
+      - name: Build unmodified source without deployment
+        run: |
+          npm run build
+          node checks/deployArtifact.cjs
+          git diff --exit-code
+      - name: Inventory and hash final build assets
+        run: |
+          test -s dist/index.html
+          test -s dist/_redirects
+          mkdir "$RUNNER_TEMP/rc174-evidence"
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/rc174-evidence/dist-sha256.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/rc174-evidence/source-commit.txt"
+          sha256sum package-lock.json > "$RUNNER_TEMP/rc174-evidence/lock-sha256.txt"
+          wc -l "$RUNNER_TEMP/rc174-evidence/dist-sha256.txt"
+      - name: Preserve build evidence only (never deploy)
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc17.4-build-evidence
+          path: ${{ runner.temp }}/rc174-evidence/
+          if-no-files-found: error
+          retention-days: 30
+  browser-validation:
+    if: github.ref == 'refs/heads/rc17.4-final-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      LOCAL_PROJECT_ID: pitch-rc174-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: supabase/setup-cli@v1
+        with:
+          version: '2.122.1'
+      - name: Verify safety harness and Docker
+        run: |
+          supabase --version
+          test "$(supabase --version)" = '2.122.1'
+          docker info --format '{{.ServerVersion}}'
+          python verification/rc17-gates/test-harness-safety.py
+      - name: Initialize disposable local project with base and six migrations
+        run: |
+          ROOT="$GITHUB_WORKSPACE"
+          LOCAL="$RUNNER_TEMP/$LOCAL_PROJECT_ID"
+          mkdir "$LOCAL"
+          cd "$LOCAL"
+          supabase init
+          mkdir -p supabase/migrations
+          cp "$ROOT/supabase/schema.sql" supabase/migrations/202611300001_base_schema.sql
+          cp "$ROOT"/supabase/migrations/*.sql supabase/migrations/
+          python - <<'PY'
+          import os, pathlib, re, tomllib
+          p=pathlib.Path('supabase/config.toml')
+          s=p.read_text()
+          def set_value(section,key,value):
+              global s
+              pattern=r'(?m)(^\['+re.escape(section)+r'\]\s*\n)([\s\S]*?)(?=^\[|\Z)'
+              m=re.search(pattern,s)
+              if not m: raise AssertionError('Missing config section: '+section)
+              body,n=re.subn(r'(?m)^'+re.escape(key)+r'\s*=.*$',key+' = '+value,m.group(2))
+              if n==0: body=key+' = '+value+'\n'+body
+              if n>1: raise AssertionError('Duplicate config setting')
+              s=s[:m.start(2)]+body+s[m.end(2):]
+          s,n=re.subn(r'(?m)^project_id\s*=.*$', 'project_id = "'+os.environ['LOCAL_PROJECT_ID']+'"',s)
+          assert n==1
+          set_value('auth','enable_signup','true')
+          set_value('auth.email','enable_signup','true')
+          set_value('auth.email','enable_confirmations','false')
+          cfg=tomllib.loads(s)
+          assert cfg['project_id']==os.environ['LOCAL_PROJECT_ID']
+          assert cfg['api']['port']==54321 and cfg['db']['port']==54322
+          assert cfg['auth']['enable_signup'] and cfg['auth']['email']['enable_signup']
+          assert not cfg['auth']['email']['enable_confirmations']
+          p.write_text(s)
+          PY
+          printf 'Isolated migration files:\n'
+          ls -1 supabase/migrations
+          test "$(find supabase/migrations -maxdepth 1 -name '*.sql' | wc -l)" -ge 7
+          test ! -e supabase/.temp/project-ref
+      - name: Start real local Supabase stack
+        run: |
+          cd "$RUNNER_TEMP/$LOCAL_PROJECT_ID"
+          test ! -e supabase/.temp/project-ref
+          if ! supabase start > "$RUNNER_TEMP/rc172-start.log" 2>&1; then
+            sed -E 's/(eyJ[A-Za-z0-9_.-]+|sb_(secret|publishable)_[A-Za-z0-9_-]+)/[REDACTED]/g' "$RUNNER_TEMP/rc172-start.log" | tail -100
+            exit 1
+          fi
+          echo 'Local Supabase started successfully'
+      - name: Verify all migrations actually applied
+        run: |
+          cd "$RUNNER_TEMP/$LOCAL_PROJECT_ID"
+          DB="supabase_db_$LOCAL_PROJECT_ID"
+          docker inspect "$DB" --format '{{.State.Running}}' | grep -x true
+          docker exec "$DB" psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 -Atc 'select version from supabase_migrations.schema_migrations order by version' > "$RUNNER_TEMP/rc172-actual-migrations.txt"
+          for f in supabase/migrations/*.sql; do basename "$f" | cut -d_ -f1; done | sort > "$RUNNER_TEMP/rc172-expected-migrations.txt"
+          diff -u "$RUNNER_TEMP/rc172-expected-migrations.txt" "$RUNNER_TEMP/rc172-actual-migrations.txt"
+          cat "$RUNNER_TEMP/rc172-actual-migrations.txt"
+      - name: Real PostgreSQL atomic commit and permissions
+        run: |
+          DB="supabase_db_$LOCAL_PROJECT_ID"
+          for f in supabase/tests/rc17_atomic_commit.sql supabase/tests/rc17_atomic_write_access.sql; do
+            echo "Running $f"
+            docker exec -i "$DB" psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 -v isolated_test=1 -f - < "$f"
+          done
+      - name: Real local Auth PostgREST RLS and concurrent writes
+        run: |
+          umask 077
+          cd "$RUNNER_TEMP/$LOCAL_PROJECT_ID"
+          supabase status -o json > "$RUNNER_TEMP/rc172-local-status.json"
+          cd "$GITHUB_WORKSPACE"
+          KEY="$(python - <<'PY'
+          import json, os, pathlib, urllib.parse
+          d=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'rc172-local-status.json').read_text())
+          u=urllib.parse.urlsplit(d['API_URL'])
+          assert u.scheme=='http' and u.hostname in ('127.0.0.1','localhost') and u.port==54321
+          key=d.get('ANON_KEY') or d.get('PUBLISHABLE_KEY')
+          assert key
+          print(key)
+          PY
+          )"
+          echo "::add-mask::$KEY"
+          PITCH_TEST_ANON_KEY="$KEY" python verification/rc17-gates/supabase-http-test.py --local-isolated --url http://127.0.0.1:54321
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: '.nvmrc'
+      - name: Install locked dependencies and Playwright Chromium
+        run: |
+          TEST_APP="$RUNNER_TEMP/rc173-app"
+          mkdir "$TEST_APP"
+          git archive HEAD | tar -x -C "$TEST_APP"
+          cd "$TEST_APP"
+          npm ci --include=dev --no-audit --no-fund
+          python -m venv "$RUNNER_TEMP/rc173-venv"
+          "$RUNNER_TEMP/rc173-venv/bin/pip" install 'playwright==1.56.0'
+          "$RUNNER_TEMP/rc173-venv/bin/python" -m playwright install --with-deps chromium
+      - name: Real native Web Locks harness in Chromium
+        run: |
+          CHROMIUM="$("$RUNNER_TEMP/rc173-venv/bin/python" - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print(p.chromium.executable_path)
+          PY
+          )"
+          test -x "$CHROMIUM"
+          if [ ! -e /usr/bin/chromium ]; then sudo ln -s "$CHROMIUM" /usr/bin/chromium; fi
+          PATH="$RUNNER_TEMP/rc173-app/node_modules/.bin:$PATH" "$RUNNER_TEMP/rc173-venv/bin/python" verification/rc17-tabs/browser-test.py
+      - name: Build isolated copy of real React app and test against local Auth and REST
+        run: |
+          umask 077
+          TEST_APP="$RUNNER_TEMP/rc173-app"
+          export TEST_APP
+          KEY="$(python - <<'PY'
+          import json, os, pathlib, urllib.parse
+          d=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'rc172-local-status.json').read_text())
+          u=urllib.parse.urlsplit(d['API_URL'])
+          assert u.scheme=='http' and u.hostname in ('127.0.0.1','localhost') and u.port==54321
+          key=d.get('ANON_KEY') or d.get('PUBLISHABLE_KEY')
+          assert key
+          print(key)
+          PY
+          )"
+          echo "::add-mask::$KEY"
+          export PITCH_TEST_ANON_KEY="$KEY"
+          python - <<'PY'
+          import os, pathlib, re, json
+          p=pathlib.Path(os.environ['TEST_APP'])/'src/lib/supabaseAuth.ts'
+          s=p.read_text()
+          replacement='createClient('+json.dumps('http://127.0.0.1:54321')+', '+json.dumps(os.environ['PITCH_TEST_ANON_KEY'])+')'
+          s,n=re.subn(r"createClient\('https://[a-z0-9]+\.supabase\.co', '[^']+'\)",lambda _:replacement,s)
+          assert n==1, 'Refusing to build: could not replace exactly one hosted client'
+          p.write_text(s)
+          PY
+          cd "$TEST_APP"
+          npm run build
+          node checks/deployArtifact.cjs
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/rc173-preview.log" 2>&1 &
+          PREVIEW_PID=$!
+          trap 'kill "$PREVIEW_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/rc173-venv/bin/python" verification/rc17-browser/season-browser-test.py
+          git diff --exit-code
+      - name: Stop only disposable project
+        if: always()
+        run: |
+          LOCAL="$RUNNER_TEMP/$LOCAL_PROJECT_ID"
+          if [ -f "$LOCAL/supabase/config.toml" ]; then
+            cd "$LOCAL"
+            supabase stop --no-backup
+          fi
+          rm -f "$RUNNER_TEMP/rc172-local-status.json" "$RUNNER_TEMP/rc172-start.log"
