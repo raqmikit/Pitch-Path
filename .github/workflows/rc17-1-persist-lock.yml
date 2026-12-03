@@ -1,0 +1,55 @@
+name: RC17.1 Persist Verified Lockfile
+on:
+  push:
+    branches: ['rc17.1-dependency-recovery']
+    paths: ['.github/workflows/rc17-1-persist-lock.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  persist:
+    if: github.ref == 'refs/heads/rc17.1-dependency-recovery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: rc17.1-dependency-recovery
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc17.1-package-lock
+          run-id: 47022390365
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/rc171-lock
+      - name: Verify exact artifact and manifest
+        env:
+          LOCK_PATH: ${{ runner.temp }}/rc171-lock/package-lock.json
+        run: |
+          printf '%s  %s\n' 'f7ab1b9e30246228e596f6b335c32b6673d8768c4bf7048916f7a933f8ffb9ae' "$LOCK_PATH" | sha256sum -c -
+          node --input-type=commonjs <<'NODE'
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          const p=JSON.parse(fs.readFileSync('package.json','utf8'));
+          const l=JSON.parse(fs.readFileSync(process.env.LOCK_PATH,'utf8'));
+          assert.equal(l.lockfileVersion,3);
+          assert.equal(l.packages[''].version,p.version);
+          const sort=o=>Object.fromEntries(Object.entries(o||{}).sort(([a],[b])=>a.localeCompare(b)));
+          for(const k of ['dependencies','devDependencies','optionalDependencies','peerDependencies'])assert.deepEqual(sort(l.packages[''][k]),sort(p[k]),k);
+          NODE
+      - name: Commit only verified lockfile to test branch
+        env:
+          LOCK_PATH: ${{ runner.temp }}/rc171-lock/package-lock.json
+        run: |
+          test "$(git branch --show-current)" = rc17.1-dependency-recovery
+          if [ -e package-lock.json ]; then
+            cmp package-lock.json "$LOCK_PATH"
+            echo 'Verified lockfile already present'
+            exit 0
+          fi
+          cp "$LOCK_PATH" package-lock.json
+          git add -- package-lock.json
+          test "$(git diff --cached --name-only)" = package-lock.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'RC17.1: persist verified npm lockfile from successful run 47022390365'
+          git push origin HEAD:refs/heads/rc17.1-dependency-recovery
