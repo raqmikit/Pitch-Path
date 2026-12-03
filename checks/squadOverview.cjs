@@ -1,0 +1,16 @@
+const a=require('node:assert/strict'),out=process.argv[2],m=require(out+'/game/managerEngine.js'),s=require(out+'/game/squadOverview.js'),med=require(out+'/game/medicalEngine.js');
+const career=m.createUnifiedManagerCareer({...m.HANSI_FLICK_PRESET,clubId:'es-barcelona'});
+const players=career.squad, before=JSON.stringify(players);
+const metrics=s.squadOverview(players);
+a.equal(metrics.total,players.length);a.equal(metrics.starters,players.filter(p=>p.isStarter).length);
+a.equal(metrics.readiness,Math.round(players.reduce((n,p)=>n+med.matchReadiness(p),0)/players.length));
+for(const role of ['GK','DEF','MID','FWD'])a.deepEqual(new Set(s.selectSquadPlayers(players,'',role,'all','name').map(p=>p.id)),new Set(players.filter(p=>p.role===role).map(p=>p.id)));
+a.ok(s.selectSquadPlayers(players,players[0].name,'all','all','name').some(p=>p.id===players[0].id));
+const sorted=s.selectSquadPlayers(players,'','all','all','readiness');a.ok(sorted.every((p,i)=>i===0||med.matchReadiness(sorted[i-1])>=med.matchReadiness(p)));
+const sample=[{...players[0],injuredRounds:2,contractYears:1,isLoan:false},{...players[1],injuredRounds:0,stamina:40,contractYears:1,isLoan:true},{...players[2],injuredRounds:0,stamina:100,chronicFatigue:0,medical:{kind:'muscle',initialRounds:1,recoveryRounds:1,episodes:1},contractYears:3,isLoan:false}];
+a.deepEqual(s.selectSquadPlayers(sample,'','all','injured','name').map(p=>p.id),[sample[0].id]);
+a.deepEqual(s.selectSquadPlayers(sample,'','all','rotation','name').map(p=>p.id),[sample[1].id]);
+a.deepEqual(s.selectSquadPlayers(sample,'','all','contract','name').map(p=>p.id),[sample[0].id]);
+a.deepEqual(s.selectSquadPlayers(sample,'','all','recovery','name').map(p=>p.id),[sample[2].id]);
+a.equal(s.squadOverview([]).readiness,0);a.equal(JSON.stringify(players),before);
+console.log('Squad Hub PASS: actual roster, medical readiness, role/search/sort/status filters, loans, contract risk, no state mutation');

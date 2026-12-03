@@ -30,6 +30,7 @@ import {
   getFormationMeta,
 } from '../../game/tacticsAndDevEngine';
 import { PlayerDetailModal } from '../PlayerDetailModal';
+import { SquadOverview } from './SquadOverview';
 import {
   AlertTriangle,
   Bookmark,
@@ -45,6 +46,7 @@ import {
   Sparkles,
   Target,
   Undo2,
+  Users,
 } from 'lucide-react';
 
 interface SquadTacticsTabProps {
@@ -66,7 +68,7 @@ interface SquadTacticsTabProps {
   onTalkToPlayer: (playerId: string, topic: 'praise' | 'promise' | 'discipline') => void;
 }
 
-type TacticsSubTab = 'pitch' | 'roles' | 'setpieces' | 'analysis' | 'training';
+type TacticsSubTab = 'overview' | 'pitch' | 'roles' | 'setpieces' | 'analysis' | 'training';
 
 const ROLE_LABELS: Record<PlayerRole, string> = {
   GK: 'حارس',
@@ -210,6 +212,7 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-3">
         <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="أقسام التكتيك والفريق">
           {[
+            { id: 'overview' as const, label: 'قائمة الفريق', icon: Users },
             { id: 'pitch' as const, label: 'التشكيلة والملعب (18 خطة)', icon: Layers },
             { id: 'roles' as const, label: 'الأدوار والتعليمات (41 دوراً)', icon: Sliders },
             { id: 'setpieces' as const, label: 'الكرات الثابتة', icon: Flag },
@@ -288,6 +291,9 @@ export const SquadTacticsTab: React.FC<SquadTacticsTabProps> = ({
       {/* ===================================================================== */}
       {/* SUB-TAB 1: INTERACTIVE PITCH + 18 FORMATIONS + DRAG & DROP + SQUAD    */}
       {/* ===================================================================== */}
+      {subTab === 'overview' && (
+        <SquadOverview career={career} onOpenPlayer={setSelectedPlayerId} />
+      )}
       {subTab === 'pitch' && (
         <>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">

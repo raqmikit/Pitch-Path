@@ -25,6 +25,7 @@
     "../src/game/combinedWorldCalendar.ts",
     "../src/game/competitionHub.ts",
     "../src/game/competitionMatchIntegration.ts",
+    "../src/game/squadOverview.ts",
     "../src/server/legacyCloudWrite.ts"
   ]
 }
