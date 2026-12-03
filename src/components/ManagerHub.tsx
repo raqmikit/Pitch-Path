@@ -617,7 +617,7 @@ export const ManagerHub: React.FC<ManagerHubProps> = ({
             />
           )}
 
-          {activeTab === 'analytics' && <AnalyticsHubTab career={career} />}
+          {activeTab === 'analytics' && <AnalyticsHubTab career={career} onGoToTab={handleSelectTab} />}
 
           {activeTab === 'transfers' && (
             <TransfersTab

@@ -102,6 +102,21 @@ with sync_playwright() as p:
         capture(page,orientation+'-tactical-intelligence','[data-testid=tactical-intelligence]')
         assert compare(page,uid)['state']==initial['state']
     print('PASS RC20.1 tactical advice rendered on both phone orientations; save unchanged',flush=True)
+    for width,height,orientation in [(390,844,'portrait'),(844,390,'landscape')]:
+        page.set_viewport_size({'width':width,'height':height})
+        goto('الرئيسية')
+        page.get_by_test_id('open-match-preparation').tap()
+        prep=page.get_by_test_id('match-preparation')
+        expect(prep).to_be_visible()
+        expect(prep.get_by_test_id('preparation-lineup-count')).to_have_text('11/11')
+        capture(page,orientation+'-match-preparation','[data-testid=match-preparation]')
+        prep.get_by_test_id('preparation-go-development').tap()
+        expect(page.get_by_role('heading',name='تطوير اللاعبين',exact=True).first).to_be_visible()
+        goto('مركز التحليل')
+        page.get_by_test_id('preparation-go-squad').tap()
+        expect(page.get_by_test_id('manual-pitch')).to_be_visible()
+        assert compare(page,uid)['state']==initial['state']
+    print('PASS RC20.2 preparation navigation and unchanged save on both phone orientations',flush=True)
     assert not layout_errors,('Visual player card clipping/overlap',layout_errors)
     print('PASS RC19.2 screenshot evidence and standard formation card geometry in both orientations',flush=True)
     goto('الإدارة والمالية')
@@ -120,6 +135,11 @@ with sync_playwright() as p:
     s.tap()
     button(page.get_by_test_id('manual-slot-editor'),'إخلاء المركز إلى الدكة').tap()
     vacant=compare(page,uid);assert vacant['state']['board']['advancedTactics']['slots'][1]['playerId'] is None
+    goto('مركز التحليل')
+    expect(page.get_by_test_id('preparation-lineup-count')).to_have_text('10/11')
+    expect(page.get_by_test_id('preparation-lineup-status')).to_contain_text('تحتاج')
+    assert compare(page,uid)['state']==vacant['state']
+    goto('الفريق والتكتيك')
     page.get_by_test_id('manual-bench').locator('[data-player-id="'+pid+'"]').tap()
     s.tap()
     filled=compare(page,uid);assert filled['state']['board']['advancedTactics']['slots'][1]['playerId']==pid

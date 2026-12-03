@@ -2,13 +2,14 @@ import React, { useMemo, useState } from 'react';
 import { ManagerCareerState, SquadPlayer } from '../../types/career';
 import { computePlayerDetailedAttrs, getWorldClubById } from '../../data/worldDatabase';
 import { computeAnalyticsOverview } from '../../game/managerEngine';
-import { nextOpponentReport, tacticalIntelligence, type knownClubForm } from '../../game/competitionHub';
+import { nextOpponentReport, tacticalIntelligence, matchPreparation, type knownClubForm } from '../../game/competitionHub';
 import { reviewMatchLineup } from '../../game/preMatchLineup';
 import { matchReadiness } from '../../game/medicalEngine';
 import { BarChart3, Crosshair, Activity } from 'lucide-react';
 
 interface AnalyticsHubTabProps {
   career: ManagerCareerState;
+  onGoToTab: (tab: 'squad'|'development'|'dashboard') => void;
 }
 
 const RADAR_AXES = ['التسديد', 'التمرير', 'المراوغة', 'الدفاع', 'السرعة', 'الرؤية'] as const;
@@ -51,7 +52,7 @@ function RecordedForm({label,form}:{label:string;form:ReturnType<typeof knownClu
  </div>;
 }
 
-export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career }) => {
+export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career, onGoToTab }) => {
   const analytics = useMemo(() => computeAnalyticsOverview(career), [career]);
   const sortedSquad = useMemo(() => [...career.squad].sort((a, b) => b.ca - a.ca), [career.squad]);
   const defaultOutfield = useMemo(() => {
@@ -70,6 +71,7 @@ export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career }) => {
 
   const opponentReport = useMemo(() => nextOpponentReport(career), [career]);
   const nextOpp = opponentReport ? getWorldClubById(opponentReport.opponentId) : null;
+  const preparation=useMemo(()=>matchPreparation(career,opponentReport),[career,opponentReport]);
   const intelligence = useMemo(() => {
     if(!opponentReport)return null;
     const selected=reviewMatchLineup(career).ids;
@@ -108,6 +110,33 @@ export const AnalyticsHubTab: React.FC<AnalyticsHubTabProps> = ({ career }) => {
 
   return (
     <div className="space-y-6">
+      <section data-testid="match-preparation" className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-4 space-y-3">
+        <h3 className="font-display font-bold text-lg">مركز التحضير للمباراة</h3>
+        {preparation&&nextOpp ? <>
+          <p className="text-sm font-semibold break-words">{nextOpp.name} · {opponentReport?.next.competitionName} · {preparation.date}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div className="rounded border border-[var(--fcl-border)] p-2">الأيام المتبقية <b className="block text-lg">{preparation.days}</b></div>
+            <div className="rounded border border-[var(--fcl-border)] p-2">المراكز المشغولة <b data-testid="preparation-lineup-count" className="block text-lg">{preparation.filled}/11</b></div>
+            <div className="rounded border border-[var(--fcl-border)] p-2">متوسط جاهزية المختارين المتاحين <b className="block text-lg">{preparation.averageReadiness===null?'—':preparation.averageReadiness+'%'}</b></div>
+            <div className="rounded border border-[var(--fcl-border)] p-2">نتائج الخصم المعروفة <b className="block text-lg">{preparation.opponentSample}/5</b></div>
+          </div>
+          <p data-testid="preparation-lineup-status" className={preparation.lineupValid?'text-sm font-bold text-emerald-500':'text-sm font-bold text-red-500'}>{preparation.lineupValid?'التشكيلة صالحة وفق المراجعة الحالية':'التشكيلة تحتاج إلى تصحيح قبل المباراة'}</p>
+          {preparation.blockers.map((v,i)=><p key={i} className="text-xs text-red-500">{v}</p>)}
+          {preparation.warnings.map((v,i)=><p key={i} className="text-xs text-amber-500">{v}</p>)}
+          <div className="rounded-lg border border-[var(--fcl-border)] p-3 space-y-2 text-xs">
+            <h4 className="font-bold text-sm">التدريب والاستشفاء</h4>
+            <p>الشدة الأسبوعية الحالية: {({recovery:'استشفاء',balanced:'متوازنة',intense:'مكثفة'})[preparation.intensity]} · {preparation.trained?'تم تسجيل تدريب الجولة':'لم يسجل تدريب الجولة'}</p>
+            <p data-testid="preparation-training-advice">{preparation.trainingAdvice==='recovery'?'اقتراح: راجع الاستشفاء للاعبين منخفضي الجاهزية.':preparation.trainingAdvice==='light'?'اقتراح: تجنب الأحمال المرتفعة مع اقتراب المباراة.':'اقتراح: حافظ على أحمال متوازنة وراجع احتياجات الفريق.'}</p>
+            {preparation.low.map(p=><p key={p.id}>{p.name} · {p.readiness}%</p>)}
+          </div>
+          {preparation.replacements.map(r=><div key={r.slot} className="rounded border border-[var(--fcl-border)] p-2 text-xs"><b>بدائل طبيعية للمركز {r.slot+1} · {r.player}</b><p>{r.candidates.length?r.candidates.map(p=>p.name+' '+p.readiness+'%').join(' · '):'لا يوجد بديل طبيعي جاهز في الدكة.'}</p></div>)}
+          <div className="rounded border border-[var(--fcl-border)] p-3 text-xs space-y-1"><h4 className="font-bold">أولويات المراجعة التكتيكية</h4>{preparation.advice.map(a=><p key={a.id}>{a.action}</p>)}</div>
+          <div className="flex flex-wrap gap-2">
+            {([{tab:'squad',label:'مراجعة التشكيلة والتكتيك'},{tab:'development',label:'فتح التدريب والتطوير'},{tab:'dashboard',label:'العودة للمباراة القادمة'}] as const).map(a=><button key={a.tab} type="button" data-testid={'preparation-go-'+a.tab} onClick={()=>onGoToTab(a.tab)} className="rounded-lg border border-[var(--fcl-primary)] px-3 py-2 text-xs font-bold">{a.label}</button>)}
+          </div>
+          <p className="text-xs text-[var(--fcl-muted)]">لوحة مراجعة فقط: لا تغيّر التشكيلة أو التدريب ولا تضيف شرطاً جديداً لبدء المباراة. الإيقافات ليست ضمن بيانات الأهلية الحالية.</p>
+        </>:<p className="text-xs text-[var(--fcl-muted)]">لا توجد مباراة قادمة مؤكدة لفريقك.</p>}
+      </section>
       {/* Top KPI Summary */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-4">

@@ -1,3 +1,6 @@
+import {reviewMatchLineup,roleFit} from './preMatchLineup';
+import {matchReadiness} from './medicalEngine';
+import {ensureDevelopmentCenter} from './tacticsAndDevEngine';
 import {domesticWorldId} from './unifiedDomesticCup';
 import type {ManagerCareerState, Fixture} from '../types/career';
 import {careerCompetitions,type CompetitionEntry} from './competitionRegistry';
@@ -119,4 +122,31 @@ export function tacticalIntelligence(own:ReturnType<typeof knownClubForm>,oppone
  }
  if(!advice.length)advice.push({id:'neutral',priority:'info',reason:'لا توجد إشارة قوية وفق الحدود الحالية والعينة المحدودة.',action:'احتفظ بحرية اختيار الخطة وراجع ظروف المباراة.'});
  return {ownProfile,opponentProfile,selectedCount:readiness.length,lowReadiness,advice};
+}
+
+/** RC20.2: derived preparation state, not a second lineup/training store.
+ * The existing kickoff gate remains authoritative; recommendations are optional. */
+export function matchPreparation(state:ManagerCareerState,report=nextOpponentReport(state)){
+ if(!report)return null;
+ const review=reviewMatchLineup(state);
+ const selected=state.squad.filter(p=>review.ids.has(p.id)&&p.injuredRounds===0);
+ const low=selected.filter(p=>matchReadiness(p)<65).map(p=>({id:p.id,name:p.name,readiness:matchReadiness(p)}));
+ const intensity=ensureDevelopmentCenter(state).weeklyIntensity;
+ const intelligence=tacticalIntelligence(report.own,report.opponent,selected.map(matchReadiness),state.tactics.pressing);
+ const today=currentCalendarDate(state);
+ const days=Math.max(0,Math.round((Date.parse(report.next.date+'T00:00:00Z')-Date.parse(today+'T00:00:00Z'))/86400000));
+ const replacements=review.advanced.slots.flatMap(s=>{
+  const p=state.squad.find(x=>x.id===s.playerId),role=review.meta.slots[s.slotIndex]?.role;
+  if(!p||!role||matchReadiness(p)>=65)return [];
+  const candidates=review.bench.filter(x=>x.injuredRounds===0&&roleFit(x,role)==='natural'&&matchReadiness(x)>=65)
+   .sort((a,b)=>matchReadiness(b)-matchReadiness(a)||b.ca-a.ca||a.id.localeCompare(b.id)).slice(0,3)
+   .map(x=>({id:x.id,name:x.name,readiness:matchReadiness(x)}));
+  return [{slot:s.slotIndex,player:p.name,candidates}];
+ });
+ return {fixtureId:report.next.id,competitionId:report.next.competitionId,date:report.next.date,days,
+  lineupValid:review.valid,filled:review.filled,blockers:review.blockers,warnings:review.warnings,
+  selectedReady:selected.length,averageReadiness:selected.length?Math.round(selected.reduce((n,p)=>n+matchReadiness(p),0)/selected.length):null,
+  low,intensity,trained:state.trainedThisRound,replacements,
+  trainingAdvice:low.length?'recovery' as const:days<=1?'light' as const:'balanced' as const,
+  opponentSample:report.opponent.matches.length,advice:intelligence.advice};
 }

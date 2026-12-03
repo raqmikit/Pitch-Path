@@ -21,3 +21,17 @@ intel=hub.tacticalIntelligence(empty,tight,[90,NaN,101,-1],'medium');a.equal(int
 const small=hub.knownClubForm([mk('x','2026-08-01','a','b',10,10),mk('y','2026-08-02','a','c',10,10)],'a','2026-08-10');
 intel=hub.tacticalIntelligence(empty,small,ready,'medium');a.deepEqual(intel.advice.map(x=>x.id),['coverage']);
 console.log('PASS RC20.1 observed score profiles, sample guard, tactical advice, selected readiness, read-only inputs');
+
+// RC20.2: preparation is a projection of manual slots and real training state.
+const tactics=require(out+'/game/tacticsAndDevEngine.js'),lineup=require(out+'/game/preMatchLineup.js'),cloud=require(out+'/lib/cloudRows.js');
+const fresh=m.createUnifiedManagerCareer({...m.HANSI_FLICK_PRESET,clubId:'es-barcelona'});
+const original=JSON.stringify(fresh),prep=hub.matchPreparation(fresh);
+a.ok(prep);a.equal(prep.filled,11);a.equal(prep.lineupValid,true);a.equal(prep.selectedReady,11);a.equal(prep.fixtureId,hub.nextOpponentReport(fresh).next.id);a.equal(JSON.stringify(fresh),original);
+const cleared=tactics.clearTacticalSlot(fresh,1),vac=hub.matchPreparation(cleared);
+a.equal(vac.filled,10);a.equal(vac.lineupValid,false);a.ok(vac.blockers.length);a.equal(lineup.preparedMatchCareer(cleared),null);
+const pid=lineup.reviewMatchLineup(fresh).advanced.slots[1].playerId;
+const tired={...fresh,squad:fresh.squad.map(p=>p.id===pid?{...p,stamina:40}:p)},tiredBefore=JSON.stringify(tired),tp=hub.matchPreparation(tired);
+a.ok(tp.low.some(x=>x.id===pid));a.equal(tp.trainingAdvice,'recovery');a.equal(tp.lineupValid,true);a.ok(tp.replacements.some(x=>x.slot===1));a.ok(tp.replacements.flatMap(x=>x.candidates).every(x=>!lineup.reviewMatchLineup(tired).ids.has(x.id)));a.equal(JSON.stringify(tired),tiredBefore);
+const restored=cloud.hydrateCareerSnapshot(JSON.parse(JSON.stringify(cloud.buildCareerRow('prep',cleared).state)));a.equal(hub.matchPreparation(restored).filled,10);a.equal(hub.matchPreparation(restored).lineupValid,false);
+a.equal(hub.matchPreparation(fresh,null),null);
+console.log('PASS RC20.2 read-only match preparation, existing kickoff gate, manual vacancy, recovery advice, natural bench alternatives, cloud restore');
