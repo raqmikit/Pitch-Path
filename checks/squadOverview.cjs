@@ -40,5 +40,9 @@ const patch={shootFrequency:'more',dribbleFrequency:'less',passRisk:'risky',posi
 state=tactics.applyAdvancedTacticsPatch(state,{slots:adv().slots.map(x=>x.slotIndex===target.slotIndex?{...x,instructions:patch}:x)});
 invariant();a.deepEqual(adv().slots[target.slotIndex].instructions,patch);
 const restored=cloud.hydrateCareerSnapshot(JSON.parse(JSON.stringify(cloud.buildCareerRow('test-user',state).state)));
-a.deepEqual(tactics.ensureAdvancedTactics(restored).slots,adv().slots);
+// JSON transport omits undefined optional fields; compare the complete serialized slots.
+const serializedSlots=slots=>JSON.parse(JSON.stringify(slots));
+a.deepEqual(serializedSlots(tactics.ensureAdvancedTactics(restored).slots),serializedSlots(adv().slots));
+a.deepEqual(tactics.ensureAdvancedTactics(restored).slots[target.slotIndex].instructions,patch);
+a.deepEqual(restored.squad.filter(p=>p.isStarter).map(p=>p.id).sort(),state.squad.filter(p=>p.isStarter).map(p=>p.id).sort());
 console.log('Squad lineup actions PASS: explicit bench replacement, position swap, keeper/injury guards, seven instructions, cloud roundtrip');
