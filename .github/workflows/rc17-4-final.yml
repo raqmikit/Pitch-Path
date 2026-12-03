@@ -51,11 +51,16 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   browser-validation:
+    name: browser-validation (${{ matrix.mode }})
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [season, 2d, 3d]
     if: github.ref == 'refs/heads/rc17.4-final-validation'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      LOCAL_PROJECT_ID: pitch-rc174-${{ github.run_id }}-${{ github.run_attempt }}
+      LOCAL_PROJECT_ID: pitch-rc174-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.mode }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -175,7 +180,7 @@ jobs:
           test -x "$CHROMIUM"
           if [ ! -e /usr/bin/chromium ]; then sudo ln -s "$CHROMIUM" /usr/bin/chromium; fi
           PATH="$RUNNER_TEMP/rc173-app/node_modules/.bin:$PATH" "$RUNNER_TEMP/rc173-venv/bin/python" verification/rc17-tabs/browser-test.py
-      - name: Build isolated copy of real React app and test against local Auth and REST
+      - name: Build isolated React app and run independent ${{ matrix.mode }} acceptance
         run: |
           umask 077
           TEST_APP="$RUNNER_TEMP/rc173-app"
@@ -213,7 +218,11 @@ jobs:
           done
           curl -fsS http://127.0.0.1:4173/ >/dev/null
           cd "$GITHUB_WORKSPACE"
-          "$RUNNER_TEMP/rc173-venv/bin/python" verification/rc17-browser/season-browser-test.py
+          case "${{ matrix.mode }}" in
+            season) "$RUNNER_TEMP/rc173-venv/bin/python" verification/rc17-browser/season-browser-test.py ;;
+            2d|3d) "$RUNNER_TEMP/rc173-venv/bin/python" verification/rc17-browser/live-match-browser-test.py "${{ matrix.mode }}" ;;
+            *) exit 1 ;;
+          esac
           git diff --exit-code
       - name: Stop only disposable project
         if: always()

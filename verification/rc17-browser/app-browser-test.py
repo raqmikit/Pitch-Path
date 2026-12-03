@@ -84,60 +84,61 @@ def context(browser):
         p.on('pageerror',lambda e:errors.append(str(e).splitlines()[0][:300]))
     c.on('page',onpage)
     return c,offline,forbidden,errors
-with sync_playwright() as p:
-    browser=p.chromium.launch(headless=True,args=['--disable-dev-shm-usage'])
-    print('Chromium',browser.version,flush=True)
-    c,offline,forbidden,errors=context(browser)
-    a=c.new_page()
-    a.goto(APP,wait_until='domcontentloaded')
-    ready(a)
-    assert a.evaluate('isSecureContext && !!navigator.locks')
-    sign(a,True)
-    s=session(a); assert s
-    uid=s['uid']
-    create(a,NAME)
-    first=compare(a,uid)
-    assert first['state']['coach']['firstName']==NAME
-    print('PASS React signup, five-step wizard, genuine atomic cloud save and local journal',flush=True)
-    b=c.new_page(); b.goto(APP,wait_until='domcontentloaded')
-    expect(b.get_by_role('alert').filter(has_text='الحفظ مقفل')).to_be_visible(timeout=60000)
-    before=journal(a,uid)
-    button(b,'متابعة المسيرة').click()
-    expect(b.locator('.pp-workspace')).to_have_count(0)
-    assert journal(a,uid)==before
-    print('PASS actual second tab blocked; journal unchanged',flush=True)
-    b.close()
-    offline['rest']=True
-    theme(a)
-    a.wait_for_function("""k=>JSON.parse(localStorage.getItem(k))?.dirty===true""",arg=BASE+':'+uid,timeout=30000)
-    dirty=journal(a,uid)
-    assert dirty['state']!=first['state']
-    a.close()
-    a=c.new_page();a.goto(APP,wait_until='domcontentloaded')
-    ready(a)
-    expect(button(a,'متابعة المسيرة')).to_be_visible(timeout=60000)
-    assert journal(a,uid)['state']==dirty['state'] and journal(a,uid)['dirty']
-    print('PASS offline save survives closing writer and reopening real UI',flush=True)
-    offline['rest']=False
-    a.evaluate("window.dispatchEvent(new Event('online'))")
-    final=compare(a,uid)
-    assert final['state']==dirty['state']
-    assert final['base']!=first['base']
-    print('PASS online retry flushes journal to real Supabase',flush=True)
-    button(a,'تسجيل الخروج').click()
-    expect(button(a,'تسجيل الدخول')).to_be_visible(timeout=60000)
-    ready(a)
-    c.close()
-    d,off2,forbidden2,errors2=context(browser)
-    q=d.new_page();q.goto(APP,wait_until='domcontentloaded');ready(q)
-    assert q.evaluate("(k)=>localStorage.getItem(k)===null",BASE+':'+uid)
-    sign(q)
-    restored=compare(q,uid)
-    assert restored['state']==final['state'] and restored['base']==final['base']
-    button(q,'متابعة المسيرة').click()
-    expect(q.locator('.pp-workspace')).to_be_visible(timeout=60000)
-    print('PASS fresh browser context login restores cloud career and opens manager hub',flush=True)
-    assert not forbidden+forbidden2, 'Forbidden external API requests: '+str(forbidden+forbidden2)
-    assert not errors+errors2, 'Unhandled page errors: '+str(errors+errors2)
-    d.close();browser.close()
-    print('PASS React browser acceptance; no external API traffic or unhandled page errors',flush=True)
+if __name__ == '__main__':
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True,args=['--disable-dev-shm-usage'])
+        print('Chromium',browser.version,flush=True)
+        c,offline,forbidden,errors=context(browser)
+        a=c.new_page()
+        a.goto(APP,wait_until='domcontentloaded')
+        ready(a)
+        assert a.evaluate('isSecureContext && !!navigator.locks')
+        sign(a,True)
+        s=session(a); assert s
+        uid=s['uid']
+        create(a,NAME)
+        first=compare(a,uid)
+        assert first['state']['coach']['firstName']==NAME
+        print('PASS React signup, five-step wizard, genuine atomic cloud save and local journal',flush=True)
+        b=c.new_page(); b.goto(APP,wait_until='domcontentloaded')
+        expect(b.get_by_role('alert').filter(has_text='الحفظ مقفل')).to_be_visible(timeout=60000)
+        before=journal(a,uid)
+        button(b,'متابعة المسيرة').click()
+        expect(b.locator('.pp-workspace')).to_have_count(0)
+        assert journal(a,uid)==before
+        print('PASS actual second tab blocked; journal unchanged',flush=True)
+        b.close()
+        offline['rest']=True
+        theme(a)
+        a.wait_for_function("""k=>JSON.parse(localStorage.getItem(k))?.dirty===true""",arg=BASE+':'+uid,timeout=30000)
+        dirty=journal(a,uid)
+        assert dirty['state']!=first['state']
+        a.close()
+        a=c.new_page();a.goto(APP,wait_until='domcontentloaded')
+        ready(a)
+        expect(button(a,'متابعة المسيرة')).to_be_visible(timeout=60000)
+        assert journal(a,uid)['state']==dirty['state'] and journal(a,uid)['dirty']
+        print('PASS offline save survives closing writer and reopening real UI',flush=True)
+        offline['rest']=False
+        a.evaluate("window.dispatchEvent(new Event('online'))")
+        final=compare(a,uid)
+        assert final['state']==dirty['state']
+        assert final['base']!=first['base']
+        print('PASS online retry flushes journal to real Supabase',flush=True)
+        button(a,'تسجيل الخروج').click()
+        expect(button(a,'تسجيل الدخول')).to_be_visible(timeout=60000)
+        ready(a)
+        c.close()
+        d,off2,forbidden2,errors2=context(browser)
+        q=d.new_page();q.goto(APP,wait_until='domcontentloaded');ready(q)
+        assert q.evaluate("(k)=>localStorage.getItem(k)===null",BASE+':'+uid)
+        sign(q)
+        restored=compare(q,uid)
+        assert restored['state']==final['state'] and restored['base']==final['base']
+        button(q,'متابعة المسيرة').click()
+        expect(q.locator('.pp-workspace')).to_be_visible(timeout=60000)
+        print('PASS fresh browser context login restores cloud career and opens manager hub',flush=True)
+        assert not forbidden+forbidden2, 'Forbidden external API requests: '+str(forbidden+forbidden2)
+        assert not errors+errors2, 'Unhandled page errors: '+str(errors+errors2)
+        d.close();browser.close()
+        print('PASS React browser acceptance; no external API traffic or unhandled page errors',flush=True)

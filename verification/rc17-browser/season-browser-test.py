@@ -1,4 +1,4 @@
-"""RC17.4: genuine UI season progression, no injected game state, loopback only.
+"""RC17.4: instant-simulation-only UI season progression, no injected game state, loopback only.
 Runs the accepted RC17.3 suite first, then continues that synthetic account.
 All game mutations use real UI buttons. API requests are read-only assertions.
 """
@@ -6,7 +6,7 @@ import pathlib, runpy, re
 from datetime import date, timedelta
 from playwright.sync_api import sync_playwright, expect
 
-helpers=runpy.run_path(str(pathlib.Path(__file__).with_name('app-browser-test.py')))
+helpers=runpy.run_path(str(pathlib.Path(__file__).with_name('app-browser-test.py')), run_name='__main__')
 APP,API,KEY=map(helpers.get,('APP','API','KEY'))
 button,ready,sign,session,context,compare,journal=map(helpers.get,('button','ready','sign','session','context','compare','journal'))
 def logs(page,uid):
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     dashboard=page.get_by_role('region',name='المباراة القادمة')
     expect(dashboard).to_be_visible(timeout=60000)
     print('PASS RC17.4 cloud-restored career entered through actual UI',flush=True)
-    state=first; played=0; advanced=0; used_live=False; completed=False
+    state=first; played=0; advanced=0; completed=False
     for step in range(240):
         if visible(page.locator('.pp-job-screen')):
             raise AssertionError('Career dismissed before season completion; inspect deterministic scenario')
@@ -95,7 +95,6 @@ with sync_playwright() as p:
         advance=button(dashboard,'التقدم إلى موعد المباراة')
         world=button(dashboard,'استكمال الموسم العالمي')
         simulate=button(dashboard,'محاكاة تكتيكية فورية')
-        live=button(dashboard,'قيادة المباراة 2D')
         before=state
         if visible(advance) or visible(world):
             (advance if visible(advance) else world).click()
@@ -105,17 +104,7 @@ with sync_playwright() as p:
             assert calendar_date(state['state'])>=calendar_date(before['state']), f"Calendar moved backwards: {calendar_date(before['state'])} -> {calendar_date(state['state'])}; round {before['state']['currentRound']} -> {state['state']['currentRound']}; played={played}; action={step}"
             advanced+=1
         elif visible(simulate):
-            if visible(live) and not used_live:
-                live.click()
-                pause=page.get_by_role('button',name='إيقاف مؤقت (P)')
-                expect(pause).to_be_visible(timeout=60000)
-                pause.click()
-                modal=page.get_by_role('dialog',name='المباراة متوقفة مؤقتاً')
-                button(modal,'محاكاة باقي الدقائق فوراً').click()
-                expect(report).to_be_visible(timeout=120000)
-                used_live=True
-            else:
-                simulate.click()
+            simulate.click()
             state=compare(page,uid)
             assert state['base']!=before['base'], 'Match action did not advance saved revision'
             if state['state']['coach']['careerMatches']!=before['state']['coach']['careerMatches']:
@@ -134,7 +123,7 @@ with sync_playwright() as p:
         else:
             raise AssertionError('No valid UI action for season progression')
     assert completed, 'Season not completed within 240 UI actions'
-    assert used_live and played>0 and advanced>0
+    assert played>0 and advanced>0
     c.close()
     d,off2,forbidden2,errors2=context(browser)
     q=d.new_page();q.goto(APP,wait_until='domcontentloaded');ready(q);sign(q)
