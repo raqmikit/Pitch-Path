@@ -11,7 +11,9 @@ import type { ManagerCareerState } from '../types/career';
 import { addDays, seasonStart, leagueDate } from "./seasonDates";
 export { addDays, seasonStart, leagueDate } from "./seasonDates";
 export function weekday(date:string):number { return (new Date(date+'T00:00:00Z').getUTCDay()+6)%7; }
-export function currentCalendarDate(state:ManagerCareerState):string { const stored=state.board.clock?.date; if(stored && /^\d{4}-\d{2}-\d{2}$/.test(stored) && Number.isFinite(Date.parse(stored)) && stored>=addDays(seasonStart(state.season),-6) && stored<=addDays(leagueDate(state.season,state.totalRounds),60)) return stored; return addDays(leagueDate(state.season,state.currentRound),-Math.max(0,5-(state.board.clock?.dayIndex??0))); }
+// Match the persisted fixture scheduling horizon; a long global season must not rewind a valid clock.
+const seasonCalendarHorizon=(season:number)=>addDays(seasonStart(season),730);
+export function currentCalendarDate(state:ManagerCareerState):string { const stored=state.board.clock?.date; if(stored && /^\d{4}-\d{2}-\d{2}$/.test(stored) && Number.isFinite(Date.parse(stored)) && stored>=addDays(seasonStart(state.season),-6) && stored<=seasonCalendarHorizon(state.season)) return stored; return addDays(leagueDate(state.season,state.currentRound),-Math.max(0,5-(state.board.clock?.dayIndex??0))); }
 export function leagueCalendar(state:ManagerCareerState) { return state.fixtures.map(f=>({...f,date:f.playedDate??leagueDate(state.season,f.round),competitionId:state.leagueId,competitionType:'league' as const,kickoffHour:17})).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)); }
 export function advanceCalendar(state:ManagerCareerState,mode:'hour'|'day'|'matchday',target:string) { const previous=currentCalendarDate(state); const oldHour=state.board.clock?.hour??8; if(target<previous || (target===previous&&oldHour>=17))return {date:previous,hour:oldHour,dayIndex:weekday(previous),changed:false,ready:true}; let date=previous,hour=oldHour; if(mode==='matchday'){date=target;hour=17;} else if(mode==='day'){date=addDays(date,1);hour=8;} else {hour+=2;if(hour>=23){date=addDays(date,1);hour=8;}} if(date>target || (date===target&&hour>17)){date=target;hour=17;} return {date,hour,dayIndex:weekday(date),changed:date!==previous,ready:date===target&&hour>=17}; }
 
@@ -105,7 +107,7 @@ export function promotionCalendar(state:ManagerCareerState,lastDate?:string){
 // Persist only pending user fixtures, scoped to the current club and season.
 function persistedCalendarDate(state:ManagerCareerState,f:{id:string;date:string;played:boolean}):string {
  const saved=state.board.calendarSchedule;const date=saved?.dates?.[f.id];
- return !f.played&&saved?.season===state.season&&saved.clubId===state.clubId&&typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date))&&date>=f.date&&date<=addDays(seasonStart(state.season),730)?date:f.date;
+ return !f.played&&saved?.season===state.season&&saved.clubId===state.clubId&&typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date))&&date>=f.date&&date<=seasonCalendarHorizon(state.season)?date:f.date;
 }
 export function persistCalendarSchedule(state:ManagerCareerState):ManagerCareerState {
  const dates=Object.fromEntries(unifiedCalendar(state).filter(f=>f.homeClubId===state.clubId||f.awayClubId===state.clubId).map(f=>[f.id,f.date]));

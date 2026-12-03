@@ -36,8 +36,9 @@ def assert_saved_match(page,uid,before,after):
     assert ledger(before['state']).issubset(ledger(state))
     return summary
 def calendar_date(state):
-    # Mirror seasonDates.ts / currentCalendarDate for legal legacy clocks
-    # without an explicit date. Do not modify the browser save.
+    # Only calculate a fallback for legacy clocks missing a stored date.
+    # Observe explicit timestamps independently of engine validation so a
+    # bad horizon cannot hide a real backward clock movement.
     season=state['season']
     first=date(2026+max(0,season-1),8,15)
     first+=timedelta(days=(5-first.weekday())%7)
@@ -46,13 +47,9 @@ def calendar_date(state):
         return first+timedelta(days=r*7-(r//5)*3)
     clock=state['board'].get('clock') or {}
     stored=clock.get('date')
-    if stored and re.fullmatch(r'\d{4}-\d{2}-\d{2}',stored):
-        try:
-            d=date.fromisoformat(stored)
-            if first-timedelta(days=6)<=d<=league_date(state['totalRounds'])+timedelta(days=60):
-                return d
-        except ValueError:
-            pass
+    if stored is not None:
+        assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',stored), 'Malformed stored calendar date'
+        return date.fromisoformat(stored)
     return league_date(state['currentRound'])-timedelta(days=max(0,5-clock.get('dayIndex',0)))
 
 def visible(loc):
@@ -105,7 +102,7 @@ with sync_playwright() as p:
             state=compare(page,uid)
             assert state['base']!=before['base'], 'Calendar advance did not save'
             assert state['state']['coach']['careerMatches']==before['state']['coach']['careerMatches'], 'Calendar advance played managed match without consent'
-            assert calendar_date(state['state'])>=calendar_date(before['state']), 'Calendar moved backwards'
+            assert calendar_date(state['state'])>=calendar_date(before['state']), f"Calendar moved backwards: {calendar_date(before['state'])} -> {calendar_date(state['state'])}; round {before['state']['currentRound']} -> {state['state']['currentRound']}; played={played}; action={step}"
             advanced+=1
         elif visible(simulate):
             if visible(live) and not used_live:
@@ -133,7 +130,7 @@ with sync_playwright() as p:
                     button(page,'متابعة المسيرة').click()
                     print('PASS reload after match preserves result and does not duplicate rewards/log',flush=True)
                 elif played%5==0:
-                    print(f'RC17.4 managed matches persisted: {played}',flush=True)
+                    print(f"RC17.4 managed matches persisted: {played}; date={calendar_date(state['state'])}; round={state['state']['currentRound']}",flush=True)
         else:
             raise AssertionError('No valid UI action for season progression')
     assert completed, 'Season not completed within 240 UI actions'
