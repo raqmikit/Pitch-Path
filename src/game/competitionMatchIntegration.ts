@@ -9,7 +9,7 @@ import {afterMatchFitness} from './medicalEngine';
 import {advanceWorldSimulation} from "./worldSimulationEngine";
 import {isUnemployed} from './professionalCareer';
 export type CompetitionMatchInput=Pick<MatchSummary,'fixtureId'|'homeGoals'|'awayGoals'|'simulated'|'stats'|'events'|'managerRating'|'scorersSummaryAr'>&{userScorers?:Array<{playerId:string;playerName:string;isAssist?:boolean}>};
-export function readyCompetitionEvent(s:ManagerCareerState){const f=nextCalendarEvent(s),clock=s.board.clock;return !isUnemployed(s)&&f&&clock&&(clock.date>f.date||clock.date===f.date&&clock.hour>=f.kickoffHour)?f:undefined;}
+export function readyCompetitionEvent(s:ManagerCareerState){const f=nextCalendarEvent(s),clock=s.board.clock;return !isUnemployed(s)&&f&&clock&&clock.date===currentCalendarDate(s)&&(clock.date>f.date||clock.date===f.date&&clock.hour>=f.kickoffHour)?f:undefined;}
 export function isUserEvent(s:ManagerCareerState,f:{homeClubId:string;awayClubId:string}){return f.homeClubId===s.clubId||f.awayClubId===s.clubId;}
 export function recordCompetitionMatch(s:ManagerCareerState,input:CompetitionMatchInput):ManagerCareerState{
  const f=readyCompetitionEvent(s);if(!f||f.id!==input.fixtureId||!isUserEvent(s,f)||![input.homeGoals,input.awayGoals].every(n=>Number.isSafeInteger(n)&&n>=0))return s;

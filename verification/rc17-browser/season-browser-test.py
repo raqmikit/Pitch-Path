@@ -2,7 +2,7 @@
 Runs the accepted RC17.3 suite first, then continues that synthetic account.
 All game mutations use real UI buttons. API requests are read-only assertions.
 """
-import pathlib, runpy, re
+import pathlib, runpy, re, sys
 from datetime import date, timedelta
 from playwright.sync_api import sync_playwright, expect
 
@@ -133,4 +133,59 @@ with sync_playwright() as p:
     assert not forbidden+forbidden2, 'Forbidden external API requests'
     assert not errors+errors2, 'Unhandled browser errors: '+str(errors+errors2)
     print(f'PASS RC17.4 fresh-device season 2 restore: {played} managed matches, {advanced} calendar advances',flush=True)
-    d.close();browser.close()
+    if '--post-rollover' in sys.argv:
+        # Continue the actual restored career; prove season 2 is playable, not merely displayed.
+        baseline=restored
+        old_rows={r['match_id']:r for r in logs(q,uid)}
+        assert all(r['season']==1 for r in old_rows.values())
+        history=baseline['state']['board']['competitionHistory']
+        statistics=baseline['state']['board']['competitionStatisticsHistory']
+        button(q,'متابعة المسيرة').click()
+        dash=q.get_by_role('region',name='المباراة القادمة')
+        expect(dash).to_be_visible(timeout=60000)
+        for _ in range(30):
+            before=restored
+            adv=button(dash,'التقدم إلى موعد المباراة')
+            sim=button(dash,'محاكاة تكتيكية فورية')
+            if visible(adv):
+                adv.click()
+                restored=compare(q,uid)
+                assert restored['base']!=before['base']
+                assert calendar_date(restored['state'])>=calendar_date(before['state'])
+                assert restored['state']['coach']['careerMatches']==before['state']['coach']['careerMatches']
+            elif visible(sim):
+                sim.click()
+                restored=compare(q,uid)
+                assert restored['base']!=before['base']
+                if restored['state']['coach']['careerMatches']>before['state']['coach']['careerMatches']:
+                    assert_saved_match(q,uid,before,restored)
+                    break
+            else:
+                raise AssertionError('No season 2 progression action')
+        else:
+            raise AssertionError('First season 2 managed match not completed within 30 actions')
+        assert restored['state']['season']==2
+        assert restored['state']['coach']['careerMatches']==played+1
+        assert restored['state']['board']['competitionHistory']==history
+        assert restored['state']['board']['competitionStatisticsHistory']==statistics
+        new_rows={r['match_id']:r for r in logs(q,uid)}
+        assert all(new_rows.get(k)==v for k,v in old_rows.items())
+        added=[v for k,v in new_rows.items() if k not in old_rows]
+        assert len(added)==1 and added[0]['season']==2
+        assert ledger(baseline['state']).issubset(ledger(restored['state']))
+        report=q.get_by_role('dialog',name='تقرير نهاية المباراة')
+        expect(report).to_be_visible(timeout=60000)
+        button(report,'متابعة المسيرة').click()
+        d.close()
+        e,off3,forbidden3,errors3=context(browser)
+        fresh=e.new_page();fresh.goto(APP,wait_until='domcontentloaded');ready(fresh);sign(fresh)
+        saved=compare(fresh,uid)
+        assert saved['state']==restored['state'] and saved['base']==restored['base']
+        assert {r['match_id']:r for r in logs(fresh,uid)}==new_rows
+        assert not forbidden+forbidden2+forbidden3
+        assert not errors+errors2+errors3
+        print(f'PASS RC18.1 first season 2 match after real rollover; {played+1} total matches, prior receipts/history/statistics intact, fresh-device restore',flush=True)
+        e.close()
+    else:
+        d.close()
+    browser.close()
