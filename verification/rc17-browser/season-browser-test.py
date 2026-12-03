@@ -3,6 +3,7 @@ Runs the accepted RC17.3 suite first, then continues that synthetic account.
 All game mutations use real UI buttons. API requests are read-only assertions.
 """
 import pathlib, runpy, re
+from datetime import date, timedelta
 from playwright.sync_api import sync_playwright, expect
 
 helpers=runpy.run_path(str(pathlib.Path(__file__).with_name('app-browser-test.py')))
@@ -34,6 +35,26 @@ def assert_saved_match(page,uid,before,after):
     assert any((r['season'],r['round'],r['home_club_id'],r['away_club_id'],r['home_goals'],r['away_goals'])==(state['season'],summary['round'],summary['homeClubId'],summary['awayClubId'],summary['homeGoals'],summary['awayGoals']) for r in rows), 'Real score missing from cloud'
     assert ledger(before['state']).issubset(ledger(state))
     return summary
+def calendar_date(state):
+    # Mirror seasonDates.ts / currentCalendarDate for legal legacy clocks
+    # without an explicit date. Do not modify the browser save.
+    season=state['season']
+    first=date(2026+max(0,season-1),8,15)
+    first+=timedelta(days=(5-first.weekday())%7)
+    def league_date(round_number):
+        r=max(0,round_number-1)
+        return first+timedelta(days=r*7-(r//5)*3)
+    clock=state['board'].get('clock') or {}
+    stored=clock.get('date')
+    if stored and re.fullmatch(r'\d{4}-\d{2}-\d{2}',stored):
+        try:
+            d=date.fromisoformat(stored)
+            if first-timedelta(days=6)<=d<=league_date(state['totalRounds'])+timedelta(days=60):
+                return d
+        except ValueError:
+            pass
+    return league_date(state['currentRound'])-timedelta(days=max(0,5-clock.get('dayIndex',0)))
+
 def visible(loc):
     return loc.count()>0 and loc.first.is_visible()
 with sync_playwright() as p:
@@ -84,7 +105,7 @@ with sync_playwright() as p:
             state=compare(page,uid)
             assert state['base']!=before['base'], 'Calendar advance did not save'
             assert state['state']['coach']['careerMatches']==before['state']['coach']['careerMatches'], 'Calendar advance played managed match without consent'
-            assert state['state']['board']['clock']['date']>=before['state']['board']['clock']['date']
+            assert calendar_date(state['state'])>=calendar_date(before['state']), 'Calendar moved backwards'
             advanced+=1
         elif visible(simulate):
             if visible(live) and not used_live:
