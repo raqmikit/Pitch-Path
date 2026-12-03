@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {WORLD_CLUBS,WORLD_LEAGUES} from '../src/data/worldDatabase';
+import {getClubReference} from '../src/data/global/clubs';
+import {getNationalTeam} from '../src/data/global/nationalTeams';
+import {PROFESSIONAL_REFERENCES,COACH_REFERENCES,STAFF_REFERENCES,STAFF_ROLES,APPOINTMENT_EVIDENCE,getProfessionalReference,appointmentHistory,appointmentsForEmployer,observedStaffOn,unknownEmploymentContract} from '../src/data/global/coachesStaff';
+import {projectCareerCoach,projectCareerStaff} from '../src/data/global/careerStaff';
+import {createManagerCareer,HANSI_FLICK_PRESET,upgradeStaffMember} from '../src/game/managerEngine';
+import {endEmployment,trackProfessionalCareer} from '../src/game/professionalCareer';
+const before=JSON.stringify([WORLD_CLUBS,WORLD_LEAGUES,PROFESSIONAL_REFERENCES,APPOINTMENT_EVIDENCE]);
+assert.equal(COACH_REFERENCES.length,3);assert.equal(STAFF_REFERENCES.length,5);assert.equal(STAFF_ROLES.length,17);
+assert.equal(new Set(PROFESSIONAL_REFERENCES.map(p=>p.id)).size,PROFESSIONAL_REFERENCES.length);
+assert.equal(new Set(APPOINTMENT_EVIDENCE.map(r=>r.id)).size,APPOINTMENT_EVIDENCE.length);
+for(const p of PROFESSIONAL_REFERENCES){assert.equal(p.identityQuality,'VERIFIED');assert.ok(p.sourceUrl.startsWith('https://'));assert.ok(Object.isFrozen(p));assert.equal(getProfessionalReference(p.id),p);assert.ok(STAFF_ROLES.includes(p.primaryRole));}
+for(const r of APPOINTMENT_EVIDENCE){assert.ok(getProfessionalReference(r.professionalId));assert.ok(r.employerType==='club'?getClubReference(r.employerId):getNationalTeam(r.employerId));assert.ok(Object.isFrozen(r));assert.equal(r.endDate,null);assert.ok(appointmentHistory(r.professionalId).includes(r));assert.ok(appointmentsForEmployer(r.employerType,r.employerId).includes(r));}
+assert.equal(observedStaffOn('club','es-barcelona','2026-12-03').length,4);
+assert.equal(observedStaffOn('national-team','nt-eng-senior','2026-12-03').length,0);
+assert.equal(observedStaffOn('club','es-barcelona','2027-01-01').length,0);
+assert.equal(getProfessionalReference('missing'),undefined);
+const unknown=unknownEmploymentContract('coach-hansi-flick','club','es-barcelona','head-coach');
+assert.ok(unknown);assert.equal(unknown.salary,null);assert.equal(unknown.status,'UNKNOWN');assert.equal(unknownEmploymentContract('missing','club','es-barcelona','head-coach'),undefined);
+const state=createManagerCareer({...HANSI_FLICK_PRESET,clubId:'es-barcelona',firstName:'Test',lastName:'Coach'});
+const stateBefore=JSON.stringify(state);
+const a=projectCareerCoach('a',state), b=projectCareerCoach('b',state);
+assert.notEqual(a.id,b.id);assert.equal(a.clubId,'es-barcelona');assert.equal(a.status,'employed');assert.equal(a.quality,'GENERATED');assert.ok(Object.isFrozen(a.attributes));
+assert.equal(projectCareerCoach('a',{...state,professional:undefined}).contractOrigin,'legacy-fallback');
+const staff=projectCareerStaff('a',state);assert.equal(staff.length,6);assert.ok(staff.every(r=>r.personId===null&&r.level>=1&&r.level<=5&&Object.isFrozen(r)));
+assert.notEqual(staff[0].id,projectCareerStaff('b',state)[0].id);
+const upgradeBase={...state,staff:{...state.staff,assistantLevel:1},board:{...state.board,transferBudget:10000000}};
+const upgraded=upgradeStaffMember(upgradeBase,'assistantLevel');assert.equal(upgraded.success,true);
+assert.equal(projectCareerStaff('a',upgraded.state).find(r=>r.role==='assistant-coach')?.level,2);
+assert.equal(projectCareerStaff('b',upgradeBase).find(r=>r.role==='assistant-coach')?.level,1);
+const fired=endEmployment(state,'dismissed');const u=projectCareerCoach('a',fired);
+assert.equal(u.id,a.id);assert.equal(u.status,'unemployed');assert.equal(u.clubId,null);assert.equal(u.salaryWeekly,null);assert.equal(u.contractOrigin,'none');assert.equal(projectCareerStaff('a',fired).length,0);assert.ok(u.history.some(r=>r.reason==='dismissed'));
+const moved=trackProfessionalCareer(state,{...state,clubId:'es-realmadrid'});
+assert.equal(projectCareerCoach('a',moved).id,a.id);assert.equal(projectCareerCoach('a',moved).clubId,'es-realmadrid');assert.equal(projectCareerCoach('b',state).clubId,'es-barcelona');
+assert.throws(()=>projectCareerCoach('',state));assert.throws(()=>projectCareerStaff('a',{...state,clubId:'missing'}));
+assert.equal(JSON.stringify(state),stateBefore);assert.equal(JSON.stringify([WORLD_CLUBS,WORLD_LEAGUES,PROFESSIONAL_REFERENCES,APPOINTMENT_EVIDENCE]),before);
+console.log(JSON.stringify({phase:'GFDB-07',verifiedCoachIdentities:COACH_REFERENCES.length,verifiedStaffIdentities:STAFF_REFERENCES.length,supportedRoles:STAFF_ROLES.length,appointmentEvidence:APPOINTMENT_EVIDENCE.length,datedStaffPageObservations:APPOINTMENT_EVIDENCE.filter(r=>r.observation==='listed-on-staff-page').length,careerStaffCapabilities:staff.length,actualUpgradeTest:true,dismissalAndMoveTest:true,referenceMutation:false,legacySaveMutation:false},null,2));
