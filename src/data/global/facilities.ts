@@ -349,7 +349,7 @@ const facilities:FacilityReference[]=[
     "evidence": "VERIFIED",
     "sourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
     "checkedOn": "2026-12-04",
-    "sourceNote": "ANEP records a 29.3-hectare national-team complex with four natural-grass pitches, three synthetic pitches, one covered pitch and one hybrid pitch, plus a sports medicine/performance centre. A separate beach-soccer pitch is also reported by FRMF."
+    "sourceNote": "FRMF reports a 29.3-hectare national-team complex with four natural-grass pitches, three synthetic pitches, one covered pitch and one hybrid pitch, plus a sports medicine/performance centre. A separate beach-soccer pitch is also reported by FRMF."
   },
   {
     "id": "training-centre-psg-campus",
