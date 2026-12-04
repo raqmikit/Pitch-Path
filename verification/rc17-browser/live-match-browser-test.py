@@ -2,7 +2,7 @@
 Fresh synthetic career per invocation; no injected game state or external API.
 Finish via the actual pause-menu simulation action after observing a live clock.
 """
-import pathlib, runpy, sys
+import pathlib, runpy, sys, os
 from playwright.sync_api import sync_playwright, expect
 
 assert len(sys.argv)==2 and sys.argv[1] in ('2d','3d')
@@ -72,6 +72,9 @@ with sync_playwright() as p:
         expect(tactical).to_be_hidden(timeout=60000)
         assert canvas.evaluate("(c)=>{const gl=c.getContext('webgl2');return !!gl && !gl.isContextLost() && c.width>0 && c.height>0}"), 'Actual WebGL2 context required'
     page.wait_for_function("""()=>Array.from(document.querySelectorAll('[aria-label]')).some(e=>{const m=e.getAttribute('aria-label').match(/الدقيقة (\\d+)$/);return e.getAttribute('aria-label').startsWith('النتيجة ') && m && Number(m[1])>=1})""",timeout=90000)
+    evidence=pathlib.Path(os.environ.get('PITCH_VISUAL_EVIDENCE','/tmp/pitch-visual-evidence'))
+    evidence.mkdir(parents=True,exist_ok=True)
+    page.screenshot(path=str(evidence/('live-match-'+mode+'.png')),animations='disabled')
     # Actual live rendering on a narrow portrait and short landscape viewport.
     for width,height in [(360,800),(844,390)]:
         page.set_viewport_size({'width':width,'height':height})
