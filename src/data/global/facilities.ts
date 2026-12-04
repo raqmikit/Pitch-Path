@@ -169,7 +169,7 @@ const facilities:FacilityReference[]=[
     "evidence": "VERIFIED",
     "sourceUrl": "https://qa-backoffice.concacaf.com/en/w-gold-cup/tickets/dignity-health-sports-park/",
     "checkedOn": "2026-12-04",
-    "sourceNote": "CONCACAF venue page reports a 27,000-seat soccer stadium and a wider multi-sport complex; this is not treated as a single-purpose football site."
+    "sourceNote": "Official venue page reports a 26,000-seat soccer stadium following 2024–25 renovations; older 27,000-seat reports are not used as the current capacity."
   },
   {
     "id": "stadium-eden-park",
@@ -192,7 +192,27 @@ const facilities:FacilityReference[]=[
     "sourceNote": "Eden Park Trust annual report describes New Zealand's national multipurpose stadium as a 50,000-seat venue; current football-specific configuration is not asserted."
   },
   {
-    "id": "training-centre-korea-football-park",
+    {
+  "id": "training-centre-dhsp-us-soccer",
+  "name": "Dignity Health Sports Park — U.S. Soccer Training Headquarters",
+  "kind": "multi-sport-centre",
+  "territoryId": "territory-USA",
+  "locality": "Carson, California",
+  "address": "18400 Avalon Blvd, Carson, CA 90746, USA",
+  "latitude": null,
+  "longitude": null,
+  "addressSourceUrl": "https://www.dignityhealthsportspark.com/connect/contact-us",
+  "coordinatesSourceUrl": null,
+  "openedOn": "2003-06-01",
+  "openedYear": 2003,
+  "ownerType": "unknown",
+  "ownerName": null,
+  "evidence": "VERIFIED",
+  "sourceUrl": "https://www.dignityhealthsportspark.com/about/about-us",
+  "checkedOn": "2026-12-04",
+  "sourceNote": "Official venue page identifies the complex as the U.S. Soccer Federation national-team training headquarters; it also lists a 125-acre multi-sport campus and Galaxy Park's five 5v5 pitches. Dedicated national-team pitch inventory is not stated."
+},
+  "id": "training-centre-korea-football-park",
     "name": "Korea Football Park",
     "kind": "training-centre",
     "territoryId": "territory-KOR",
@@ -756,7 +776,7 @@ const profiles:FacilityProfile[]=[
       "exitCapacity": null,
       "emergencyEvacuationCapacity": null
     },
-    "capacityBasis": "CONCACAF venue page reports a 27,000-seat soccer stadium within a larger 125-acre multi-sport site.",
+    "capacityBasis": "Official venue page reports a 26,000-seat soccer stadium following 2024–25 renovations; not a certified safe-capacity figure.",
     "capacityAsOf": null,
     "pitchCount": null,
     "pitchLengthM": null,
@@ -814,7 +834,41 @@ const profiles:FacilityProfile[]=[
     "infrastructureSourceUrl": "https://edenpark.co.nz/wp-content/uploads/2025/06/Eden-Park-Annual-Report-2024.pdf#page=32"
   },
   {
-    "facilityId": "training-centre-korea-football-park",
+    {
+  "facilityId": "training-centre-dhsp-us-soccer",
+  "publishedSpectatorCapacity": null,
+  "allSeaterCapacity": null,
+  "certifiedSafeCapacity": null,
+  "safeCapacityFactors": {
+    "holdingCapacity": null,
+    "entryCapacity": null,
+    "exitCapacity": null,
+    "emergencyEvacuationCapacity": null
+  },
+  "capacityBasis": null,
+  "capacityAsOf": null,
+  "pitchCount": null,
+  "pitchLengthM": null,
+  "pitchWidthM": null,
+  "pitchSurface": null,
+  "pitchSurfaceCounts": null,
+  "indoorPitchCount": null,
+  "medicalServices": null,
+  "siteAreaHectares": null,
+  "rehabilitationAreaSqM": null,
+  "residentialApartments": null,
+  "wheelchairSpaces": null,
+  "firstAidRoomCount": null,
+  "venueOperationsCentre": null,
+  "emergencyVehicleAccess": null,
+  "safetyCertificateStatus": "unknown",
+  "evidence": "VERIFIED",
+  "sourceUrl": "https://www.dignityhealthsportspark.com/about/about-us",
+  "checkedOn": "2026-12-04",
+  "pitchSourceUrl": null,
+  "infrastructureSourceUrl": "https://www.dignityhealthsportspark.com/about/about-us"
+},
+  "facilityId": "training-centre-korea-football-park",
     "publishedSpectatorCapacity": null,
     "allSeaterCapacity": null,
     "certifiedSafeCapacity": null,
@@ -1837,7 +1891,19 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
     "sourceUrl": "https://www.fcbarcelona.com/en/club/facilities/ciutat-esportiva",
     "checkedOn": "2026-12-04"
   }
-
+,
+{
+  "id": "usage-dhsp-us-soccer-national-team-base",
+  "facilityId": "training-centre-dhsp-us-soccer",
+  "userType": "association",
+  "userId": "fa-usa",
+  "usageType": "national-team-training",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "evidence": "VERIFIED",
+  "sourceUrl": "https://www.dignityhealthsportspark.com/about/about-us",
+  "checkedOn": "2026-12-04"
+}
 ]);
 
 export const ACADEMY_REFERENCES:readonly AcademyReference[]=Object.freeze([
