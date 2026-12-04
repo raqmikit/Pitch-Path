@@ -134,7 +134,7 @@ jobs:
       - name: Preserve build evidence only (never deploy)
         uses: actions/upload-artifact@v4
         with:
-          name: gfdb08-build-evidence
+          name: gfdb09-build-evidence
           path: ${{ runner.temp }}/rc174-evidence/
           if-no-files-found: error
           retention-days: 30
@@ -317,7 +317,7 @@ jobs:
         if: always() && matrix.mode == 'squad'
         uses: actions/upload-artifact@v4
         with:
-          name: gfdb08-mobile-visual-evidence
+          name: gfdb09-mobile-visual-evidence
           path: /tmp/pitch-visual-evidence/
           if-no-files-found: error
           retention-days: 14
