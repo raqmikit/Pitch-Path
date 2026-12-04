@@ -533,7 +533,7 @@ const facilities:FacilityReference[]=[
   },
   {
     "id": "medical-centre-centre-orthopedique-santy",
-    "name": "Centre Orthopédique Santy",
+    "name": "Lyons Medical Centre (Santy Orthopaedic Centre and Albert Trillat Centre",
     "kind": "medical-centre",
     "territoryId": "territory-fra",
     "locality": "Lyon",
@@ -547,9 +547,9 @@ const facilities:FacilityReference[]=[
     "ownerType": "unknown",
     "ownerName": null,
     "evidence": "HISTORICAL",
-    "sourceUrl": "https://inside.fifa.com/health-and-medical/centers-of-excellence",
+    "sourceUrl": "https://inside.fifa.com/news/fifa-medical-centre-of-excellence-lyon-france-2904283",
     "checkedOn": "2026-12-04",
-    "sourceNote": "Listed in FIFA's Medical Centre of Excellence directory; the page references a 2017 reaccreditation round. Current accreditation and operational status are not confirmed."
+    "sourceNote": "FIFA's 2017 article states that the Santy Orthopaedic Centre and Albert Trillat Centre together formed the accredited Lyons Medical Centre; current accreditation is not confirmed."
   },
   {
     "id": "medical-centre-hss-new-york",
@@ -566,10 +566,10 @@ const facilities:FacilityReference[]=[
     "openedYear": null,
     "ownerType": "unknown",
     "ownerName": null,
-    "evidence": "HISTORICAL",
-    "sourceUrl": "https://inside.fifa.com/health-and-medical/centers-of-excellence",
+    "evidence": "VERIFIED",
+    "sourceUrl": "https://news.hss.edu/hss-chief-of-sports-medicine-riley-j-williams-iii-md-named-fifa-venue-medical-officer-for-the-2026-world-cup/",
     "checkedOn": "2026-12-04",
-    "sourceNote": "Listed in FIFA's Medical Centre of Excellence directory; the page references a 2017 reaccreditation round. Current accreditation and operational status are not confirmed."
+    "sourceNote": "HSS states in 2026 that it continues to hold FIFA Medical Centre of Excellence recognition, held since 2014."
   },
   {
     "id": "medical-centre-home-hospital-brasilia",
@@ -586,10 +586,10 @@ const facilities:FacilityReference[]=[
     "openedYear": null,
     "ownerType": "unknown",
     "ownerName": null,
-    "evidence": "HISTORICAL",
-    "sourceUrl": "https://inside.fifa.com/health-and-medical/centers-of-excellence",
+    "evidence": "VERIFIED",
+    "sourceUrl": "https://www.homehospital.com.br/p7793.aspx?IdNoticia=25117&idme=4693",
     "checkedOn": "2026-12-04",
-    "sourceNote": "Listed in FIFA's Medical Centre of Excellence directory; the page references a 2017 reaccreditation round. Current accreditation and operational status are not confirmed."
+    "sourceNote": "HOME Hospital's 2026 institutional notice identifies it as a FIFA Medical Centre of Excellence; current hospital accreditation is reported by the institution."
   },
   {
     "id": "medical-centre-isem-stellenbosch",
@@ -626,10 +626,10 @@ const facilities:FacilityReference[]=[
     "openedYear": null,
     "ownerType": "unknown",
     "ownerName": null,
-    "evidence": "HISTORICAL",
-    "sourceUrl": "https://inside.fifa.com/health-and-medical/centers-of-excellence",
+    "evidence": "VERIFIED",
+    "sourceUrl": "https://www.hosp.kobe-u.ac.jp/imcc/sports-medicine-fifa-medical-centre-of-excellence/",
     "checkedOn": "2026-12-04",
-    "sourceNote": "Listed in FIFA's Medical Centre of Excellence directory; the page references a 2017 reaccreditation round. Current accreditation and operational status are not confirmed."
+    "sourceNote": "Kobe University Hospital's current institutional page identifies the hospital as part of a FIFA Medical Centre of Excellence; it also records the 2017 reaccreditation history."
   }
 ];
 export const FACILITY_REFERENCES:readonly FacilityReference[]=Object.freeze(facilities.map(x=>Object.freeze(x)));
@@ -1501,8 +1501,8 @@ const profiles:FacilityProfile[]=[
     "venueOperationsCentre": null,
     "emergencyVehicleAccess": null,
     "safetyCertificateStatus": "unknown",
-    "evidence": "HISTORICAL",
-    "sourceUrl": "https://inside.fifa.com/health-and-medical/centers-of-excellence",
+    "evidence": "VERIFIED",
+    "sourceUrl": "https://news.hss.edu/hss-chief-of-sports-medicine-riley-j-williams-iii-md-named-fifa-venue-medical-officer-for-the-2026-world-cup/",
     "checkedOn": "2026-12-04",
     "pitchSourceUrl": null,
     "infrastructureSourceUrl": null
@@ -1535,8 +1535,8 @@ const profiles:FacilityProfile[]=[
     "venueOperationsCentre": null,
     "emergencyVehicleAccess": null,
     "safetyCertificateStatus": "unknown",
-    "evidence": "HISTORICAL",
-    "sourceUrl": "https://inside.fifa.com/health-and-medical/centers-of-excellence",
+    "evidence": "VERIFIED",
+    "sourceUrl": "https://www.homehospital.com.br/p7793.aspx?IdNoticia=25117&idme=4693",
     "checkedOn": "2026-12-04",
     "pitchSourceUrl": null,
     "infrastructureSourceUrl": null
@@ -1603,8 +1603,8 @@ const profiles:FacilityProfile[]=[
     "venueOperationsCentre": null,
     "emergencyVehicleAccess": null,
     "safetyCertificateStatus": "unknown",
-    "evidence": "HISTORICAL",
-    "sourceUrl": "https://inside.fifa.com/health-and-medical/centers-of-excellence",
+    "evidence": "VERIFIED",
+    "sourceUrl": "https://www.hosp.kobe-u.ac.jp/imcc/sports-medicine-fifa-medical-centre-of-excellence/",
     "checkedOn": "2026-12-04",
     "pitchSourceUrl": null,
     "infrastructureSourceUrl": null
