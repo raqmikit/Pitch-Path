@@ -1750,7 +1750,7 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
     "effectiveFrom": null,
     "effectiveTo": null,
     "evidence": "VERIFIED",
-    "sourceUrl": "https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco",
+    "sourceUrl": "https://sponsor.frmf.ma/fr",
     "checkedOn": "2026-12-04"
   },
   {
@@ -1863,7 +1863,7 @@ export const ACADEMY_REFERENCES:readonly AcademyReference[]=Object.freeze([
     "evidence": "VERIFIED",
     "sourceUrl": "https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco",
     "checkedOn": "2026-12-04",
-    "sourceNote": "FIFA reports the academy opened in 2019 and describes its site as 30 hectares; the linked FRMF complex record reports 29.3 hectares. The programme shares the same campus; age groups and current sex scope remain unknown."
+    "sourceNote": "FIFA reports the academy opened in 2019 and describes its site as 30 hectares; FRMF lists the academy at the Complexe Mohammed VI address, whose project record reports 29.3 hectares. The programme shares the same campus; age groups and current sex scope remain unknown."
   },
   {
     "id": "academy-psg-campus",
@@ -2001,7 +2001,7 @@ export const ACADEMY_FACILITY_LINKS:readonly AcademyFacilityLink[]=Object.freeze
     "facilityId": "training-centre-complexe-mohammed-vi",
     "role": "training-base",
     "evidence": "VERIFIED",
-    "sourceUrl": "https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco",
+    "sourceUrl": "https://sponsor.frmf.ma/fr",
     "checkedOn": "2026-12-04"
   },
   {
