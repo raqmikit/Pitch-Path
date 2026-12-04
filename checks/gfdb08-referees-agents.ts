@@ -17,7 +17,7 @@ assert.equal(AGENTS.length,0);
 const representation=unknownRepresentation('unverified-agent','unverified-player','player');
 assert.equal(representation.fee,null);assert.equal(representation.quality,'UNKNOWN');
 assert.throws(()=>unknownRepresentation('','player','player'));
-console.log(JSON.stringify({phase:'GFDB-08',verifiedOfficials:OFFICIALS.length,verifiedAgents:AGENTS.length,crewValidation:true,realAppointments:0},null,2));
+
 
 import {createManagerCareer,HANSI_FLICK_PRESET,buyTransferTarget,recordManagerMatchAndAdvance,getNextUserFixture} from '../src/game/managerEngine';
 import {generatedMatchOfficial,generatedTransferRepresentation} from '../src/data/global/careerOfficials';
@@ -59,4 +59,4 @@ const scoreOnly=recordSimulatedCompetitionDetails(clean,nextCup,'ucl',[],[played
 assert.deepEqual(scoreOnly.board.competitionMatchDetails?.[0]?.official,saved.official);
 assert.equal(scoreOnly.board.competitionMatchDetails?.[0]?.attribution,'score-simulation');
 assert.equal(clean.board.competitionMatchDetails.length,0);
-console.log(JSON.stringify({phase:'GFDB-08.1',sharedMatchDetailOfficial:true,actualLeagueMatchOfficial:true,scoreOnlyProjection:true,legacyWithoutOfficialAccepted:true,realIdentityRejected:true},null,2));
+console.log(JSON.stringify({phase:'GFDB-08.1',verifiedOfficials:OFFICIALS.length,verifiedAgents:AGENTS.length,crewValidation:true,realAppointments:0,sharedMatchDetailOfficial:true,actualLeagueMatchOfficial:true,scoreOnlyProjection:true,legacyWithoutOfficialAccepted:true,realIdentityRejected:true},null,2));
