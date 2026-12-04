@@ -87,6 +87,46 @@ const TAHITI_PITCH_SOURCE='https://inside.fifa.com/advancing-football/fifa-forwa
 const TAHITI_ACADEMY_SOURCE='https://inside.fifa.com/talent-development/news/tahiti-talent-academy-gianni-infantino-oceania-1st';
 
 const facilities:FacilityReference[]=[
+ {
+   "kind": "stadium",
+   "territoryId": "territory-mar",
+   "locality": "Rabat",
+   "address": "Complexe Sportif Prince Moulay Abdellah, El Massira C.Y.M., Rabat 10000",
+   "latitude": null,
+   "longitude": null,
+   "addressSourceUrl": "https://www.sonarges.ma/infrastructures/complexe-moulay-abdellah/",
+   "coordinatesSourceUrl": null,
+   "openedOn": null,
+   "openedYear": null,
+   "ownerType": "public",
+   "ownerName": "Urban Community of Rabat",
+   "evidence": "VERIFIED",
+   "checkedOn": "2026-12-04",
+   "id": "stadium-prince-moulay-abdellah-rabat",
+   "name": "Prince Moulay Abdellah Stadium",
+   "sourceUrl": "https://www.cafonline.com/afcon2025/stadiums/moulay-abdellah-stadium-rabat/",
+   "sourceNote": "CAF identifies the owner and SONARGES as manager, and the rebuilt stadium inaugurated 2025-09-05; SONARGES dates the original complex to 1983. Exact coordinates and certified safe capacity not established."
+ },
+ {
+   "kind": "stadium",
+   "territoryId": "territory-mar",
+   "locality": "Rabat",
+   "address": null,
+   "latitude": null,
+   "longitude": null,
+   "addressSourceUrl": null,
+   "coordinatesSourceUrl": null,
+   "openedOn": "2025-05-25",
+   "openedYear": 2025,
+   "ownerType": "unknown",
+   "ownerName": null,
+   "evidence": "VERIFIED",
+   "checkedOn": "2026-12-04",
+   "id": "stadium-olympic-rabat",
+   "name": "Olympic Stadium of Rabat",
+   "sourceUrl": "https://www.cafonline.com/afcon2025/stadiums/olympic-stadium-of-rabat/",
+   "sourceNote": "CAF identifies this as a separate 21,000-seat stadium within the Moulay-Abdellah Sports Complex in Rabat; not the Mohammed VI Football Complex in Salé."
+ },
  {id:'stadium-allianz-arena',name:'Allianz Arena',kind:'stadium',territoryId:BAYER_CLUB.territoryId,locality:'Munich',address:null,latitude:null,longitude:null,addressSourceUrl:null,coordinatesSourceUrl:null,openedOn:null,openedYear:null,ownerType:'unknown',ownerName:null,evidence:'VERIFIED',sourceUrl:ALLIANZ_SOURCE,checkedOn:CHECKED_ON,sourceNote:'FC Bayern official home-venue page; ownership and safety certificate not inferred.'},
  {id:'stadium-spotify-camp-nou',name:'Spotify Camp Nou',kind:'stadium',territoryId:BARCA_CLUB.territoryId,locality:'Barcelona',address:null,latitude:null,longitude:null,addressSourceUrl:null,coordinatesSourceUrl:null,openedOn:null,openedYear:null,ownerType:'unknown',ownerName:null,evidence:'VERIFIED',sourceUrl:BARCA_CAPACITY_SOURCE,checkedOn:CHECKED_ON,sourceNote:'FC Barcelona official occupancy-license statement for Phase 1C; phase-specific capacity is not permanent design capacity.'},
  {id:'training-centre-fc-bayern-campus',name:'FC Bayern Campus',kind:'training-centre',territoryId:BAYER_CLUB.territoryId,locality:'Munich',address:null,latitude:null,longitude:null,addressSourceUrl:null,coordinatesSourceUrl:null,openedOn:'2017-08-01',openedYear:2017,ownerType:'unknown',ownerName:null,evidence:'VERIFIED',sourceUrl:BAYERN_CAMPUS_SOURCE,checkedOn:CHECKED_ON,sourceNote:'Official club page identifies the campus as the home of youth development; ownership is not inferred.'},
@@ -639,6 +679,74 @@ export const facilitiesForTerritory=(territoryId:string):readonly FacilityRefere
 
 const emptyFactors=():SafeCapacityFactors=>Object.freeze({holdingCapacity:null,entryCapacity:null,exitCapacity:null,emergencyEvacuationCapacity:null});
 const profiles:FacilityProfile[]=[
+ {
+   "certifiedSafeCapacity": null,
+   "safeCapacityFactors": {
+     "holdingCapacity": null,
+     "entryCapacity": null,
+     "exitCapacity": null,
+     "emergencyEvacuationCapacity": null
+   },
+   "capacityAsOf": null,
+   "pitchCount": null,
+   "pitchLengthM": null,
+   "pitchWidthM": null,
+   "pitchSurface": null,
+   "pitchSurfaceCounts": null,
+   "indoorPitchCount": null,
+   "medicalServices": null,
+   "siteAreaHectares": null,
+   "rehabilitationAreaSqM": null,
+   "residentialApartments": null,
+   "wheelchairSpaces": null,
+   "firstAidRoomCount": null,
+   "venueOperationsCentre": null,
+   "emergencyVehicleAccess": null,
+   "safetyCertificateStatus": "unknown",
+   "evidence": "VERIFIED",
+   "checkedOn": "2026-12-04",
+   "pitchSourceUrl": null,
+   "infrastructureSourceUrl": "https://www.sonarges.ma/infrastructures/complexe-moulay-abdellah/",
+   "facilityId": "stadium-prince-moulay-abdellah-rabat",
+   "publishedSpectatorCapacity": 68095,
+   "allSeaterCapacity": 68095,
+   "capacityBasis": "CAF and SONARGES publish 68,095 seats; 68,700 is a planned 2030 expansion, not current or certified safe capacity.",
+   "sourceUrl": "https://www.cafonline.com/afcon2025/stadiums/moulay-abdellah-stadium-rabat/"
+ },
+ {
+   "certifiedSafeCapacity": null,
+   "safeCapacityFactors": {
+     "holdingCapacity": null,
+     "entryCapacity": null,
+     "exitCapacity": null,
+     "emergencyEvacuationCapacity": null
+   },
+   "capacityAsOf": null,
+   "pitchCount": null,
+   "pitchLengthM": null,
+   "pitchWidthM": null,
+   "pitchSurface": null,
+   "pitchSurfaceCounts": null,
+   "indoorPitchCount": null,
+   "medicalServices": null,
+   "siteAreaHectares": null,
+   "rehabilitationAreaSqM": null,
+   "residentialApartments": null,
+   "wheelchairSpaces": null,
+   "firstAidRoomCount": null,
+   "venueOperationsCentre": null,
+   "emergencyVehicleAccess": null,
+   "safetyCertificateStatus": "unknown",
+   "evidence": "VERIFIED",
+   "checkedOn": "2026-12-04",
+   "pitchSourceUrl": null,
+   "infrastructureSourceUrl": null,
+   "facilityId": "stadium-olympic-rabat",
+   "publishedSpectatorCapacity": 21000,
+   "allSeaterCapacity": 21000,
+   "capacityBasis": "CAF publishes 21,000 seats, not a certified safe capacity.",
+   "sourceUrl": "https://www.cafonline.com/afcon2025/stadiums/olympic-stadium-of-rabat/"
+ },
  {facilityId:'stadium-allianz-arena',publishedSpectatorCapacity:75000,allSeaterCapacity:70000,certifiedSafeCapacity:null,safeCapacityFactors:emptyFactors(),capacityBasis:'Official FC Bayern facts page: 75,000 covered places; 70,000 all-seater configuration. Not a certified safe-capacity figure.',capacityAsOf:CHECKED_ON,pitchCount:1,pitchLengthM:105,pitchWidthM:68,pitchSurface:null,pitchSurfaceCounts:null,indoorPitchCount:null,medicalServices:null,siteAreaHectares:null,rehabilitationAreaSqM:null,residentialApartments:null,wheelchairSpaces:null,firstAidRoomCount:null,venueOperationsCentre:null,emergencyVehicleAccess:null,safetyCertificateStatus:'unknown',evidence:'VERIFIED',sourceUrl:ALLIANZ_FACTS_SOURCE,checkedOn:CHECKED_ON,pitchSourceUrl:ALLIANZ_SOURCE,infrastructureSourceUrl:null},
  {facilityId:'stadium-spotify-camp-nou',publishedSpectatorCapacity:62652,allSeaterCapacity:null,certifiedSafeCapacity:null,safeCapacityFactors:emptyFactors(),capacityBasis:'FC Barcelona Phase 1C occupancy-license capacity announced 10 March 2026; this is a phase-specific operational figure, not the final design capacity.',capacityAsOf:'2026-03-10',pitchCount:null,pitchLengthM:null,pitchWidthM:null,pitchSurface:null,pitchSurfaceCounts:null,indoorPitchCount:null,medicalServices:null,siteAreaHectares:null,rehabilitationAreaSqM:null,residentialApartments:null,wheelchairSpaces:null,firstAidRoomCount:null,venueOperationsCentre:null,emergencyVehicleAccess:null,safetyCertificateStatus:'unknown',evidence:'VERIFIED',sourceUrl:BARCA_CAPACITY_SOURCE,checkedOn:CHECKED_ON,pitchSourceUrl:null,infrastructureSourceUrl:BARCA_HOME_SOURCE},
  {facilityId:'training-centre-fc-bayern-campus',publishedSpectatorCapacity:2500,allSeaterCapacity:null,certifiedSafeCapacity:null,safeCapacityFactors:emptyFactors(),capacityBasis:'Official FC Bayern page reports seating for 2,500 spectators at youth fixtures.',capacityAsOf:CHECKED_ON,pitchCount:8,pitchLengthM:null,pitchWidthM:null,pitchSurface:null,pitchSurfaceCounts:null,indoorPitchCount:null,medicalServices:null,siteAreaHectares:30,rehabilitationAreaSqM:1000,residentialApartments:35,wheelchairSpaces:null,firstAidRoomCount:null,venueOperationsCentre:null,emergencyVehicleAccess:null,safetyCertificateStatus:'unknown',evidence:'VERIFIED',sourceUrl:BAYERN_CAMPUS_SOURCE,checkedOn:CHECKED_ON,pitchSourceUrl:null,infrastructureSourceUrl:BAYERN_CAMPUS_SOURCE},
@@ -1611,10 +1719,37 @@ const profiles:FacilityProfile[]=[
   }
 ];
 export const FACILITY_PROFILES:readonly FacilityProfile[]=Object.freeze(profiles.map(x=>Object.freeze({...x,safeCapacityFactors:Object.freeze({...x.safeCapacityFactors}),pitchSurfaceCounts:x.pitchSurfaceCounts?Object.freeze({...x.pitchSurfaceCounts}):null,medicalServices:x.medicalServices?Object.freeze([...x.medicalServices]):null})));
+/** Physical complex membership, not another facility or a shared capacity. */
+export const RABAT_MOULAY_ABDELLAH_COMPLEX=Object.freeze({id:'complex-prince-moulay-abdellah-rabat',name:'Prince Moulay Abdellah Sports Complex',territoryId:'territory-mar',locality:'Rabat',facilityIds:Object.freeze(['stadium-prince-moulay-abdellah-rabat','stadium-olympic-rabat']),sourceUrl:'https://www.cafonline.com/afcon2025/stadiums/moulay-abdellah-stadium-rabat/',checkedOn:CHECKED_ON});
 const profileByFacility=new Map(FACILITY_PROFILES.map(x=>[x.facilityId,x]));
 export const getFacilityProfile=(facilityId:string)=>profileByFacility.get(facilityId);
 
+// Match-specific records: the end date equals the match date; no ongoing tenancy is inferred.
 export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
+ {
+   "id": "usage-rabat-main-mar-comoros-2025-12-21",
+   "facilityId": "stadium-prince-moulay-abdellah-rabat",
+   "userType": "association",
+   "userId": "fa-mar",
+   "usageType": "competition-use",
+   "effectiveFrom": "2025-12-21",
+   "effectiveTo": "2025-12-21",
+   "evidence": "VERIFIED",
+   "sourceUrl": "https://www.cafonline.com/afcon2025/news/diaz-and-el-kaabi-fire-morocco-to-winning-start-of-2025-totalenergies-caf-africa-cup-of-nations/",
+   "checkedOn": "2026-12-04"
+ },
+ {
+   "id": "usage-rabat-main-asfar-sundowns-2026-05-24",
+   "facilityId": "stadium-prince-moulay-abdellah-rabat",
+   "userType": "club",
+   "userId": "ma-asfar",
+   "usageType": "home-match",
+   "effectiveFrom": "2026-05-24",
+   "effectiveTo": "2026-05-24",
+   "evidence": "VERIFIED",
+   "sourceUrl": "https://www.cafonline.com/en/caf-champions-league/news/sundowns-hold-off-far-rabat-to-win-second-totalenergies-caf-champions-league-title/",
+   "checkedOn": "2026-12-04"
+ },
  Object.freeze({id:'usage-allianz-arena-bayern-home',facilityId:'stadium-allianz-arena',userType:'club' as const,userId:'de-bayern',usageType:'home-match' as const,effectiveFrom:null,effectiveTo:null,evidence:'VERIFIED' as const,sourceUrl:ALLIANZ_SOURCE,checkedOn:CHECKED_ON}),
  Object.freeze({id:'usage-camp-nou-barcelona-home',facilityId:'stadium-spotify-camp-nou',userType:'club' as const,userId:'es-barcelona',usageType:'home-match' as const,effectiveFrom:'2025-11-22',effectiveTo:null,evidence:'VERIFIED' as const,sourceUrl:BARCA_HOME_SOURCE,checkedOn:CHECKED_ON}),
  Object.freeze({id:'usage-bayern-campus-training',facilityId:'training-centre-fc-bayern-campus',userType:'club' as const,userId:'de-bayern',usageType:'training-base' as const,effectiveFrom:'2017-08-01',effectiveTo:null,evidence:'VERIFIED' as const,sourceUrl:BAYERN_CAMPUS_SOURCE,checkedOn:CHECKED_ON}),
@@ -2100,6 +2235,9 @@ export function validateFacilityRegistry():true{
  unique(FACILITY_REFERENCES.map(x=>x.id),'facility');
  unique(FACILITY_PROFILES.map(x=>x.facilityId),'facility profile');
  unique(FACILITY_USAGES.map(x=>x.id),'facility usage');
+ unique(FACILITY_USAGES.map(x=>JSON.stringify([x.facilityId,x.userType,x.userId,x.usageType,x.effectiveFrom,x.effectiveTo])),'facility usage scope');
+ unique(RABAT_MOULAY_ABDELLAH_COMPLEX.facilityIds,'Rabat complex member');
+ for(const id of RABAT_MOULAY_ABDELLAH_COMPLEX.facilityIds){const f=getFacilityReference(id);if(!f||f.kind!=='stadium'||f.territoryId!==RABAT_MOULAY_ABDELLAH_COMPLEX.territoryId||f.locality!==RABAT_MOULAY_ABDELLAH_COMPLEX.locality)throw Error('Invalid Rabat complex member: '+id);}
  unique(ACADEMY_REFERENCES.map(x=>x.id),'academy');
  unique(ACADEMY_FACILITY_LINKS.map(x=>x.id),'academy facility link');
  unique(LEGACY_VENUE_CANDIDATES.map(x=>x.id),'legacy venue candidate');
