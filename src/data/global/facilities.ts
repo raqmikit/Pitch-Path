@@ -237,7 +237,7 @@ const facilities:FacilityReference[]=[
     "kind": "training-centre",
     "territoryId": "territory-uru",
     "locality": "Canelones",
-    "address": "Camino el Paso Escobar y Ruta 101, Canelones, Uruguay",
+    "address": "Ruta Nacional N.º 101, km 27.800, Departamento de Canelones, Uruguay",
     "latitude": null,
     "longitude": null,
     "addressSourceUrl": "https://www.auf.org.uy/complejo-celeste/",
