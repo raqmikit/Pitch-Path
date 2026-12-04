@@ -193,7 +193,7 @@ export function validateFacilityRegistry():true{
   if(p.allSeaterCapacity!==null&&p.publishedSpectatorCapacity!==null&&p.allSeaterCapacity>p.publishedSpectatorCapacity)throw Error('All-seater capacity exceeds published total: '+p.facilityId);
   if(p.certifiedSafeCapacity!==null&&p.publishedSpectatorCapacity!==null&&p.certifiedSafeCapacity>p.publishedSpectatorCapacity)throw Error('Certified safe capacity exceeds published total: '+p.facilityId);
   const derived=calculateMaximumSafeCapacity(p.safeCapacityFactors);
-  if(derived!==null&&p.certifiedSafeCapacity!==null&&derived!==p.certifiedSafeCapacity)throw Error('Safe-capacity factors mismatch: '+p.facilityId);
+  if(derived!==null&&derived!==p.certifiedSafeCapacity)throw Error('Safe-capacity factors mismatch: '+p.facilityId);
   if(!p.sourceUrl.startsWith('https://')||!p.checkedOn)throw Error('Missing facility profile evidence: '+p.facilityId);
  }
  for(const u of FACILITY_USAGES){
@@ -201,6 +201,10 @@ export function validateFacilityRegistry():true{
   if(u.userType==='club'&&!getClubReference(u.userId))throw Error('Unknown club facility user: '+u.id);
   if(u.userType==='association'&&!getAssociation(u.userId))throw Error('Unknown association facility user: '+u.id);
   if(u.effectiveFrom&&u.effectiveTo&&u.effectiveTo<u.effectiveFrom)throw Error('Invalid facility usage dates: '+u.id);
+  const kind=f.kind;
+  if(u.usageType==='home-match'&&kind!=='stadium')throw Error('Home-match use requires a stadium: '+u.id);
+  if(['training-base','national-team-training','academy-training'].includes(u.usageType)&&!['training-centre','training-ground','academy-campus','multi-sport-centre'].includes(kind))throw Error('Training use requires a training facility: '+u.id);
+  if(u.usageType==='medical-support'&&kind!=='medical-centre'&&kind!=='first-aid-room')throw Error('Medical use requires a medical facility: '+u.id);
  }
  for(const a of ACADEMY_REFERENCES){
   if(!a.id.trim()||!a.name.trim()||!getTerritory(a.territoryId)||!a.sourceUrl.startsWith('https://')||!a.checkedOn)throw Error('Invalid academy: '+a.id);
@@ -211,7 +215,10 @@ export function validateFacilityRegistry():true{
   if(a.effectiveFrom&&a.effectiveTo&&a.effectiveTo<a.effectiveFrom)throw Error('Invalid academy dates: '+a.id);
  }
  for(const l of ACADEMY_FACILITY_LINKS){
-  if(!getAcademyReference(l.academyId)||!getFacilityReference(l.facilityId)||!l.sourceUrl.startsWith('https://'))throw Error('Invalid academy facility link: '+l.id);
+  const academy=getAcademyReference(l.academyId),facility=getFacilityReference(l.facilityId);
+  if(!academy||!facility||!l.sourceUrl.startsWith('https://'))throw Error('Invalid academy facility link: '+l.id);
+  if(l.role==='training-base'&&!['training-centre','training-ground','academy-campus','multi-sport-centre'].includes(facility.kind))throw Error('Academy training link requires a training facility: '+l.id);
+  if(l.role==='medical-support'&&facility.kind!=='medical-centre'&&facility.kind!=='first-aid-room')throw Error('Academy medical link requires a medical facility: '+l.id);
  }
  for(const c of LEGACY_VENUE_CANDIDATES){
   if(!getClubReference(c.clubId)||!c.rawLabel.trim())throw Error('Invalid legacy venue candidate: '+c.id);
