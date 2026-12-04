@@ -3,7 +3,7 @@
  * This module is read-only and does not mutate career saves or production data.
  */
 import type {DataQuality} from './governance';
-import {getClubReference,getClubLegacySeed} from './clubs';
+import {CLUB_REFERENCES,getClubReference,getClubLegacySeed} from './clubs';
 import {getAssociation} from './governance';
 import {getTerritory,territoryForAssociation} from './territories';
 
@@ -130,24 +130,13 @@ const verifiedFacilityByLegacyClub:Readonly<Record<string,{facilityId:string;sou
  'es-barcelona':{facilityId:'stadium-spotify-camp-nou',sourceUrl:BARCA_HOME_SOURCE}
 });
 export const LEGACY_VENUE_CANDIDATES:readonly LegacyVenueCandidate[]=Object.freeze(
- (awaitNever()).map(x=>x)
-);
-function awaitNever():LegacyVenueCandidate[]{
- // The raw labels remain untouched; only the two source-confirmed home-venue links are resolved.
- const {CLUB_REFERENCES}=requireClubReferences();
- return CLUB_REFERENCES.flatMap(club=>{
+ CLUB_REFERENCES.flatMap(club=>{
   const seed=getClubLegacySeed(club.id),label=seed?.stadiumLabel;
   if(!label)return [];
   const resolution=verifiedFacilityByLegacyClub[club.id];
   return [Object.freeze({id:'legacy-venue-candidate:'+club.id,clubId:club.id,rawLabel:label,labelQuality:'UNKNOWN' as const,source:'legacy:src/data/worldDatabase.ts' as const,resolvedFacilityId:resolution?.facilityId??null,resolutionQuality:resolution?'VERIFIED' as const:'UNKNOWN' as const,resolutionSourceUrl:resolution?.sourceUrl??null})];
- });
-}
-function requireClubReferences():{CLUB_REFERENCES:readonly {id:string}[]} {
- // Kept as a local indirection so the exported legacy candidate projection is immutable.
- return clubReferencesModule;
-}
-import * as clubReferencesModule from './clubs';
-
+ })
+);
 export interface ClubFacilityProjection {
  readonly clubId:string;readonly asOfDate:string;readonly stadiumIds:readonly string[];
  readonly trainingFacilityIds:readonly string[];readonly academyIds:readonly string[];
