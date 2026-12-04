@@ -157,17 +157,17 @@ const facilities:FacilityReference[]=[
     "kind": "stadium",
     "territoryId": "territory-USA",
     "locality": "Carson, California",
-    "address": null,
+    "address": "18400 Avalon Blvd, Carson, CA 90746, USA",
     "latitude": null,
     "longitude": null,
-    "addressSourceUrl": null,
+    "addressSourceUrl": "https://www.dignityhealthsportspark.com/connect/contact-us",
     "coordinatesSourceUrl": null,
     "openedOn": "2003-06-01",
     "openedYear": 2003,
     "ownerType": "unknown",
     "ownerName": null,
     "evidence": "VERIFIED",
-    "sourceUrl": "https://qa-backoffice.concacaf.com/en/w-gold-cup/tickets/dignity-health-sports-park/",
+    "sourceUrl": "https://www.dignityhealthsportspark.com/about/venues/soccer-stadium",
     "checkedOn": "2026-12-04",
     "sourceNote": "Official venue page reports a 26,000-seat soccer stadium following 2024–25 renovations; older 27,000-seat reports are not used as the current capacity."
   },
@@ -192,8 +192,7 @@ const facilities:FacilityReference[]=[
     "sourceNote": "Eden Park Trust annual report describes New Zealand's national multipurpose stadium as a 50,000-seat venue; current football-specific configuration is not asserted."
   },
   {
-    {
-  "id": "training-centre-dhsp-us-soccer",
+    "id": "training-centre-dhsp-us-soccer",
   "name": "Dignity Health Sports Park — U.S. Soccer Training Headquarters",
   "kind": "multi-sport-centre",
   "territoryId": "territory-USA",
@@ -211,8 +210,9 @@ const facilities:FacilityReference[]=[
   "sourceUrl": "https://www.dignityhealthsportspark.com/about/about-us",
   "checkedOn": "2026-12-04",
   "sourceNote": "Official venue page identifies the complex as the U.S. Soccer Federation national-team training headquarters; it also lists a 125-acre multi-sport campus and Galaxy Park's five 5v5 pitches. Dedicated national-team pitch inventory is not stated."
-},
-  "id": "training-centre-korea-football-park",
+  },
+  {
+    "id": "training-centre-korea-football-park",
     "name": "Korea Football Park",
     "kind": "training-centre",
     "territoryId": "territory-KOR",
@@ -767,7 +767,7 @@ const profiles:FacilityProfile[]=[
   },
   {
     "facilityId": "stadium-dignity-health-sports-park",
-    "publishedSpectatorCapacity": 27000,
+    "publishedSpectatorCapacity": 26000,
     "allSeaterCapacity": null,
     "certifiedSafeCapacity": null,
     "safeCapacityFactors": {
@@ -777,7 +777,7 @@ const profiles:FacilityProfile[]=[
       "emergencyEvacuationCapacity": null
     },
     "capacityBasis": "Official venue page reports a 26,000-seat soccer stadium following 2024–25 renovations; not a certified safe-capacity figure.",
-    "capacityAsOf": null,
+    "capacityAsOf": "2026-12-04",
     "pitchCount": null,
     "pitchLengthM": null,
     "pitchWidthM": null,
@@ -794,7 +794,7 @@ const profiles:FacilityProfile[]=[
     "emergencyVehicleAccess": null,
     "safetyCertificateStatus": "unknown",
     "evidence": "VERIFIED",
-    "sourceUrl": "https://qa-backoffice.concacaf.com/en/w-gold-cup/tickets/dignity-health-sports-park/",
+    "sourceUrl": "https://www.dignityhealthsportspark.com/about/venues/soccer-stadium",
     "checkedOn": "2026-12-04",
     "pitchSourceUrl": null,
     "infrastructureSourceUrl": "https://qa-backoffice.concacaf.com/en/w-gold-cup/tickets/dignity-health-sports-park/"
@@ -834,8 +834,7 @@ const profiles:FacilityProfile[]=[
     "infrastructureSourceUrl": "https://edenpark.co.nz/wp-content/uploads/2025/06/Eden-Park-Annual-Report-2024.pdf#page=32"
   },
   {
-    {
-  "facilityId": "training-centre-dhsp-us-soccer",
+    "facilityId": "training-centre-dhsp-us-soccer",
   "publishedSpectatorCapacity": null,
   "allSeaterCapacity": null,
   "certifiedSafeCapacity": null,
@@ -867,8 +866,9 @@ const profiles:FacilityProfile[]=[
   "checkedOn": "2026-12-04",
   "pitchSourceUrl": null,
   "infrastructureSourceUrl": "https://www.dignityhealthsportspark.com/about/about-us"
-},
-  "facilityId": "training-centre-korea-football-park",
+  },
+  {
+    "facilityId": "training-centre-korea-football-park",
     "publishedSpectatorCapacity": null,
     "allSeaterCapacity": null,
     "certifiedSafeCapacity": null,
