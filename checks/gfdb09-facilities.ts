@@ -15,12 +15,12 @@ const legacyBefore=JSON.stringify([WORLD_CLUBS,CLUB_REFERENCES]);
 assert.equal(validateFacilityRegistry(),true);
 assert.equal(FACILITY_REFERENCES.length,32);
 assert.equal(FACILITY_PROFILES.length,32);
-assert.equal(FACILITY_USAGES.length,24);
+assert.equal(FACILITY_USAGES.length,23);
 assert.equal(ACADEMY_REFERENCES.length,9);
 assert.equal(ACADEMY_FACILITY_LINKS.length,6);
 assert.equal(new Set(FACILITY_REFERENCES.map(x=>x.id)).size,32);
 assert.equal(new Set(FACILITY_PROFILES.map(x=>x.facilityId)).size,32);
-assert.equal(new Set(FACILITY_USAGES.map(x=>x.id)).size,24);
+assert.equal(new Set(FACILITY_USAGES.map(x=>x.id)).size,23);
 assert.equal(new Set(ACADEMY_REFERENCES.map(x=>x.id)).size,9);
 assert.equal(new Set(ACADEMY_FACILITY_LINKS.map(x=>x.id)).size,6);
 
