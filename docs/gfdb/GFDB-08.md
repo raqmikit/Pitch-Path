@@ -1,3 +1,6 @@
 # GFDB-08 — Partial referee and agent reference layer
 
 Five individually checked Moroccan officials from FIFA 2026 list: https://inside.fifa.com/en/associations/MAR/referees (checked 2026-12-03). Role and year validation, duplicate prevention and optional association neutrality are implemented for generated reference crews, not real appointments. No full crew size or competition-specific eligibility claim. Strictness unknown. Agent directory https://agents.fifa.com/directory/ is a reference link; no agent records imported pending redistribution rights and individual verification. Representation schema is unknown-only. No match engine or transfer integration, no UI or save changes. Global coverage and licensing review remain open; passing CI is not full GFDB-08 completion.
+
+## Incremental integration
+League match recording now attaches a deterministic fictional official record to MatchSummary; successful transfer signing attaches an unassigned representation record to SquadPlayer. Both fields are optional for old saves. No real person is assigned, no agent fee or change to match outcomes is introduced. Actual engine actions are exercised in the cumulative check. Other competition paths, persistent global agent market, licensed real agent data, full referee coverage and referee effects remain outstanding. This is not full completion.
