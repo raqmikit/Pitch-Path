@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
-import {OFFICIALS,AGENTS,assignReferenceCrew,unknownRepresentation} from '../src/data/global/refereesAgents';
+import {OFFICIALS,AGENTS,assignReferenceCrew,unknownRepresentation,REAL_AGENT_IMPORT_POLICY,FIFA_REFEREE_LIST_SOURCE,FIFA_CONTENT_TERMS_SOURCE} from '../src/data/global/refereesAgents';
 import {getAssociation} from '../src/data/global/governance';
 assert.equal(OFFICIALS.length,5);
+assert.ok(OFFICIALS.every(r=>r.gender==='male'&&r.listYear===2026));
+assert.ok(FIFA_REFEREE_LIST_SOURCE.startsWith('https://inside.fifa.com/'));
+assert.ok(FIFA_CONTENT_TERMS_SOURCE.startsWith('https://inside.fifa.com/'));
+assert.ok(REAL_AGENT_IMPORT_POLICY.includes('written rights'));
 assert.equal(new Set(OFFICIALS.map(r=>r.id)).size,5);
 for(const r of OFFICIALS){assert.ok(getAssociation(r.associationId));assert.ok(Object.isFrozen(r.roles));assert.equal(r.strictness,null);}
 const crew=[{officialId:'ref-mar-jayed',role:'referee' as const},{officialId:'ref-mar-brinsi',role:'assistant' as const},{officialId:'ref-mar-el-fariq',role:'video' as const}];
