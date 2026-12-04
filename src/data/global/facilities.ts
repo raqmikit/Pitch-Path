@@ -1468,7 +1468,7 @@ const profiles:FacilityProfile[]=[
     "emergencyVehicleAccess": null,
     "safetyCertificateStatus": "unknown",
     "evidence": "HISTORICAL",
-    "sourceUrl": "https://inside.fifa.com/health-and-medical/centers-of-excellence",
+    "sourceUrl": "https://inside.fifa.com/news/fifa-medical-centre-of-excellence-lyon-france-2904283",
     "checkedOn": "2026-12-04",
     "pitchSourceUrl": null,
     "infrastructureSourceUrl": null
