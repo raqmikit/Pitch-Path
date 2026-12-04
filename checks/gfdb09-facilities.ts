@@ -27,8 +27,8 @@ assert.equal(new Set(ACADEMY_FACILITY_LINKS.map(x=>x.id)).size,6);
 for(const f of FACILITY_REFERENCES){
  assert.ok(f.name&&f.id&&f.sourceUrl.startsWith('https://'));
  assert.ok(getTerritory(f.territoryId));
- assert.equal(f.ownerType,'unknown');
- assert.equal(f.ownerName,null);
+ if(f.id==='training-centre-complejo-celeste'){assert.equal(f.ownerType,'association');assert.equal(f.ownerName,'Asociación Uruguaya de Fútbol');}
+ else {assert.equal(f.ownerType,'unknown');assert.equal(f.ownerName,null);}
  assert.equal(getFacilityReference(f.id),f);
  assert.ok(Object.isFrozen(f));
 }
