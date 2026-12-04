@@ -142,7 +142,7 @@ export interface ClubFacilityProjection {
  readonly trainingFacilityIds:readonly string[];readonly academyIds:readonly string[];
  readonly medicalFacilityIds:readonly string[];readonly evidence:'VERIFIED'|'UNKNOWN';
 }
-function isIsoDate(value:string):boolean{const d=new Date(value+'T00:00:00Z');return /^\\d{4}-\\d{2}-\\d{2}$/.test(value)&&!Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;}
+function isIsoDate(value:string):boolean{const d=new Date(value+'T00:00:00Z');return /^\d{4}-\\d{2}-\\d{2}$/.test(value)&&!Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;}
 function dateIsActive(from:string|null,to:string|null,asOfDate:string):boolean{
  return (!from||from<=asOfDate)&&(!to||to>=asOfDate);
 }
