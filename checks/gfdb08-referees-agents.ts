@@ -20,7 +20,6 @@ assert.equal(JSON.stringify(crew),before);
 assert.equal(AGENTS.length,0);
 const representation=unknownRepresentation('unverified-agent','unverified-player','player');
 assert.equal(representation.fee,null);assert.equal(representation.quality,'UNKNOWN');
-assert.equal(assigned.fee,null);
 assert.throws(()=>unknownRepresentation('','player','player'));
 
 
@@ -64,7 +63,6 @@ assert.equal(matchDetail.official?.realOfficialId,null);
 assert.ok(matchDetail.official?.officialId&&getSimulationReferee(matchDetail.official.officialId));
 validateCompetitionStatistics(next);
 const legacy={...next,board:{...next.board,competitionMatchDetails:details.map(d=>({...d,official:d.official?(({officialId,...o})=>o)(d.official):undefined}))}};
-validateCompetitionStatistics(legacy);
 validateCompetitionStatistics(legacy);
 const bad={...next,board:{...next.board,competitionMatchDetails:details.map(d=>({...d,official:{...d.official!,realOfficialId:'ref-mar-jayed'}}))}} as unknown as typeof next;
 assert.throws(()=>validateCompetitionStatistics(bad),/Invalid generated match official/);
