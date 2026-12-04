@@ -149,6 +149,7 @@ jobs:
     timeout-minutes: ${{ matrix.mode == 'season' && 120 || 30 }}
     env:
       LOCAL_PROJECT_ID: pitch-rc20-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.mode }}
+      PITCH_VISUAL_EVIDENCE: /tmp/pitch-visual-evidence
     steps:
       - uses: actions/checkout@v5
         with:
@@ -314,10 +315,10 @@ jobs:
           esac
           git diff --exit-code
       - name: Upload visual evidence (synthetic local career only)
-        if: always() && matrix.mode == 'squad'
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gfdb09-mobile-visual-evidence
+          name: gfdb09-${{ matrix.mode }}-visual-evidence
           path: /tmp/pitch-visual-evidence/
           if-no-files-found: error
           retention-days: 14
