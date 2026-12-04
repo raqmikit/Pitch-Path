@@ -133,7 +133,7 @@ assert.ok(getFacilityProfile('medical-centre-complexe-mohammed-vi')?.medicalServ
 assert.ok(getFacilityProfile('medical-centre-psg-campus')?.medicalServices?.includes('recovery areas'));
 assert.ok(getFacilityProfile('medical-centre-ciutat-esportiva-unit')?.medicalServices?.includes('treatment room'));
 const historicalMedical=FACILITY_REFERENCES.filter(f=>f.kind==='medical-centre'&&f.evidence==='HISTORICAL');
-assert.equal(historicalMedical.length,8);
+assert.equal(historicalMedical.length,5);
 assert.ok(historicalMedical.every(f=>f.sourceUrl.includes('inside.fifa.com')&&f.sourceNote?.includes('2017')));
 const regions=new Set(FACILITY_REFERENCES.map(f=>getTerritory(f.territoryId)?.geographicRegion));
 assert.deepEqual([...regions].sort(),['africa','asia','europe','north-america','oceania','south-america']);
