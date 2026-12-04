@@ -50,7 +50,7 @@ export interface AcademyReference {
  readonly id:string;readonly name:string;readonly programme:AcademyProgramme;
  readonly operatorType:FacilityUserType;readonly operatorId:string;
  readonly clubId:string|null;readonly associationId:string|null;readonly territoryId:string;
- readonly sexScope:'boys'|'girls'|'mixed'|'unknown';readonly ageGroups:readonly string[];
+ readonly sexScope:'boys'|'girls'|'mixed'|'unknown';readonly ageGroups:readonly string[]|null;
  readonly initialMaleIntake:number|null;readonly recognition:string|null;
  readonly effectiveFrom:string|null;readonly effectiveTo:string|null;
  readonly evidence:DataQuality;readonly sourceUrl:string;readonly checkedOn:string;
@@ -115,7 +115,7 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
 
 export const ACADEMY_REFERENCES:readonly AcademyReference[]=Object.freeze([
  Object.freeze({id:'academy-fc-bayern',name:'Allianz FC Bayern Academy',programme:'club-youth',operatorType:'club',operatorId:'de-bayern',clubId:'de-bayern',associationId:null,territoryId:BAYER_CLUB.territoryId,sexScope:'mixed',ageGroups:Object.freeze(['U9','U10','U11','U12','U13','U14','U15','U16','U17','U18','U19']),initialMaleIntake:null,recognition:null,effectiveFrom:'2017-08-01',effectiveTo:null,evidence:'VERIFIED',sourceUrl:BAYERN_CAMPUS_SOURCE,checkedOn:CHECKED_ON,sourceNote:'Official club source reports youth teams from U9 to U19 and women/girls teams using the campus; the age-group list is the men's/youth pathway scope used here.'}),
- Object.freeze({id:'academy-fifa-tahiti',name:'FIFA Talent Academy Tahiti',programme:'fifa-talent-development-scheme',operatorType:'association',operatorId:'fa-tah',clubId:null,associationId:'fa-tah',territoryId:TAHITI_TERRITORY.id,sexScope:'boys',ageGroups:Object.freeze([]),initialMaleIntake:20,recognition:'FIFA Talent Academy',effectiveFrom:'2025-11-27',effectiveTo:null,evidence:'VERIFIED',sourceUrl:TAHITI_ACADEMY_SOURCE,checkedOn:CHECKED_ON,sourceNote:'FIFA reported an initial intake of 20 boys; a girls section was announced as forthcoming in the September 2026 source, but its current intake is not verified.'})
+ Object.freeze({id:'academy-fifa-tahiti',name:'FIFA Talent Academy Tahiti',programme:'fifa-talent-development-scheme',operatorType:'association',operatorId:'fa-tah',clubId:null,associationId:'fa-tah',territoryId:TAHITI_TERRITORY.id,sexScope:'unknown',ageGroups:null,initialMaleIntake:20,recognition:'FIFA Talent Academy',effectiveFrom:'2025-11-27',effectiveTo:null,evidence:'VERIFIED',sourceUrl:TAHITI_ACADEMY_SOURCE,checkedOn:CHECKED_ON,sourceNote:'FIFA reported an initial intake of 20 boys; a girls section was announced as forthcoming in the September 2026 source, but its current intake is not verified.'})
 ]);
 const academyById=new Map(ACADEMY_REFERENCES.map(x=>[x.id,x]));
 export const getAcademyReference=(id:string)=>academyById.get(id);
@@ -142,6 +142,7 @@ export interface ClubFacilityProjection {
  readonly trainingFacilityIds:readonly string[];readonly academyIds:readonly string[];
  readonly medicalFacilityIds:readonly string[];readonly evidence:'VERIFIED'|'UNKNOWN';
 }
+function isIsoDate(value:string):boolean{const d=new Date(value+'T00:00:00Z');return /^\\d{4}-\\d{2}-\\d{2}$/.test(value)&&!Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;}
 function dateIsActive(from:string|null,to:string|null,asOfDate:string):boolean{
  return (!from||from<=asOfDate)&&(!to||to>=asOfDate);
 }
@@ -160,6 +161,7 @@ export const FACILITY_GUIDELINE_SOURCES=Object.freeze({
  pitchDimensions:'https://publications.fifa.com/fr/football-stadiums-guidelines/technical-guideline/stadium-guidelines/pitch-dimensions-and-surrounding-areas/',
  safetyAndMedical:'https://inside.fifa.com/innovation/stadium-guidelines/technical-guidelines/stadiums-guidelines/safety-and-security',
  trainingSites:'https://inside.fifa.com/innovation/stadium-guidelines/technical-guidelines/training-sites/overview-of-training-sites',
+ safeCapacityRegulations:'https://img.fifa.com/image/upload/xycg4m3h1r1zudk7rnkb.pdf',
  academySystem:'https://inside.fifa.com/talent-development/academy-system'
 });
 export const FIFA_RECOMMENDED_FIELD_OF_PLAY=Object.freeze({lengthM:105,widthM:68,scope:'FIFA recommended field-of-play dimensions; not a measurement for every venue',sourceUrl:FACILITY_GUIDELINE_SOURCES.pitchDimensions});
@@ -205,6 +207,7 @@ export function validateFacilityRegistry():true{
   if(a.operatorType==='club'&&(a.clubId!==a.operatorId||a.associationId!==null||!getClubReference(a.operatorId)))throw Error('Invalid club academy operator: '+a.id);
   if(a.operatorType==='association'&&(a.associationId!==a.operatorId||a.clubId!==null||!getAssociation(a.operatorId)))throw Error('Invalid association academy operator: '+a.id);
   if(a.initialMaleIntake!==null&&(!Number.isSafeInteger(a.initialMaleIntake)||a.initialMaleIntake<0))throw Error('Invalid academy intake: '+a.id);
+  if(a.ageGroups!==null&&new Set(a.ageGroups).size!==a.ageGroups.length)throw Error('Duplicate academy age group: '+a.id);
   if(a.effectiveFrom&&a.effectiveTo&&a.effectiveTo<a.effectiveFrom)throw Error('Invalid academy dates: '+a.id);
  }
  for(const l of ACADEMY_FACILITY_LINKS){
