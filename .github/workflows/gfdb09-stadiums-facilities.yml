@@ -11,6 +11,9 @@ on:
         default: false
 permissions:
   contents: read
+concurrency:
+  group: gfdb09-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   clean-build-validation:
     if: github.ref == 'refs/heads/gfdb-09-stadiums-facilities'
