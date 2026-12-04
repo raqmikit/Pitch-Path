@@ -1,5 +1,5 @@
 """Actual Squad Hub filters and mutations, including lazy tactics initialization and cloud restore."""
-import pathlib, runpy
+import pathlib, runpy, os
 from playwright.sync_api import sync_playwright, expect
 h=runpy.run_path(str(pathlib.Path(__file__).with_name('app-browser-test.py')))
 APP=h['APP'];button,ready,sign,create,session,context,compare=map(h.get,('button','ready','sign','create','session','context','compare'))
@@ -136,6 +136,12 @@ with sync_playwright() as p:
     button(page,'الفريق والتكتيك').click()
     expect(page.get_by_test_id('manual-slot-1')).to_have_attribute('data-player-id',source['id'])
     assert compare(page,uid)['state']==dropped['state']
+    page.get_by_role('tab',name='قائمة الفريق',exact=True).click()
+    overview=page.get_by_role('region',name='نظرة عامة على الفريق')
+    expect(overview).to_be_visible()
+    evidence=pathlib.Path(os.environ.get('PITCH_VISUAL_EVIDENCE','/tmp/pitch-visual-evidence'))
+    evidence.mkdir(parents=True,exist_ok=True)
+    overview.screenshot(path=str(evidence/'squad-overview.png'),animations='disabled')
     assert not forbidden+forbidden2 and not errors+errors2
     print('PASS Squad Hub filters, existing seven instructions, fresh-device cloud restore, phone tap/clear/refill/swap/undo, desktop drag and navigation persistence',flush=True)
     c.close();browser.close()
