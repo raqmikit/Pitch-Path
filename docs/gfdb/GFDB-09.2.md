@@ -113,6 +113,7 @@ The cumulative workflow continues to run the full GFDB-01 through GFDB-09 regres
 - Complexe Mohammed VI (ANEP public project record): https://portail.anep.ma/fr/node/206
 - Complexe Mohammed VI address (FRMF): https://frmf.ma/fr/contact
 - Mohammed VI Academy (FIFA): https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco
+- Mohammed VI Academy's Complexe Mohammed VI location (FRMF): https://sponsor.frmf.ma/fr
 - PSG Campus: https://www.psg.fr/en/the-club/facilities/campus/about
 - PSG Campus address: https://www.psg.fr/en/the-club/facilities/campus/access-and-facilities
 - Ciutat Esportiva Joan Gamper (FC Barcelona): https://www.fcbarcelona.com/en/club/facilities/ciutat-esportiva
