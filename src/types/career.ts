@@ -478,6 +478,7 @@ export interface PlayerSeasonRecord {
 }
 
 export interface SquadPlayer {
+  representation?: ReturnType<typeof import('../data/global/careerOfficials').generatedTransferRepresentation>;
   id: string;
   name: string;
   role: PlayerRole;
@@ -723,6 +724,7 @@ export interface DetailedMatchStats {
 }
 
 export interface MatchSummary {
+  official?: ReturnType<typeof import('../data/global/careerOfficials').generatedMatchOfficial>;
   fixtureId: string;
   round: number;
   homeClubId: string;
