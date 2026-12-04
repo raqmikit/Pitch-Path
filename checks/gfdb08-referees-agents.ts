@@ -18,3 +18,18 @@ const representation=unknownRepresentation('unverified-agent','unverified-player
 assert.equal(representation.fee,null);assert.equal(representation.quality,'UNKNOWN');
 assert.throws(()=>unknownRepresentation('','player','player'));
 console.log(JSON.stringify({phase:'GFDB-08',verifiedOfficials:OFFICIALS.length,verifiedAgents:AGENTS.length,crewValidation:true,realAppointments:0},null,2));
+
+import {createManagerCareer,HANSI_FLICK_PRESET,buyTransferTarget,recordManagerMatchAndAdvance,getNextUserFixture} from '../src/game/managerEngine';
+import {generatedMatchOfficial,generatedTransferRepresentation} from '../src/data/global/careerOfficials';
+const state=createManagerCareer({...HANSI_FLICK_PRESET,clubId:'es-barcelona'});
+const fixture=getNextUserFixture(state)!;
+assert.ok(fixture);
+const next=recordManagerMatchAndAdvance(state,{fixtureId:fixture.id,homeGoals:1,awayGoals:0,simulated:true});
+assert.deepEqual(next.lastMatch?.official,generatedMatchOfficial(state.season,fixture.id));
+assert.notEqual(generatedMatchOfficial(1,'a').id,generatedMatchOfficial(2,'a').id);
+const target={...state.transferMarket[0],id:'gfdb08-test-target',name:'GFDB08 fictional test',askingPrice:0};
+const signed=buyTransferTarget({...state,transferMarket:[target]},target.id);
+assert.ok(signed.success);
+assert.deepEqual(signed.state.squad[0].representation,generatedTransferRepresentation(state.season,state.clubId,target.id));
+assert.equal(signed.state.squad[0].representation?.agentId,null);
+assert.equal(signed.state.squad[0].representation?.fee,null);
