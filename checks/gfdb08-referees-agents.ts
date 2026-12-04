@@ -26,6 +26,8 @@ assert.throws(()=>unknownRepresentation('','player','player'));
 import {createManagerCareer,HANSI_FLICK_PRESET,buyTransferTarget,recordManagerMatchAndAdvance,getNextUserFixture} from '../src/game/managerEngine';
 import {generatedMatchOfficial,generatedTransferRepresentation} from '../src/data/global/careerOfficials';
 import {SIMULATION_REFEREES,SIMULATION_AGENTS,getSimulationReferee,getSimulationAgent} from '../src/data/global/simulationProfessionals';
+const legacyRepresentation:ReturnType<typeof generatedTransferRepresentation>={id:'legacy-representation',quality:'GENERATED',agentId:null,fee:null,status:'unassigned'};
+assert.equal(legacyRepresentation.agentId,null);assert.equal(legacyRepresentation.status,'unassigned');
 const state=createManagerCareer({...HANSI_FLICK_PRESET,clubId:'es-barcelona'});
 const fixture=getNextUserFixture(state)!;
 assert.ok(fixture);
