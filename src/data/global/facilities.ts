@@ -147,7 +147,7 @@ function dateIsActive(from:string|null,to:string|null,asOfDate:string):boolean{
  return (!from||from<=asOfDate)&&(!to||to>=asOfDate);
 }
 export function projectClubFacilities(clubId:string,asOfDate:string):ClubFacilityProjection{
- if(!getClubReference(clubId)||!/^\d{4}-\d{2}-\d{2}$/.test(asOfDate)||Number.isNaN(Date.parse(asOfDate)))throw Error('Invalid club facility projection scope');
+ if(!getClubReference(clubId)||!isIsoDate(asOfDate))throw Error('Invalid club facility projection scope');
  const active=FACILITY_USAGES.filter(u=>u.userType==='club'&&u.userId===clubId&&dateIsActive(u.effectiveFrom,u.effectiveTo,asOfDate));
  const ids=(type:FacilityKind,usageTypes:readonly FacilityUsageType[])=>Object.freeze([...new Set(active.filter(u=>usageTypes.includes(u.usageType)&&getFacilityReference(u.facilityId)?.kind===type).map(u=>u.facilityId))]);
  const academyIds=Object.freeze(ACADEMY_REFERENCES.filter(a=>a.clubId===clubId&&dateIsActive(a.effectiveFrom,a.effectiveTo,asOfDate)).map(a=>a.id));
