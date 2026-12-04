@@ -13,7 +13,7 @@ GFDB-09.2 expands the registry to **31 facility records** across all six geograp
 | Stadiums | 7 | Two GFDB-09.1 venues plus five additional stadiums |
 | Training centres / training grounds / multi-sport centres | 13 | Includes national-association, club and shared training bases |
 | Separate academy-campus facilities | 0 | Academy programmes link to their shared physical campus instead of duplicating a facility record |
-| Medical centres / on-site medical support units | 11 | Three current source-backed on-site units; eight historical FIFA directory entries |
+| Medical centres / on-site medical support units | 11 | Six current source-backed centres or on-site units; five historical FIFA directory entries |
 | Facility usage relationships | 23 | Club and national-association use is kept separate from facility identity |
 | Academies / talent-development programmes | 9 | Club, national-association and FIFA TDS pathways |
 | Academy-to-facility links | 6 | Explicit links only where the source names the relationship |
@@ -58,8 +58,11 @@ Three current, on-site medical facilities are recorded with their exact scope:
 - **Complexe Mohammed VI Sports Medicine and Performance Centre:** the FRMF source lists sports medicine, physiotherapy, exercise testing, dental medicine, ophthalmology, traumatology, psychology, podiatry, nutrition medicine, radiology, ultrasound, electrotherapy, osteodensitometry, cryotherapy and a mobile emergency medical unit.
 - **Paris Saint-Germain Campus Medical Centre:** PSG confirms an on-site medical centre and recovery/treatment areas. No independent hospital status is inferred.
 - **Ciutat Esportiva Medical Support Unit:** FC Barcelona lists an office for doctors and medical staff plus a treatment room. It is explicitly not represented as a standalone hospital.
+- **Hospital for Special Surgery, New York:** HSS states in 2026 that it continues to hold FIFA Medical Centre of Excellence recognition, held since 2014.
+- **HOME Hospital, Brasília:** the hospital's 2026 institutional notice identifies it as a FIFA Medical Centre of Excellence.
+- **Kobe University Hospital, Kobe:** the hospital's current institutional page identifies it as part of a FIFA Medical Centre of Excellence.
 
-Eight additional names from FIFA's Medical Centre of Excellence directory are retained with `HISTORICAL` evidence only: Algiers, Melbourne, Doha (Aspetar), Lyon (Centre Orthopédique Santy), New York (Hospital for Special Surgery), Brasília (HOME Hospital), Stellenbosch University and Kobe University Hospital. The source page references a 2017 reaccreditation round; current accreditation and operational status are not confirmed.
+Five additional names are retained with `HISTORICAL` evidence only: FIFA Medical Centre of Excellence, Algiers; Olympic Park Sports Medicine Centre, Melbourne; Aspetar, Doha; Lyons Medical Centre (Santy Orthopaedic Centre and Albert Trillat Centre); and Stellenbosch University's Institute of Sport and Exercise Medicine. The relevant FIFA directory or historical accreditation page references a 2017 reaccreditation round; current accreditation and operational status are not confirmed for these five.
 
 ## Address and coordinate provenance
 
@@ -116,6 +119,10 @@ The cumulative workflow continues to run the full GFDB-01 through GFDB-09 regres
 - Dragon Park address (Cymru Football Foundation): https://faw.cymru/cff/contact/
 - FIFA Talent Academy milestones (2025 annual report): https://inside.fifa.com/official-documents/annual-report/2025/around-fifa/global-football-development
 - FIFA Medical Centre of Excellence directory: https://inside.fifa.com/health-and-medical/centers-of-excellence
+- HSS current FIFA-centre recognition (2026): https://news.hss.edu/hss-chief-of-sports-medicine-riley-j-williams-iii-md-named-fifa-venue-medical-officer-for-the-2026-world-cup/
+- HOME Hospital current FIFA-centre recognition: https://www.homehospital.com.br/p7793.aspx?IdNoticia=25117&idme=4693
+- Kobe University Hospital current FIFA-centre page: https://www.hosp.kobe-u.ac.jp/imcc/sports-medicine-fifa-medical-centre-of-excellence/
+- Lyons Medical Centre historical FIFA accreditation: https://inside.fifa.com/news/fifa-medical-centre-of-excellence-lyon-france-2904283
 
 ## Acceptance
 
