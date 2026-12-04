@@ -167,6 +167,16 @@ assert.ok(ACADEMY_FACILITY_LINKS.some(x=>x.academyId===moroccoAcademy.id&&x.faci
 const uruguayProjection=projectAssociationFacilities('fa-uru','2026-12-04');
 assert.ok(uruguayProjection.stadiumIds.includes('stadium-estadio-centenario'));
 assert.ok(uruguayProjection.trainingFacilityIds.includes('training-centre-complejo-celeste'));
+const samoaProjection=projectAssociationFacilities('fa-sam','2026-12-04');
+assert.equal(samoaProjection.evidence,'UNKNOWN');
+assert.deepEqual(samoaProjection.trainingFacilityIds,[]);
+assert.equal(getFacilityReference('training-centre-apia-park')?.evidence,'HISTORICAL');
+assert.equal(getFacilityProfile('training-centre-apia-park')?.evidence,'HISTORICAL');
+assert.ok(getFacilityReference('training-centre-apia-park')?.sourceNote?.includes('80% completion'));
+const walesProjection=projectAssociationFacilities('fa-wal','2026-12-04');
+assert.deepEqual(walesProjection.trainingFacilityIds,['training-centre-dragon-park']);
+assert.deepEqual(walesProjection.academyIds,[]);
+assert.equal(FACILITY_REFERENCES.filter(f=>f.evidence==='HISTORICAL').length,6);
 const usaProjection=projectAssociationFacilities('fa-usa','2026-12-04');
 assert.deepEqual(usaProjection.trainingFacilityIds,['training-centre-us-soccer-national-training-centre','training-centre-dhsp-us-soccer']);
 assert.throws(()=>projectAssociationFacilities('missing-association','2026-12-04'));
