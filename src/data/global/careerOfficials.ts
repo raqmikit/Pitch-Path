@@ -7,7 +7,8 @@ export function generatedMatchOfficial(season:number,fixtureId:string):Generated
  const profile=SIMULATION_REFEREES[stableIndex(JSON.stringify([season,fixtureId]),SIMULATION_REFEREES.length)];
  return {id:JSON.stringify(['generated-official',season,fixtureId]),officialId:profile.id,role:'referee' as const,quality:'GENERATED' as const,realOfficialId:null};
 }
-export function generatedTransferRepresentation(season:number,clubId:string,targetId:string){
+export interface GeneratedTransferRepresentation {readonly id:string;readonly quality:'GENERATED';readonly agentId:string|null;readonly agencyId?:string|null;readonly fee:number|null;readonly status:'simulated-assigned'|'unassigned';}
+export function generatedTransferRepresentation(season:number,clubId:string,targetId:string):GeneratedTransferRepresentation{
  if(!Number.isSafeInteger(season)||season<1||!clubId.trim()||!targetId.trim())throw Error('Invalid transfer scope');
  const agent=SIMULATION_AGENTS[stableIndex(JSON.stringify([season,clubId,targetId]),SIMULATION_AGENTS.length)];
  return {id:JSON.stringify(['generated-representation',season,clubId,targetId]),quality:'GENERATED' as const,agentId:agent.id,agencyId:agent.agencyId,fee:null,status:'simulated-assigned' as const};
