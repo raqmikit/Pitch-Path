@@ -18,7 +18,7 @@ GFDB-09.2 expands the registry to **31 facility records** across all six geograp
 | Academies / talent-development programmes | 9 | Club, national-association and FIFA TDS pathways |
 | Academy-to-facility links | 6 | Explicit links only where the source names the relationship |
 
-The 31 facility records comprise 23 records with current source-backed facility facts and eight medical-directory entries marked `HISTORICAL`. The latter are **not** presented as currently accredited or currently operating: the FIFA directory page references a 2017 reaccreditation round.
+The 31 facility records comprise 26 records with current source-backed facility facts and five medical-centre entries marked `HISTORICAL`. The latter are **not** presented as currently accredited or currently operating: the FIFA directory page references a 2017 reaccreditation round.
 
 ## New stadiums and current published capacity
 
