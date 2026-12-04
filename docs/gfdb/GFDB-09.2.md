@@ -18,7 +18,7 @@ GFDB-09.2 expands the registry to **31 facility records** across all six geograp
 | Academies / talent-development programmes | 9 | Club, national-association and FIFA TDS pathways |
 | Academy-to-facility links | 6 | Explicit links only where the source names the relationship |
 
-The 31 facility records comprise 26 records with current source-backed facility facts and five medical-centre entries marked `HISTORICAL`. The latter are **not** presented as currently accredited or currently operating: the FIFA directory page references a 2017 reaccreditation round.
+The 31 facility records comprise 25 records with current source-backed facility facts and six records marked `HISTORICAL` (five medical-centre entries and the Samoa technical-centre project whose cited report recorded 80% completion). The latter are **not** presented as currently accredited or currently operating: the FIFA directory page references a 2017 reaccreditation round.
 
 ## New stadiums and current published capacity
 
@@ -37,7 +37,7 @@ The two GFDB-09.1 stadiums remain unchanged: Allianz Arena and Spotify Camp Nou.
 - **Korea Football Park, Cheonan, Korea Republic:** FIFA reports seven football pitches, two small stadiums, a museum and player accommodation. The five pitches at the adjacent city facility are excluded from this record.
 - **Complejo Celeste, Canelones, Uruguay:** AUF identifies it as its property and describes a 10-hectare site with five regulation pitches (four natural grass, one synthetic) for men's and women's national selections. Construction began in 2000; no exact opening date is asserted. The official address is recorded.
 - **Arthur M. Blank U.S. Soccer National Training Center, Fayetteville, Georgia:** U.S. Soccer reports 17 outdoor fields (13 natural grass, two artificial, two beach) and two indoor playing surfaces, serving all 27 national teams. It opened on 7 May 2026.
-- **Apia Park Technical Centre, Samoa:** FIFA's 2024 annual report records three football pitches, three futsal courts, four changing rooms and administrative offices.
+- **Apia Park Technical Centre, Samoa:** FIFA's Forward project report records three full-size football pitches (one FIFA-standard) and one indoor futsal court with offices. The project was reported at 80% completion; current completion and operational status are not verified, so the record and usage link remain `HISTORICAL` and are excluded from current association projections.
 - **San Cristóbal High Performance Centre, Dominican Republic:** FIFA reports refurbished training facilities, drainage/irrigation and main-building upgrades. A third pitch and mini-stadium described as future plans are not counted as existing assets.
 - **UWI-JFF Captain Horace Burrell Centre of Excellence, Jamaica:** FIFA reports an artificial-turf pitch and dormitory and describes its use within the Jamaica Talent Development Scheme.
 - **Complexe Mohammed VI de Football, Maâmoura / Salé:** the official Moroccan public-project source records a 29.3-hectare national-team complex with four natural-grass pitches, three synthetic pitches, one covered pitch and one hybrid pitch, plus a sports medicine/performance centre. A separate beach-soccer pitch is noted in the FRMF source.
@@ -101,7 +101,7 @@ The cumulative workflow continues to run the full GFDB-01 through GFDB-09 regres
 - Dignity Health Sports Park stadium: https://www.dignityhealthsportspark.com/about/venues/soccer-stadium
 - Dignity Health Sports Park complex and USSF training headquarters: https://www.dignityhealthsportspark.com/about/about-us
 - Dignity Health Sports Park address: https://www.dignityhealthsportspark.com/connect/contact-us
-- Eden Park Trust annual report: https://edenpark.co.nz/wp-content/uploads/2025/06/Eden-Park-Annual-Report-2024.pdf#page=32
+- Eden Park Trust annual report: https://edenpark.co.nz/wp-content/uploads/2026/01/Annual-report-2025.pdf#page=32
 - Korea Football Park (FIFA): https://inside.fifa.com/associations/news/korea-republic-opens-new-national-training-center-fifa-forward
 - Complejo Celeste (AUF): https://www.auf.org.uy/complejo-celeste/
 - U.S. Soccer National Training Center: https://www.ussoccer.com/ntchq
@@ -118,6 +118,7 @@ The cumulative workflow continues to run the full GFDB-01 through GFDB-09 regres
 - PSG Campus address: https://www.psg.fr/en/the-club/facilities/campus/access-and-facilities
 - Ciutat Esportiva Joan Gamper (FC Barcelona): https://www.fcbarcelona.com/en/club/facilities/ciutat-esportiva
 - Dragon Park address (Cymru Football Foundation): https://faw.cymru/cff/contact/
+- FIFA Talent Academy Wales at Dragon Park: https://inside.fifa.com/advancing-football/news/wales-holds-the-first-fifa-talent-academy-milestone-event-in-europe
 - FIFA Talent Academy milestones (2025 annual report): https://inside.fifa.com/official-documents/annual-report/2025/around-fifa/global-football-development
 - FIFA Medical Centre of Excellence directory: https://inside.fifa.com/health-and-medical/centers-of-excellence
 - HSS current FIFA-centre recognition (2026): https://news.hss.edu/hss-chief-of-sports-medicine-riley-j-williams-iii-md-named-fifa-venue-medical-officer-for-the-2026-world-cup/
