@@ -1712,18 +1712,6 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
     "checkedOn": "2026-12-04"
   },
   {
-    "id": "usage-eden-park-nz-football-events",
-    "facilityId": "stadium-eden-park",
-    "userType": "association",
-    "userId": "fa-nzl",
-    "usageType": "competition-use",
-    "effectiveFrom": null,
-    "effectiveTo": null,
-    "evidence": "VERIFIED",
-    "sourceUrl": "https://edenpark.co.nz/wp-content/uploads/2025/06/Eden-Park-Annual-Report-2024.pdf#page=32",
-    "checkedOn": "2026-12-04"
-  },
-  {
     "id": "usage-korea-football-park-kfa",
     "facilityId": "training-centre-korea-football-park",
     "userType": "association",
@@ -1904,7 +1892,8 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
   "sourceUrl": "https://www.dignityhealthsportspark.com/about/about-us",
   "checkedOn": "2026-12-04"
 }
-]);
+]); 
+FACILITY_USAGES.forEach(x=>Object.freeze(x));
 
 export const ACADEMY_REFERENCES:readonly AcademyReference[]=Object.freeze([
  Object.freeze({id:'academy-fc-bayern',name:'Allianz FC Bayern Academy',programme:'club-youth',operatorType:'club',operatorId:'de-bayern',clubId:'de-bayern',associationId:null,territoryId:BAYER_CLUB.territoryId,sexScope:'mixed',ageGroups:Object.freeze(['U9','U10','U11','U12','U13','U14','U15','U16','U17','U18','U19']),initialMaleIntake:null,recognition:null,effectiveFrom:'2017-08-01',effectiveTo:null,evidence:'VERIFIED',sourceUrl:BAYERN_CAMPUS_SOURCE,checkedOn:CHECKED_ON,sourceNote:"Official club source reports youth teams from U9 to U19 and women/girls teams using the campus; the age-group list is the men's/youth pathway scope used here."}),
@@ -2051,7 +2040,8 @@ export const ACADEMY_REFERENCES:readonly AcademyReference[]=Object.freeze([
     "sourceNote": "FIFA's 2025 annual report records a Talent Academy milestone event in Paraguay; exact facility, current operating status, sex scope and age groups are not confirmed."
   }
 
-]);
+]); 
+ACADEMY_REFERENCES.forEach(x=>Object.freeze(x));
 const academyById=new Map(ACADEMY_REFERENCES.map(x=>[x.id,x]));
 export const getAcademyReference=(id:string)=>academyById.get(id);
 export const academiesForClub=(clubId:string):readonly AcademyReference[]=>Object.freeze(ACADEMY_REFERENCES.filter(x=>x.clubId===clubId));
@@ -2096,7 +2086,8 @@ export const ACADEMY_FACILITY_LINKS:readonly AcademyFacilityLink[]=Object.freeze
     "checkedOn": "2026-12-04"
   }
 
-]);
+]); 
+ACADEMY_FACILITY_LINKS.forEach(x=>Object.freeze(x));
 
 const verifiedFacilityByLegacyClub:Readonly<Record<string,{facilityId:string;sourceUrl:string}>>=Object.freeze({
  'de-bayern':{facilityId:'stadium-allianz-arena',sourceUrl:ALLIANZ_SOURCE},
