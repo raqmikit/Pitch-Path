@@ -109,7 +109,7 @@ The cumulative workflow continues to run the full GFDB-01 through GFDB-09 regres
 - Apia Park and other FIFA Forward projects: https://football-technology.fifa.com/en/official-documents/annual-report/2024/around-fifa/fifa-forward
 - San Cristóbal High Performance Centre (FIFA): https://inside.fifa.com/advancing-football/fifa-forward/news/opening-car-dominican-republic-gianni-infantino
 - Jamaica TDS / Horace Burrell Centre (FIFA): https://inside.fifa.com/organisation/news/jamaican-football-investment-michael-ricketts-infantino
-- Complexe Mohammed VI (FRMF official inauguration and infrastructure details): https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/
+- Complexe Mohammed VI (FRMF official inauguration and infrastructure details): https://archive.frmf.ma/fr/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%AA/
 - Complexe Mohammed VI (ANEP public project record): https://portail.anep.ma/fr/node/206
 - Complexe Mohammed VI address (FRMF): https://frmf.ma/fr/contact
 - Mohammed VI Academy (FIFA): https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco
