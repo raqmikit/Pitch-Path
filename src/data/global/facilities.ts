@@ -187,7 +187,7 @@ const facilities:FacilityReference[]=[
     "ownerType": "unknown",
     "ownerName": null,
     "evidence": "VERIFIED",
-    "sourceUrl": "https://edenpark.co.nz/wp-content/uploads/2025/06/Eden-Park-Annual-Report-2024.pdf#page=32",
+    "sourceUrl": "https://edenpark.co.nz/wp-content/uploads/2026/01/Annual-report-2025.pdf#page=32",
     "checkedOn": "2026-12-04",
     "sourceNote": "Eden Park Trust annual report describes New Zealand's national multipurpose stadium as a 50,000-seat venue; current football-specific configuration is not asserted."
   },
@@ -286,10 +286,10 @@ const facilities:FacilityReference[]=[
     "openedYear": null,
     "ownerType": "unknown",
     "ownerName": null,
-    "evidence": "VERIFIED",
-    "sourceUrl": "https://football-technology.fifa.com/en/official-documents/annual-report/2024/around-fifa/fifa-forward",
+    "evidence": "HISTORICAL",
+    "sourceUrl": "https://inside.fifa.com/advancing-football/fifa-forward/fifa-forward-report",
     "checkedOn": "2026-12-04",
-    "sourceNote": "FIFA 2024 annual report records a Football Federation Samoa technical centre and football complex with three football pitches, three futsal courts, four changing rooms and administrative offices."
+    "sourceNote": "FIFA's Forward project report records three full-size football pitches (one FIFA-standard) and one indoor futsal court with offices; the project was reported at 80% completion, so current completion and operational status remain unverified."
   },
   {
     "id": "training-centre-san-cristobal",
@@ -808,10 +808,10 @@ const profiles:FacilityProfile[]=[
     "emergencyVehicleAccess": null,
     "safetyCertificateStatus": "unknown",
     "evidence": "VERIFIED",
-    "sourceUrl": "https://edenpark.co.nz/wp-content/uploads/2025/06/Eden-Park-Annual-Report-2024.pdf#page=32",
+    "sourceUrl": "https://edenpark.co.nz/wp-content/uploads/2026/01/Annual-report-2025.pdf#page=32",
     "checkedOn": "2026-12-04",
     "pitchSourceUrl": null,
-    "infrastructureSourceUrl": "https://edenpark.co.nz/wp-content/uploads/2025/06/Eden-Park-Annual-Report-2024.pdf#page=32"
+    "infrastructureSourceUrl": "https://edenpark.co.nz/wp-content/uploads/2026/01/Annual-report-2025.pdf#page=32"
   },
   {
     "facilityId": "training-centre-dhsp-us-soccer",
@@ -987,11 +987,11 @@ const profiles:FacilityProfile[]=[
     "venueOperationsCentre": null,
     "emergencyVehicleAccess": null,
     "safetyCertificateStatus": "unknown",
-    "evidence": "VERIFIED",
-    "sourceUrl": "https://football-technology.fifa.com/en/official-documents/annual-report/2024/around-fifa/fifa-forward",
+    "evidence": "HISTORICAL",
+    "sourceUrl": "https://inside.fifa.com/advancing-football/fifa-forward/fifa-forward-report",
     "checkedOn": "2026-12-04",
-    "pitchSourceUrl": "https://football-technology.fifa.com/en/official-documents/annual-report/2024/around-fifa/fifa-forward",
-    "infrastructureSourceUrl": "https://football-technology.fifa.com/en/official-documents/annual-report/2024/around-fifa/fifa-forward"
+    "pitchSourceUrl": "https://inside.fifa.com/advancing-football/fifa-forward/fifa-forward-report",
+    "infrastructureSourceUrl": "https://inside.fifa.com/advancing-football/fifa-forward/fifa-forward-report"
   },
   {
     "facilityId": "training-centre-san-cristobal",
@@ -1701,8 +1701,8 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
     "usageType": "other",
     "effectiveFrom": null,
     "effectiveTo": null,
-    "evidence": "VERIFIED",
-    "sourceUrl": "https://football-technology.fifa.com/en/official-documents/annual-report/2024/around-fifa/fifa-forward",
+    "evidence": "HISTORICAL",
+    "sourceUrl": "https://inside.fifa.com/advancing-football/fifa-forward/fifa-forward-report",
     "checkedOn": "2026-12-04"
   },
   {
@@ -1901,7 +1901,7 @@ export const ACADEMY_REFERENCES:readonly AcademyReference[]=Object.freeze([
     "effectiveFrom": null,
     "effectiveTo": null,
     "evidence": "HISTORICAL",
-    "sourceUrl": "https://inside.fifa.com/official-documents/annual-report/2025/around-fifa/global-football-development",
+    "sourceUrl": "https://inside.fifa.com/advancing-football/news/wales-holds-the-first-fifa-talent-academy-milestone-event-in-europe",
     "checkedOn": "2026-12-04",
     "sourceNote": "FIFA's 2025 annual report describes a girls-only academy at the Welsh National Football Development Centre (Dragon Park), Newport; exact age groups and present intake are not published."
   },
@@ -2019,7 +2019,7 @@ export const ACADEMY_FACILITY_LINKS:readonly AcademyFacilityLink[]=Object.freeze
     "facilityId": "training-centre-dragon-park",
     "role": "training-base",
     "evidence": "HISTORICAL",
-    "sourceUrl": "https://inside.fifa.com/official-documents/annual-report/2025/around-fifa/global-football-development",
+    "sourceUrl": "https://inside.fifa.com/advancing-football/news/wales-holds-the-first-fifa-talent-academy-milestone-event-in-europe",
     "checkedOn": "2026-12-04"
   },
   {
@@ -2058,9 +2058,9 @@ function dateIsActive(from:string|null,to:string|null,asOfDate:string,checkedOn:
 }
 export function projectClubFacilities(clubId:string,asOfDate:string):ClubFacilityProjection{
  if(!getClubReference(clubId)||!isIsoDate(asOfDate))throw Error('Invalid club facility projection scope');
- const active=FACILITY_USAGES.filter(u=>u.userType==='club'&&u.userId===clubId&&dateIsActive(u.effectiveFrom,u.effectiveTo,asOfDate,u.checkedOn));
+ const active=FACILITY_USAGES.filter(u=>u.evidence==='VERIFIED'&&u.userType==='club'&&u.userId===clubId&&dateIsActive(u.effectiveFrom,u.effectiveTo,asOfDate,u.checkedOn));
  const ids=(type:FacilityKind,usageTypes:readonly FacilityUsageType[])=>Object.freeze([...new Set(active.filter(u=>usageTypes.includes(u.usageType)&&getFacilityReference(u.facilityId)?.kind===type).map(u=>u.facilityId))]);
- const academyIds=Object.freeze(ACADEMY_REFERENCES.filter(a=>a.clubId===clubId&&dateIsActive(a.effectiveFrom,a.effectiveTo,asOfDate,a.checkedOn)).map(a=>a.id));
+ const academyIds=Object.freeze(ACADEMY_REFERENCES.filter(a=>a.evidence==='VERIFIED'&&a.clubId===clubId&&dateIsActive(a.effectiveFrom,a.effectiveTo,asOfDate,a.checkedOn)).map(a=>a.id));
  const stadiumIds=ids('stadium',['home-match']);
  const trainingFacilityIds=Object.freeze([...new Set(active.filter(u=>u.usageType==='training-base').map(u=>u.facilityId))]);
  const medicalFacilityIds=Object.freeze([...new Set(active.filter(u=>u.usageType==='medical-support').map(u=>u.facilityId))]);
@@ -2070,12 +2070,12 @@ export interface AssociationFacilityProjection {readonly associationId:string;re
 export const facilityUsagesForFacility=(facilityId:string):readonly FacilityUsage[]=>Object.freeze(FACILITY_USAGES.filter(x=>x.facilityId===facilityId));
 export function projectAssociationFacilities(associationId:string,asOfDate:string):AssociationFacilityProjection{
  if(!getAssociation(associationId)||!isIsoDate(asOfDate))throw Error('Invalid association facility projection scope');
- const active=FACILITY_USAGES.filter(u=>u.userType==='association'&&u.userId===associationId&&dateIsActive(u.effectiveFrom,u.effectiveTo,asOfDate,u.checkedOn));
+ const active=FACILITY_USAGES.filter(u=>u.evidence==='VERIFIED'&&u.userType==='association'&&u.userId===associationId&&dateIsActive(u.effectiveFrom,u.effectiveTo,asOfDate,u.checkedOn));
  const stadiumIds=Object.freeze([...new Set(active.filter(u=>['home-match','competition-use'].includes(u.usageType)&&getFacilityReference(u.facilityId)?.kind==='stadium').map(u=>u.facilityId))]);
  const trainingKinds:readonly FacilityKind[]=['training-centre','training-ground','academy-campus','multi-sport-centre'];
  const trainingFacilityIds=Object.freeze([...new Set(active.filter(u=>trainingKinds.includes(getFacilityReference(u.facilityId)?.kind??'stadium')&&['training-base','national-team-training','academy-training','other'].includes(u.usageType)).map(u=>u.facilityId))]);
  const medicalFacilityIds=Object.freeze([...new Set(active.filter(u=>u.usageType==='medical-support').map(u=>u.facilityId))]);
- const academyIds=Object.freeze(ACADEMY_REFERENCES.filter(a=>a.associationId===associationId&&dateIsActive(a.effectiveFrom,a.effectiveTo,asOfDate,a.checkedOn)).map(a=>a.id));
+ const academyIds=Object.freeze(ACADEMY_REFERENCES.filter(a=>a.evidence==='VERIFIED'&&a.associationId===associationId&&dateIsActive(a.effectiveFrom,a.effectiveTo,asOfDate,a.checkedOn)).map(a=>a.id));
  return Object.freeze({associationId,asOfDate,stadiumIds,trainingFacilityIds,academyIds,medicalFacilityIds,evidence:active.length||academyIds.length?'VERIFIED':'UNKNOWN'});
 }
 export const FACILITY_GUIDELINE_SOURCES=Object.freeze({
