@@ -85,7 +85,7 @@ The GFDB-09 registry validator and cumulative regression now check:
 - legacy venue labels remain UNKNOWN unless an individual official source justifies a verified resolution;
 - the existing world database and legacy club seeds are unchanged.
 
-The cumulative workflow continues to run the full GFDB-01 through GFDB-09 regression, clean build and deploy-artifact safety check, isolated local Supabase/PostgreSQL/RLS validation, real Web Locks Chromium harness, and independent browser acceptance in 2D, 3D and Squad/Mobile modes. The browser matrix does not deploy or connect to live production.
+The cumulative workflow continues to run the full GFDB-01 through GFDB-09 regression, clean build and deploy-artifact safety check, isolated local Supabase/PostgreSQL/RLS validation, real Web Locks Chromium harness, and independent browser acceptance in 2D, 3D and Squad/Mobile modes. The browser matrix does not deploy or connect to live production. Each 2D and 3D job captures the actual rendered live-match canvas; the Squad job captures the actual Squad Hub view and mobile experience. GitHub Actions uploads separate `gfdb09-2d-visual-evidence`, `gfdb09-3d-visual-evidence` and `gfdb09-squad-visual-evidence` artifacts.
 
 ## Official sources
 
