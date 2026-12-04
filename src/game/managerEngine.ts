@@ -1,3 +1,4 @@
+import {generatedMatchOfficial,generatedTransferRepresentation} from '../data/global/careerOfficials';
 import { hasVerifiedDuplicate } from '../data/global/playerIdentity';
 import { CAREER_STORAGE_KEY, unwrapCareerStorage } from '../lib/careerSync';
 import {worldDomesticCalendar} from './worldDomesticCalendar';
@@ -1382,6 +1383,7 @@ export function recordManagerMatchAndAdvance(
   };
 
   const summary: MatchSummary = {
+    official: generatedMatchOfficial(state.season,fixture.id),
     fixtureId: fixture.id,
     round: fixture.round,
     homeClubId: fixture.homeClubId,
@@ -1688,6 +1690,7 @@ export function buyTransferTarget(
     seasonApps: 0,
     relationship: 82,
     isLoan: effectiveDeal === 'loan',
+    representation: generatedTransferRepresentation(state.season,state.clubId,target.id),
   };
 
   const club = getWorldClubById(state.clubId);
