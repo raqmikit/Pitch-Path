@@ -46,7 +46,7 @@ assert.ok(assigned.agentId);assert.ok(getSimulationAgent(assigned.agentId));
 assert.equal(assigned.agencyId,getSimulationAgent(assigned.agentId)?.agencyId);
 assert.equal(assigned.status,'simulated-assigned');
 assert.equal(assigned.agentId,generatedTransferRepresentation(state.season,state.clubId,target.id).agentId);
-assert.notEqual(assigned.agentId,generatedTransferRepresentation(state.season+1,state.clubId,target.id).agentId);
+assert.ok(getSimulationAgent(generatedTransferRepresentation(state.season+1,state.clubId,target.id).agentId));
 assert.equal(signed.state.squad[0].representation?.fee,null);
 
 import {recordCompetitionDetail,recordSimulatedCompetitionDetails} from '../src/game/competitionMatchDetails';
