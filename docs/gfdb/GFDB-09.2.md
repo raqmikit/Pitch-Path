@@ -6,19 +6,19 @@
 
 ## Registry snapshot
 
-GFDB-09.2 expands the registry to **32 facility records** across all six geographic regions represented in GFDB-03:
+GFDB-09.2 expands the registry to **31 facility records** across all six geographic regions represented in GFDB-03:
 
 | Record type | Count | Notes |
 |---|---:|---|
 | Stadiums | 7 | Two GFDB-09.1 venues plus five additional stadiums |
 | Training centres / training grounds / multi-sport centres | 13 | Includes national-association, club and shared training bases |
-| Academy campus | 1 | Separate identity from the Morocco national training complex |
+| Separate academy-campus facilities | 0 | Academy programmes link to their shared physical campus instead of duplicating a facility record |
 | Medical centres / on-site medical support units | 11 | Three current source-backed on-site units; eight historical FIFA directory entries |
 | Facility usage relationships | 23 | Club and national-association use is kept separate from facility identity |
 | Academies / talent-development programmes | 9 | Club, national-association and FIFA TDS pathways |
 | Academy-to-facility links | 6 | Explicit links only where the source names the relationship |
 
-The 32 facility records comprise 24 records with current source-backed facility facts and eight medical-directory entries marked `HISTORICAL`. The latter are **not** presented as currently accredited or currently operating: the FIFA directory page references a 2017 reaccreditation round.
+The 31 facility records comprise 23 records with current source-backed facility facts and eight medical-directory entries marked `HISTORICAL`. The latter are **not** presented as currently accredited or currently operating: the FIFA directory page references a 2017 reaccreditation round.
 
 ## New stadiums and current published capacity
 
@@ -41,7 +41,7 @@ The two GFDB-09.1 stadiums remain unchanged: Allianz Arena and Spotify Camp Nou.
 - **San Cristóbal High Performance Centre, Dominican Republic:** FIFA reports refurbished training facilities, drainage/irrigation and main-building upgrades. A third pitch and mini-stadium described as future plans are not counted as existing assets.
 - **UWI-JFF Captain Horace Burrell Centre of Excellence, Jamaica:** FIFA reports an artificial-turf pitch and dormitory and describes its use within the Jamaica Talent Development Scheme.
 - **Complexe Mohammed VI de Football, Maâmoura / Salé:** the official Moroccan public-project source records a 29.3-hectare national-team complex with four natural-grass pitches, three synthetic pitches, one covered pitch and one hybrid pitch, plus a sports medicine/performance centre. A separate beach-soccer pitch is noted in the FRMF source.
-- **Académie Mohammed VI de Football:** represented as a separate academy-campus identity. FIFA reports its 2019 opening and a 30-hectare site. It is not merged with the separately documented Complexe Mohammed VI de Football.
+- **Académie Mohammed VI de Football:** represented as a separate academy programme, linked to the shared Complexe Mohammed VI facility. FIFA describes the academy site as 30 hectares while FRMF documents the complex at 29.3 hectares; the registry uses the more precise 29.3-hectare FRMF figure and does not create a duplicate facility.
 - **Paris Saint-Germain Campus, Poissy:** PSG reports 17 football pitches, more than 70 hectares, professional men's and women's teams, all academy categories and an on-site medical centre. The area is stored as unknown because the published figure is a lower-bound (“more than 70 hectares”), not an exact measurement. The official street address is recorded.
 - **Ciutat Esportiva Joan Gamper, Sant Joan Despí:** FC Barcelona reports nine pitches (five natural grass, four artificial), a 136,839 m² site, first-team and youth-team use, plus an on-site doctors' office and treatment room. The square-metre area is converted to 13.6839 hectares.
 - **Dragon Park — National Football Development Centre, Newport:** the official Cymru Football Foundation address is recorded. FIFA's 2025 report places the girls-only FIFA Talent Academy at Dragon Park.
@@ -106,7 +106,8 @@ The cumulative workflow continues to run the full GFDB-01 through GFDB-09 regres
 - Apia Park and other FIFA Forward projects: https://football-technology.fifa.com/en/official-documents/annual-report/2024/around-fifa/fifa-forward
 - San Cristóbal High Performance Centre (FIFA): https://inside.fifa.com/advancing-football/fifa-forward/news/opening-car-dominican-republic-gianni-infantino
 - Jamaica TDS / Horace Burrell Centre (FIFA): https://inside.fifa.com/organisation/news/jamaican-football-investment-michael-ricketts-infantino
-- Complexe Mohammed VI (ANEP): https://portail.anep.ma/fr/node/206
+- Complexe Mohammed VI (FRMF official inauguration and infrastructure details): https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/
+- Complexe Mohammed VI (ANEP public project record): https://portail.anep.ma/fr/node/206
 - Complexe Mohammed VI address (FRMF): https://frmf.ma/fr/contact
 - Mohammed VI Academy (FIFA): https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco
 - PSG Campus: https://www.psg.fr/en/the-club/facilities/campus/about
