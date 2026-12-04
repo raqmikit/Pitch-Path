@@ -1257,10 +1257,10 @@ const profiles:FacilityProfile[]=[
     "emergencyVehicleAccess": null,
     "safetyCertificateStatus": "unknown",
     "evidence": "VERIFIED",
-    "sourceUrl": "https://portail.anep.ma/fr/node/206",
+    "sourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
     "checkedOn": "2026-12-04",
     "pitchSourceUrl": null,
-    "infrastructureSourceUrl": "https://portail.anep.ma/fr/node/206"
+    "infrastructureSourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/"
   },
   {
     "facilityId": "medical-centre-psg-campus",
@@ -1798,7 +1798,7 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
     "effectiveFrom": null,
     "effectiveTo": null,
     "evidence": "VERIFIED",
-    "sourceUrl": "https://portail.anep.ma/fr/node/206",
+    "sourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
     "checkedOn": "2026-12-04"
   },
   {
