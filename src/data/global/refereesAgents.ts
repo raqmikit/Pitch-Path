@@ -9,7 +9,11 @@ const rows:readonly (readonly [string,string,number,readonly OfficialRole[]])[]=
  ['ref-mar-jayed','Jalal Jayed',2019,['referee','video']],
  ['ref-mar-brinsi','Zakaria Brinsi',2019,['assistant','video']]
 ];
-export const OFFICIALS=Object.freeze(rows.map(([id,name,internationalSince,roles])=>Object.freeze({id,name,associationId:'fa-mar',internationalSince,roles:Object.freeze([...roles]),listYear:2026,checkedOn:'2026-12-03',source,quality:'VERIFIED' as const,strictness:null})));
+export const OFFICIALS=Object.freeze(rows.map(([id,name,internationalSince,roles])=>Object.freeze({id,name,gender:'male' as const,associationId:'fa-mar',internationalSince,roles:Object.freeze([...roles]),listYear:2026,checkedOn:'2026-12-03',source,quality:'VERIFIED' as const,strictness:null})));
+export const FIFA_REFEREE_LIST_SOURCE='https://inside.fifa.com/refereeing/international-referees';
+export const FIFA_AGENT_DIRECTORY_POLICY_SOURCE='https://agents.fifa.com/assets/files/FIFA%20Agent%20Platform%20-%20Data%20protection%20policy_en.pdf';
+export const FIFA_CONTENT_TERMS_SOURCE='https://inside.fifa.com/terms-of-service';
+export const REAL_AGENT_IMPORT_POLICY='Do not copy or redistribute FIFA directory records without separate written rights; retain official directory links and import only independently licensed or permission-cleared records.';
 export const getOfficial=(id:string)=>OFFICIALS.find(r=>r.id===id);
 export function assignReferenceCrew(homeId:string,awayId:string,year:number,crew:readonly {officialId:string;role:OfficialRole}[],neutral=false){
  const home=getClubReference(homeId),away=getClubReference(awayId);
