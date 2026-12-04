@@ -347,29 +347,9 @@ const facilities:FacilityReference[]=[
     "ownerType": "unknown",
     "ownerName": null,
     "evidence": "VERIFIED",
-    "sourceUrl": "https://portail.anep.ma/fr/node/206",
+    "sourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
     "checkedOn": "2026-12-04",
     "sourceNote": "ANEP records a 29.3-hectare national-team complex with four natural-grass pitches, three synthetic pitches, one covered pitch and one hybrid pitch, plus a sports medicine/performance centre. A separate beach-soccer pitch is also reported by FRMF."
-  },
-  {
-    "id": "academy-campus-mohammed-vi",
-    "name": "Académie Mohammed VI de Football",
-    "kind": "academy-campus",
-    "territoryId": "territory-mar",
-    "locality": "Salé",
-    "address": null,
-    "latitude": null,
-    "longitude": null,
-    "addressSourceUrl": null,
-    "coordinatesSourceUrl": null,
-    "openedOn": null,
-    "openedYear": 2019,
-    "ownerType": "unknown",
-    "ownerName": null,
-    "evidence": "VERIFIED",
-    "sourceUrl": "https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco",
-    "checkedOn": "2026-12-04",
-    "sourceNote": "FIFA reports the academy opened in 2019 and covers 30 hectares; the pitch count, exact address and coordinates are not stated in this source."
   },
   {
     "id": "training-centre-psg-campus",
@@ -447,7 +427,7 @@ const facilities:FacilityReference[]=[
     "ownerType": "unknown",
     "ownerName": null,
     "evidence": "VERIFIED",
-    "sourceUrl": "https://portail.anep.ma/fr/node/206",
+    "sourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
     "checkedOn": "2026-12-04",
     "sourceNote": "Integrated sports medicine and performance centre within the national football complex; the cited official project source confirms the centre, but not a separately certified hospital identity."
   },
@@ -1122,42 +1102,8 @@ const profiles:FacilityProfile[]=[
     "evidence": "VERIFIED",
     "sourceUrl": "https://portail.anep.ma/fr/node/206",
     "checkedOn": "2026-12-04",
-    "pitchSourceUrl": "https://portail.anep.ma/fr/node/206",
-    "infrastructureSourceUrl": "https://portail.anep.ma/fr/node/206"
-  },
-  {
-    "facilityId": "academy-campus-mohammed-vi",
-    "publishedSpectatorCapacity": null,
-    "allSeaterCapacity": null,
-    "certifiedSafeCapacity": null,
-    "safeCapacityFactors": {
-      "holdingCapacity": null,
-      "entryCapacity": null,
-      "exitCapacity": null,
-      "emergencyEvacuationCapacity": null
-    },
-    "capacityBasis": null,
-    "capacityAsOf": null,
-    "pitchCount": null,
-    "pitchLengthM": null,
-    "pitchWidthM": null,
-    "pitchSurface": null,
-    "pitchSurfaceCounts": null,
-    "indoorPitchCount": null,
-    "medicalServices": null,
-    "siteAreaHectares": 30,
-    "rehabilitationAreaSqM": null,
-    "residentialApartments": null,
-    "wheelchairSpaces": null,
-    "firstAidRoomCount": null,
-    "venueOperationsCentre": null,
-    "emergencyVehicleAccess": null,
-    "safetyCertificateStatus": "unknown",
-    "evidence": "VERIFIED",
-    "sourceUrl": "https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco",
-    "checkedOn": "2026-12-04",
-    "pitchSourceUrl": null,
-    "infrastructureSourceUrl": "https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco"
+    "pitchSourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
+    "infrastructureSourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/"
   },
   {
     "facilityId": "training-centre-psg-campus",
@@ -1797,7 +1743,7 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
   },
   {
     "id": "usage-mohammed-vi-academy-training",
-    "facilityId": "academy-campus-mohammed-vi",
+    "facilityId": "training-centre-complexe-mohammed-vi",
     "userType": "association",
     "userId": "fa-mar",
     "usageType": "academy-training",
@@ -1917,7 +1863,7 @@ export const ACADEMY_REFERENCES:readonly AcademyReference[]=Object.freeze([
     "evidence": "VERIFIED",
     "sourceUrl": "https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco",
     "checkedOn": "2026-12-04",
-    "sourceNote": "FIFA reports the academy opened in 2019 and covers 30 hectares; age groups and current sex scope are not established by this source."
+    "sourceNote": "FIFA reports the academy opened in 2019 and describes its site as 30 hectares; the linked FRMF complex record reports 29.3 hectares. The programme shares the same campus; age groups and current sex scope remain unknown."
   },
   {
     "id": "academy-psg-campus",
@@ -2052,7 +1998,7 @@ export const ACADEMY_FACILITY_LINKS:readonly AcademyFacilityLink[]=Object.freeze
   {
     "id": "academy-link-mohammed-vi-campus",
     "academyId": "academy-mohammed-vi-football",
-    "facilityId": "academy-campus-mohammed-vi",
+    "facilityId": "training-centre-complexe-mohammed-vi",
     "role": "training-base",
     "evidence": "VERIFIED",
     "sourceUrl": "https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco",
