@@ -347,9 +347,9 @@ const facilities:FacilityReference[]=[
     "ownerType": "unknown",
     "ownerName": null,
     "evidence": "VERIFIED",
-    "sourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
+    "sourceUrl": "https://archive.frmf.ma/fr/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%AA/",
     "checkedOn": "2026-12-04",
-    "sourceNote": "FRMF reports a 29.3-hectare national-team complex with four natural-grass pitches, three synthetic pitches, one covered pitch and one hybrid pitch, plus a sports medicine/performance centre. A separate beach-soccer pitch is also reported by FRMF."
+    "sourceNote": "FRMF reports four natural-grass pitches, three synthetic pitches, one covered pitch and one hybrid pitch, plus a sports medicine/performance centre. ANEP records the complex's 29.3-hectare site area. A separate beach-soccer pitch is also reported by FRMF."
   },
   {
     "id": "training-centre-psg-campus",
@@ -427,7 +427,7 @@ const facilities:FacilityReference[]=[
     "ownerType": "unknown",
     "ownerName": null,
     "evidence": "VERIFIED",
-    "sourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
+    "sourceUrl": "https://archive.frmf.ma/fr/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%AA/",
     "checkedOn": "2026-12-04",
     "sourceNote": "Integrated sports medicine and performance centre within the national football complex; the cited official project source confirms the centre, but not a separately certified hospital identity."
   },
@@ -1102,8 +1102,8 @@ const profiles:FacilityProfile[]=[
     "evidence": "VERIFIED",
     "sourceUrl": "https://portail.anep.ma/fr/node/206",
     "checkedOn": "2026-12-04",
-    "pitchSourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
-    "infrastructureSourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/"
+    "pitchSourceUrl": "https://archive.frmf.ma/fr/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%AA/",
+    "infrastructureSourceUrl": "https://archive.frmf.ma/fr/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%AA/"
   },
   {
     "facilityId": "training-centre-psg-campus",
@@ -1257,10 +1257,10 @@ const profiles:FacilityProfile[]=[
     "emergencyVehicleAccess": null,
     "safetyCertificateStatus": "unknown",
     "evidence": "VERIFIED",
-    "sourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
+    "sourceUrl": "https://archive.frmf.ma/fr/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%AA/",
     "checkedOn": "2026-12-04",
     "pitchSourceUrl": null,
-    "infrastructureSourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/"
+    "infrastructureSourceUrl": "https://archive.frmf.ma/fr/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%AA/"
   },
   {
     "facilityId": "medical-centre-psg-campus",
@@ -1798,7 +1798,7 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
     "effectiveFrom": null,
     "effectiveTo": null,
     "evidence": "VERIFIED",
-    "sourceUrl": "https://archive.frmf.ma/fr/%D8%AC%D9%84%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D9%8A%D8%AF%D8%B4%D9%86-%D8%A8%D8%B3%D9%84%D8%A7-%D9%85%D8%B1%D9%83%D8%A8-%D9%85%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D8%B3%D8%A7/",
+    "sourceUrl": "https://archive.frmf.ma/fr/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%AA/",
     "checkedOn": "2026-12-04"
   },
   {
