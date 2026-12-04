@@ -143,14 +143,14 @@ export interface ClubFacilityProjection {
  readonly medicalFacilityIds:readonly string[];readonly evidence:'VERIFIED'|'UNKNOWN';
 }
 function isIsoDate(value:string):boolean{const d=new Date(value+'T00:00:00Z');return /^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===value;}
-function dateIsActive(from:string|null,to:string|null,asOfDate:string):boolean{
- return (!from||from<=asOfDate)&&(!to||to>=asOfDate);
+function dateIsActive(from:string|null,to:string|null,asOfDate:string,checkedOn:string):boolean{
+ return (from?from<=asOfDate:checkedOn<=asOfDate)&&(!to||to>=asOfDate);
 }
 export function projectClubFacilities(clubId:string,asOfDate:string):ClubFacilityProjection{
  if(!getClubReference(clubId)||!isIsoDate(asOfDate))throw Error('Invalid club facility projection scope');
- const active=FACILITY_USAGES.filter(u=>u.userType==='club'&&u.userId===clubId&&dateIsActive(u.effectiveFrom,u.effectiveTo,asOfDate));
+ const active=FACILITY_USAGES.filter(u=>u.userType==='club'&&u.userId===clubId&&dateIsActive(u.effectiveFrom,u.effectiveTo,asOfDate,u.checkedOn));
  const ids=(type:FacilityKind,usageTypes:readonly FacilityUsageType[])=>Object.freeze([...new Set(active.filter(u=>usageTypes.includes(u.usageType)&&getFacilityReference(u.facilityId)?.kind===type).map(u=>u.facilityId))]);
- const academyIds=Object.freeze(ACADEMY_REFERENCES.filter(a=>a.clubId===clubId&&dateIsActive(a.effectiveFrom,a.effectiveTo,asOfDate)).map(a=>a.id));
+ const academyIds=Object.freeze(ACADEMY_REFERENCES.filter(a=>a.clubId===clubId&&dateIsActive(a.effectiveFrom,a.effectiveTo,asOfDate,a.checkedOn)).map(a=>a.id));
  const stadiumIds=ids('stadium',['home-match']);
  const trainingFacilityIds=Object.freeze([...new Set(active.filter(u=>u.usageType==='training-base').map(u=>u.facilityId))]);
  const medicalFacilityIds=Object.freeze([...new Set(active.filter(u=>u.usageType==='medical-support').map(u=>u.facilityId))]);
