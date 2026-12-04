@@ -41,7 +41,7 @@ assert.ok(SIMULATION_AGENTS.every(p=>p.quality==='GENERATED'&&p.licenceStatus===
 const official=generatedMatchOfficial(state.season,fixture.id);
 assert.ok(official.officialId&&getSimulationReferee(official.officialId));
 assert.deepEqual(official,generatedMatchOfficial(state.season,fixture.id));
-assert.ok(Object.values(getSimulationReferee(official.officialId)!.attributes).every(v=>Number.isInteger(v)&&v>=1&&v<=100));
+assert.ok(Object.values(getSimulationReferee(official.officialId!)!.attributes).every(v=>Number.isInteger(v)&&v>=1&&v<=100));
 const target={...state.transferMarket[0],id:'gfdb08-test-target',name:'GFDB08 fictional test',askingPrice:0};
 const signed=buyTransferTarget({...state,transferMarket:[target]},target.id);
 assert.ok(signed.success);
