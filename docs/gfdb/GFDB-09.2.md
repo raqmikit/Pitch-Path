@@ -1,0 +1,121 @@
+# GFDB-09.2 — Global facility coverage expansion
+
+**Base:** `f0d4a722a9c6e4b58c6fb4fd72585fa7ba0e367c` (GFDB-09.1 accepted).  
+**Working branch:** `gfdb-09-stadiums-facilities`.  
+**Scope:** additive, read-only global reference data. No main-branch, production, deployment, live Supabase, career-save or simulation writes.
+
+## Registry snapshot
+
+GFDB-09.2 expands the registry to **32 facility records** across all six geographic regions represented in GFDB-03:
+
+| Record type | Count | Notes |
+|---|---:|---|
+| Stadiums | 7 | Two GFDB-09.1 venues plus five additional stadiums |
+| Training centres / training grounds / multi-sport centres | 13 | Includes national-association, club and shared training bases |
+| Academy campus | 1 | Separate identity from the Morocco national training complex |
+| Medical centres / on-site medical support units | 11 | Three current source-backed on-site units; eight historical FIFA directory entries |
+| Facility usage relationships | 23 | Club and national-association use is kept separate from facility identity |
+| Academies / talent-development programmes | 9 | Club, national-association and FIFA TDS pathways |
+| Academy-to-facility links | 6 | Explicit links only where the source names the relationship |
+
+The 32 facility records comprise 24 records with current source-backed facility facts and eight medical-directory entries marked `HISTORICAL`. The latter are **not** presented as currently accredited or currently operating: the FIFA directory page references a 2017 reaccreditation round.
+
+## New stadiums and current published capacity
+
+| Stadium | Territory | Published capacity in source | Important qualification |
+|---|---|---:|---|
+| Juba National Stadium | South Sudan | 7,000 | FIFA reports post-renovation venue capacity; not a certified safe capacity |
+| Lusail Stadium | Qatar | 88,966 | QFA total seating capacity |
+| Estadio Centenario | Uruguay | 60,000 | AUF states 63,000 is a proposed renovation target, not current capacity |
+| Dignity Health Sports Park | United States | 26,000 | Current venue page after 2024–25 renovations; older 27,000 figures are not used |
+| Eden Park | New Zealand | 50,000 | Multipurpose national stadium capacity, not a football-only or safe-capacity figure |
+
+The two GFDB-09.1 stadiums remain unchanged: Allianz Arena and Spotify Camp Nou. Published spectator capacity, all-seater capacity and certified safe capacity remain separate fields. All certified safe-capacity fields remain null until the four FIFA/local-authority factors and the relevant certification are evidenced.
+
+## Training centres and academies
+
+- **Korea Football Park, Cheonan, Korea Republic:** FIFA reports seven football pitches, two small stadiums, a museum and player accommodation. The five pitches at the adjacent city facility are excluded from this record.
+- **Complejo Celeste, Canelones, Uruguay:** AUF identifies it as its property and describes a 10-hectare site with five regulation pitches (four natural grass, one synthetic) for men's and women's national selections. Construction began in 2000; no exact opening date is asserted. The official address is recorded.
+- **Arthur M. Blank U.S. Soccer National Training Center, Fayetteville, Georgia:** U.S. Soccer reports 17 outdoor fields (13 natural grass, two artificial, two beach) and two indoor playing surfaces, serving all 27 national teams. It opened on 7 May 2026.
+- **Apia Park Technical Centre, Samoa:** FIFA's 2024 annual report records three football pitches, three futsal courts, four changing rooms and administrative offices.
+- **San Cristóbal High Performance Centre, Dominican Republic:** FIFA reports refurbished training facilities, drainage/irrigation and main-building upgrades. A third pitch and mini-stadium described as future plans are not counted as existing assets.
+- **UWI-JFF Captain Horace Burrell Centre of Excellence, Jamaica:** FIFA reports an artificial-turf pitch and dormitory and describes its use within the Jamaica Talent Development Scheme.
+- **Complexe Mohammed VI de Football, Maâmoura / Salé:** the official Moroccan public-project source records a 29.3-hectare national-team complex with four natural-grass pitches, three synthetic pitches, one covered pitch and one hybrid pitch, plus a sports medicine/performance centre. A separate beach-soccer pitch is noted in the FRMF source.
+- **Académie Mohammed VI de Football:** represented as a separate academy-campus identity. FIFA reports its 2019 opening and a 30-hectare site. It is not merged with the separately documented Complexe Mohammed VI de Football.
+- **Paris Saint-Germain Campus, Poissy:** PSG reports 17 football pitches, more than 70 hectares, professional men's and women's teams, all academy categories and an on-site medical centre. The area is stored as unknown because the published figure is a lower-bound (“more than 70 hectares”), not an exact measurement. The official street address is recorded.
+- **Ciutat Esportiva Joan Gamper, Sant Joan Despí:** FC Barcelona reports nine pitches (five natural grass, four artificial), a 136,839 m² site, first-team and youth-team use, plus an on-site doctors' office and treatment room. The square-metre area is converted to 13.6839 hectares.
+- **Dragon Park — National Football Development Centre, Newport:** the official Cymru Football Foundation address is recorded. FIFA's 2025 report places the girls-only FIFA Talent Academy at Dragon Park.
+- **Dignity Health Sports Park, Carson:** its official venue page confirms the stadium and its address; the official complex page identifies the site as the U.S. Soccer Federation's national-team training headquarters. The training complex and stadium are represented as separate facility identities.
+
+### Academy records
+
+The academy register now includes Allianz FC Bayern Academy, FIFA Talent Academy Tahiti, Académie Mohammed VI de Football, the Paris Saint-Germain academy pathway, the girls-only FIFA Talent Academy Wales, Jamaica's JFF Talent Development Scheme, and historical FIFA Talent Academy milestone records for Bahrain, Guatemala and Paraguay. For the historical milestone records, the exact facility, current operating status, sex scope and age groups remain unknown. No academy roster or cohort is invented.
+
+## Medical facilities
+
+Three current, on-site medical facilities are recorded with their exact scope:
+
+- **Complexe Mohammed VI Sports Medicine and Performance Centre:** the FRMF source lists sports medicine, physiotherapy, exercise testing, dental medicine, ophthalmology, traumatology, psychology, podiatry, nutrition medicine, radiology, ultrasound, electrotherapy, osteodensitometry, cryotherapy and a mobile emergency medical unit.
+- **Paris Saint-Germain Campus Medical Centre:** PSG confirms an on-site medical centre and recovery/treatment areas. No independent hospital status is inferred.
+- **Ciutat Esportiva Medical Support Unit:** FC Barcelona lists an office for doctors and medical staff plus a treatment room. It is explicitly not represented as a standalone hospital.
+
+Eight additional names from FIFA's Medical Centre of Excellence directory are retained with `HISTORICAL` evidence only: Algiers, Melbourne, Doha (Aspetar), Lyon (Centre Orthopédique Santy), New York (Hospital for Special Surgery), Brasília (HOME Hospital), Stellenbosch University and Kobe University Hospital. The source page references a 2017 reaccreditation round; current accreditation and operational status are not confirmed.
+
+## Address and coordinate provenance
+
+Address and coordinate provenance are separate fields on every facility record:
+
+- Eight facility records currently have an address backed by the named official source: Complejo Celeste, Complexe Mohammed VI, Dragon Park, PSG Campus, the Complexe Mohammed VI medical centre, PSG Campus Medical Centre, Dignity Health Sports Park stadium and its training-centre record.
+- No latitude/longitude pair is populated in this phase. The official sources inspected did not provide an independently verifiable coordinate pair for these records. Both coordinates and `coordinatesSourceUrl` remain null rather than using guessed or unverified map pins.
+- The validator requires an address source for every non-null address, requires latitude and longitude to be supplied together, validates geographic ranges, and requires a separate source URL for any coordinate pair.
+
+## Validation and integrity rules
+
+The GFDB-09 registry validator and cumulative regression now check:
+
+- unique facility, profile, usage, academy and academy-link IDs;
+- territory, club and association foreign keys;
+- facility-kind compatibility for home-match, training and medical-support relationships;
+- strict ISO calendar dates, including rejection of invalid dates such as 2026-02-31;
+- non-negative capacity and pitch metrics, pitch-surface breakdowns that do not exceed the stated pitch count, and safe-capacity factor integrity;
+- address and coordinate provenance; coordinates must be complete pairs and cannot be introduced without a source;
+- academy operators, age-group uniqueness and academy-to-facility role compatibility;
+- historical medical-directory entries remain marked historical;
+- club and association facility projections, including PSG, Barcelona, Morocco, Uruguay and the United States;
+- legacy venue labels remain UNKNOWN unless an individual official source justifies a verified resolution;
+- the existing world database and legacy club seeds are unchanged.
+
+The cumulative workflow continues to run the full GFDB-01 through GFDB-09 regression, clean build and deploy-artifact safety check, isolated local Supabase/PostgreSQL/RLS validation, real Web Locks Chromium harness, and independent browser acceptance in 2D, 3D and Squad/Mobile modes. The browser matrix does not deploy or connect to live production.
+
+## Official sources
+
+- FIFA stadium guidance: https://legal.fifa.com/innovation/stadium-guidelines/introduction
+- FIFA training-site categories: https://inside.fifa.com/innovation/stadium-guidelines/technical-guidelines/training-sites/overview-of-training-sites
+- FIFA stadium medical-facility guidance: https://publications.fifa.com/fr/football-stadiums-guidelines/technical-guideline/main-user-groups/players-and-officials/
+- Juba National Stadium: https://inside.fifa.com/organisation/president/news/fifa-president-and-president-of-south-sudan-inaugurate-revamped-juba
+- Lusail Stadium (QFA): https://www.qfa.qa/en/stadium-venue/lusail-stadium
+- Estadio Centenario (AUF): https://www.auf.org.uy/el-nuevo-estadio-centenario-presentado-en-el-bid-book-para-el-2030/
+- Dignity Health Sports Park stadium: https://www.dignityhealthsportspark.com/about/venues/soccer-stadium
+- Dignity Health Sports Park complex and USSF training headquarters: https://www.dignityhealthsportspark.com/about/about-us
+- Dignity Health Sports Park address: https://www.dignityhealthsportspark.com/connect/contact-us
+- Eden Park Trust annual report: https://edenpark.co.nz/wp-content/uploads/2025/06/Eden-Park-Annual-Report-2024.pdf#page=32
+- Korea Football Park (FIFA): https://inside.fifa.com/associations/news/korea-republic-opens-new-national-training-center-fifa-forward
+- Complejo Celeste (AUF): https://www.auf.org.uy/complejo-celeste/
+- U.S. Soccer National Training Center: https://www.ussoccer.com/ntchq
+- U.S. Soccer NTC opening (7 May 2026): https://www.ussoccer.com/stories/2026/05/federation/national-training-center-atlanta-fayetteville-georgia-officially-open
+- Apia Park and other FIFA Forward projects: https://football-technology.fifa.com/en/official-documents/annual-report/2024/around-fifa/fifa-forward
+- San Cristóbal High Performance Centre (FIFA): https://inside.fifa.com/advancing-football/fifa-forward/news/opening-car-dominican-republic-gianni-infantino
+- Jamaica TDS / Horace Burrell Centre (FIFA): https://inside.fifa.com/organisation/news/jamaican-football-investment-michael-ricketts-infantino
+- Complexe Mohammed VI (ANEP): https://portail.anep.ma/fr/node/206
+- Complexe Mohammed VI address (FRMF): https://frmf.ma/fr/contact
+- Mohammed VI Academy (FIFA): https://grassroots.fifa.com/advancing-football/news/talent-development-scheme-gains-new-ground-in-morocco
+- PSG Campus: https://www.psg.fr/en/the-club/facilities/campus/about
+- PSG Campus address: https://www.psg.fr/en/the-club/facilities/campus/access-and-facilities
+- Ciutat Esportiva Joan Gamper (FC Barcelona): https://www.fcbarcelona.com/en/club/facilities/ciutat-esportiva
+- Dragon Park address (Cymru Football Foundation): https://faw.cymru/cff/contact/
+- FIFA Talent Academy milestones (2025 annual report): https://inside.fifa.com/official-documents/annual-report/2025/around-fifa/global-football-development
+- FIFA Medical Centre of Excellence directory: https://inside.fifa.com/health-and-medical/centers-of-excellence
+
+## Acceptance
+
+Run `node_modules/.bin/tsx checks/gfdb09-facilities.ts` and `npm run test:regression`. The GitHub Actions workflow must finish with successful clean-build, 2D, 3D, Squad and mobile jobs before GFDB-09.2 is accepted. A queued or in-progress run is not reported as passed.
