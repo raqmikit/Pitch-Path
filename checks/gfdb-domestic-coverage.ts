@@ -30,8 +30,16 @@ assert.equal(JSON.stringify(COMPETITION_REFERENCES),before);
 
 // Priority-one reference additions must never masquerade as playable legacy competitions.
 for(const c of OFFICIAL_DOMESTIC_REFERENCES){assert.equal(c.legacyEngineId,null);assert.equal(c.evidence,'VERIFIED');assert.ok(c.sourceUrl?.startsWith('https://'));assert.ok(getCompetition(c.id)===c);}
-assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=14);
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=41);
 for(const code of ['MAR','BRA','ARG','USA','JPN']) assert.ok(report.associations.find(a=>a.fifaCode===code)?.rows.every(r=>r.status!=='MISSING'));
 assert.equal(report.associations.find(a=>a.fifaCode==='ARG')?.rows.find(r=>r.slot==='league-3')?.competitions.length,2);
+// Batch B: all newly sourced slots retain official identity; Mexico's cup remains explicitly unresolved.
+for(const code of ['COL','SUI','CRO','SEN','NOR','URU']) assert.ok(report.associations.find(a=>a.fifaCode===code)?.rows.every(r=>r.status==='VERIFIED_IDENTITY'));
+const mexico=report.associations.find(a=>a.fifaCode==='MEX')!;
+assert.ok(mexico.rows.filter(r=>r.slot!=='national-cup').every(r=>r.status==='VERIFIED_IDENTITY'));
+assert.ok(mexico.rows.find(r=>r.slot==='national-cup')?.reviewNotes.length);
+assert.equal(getCompetition('no-postnord')?.tier,3);
+assert.equal(getCompetition('co-primera-c')?.tier,3);
+assert.ok(report.associations.find(a=>a.fifaCode==='COL')?.rows.find(r=>r.slot==='league-3')?.reviewNotes.length);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
