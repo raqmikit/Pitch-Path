@@ -7,6 +7,7 @@ import {validateWorldCareer,type WorldCareer} from '../../game/worldCareerEngine
 import type {DataQuality} from './governance';
 import {IMPORTED_EUROPEAN_TEAMS} from './europeClubImport';
 import {BATCH_C_TEAMS} from './europeClubBatchC';
+import {BATCH_D_TEAMS} from './europeClubBatchD';
 export interface ClubSeasonMembership {
  readonly clubId:string;readonly competitionId:string;readonly edition:string|null;
  readonly tier:number;readonly evidence:DataQuality;readonly source:string;readonly checkedOn:string|null;
@@ -43,7 +44,14 @@ export const BATCH_C_2026_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.fre
  if(!c||c.associationId!==t.associationId)throw Error('Missing Batch C club: '+t.id);
  return Object.freeze({clubId:t.id,competitionId:t.competitionId,edition:t.edition,tier:t.tier,evidence:'VERIFIED' as const,source:t.sourceUrl,checkedOn:t.checkedOn,organizerAssociationId:t.associationId,seasonCompetitionName:t.seasonName,participantName:t.name,parentClubId:t.parentClubId});
 }));
-export const REFERENCE_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze([...LEGACY_MEMBERSHIPS,...PREMIER_2026_MEMBERSHIPS,...EUROPE_2026_MEMBERSHIPS,...BATCH_C_2026_MEMBERSHIPS]);
+const premierRecheck=BATCH_D_TEAMS.filter(t=>t.competitionId==='en-premier');
+if(premierRecheck.length!==PREMIER_2026_MEMBERSHIPS.length||premierRecheck.some(t=>!PREMIER_2026_MEMBERSHIPS.some(m=>m.clubId===t.id&&m.edition===t.edition)))throw Error('Premier League recheck mismatch');
+export const BATCH_D_2026_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze(BATCH_D_TEAMS.filter(t=>t.competitionId!=='en-premier').map(t=>{
+ const c=getClubReference(t.id);
+ if(!c||c.associationId!==t.associationId)throw Error('Missing Batch D club: '+t.id);
+ return Object.freeze({clubId:t.id,competitionId:t.competitionId,edition:t.edition,tier:t.tier,evidence:'VERIFIED' as const,source:t.sourceUrl,checkedOn:t.checkedOn,organizerAssociationId:t.associationId,seasonCompetitionName:t.seasonName,participantName:t.name,parentClubId:t.parentClubId});
+}));
+export const REFERENCE_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze([...LEGACY_MEMBERSHIPS,...PREMIER_2026_MEMBERSHIPS,...EUROPE_2026_MEMBERSHIPS,...BATCH_C_2026_MEMBERSHIPS,...BATCH_D_2026_MEMBERSHIPS]);
 const editionKey=(competitionId:string,edition:string|null)=>JSON.stringify([competitionId,edition]);
 const editionIndex=new Map<string,ClubSeasonMembership[]>();
 const historyIndex=new Map<string,ClubSeasonMembership[]>();

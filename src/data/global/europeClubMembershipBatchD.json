@@ -1,0 +1,991 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "leagues": [
+    {
+      "competitionId": "en-premier",
+      "tier": 1,
+      "associationId": "fa-eng",
+      "seasonName": "Premier League",
+      "sourceUrl": "https://www.premierleague.com/en/news/4365156",
+      "status": "VERIFIED",
+      "expectedTeams": 20,
+      "teams": [
+        {
+          "id": "en-bournemouth",
+          "name": "AFC Bournemouth",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-arsenal",
+          "name": "Arsenal",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-astonvilla",
+          "name": "Aston Villa",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-brentford",
+          "name": "Brentford",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-brighton-hove-albion",
+          "name": "Brighton & Hove Albion",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-chelsea",
+          "name": "Chelsea",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-coventry",
+          "name": "Coventry City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-crystal-palace",
+          "name": "Crystal Palace",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-everton",
+          "name": "Everton",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-fulham",
+          "name": "Fulham",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-hull-city",
+          "name": "Hull City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-ipswich-town",
+          "name": "Ipswich Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-leeds",
+          "name": "Leeds United",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-liverpool",
+          "name": "Liverpool",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-mancity",
+          "name": "Manchester City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-manutd",
+          "name": "Manchester United",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-newcastle",
+          "name": "Newcastle United",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-nottingham-forest",
+          "name": "Nottingham Forest",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-sunderland",
+          "name": "Sunderland",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-tottenham",
+          "name": "Tottenham Hotspur",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "en-championship",
+      "tier": 2,
+      "associationId": "fa-eng",
+      "seasonName": "Championship",
+      "sourceUrl": "https://www.efl.com/competitions/efl-championship/",
+      "status": "VERIFIED",
+      "expectedTeams": 24,
+      "teams": [
+        {
+          "id": "en-birmingham-city",
+          "name": "Birmingham City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-blackburn-rovers",
+          "name": "Blackburn Rovers",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-bolton",
+          "name": "Bolton Wanderers",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-bristol-city",
+          "name": "Bristol City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-burnley",
+          "name": "Burnley",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-cardiff",
+          "name": "Cardiff City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-charlton-athletic",
+          "name": "Charlton Athletic",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-derby-county",
+          "name": "Derby County",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-lincoln",
+          "name": "Lincoln City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-middlesbrough",
+          "name": "Middlesbrough",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-millwall",
+          "name": "Millwall",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-norwich",
+          "name": "Norwich City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-portsmouth",
+          "name": "Portsmouth",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-preston-north-end",
+          "name": "Preston North End",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-queens-park-rangers",
+          "name": "Queens Park Rangers",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-sheffutd",
+          "name": "Sheffield United",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-southampton",
+          "name": "Southampton",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-stoke-city",
+          "name": "Stoke City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-swansea-city",
+          "name": "Swansea City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-watford",
+          "name": "Watford",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-westbrom",
+          "name": "West Bromwich Albion",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-west-ham-united",
+          "name": "West Ham United",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-wrexham",
+          "name": "Wrexham",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-wolverhampton-wanderers",
+          "name": "Wolverhampton Wanderers",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "en-league1",
+      "tier": 3,
+      "associationId": "fa-eng",
+      "seasonName": "League One",
+      "sourceUrl": "https://www.efl.com/competitions/efl-league-one/",
+      "status": "VERIFIED",
+      "expectedTeams": 24,
+      "teams": [
+        {
+          "id": "en-afc-wimbledon",
+          "name": "AFC Wimbledon",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-barnsley",
+          "name": "Barnsley",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-blackpool",
+          "name": "Blackpool",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-bradford-city",
+          "name": "Bradford City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-bromley",
+          "name": "Bromley",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-burton-albion",
+          "name": "Burton Albion",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-cambridge",
+          "name": "Cambridge United",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-doncaster-rovers",
+          "name": "Doncaster Rovers",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-huddersfield",
+          "name": "Huddersfield Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-leicester-city",
+          "name": "Leicester City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-leyton-orient",
+          "name": "Leyton Orient",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-luton-town",
+          "name": "Luton Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-mansfield-town",
+          "name": "Mansfield Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-mkdons",
+          "name": "MK Dons",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-nottscounty",
+          "name": "Notts County",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-oxford-united",
+          "name": "Oxford United",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-peterborough-united",
+          "name": "Peterborough United",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-plymouth-argyle",
+          "name": "Plymouth Argyle",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-reading",
+          "name": "Reading",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-sheffield-wednesday",
+          "name": "Sheffield Wednesday",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-stevenage",
+          "name": "Stevenage",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-stockport-county",
+          "name": "Stockport County",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-wigan",
+          "name": "Wigan Athletic",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-wycombe-wanderers",
+          "name": "Wycombe Wanderers",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "en-league2",
+      "tier": 4,
+      "associationId": "fa-eng",
+      "seasonName": "League Two",
+      "sourceUrl": "https://www.efl.com/competitions/efl-league-two/",
+      "status": "VERIFIED",
+      "expectedTeams": 24,
+      "teams": [
+        {
+          "id": "en-accrington-stanley",
+          "name": "Accrington Stanley",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-barnet",
+          "name": "Barnet",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-bristol-rovers",
+          "name": "Bristol Rovers",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-cheltenham-town",
+          "name": "Cheltenham Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-chesterfield",
+          "name": "Chesterfield",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-colchester-united",
+          "name": "Colchester United",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-crawley-town",
+          "name": "Crawley Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-crewe-alexandra",
+          "name": "Crewe Alexandra",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-exeter-city",
+          "name": "Exeter City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-fleetwood-town",
+          "name": "Fleetwood Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-gillingham",
+          "name": "Gillingham",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-grimsby-town",
+          "name": "Grimsby Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-newport-county",
+          "name": "Newport County",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-northampton-town",
+          "name": "Northampton Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-oldham-athletic",
+          "name": "Oldham Athletic",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-port-vale",
+          "name": "Port Vale",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-rochdale",
+          "name": "Rochdale",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "en-rotherham-united",
+          "name": "Rotherham United",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-salford",
+          "name": "Salford City",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-shrewsbury-town",
+          "name": "Shrewsbury Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-swindon-town",
+          "name": "Swindon Town",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-tranmere-rovers",
+          "name": "Tranmere Rovers",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-walsall",
+          "name": "Walsall",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "en-york-city",
+          "name": "York City",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "pt-primeira",
+      "tier": 1,
+      "associationId": "fa-por",
+      "seasonName": "Liga Portugal Betclic",
+      "sourceUrl": "https://www.ligaportugal.pt/backoffice/assets/LP_Betclic2026_27_c30243d58d.pdf",
+      "status": "VERIFIED",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "pt-academico-de-viseu",
+          "name": "Académico de Viseu",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-alverca",
+          "name": "FC Alverca",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-arouca",
+          "name": "FC Arouca",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-benfica",
+          "name": "SL Benfica",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-braga",
+          "name": "SC Braga",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-casa-pia",
+          "name": "Casa Pia AC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-estoril",
+          "name": "Estoril Praia",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-estrela-da-amadora",
+          "name": "Estrela Amadora",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-famalicao",
+          "name": "FC Famalicão",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-fc-porto",
+          "name": "FC Porto",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-gil-vicente",
+          "name": "Gil Vicente FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-maritimo",
+          "name": "Marítimo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-moreirense",
+          "name": "Moreirense FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-nacional",
+          "name": "CD Nacional",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-rio-ave",
+          "name": "Rio Ave FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-santa-clara",
+          "name": "Santa Clara",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-sporting-cp",
+          "name": "Sporting CP",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-vitoria-sc",
+          "name": "Vitória SC",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "pt-segunda",
+      "tier": 2,
+      "associationId": "fa-por",
+      "seasonName": "Liga Portugal 2 Meu Super",
+      "sourceUrl": "https://www.ligaportugal.pt/competicao/912/liga-portugal-meu-super/20262027",
+      "status": "VERIFIED",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "pt-academica",
+          "name": "Académica",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-amarante",
+          "name": "Amarante FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-avs",
+          "name": "AFS",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-benfica-b",
+          "name": "SL Benfica B",
+          "parentClubId": "pt-benfica",
+          "newReference": false
+        },
+        {
+          "id": "pt-chaves",
+          "name": "GD Chaves",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-farense",
+          "name": "SC Farense",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-feirense",
+          "name": "CD Feirense",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-felgueiras",
+          "name": "FC Felgueiras",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-leixoes",
+          "name": "Leixões SC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-lusitania-de-lourosa",
+          "name": "Lusitânia de Lourosa FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-penafiel",
+          "name": "FC Penafiel",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-portimonense",
+          "name": "Portimonense",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-porto-b",
+          "name": "FC Porto B",
+          "parentClubId": "pt-fc-porto",
+          "newReference": false
+        },
+        {
+          "id": "pt-sporting-cp-b",
+          "name": "Sporting CP B",
+          "parentClubId": "pt-sporting-cp",
+          "newReference": false
+        },
+        {
+          "id": "pt-tondela",
+          "name": "CD Tondela",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-torreense",
+          "name": "SCU Torreense",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-uniao-de-leiria",
+          "name": "União de Leiria",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-vizela",
+          "name": "FC Vizela",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "pt-liga3-a",
+      "tier": 3,
+      "associationId": "fa-por",
+      "seasonName": "Liga 3 Placard — Série A",
+      "sourceUrl": "https://progressodeparedes.com.pt/ja-e-conhecido-o-calendario-da-primeira-fase-da-liga-3-placard-2026-27/",
+      "status": "SECONDARY_PENDING",
+      "expectedTeams": 10,
+      "corroboratingSourceUrl": "https://maisbeiras.sapo.pt/primeira-fase-da-liga-3-placard-2026-2027-ja-e-conhecida",
+      "officialDrawUrl": "https://www.youtube.com/watch?v=HoKgRiGB568",
+      "teams": [
+        {
+          "id": "pt-marco-09",
+          "name": "AD Marco 09",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-vitoria-sc-b",
+          "name": "Vitória SC B",
+          "parentClubId": "pt-vitoria-sc",
+          "newReference": false
+        },
+        {
+          "id": "pt-pacos-de-ferreira",
+          "name": "FC Paços de Ferreira",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-leca-fc",
+          "name": "Leça FC",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "pt-varzim",
+          "name": "Varzim SC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-fafe",
+          "name": "AD Fafe",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-vianense",
+          "name": "SC Vianense",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "pt-trofense",
+          "name": "CD Trofense",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-sao-joao-de-ver",
+          "name": "SC São João de Ver",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-paredes",
+          "name": "USC Paredes",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "pt-liga3-b",
+      "tier": 3,
+      "associationId": "fa-por",
+      "seasonName": "Liga 3 Placard — Série B",
+      "sourceUrl": "https://progressodeparedes.com.pt/ja-e-conhecido-o-calendario-da-primeira-fase-da-liga-3-placard-2026-27/",
+      "status": "SECONDARY_PENDING",
+      "expectedTeams": 10,
+      "corroboratingSourceUrl": "https://maisbeiras.sapo.pt/primeira-fase-da-liga-3-placard-2026-2027-ja-e-conhecida",
+      "officialDrawUrl": "https://www.youtube.com/watch?v=HoKgRiGB568",
+      "teams": [
+        {
+          "id": "pt-belenenses",
+          "name": "CF Os Belenenses",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-atletico-cp",
+          "name": "Atlético CP",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-caldas",
+          "name": "Caldas SC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-mafra",
+          "name": "CD Mafra",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-louletano",
+          "name": "Louletano DC",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "pt-covilha",
+          "name": "SC Covilhã",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-santarem",
+          "name": "UD Santarém",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-oliveirense",
+          "name": "UD Oliveirense",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "pt-vitoria-de-sernache",
+          "name": "GD Vitória de Sernache",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "pt-lusitano-evora",
+          "name": "Lusitano GC",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Official sources support the 128 participants in six divisions. Premier League existing 20 rows rechecked; no duplicate insertion.",
+    "Liga 3 group lists agree across two secondary sources; official draw video located but participant names not extracted directly. Keep all 20 in research staging, not VERIFIED memberships or new club references.",
+    "Welsh clubs retain legacy football association mappings; no sovereign territory inference. AFS and Académica are distinct from Académico de Viseu; reserve teams linked on season records."
+  ]
+}
