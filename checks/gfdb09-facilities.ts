@@ -17,12 +17,12 @@ assert.equal(validateFacilityRegistry(),true);
 assert.equal(FACILITY_REFERENCES.length,63);
 assert.equal(FACILITY_PROFILES.length,63);
 assert.equal(FACILITY_USAGES.length,45);
-assert.equal(ACADEMY_REFERENCES.length,46);
+assert.equal(ACADEMY_REFERENCES.length,78);
 assert.equal(ACADEMY_FACILITY_LINKS.length,10);
 assert.equal(new Set(FACILITY_REFERENCES.map(x=>x.id)).size,63);
 assert.equal(new Set(FACILITY_PROFILES.map(x=>x.facilityId)).size,63);
 assert.equal(new Set(FACILITY_USAGES.map(x=>x.id)).size,45);
-assert.equal(new Set(ACADEMY_REFERENCES.map(x=>x.id)).size,46);
+assert.equal(new Set(ACADEMY_REFERENCES.map(x=>x.id)).size,78);
 assert.equal(new Set(ACADEMY_FACILITY_LINKS.map(x=>x.id)).size,10);
 
 for(const f of FACILITY_REFERENCES){
@@ -357,15 +357,19 @@ assert.ok(Object.isFrozen(coverage)&&coverage.every(r=>Object.isFrozen(r)));
 assert.throws(()=>auditAssociationFacilityCoverage('2026-02-31'));
 
 assert.equal(JSON.stringify([WORLD_CLUBS,CLUB_REFERENCES]),legacyBefore);
-assert.equal(GLOBAL_ACADEMY_ADDITIONS.length,31);
-assert.equal(ACADEMY_ONLY_CLUB_REFERENCES.length,6);
-assert.equal(INDEPENDENT_ACADEMY_OPERATORS.length,2);
+assert.equal(GLOBAL_ACADEMY_ADDITIONS.length,63);
+assert.equal(ACADEMY_ONLY_CLUB_REFERENCES.length,12);
+assert.equal(INDEPENDENT_ACADEMY_OPERATORS.length,3);
 for(const a of GLOBAL_ACADEMY_ADDITIONS){
  assert.equal(a.evidence,'VERIFIED');assert.ok(a.sourceUrl.startsWith('https://'));assert.equal(getAcademyReference(a.id),a);
  if(a.operatorType==='club'){assert.equal(a.clubId,a.operatorId);assert.ok(getAcademyClubOperator(a.operatorId));assert.ok(academiesForClub(a.operatorId).includes(a));assert.ok(projectClubFacilities(a.operatorId,'2026-12-05').academyIds.includes(a.id));}
  if(a.operatorType==='independent'){assert.equal(a.clubId,null);assert.equal(a.associationId,null);}
 }
 for(const c of ACADEMY_ONLY_CLUB_REFERENCES){assert.equal(c.playable,false);assert.equal(getClubReference(c.id),undefined);assert.ok(!WORLD_CLUBS.some(x=>x.id===c.id));}
+// Batch B: exact operator identity, no duplicate academy per operator.
+assert.equal(new Set(GLOBAL_ACADEMY_ADDITIONS.map(a=>a.operatorId)).size,GLOBAL_ACADEMY_ADDITIONS.length);
+for(const [academyId,clubId] of [['academy-pt-fc-porto','pt-fc-porto'],['academy-es-valencia','es-valencia'],['academy-ar-river','ar-river'],['academy-hr-dinamo-zagreb','ref-club-hr-dinamo-zagreb'],['academy-ci-asec-mimosas','ref-club-ci-asec-mimosas']])assert.equal(getAcademyReference(academyId)?.clubId,clubId);
+assert.equal(getAcademyReference('academy-academy-operator-diambars')?.operatorType,'independent');
 const estimate=createAcademySimulationProfile('academy-es-barcelona',{reputation:80,youthCoaching:70,youthRecruitment:60,youthFacilities:50});
 assert.equal(estimate.evidence,'ESTIMATED');assert.equal(academyTalentDevelopmentIndex(estimate),64);
 assert.throws(()=>createAcademySimulationProfile('academy-es-barcelona',{reputation:101,youthCoaching:70,youthRecruitment:60,youthFacilities:50}));

@@ -1,17 +1,17 @@
 {
-  "scope": "Partial first batch of user-selected 100; no ranking asserted",
-  "parent": "8f25caf9d82b768185e4ea91ec5ffe1d2c6e2cb5",
+  "scope": "First two batches of user-selected 100; no ranking asserted",
+  "parent": "c4a64d63e3258308b0079d81296b52bc18fffe80",
   "checkedOn": "2026-12-05",
   "priorAcademies": 15,
-  "added": 31,
-  "total": 46,
+  "added": 63,
+  "total": 78,
   "listedExisting": 5,
-  "listedResolved": 36,
-  "pending": 64,
-  "linkedLegacyClubs": 21,
-  "referenceOnlyClubs": 6,
+  "listedResolved": 68,
+  "pending": 32,
+  "linkedLegacyClubs": 46,
+  "referenceOnlyClubs": 12,
   "associationAcademies": 2,
-  "independent": 2,
+  "independent": 3,
   "physicalFacilities": 63,
   "tests": "DEFERRED",
   "rows": [
@@ -72,43 +72,101 @@
     },
     {
       "position": 6,
-      "name": "FC Porto",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-pt-fc-porto",
+      "name": "FC Porto Formação",
+      "type": "club",
+      "operatorId": "pt-fc-porto",
+      "code": "POR",
+      "operatorName": "FC Porto",
+      "sourceUrl": "https://www.uefa.com/uefayouthleague/clubs/2605454--porto/",
+      "note": "UEFA confirms 2026/27 youth team; identity only, not a separate campus.",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 7,
-      "name": "SC Braga",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-pt-braga",
+      "name": "SC Braga Formação",
+      "type": "club",
+      "operatorId": "pt-braga",
+      "code": "POR",
+      "operatorName": "SC Braga",
+      "sourceUrl": "https://scbraga.pt/en/news/comunicado-or-mudancas-na-equipa-tecnica-dos-sub-19",
+      "note": "Club confirms U19 coaching structure in November 2026.",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 8,
-      "name": "Athletic Bilbao",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-es-athletic",
+      "name": "Athletic Club – Lezama",
+      "type": "club",
+      "operatorId": "es-athletic",
+      "code": "ESP",
+      "operatorName": "Athletic Club",
+      "sourceUrl": "https://www.athletic-club.eus/en/teams/lezama/partner-clubs/",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 9,
-      "name": "Real Sociedad",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-es-sociedad",
+      "name": "Real Sociedad – Zubieta",
+      "type": "club",
+      "operatorId": "es-sociedad",
+      "code": "ESP",
+      "operatorName": "Real Sociedad",
+      "sourceUrl": "https://www.realsociedad.eus/es/noticias/detalle/los-estudios-eje-de-la-formacion-en-zubieta",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 10,
-      "name": "Atlético Madrid",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-es-atletico",
+      "name": "Atlético de Madrid Academia",
+      "type": "club",
+      "operatorId": "es-atletico",
+      "code": "ESP",
+      "operatorName": "Atlético de Madrid",
+      "sourceUrl": "https://www.atleticodemadrid.com/academia",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 11,
-      "name": "Valencia",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-es-valencia",
+      "name": "VCF Academy",
+      "type": "club",
+      "operatorId": "es-valencia",
+      "code": "ESP",
+      "operatorName": "Valencia CF",
+      "sourceUrl": "https://www.valenciacf.com/conoce-los-cuerpos-tecnicos-del-futbol-11-de-la-academia-vcf",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 12,
-      "name": "Villarreal",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-es-villarreal",
+      "name": "Villarreal – Cantera Grogueta",
+      "type": "club",
+      "operatorId": "es-villarreal",
+      "code": "ESP",
+      "operatorName": "Villarreal CF",
+      "sourceUrl": "https://villarrealcf.es/en/cantera-grogueta/",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 13,
-      "name": "Sevilla",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-es-sevilla",
+      "name": "Sevilla FC Cantera",
+      "type": "club",
+      "operatorId": "es-sevilla",
+      "code": "ESP",
+      "operatorName": "Sevilla FC",
+      "sourceUrl": "https://prod.sevillafc.es/actualidad/noticias/entrenadores-futbol-11-cantera-sevilla-fc-2026-2027",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 14,
@@ -267,93 +325,220 @@
     },
     {
       "position": 29,
-      "name": "Dortmund",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-de-dortmund",
+      "name": "Borussia Dortmund Youth Academy",
+      "type": "club",
+      "operatorId": "de-dortmund",
+      "code": "GER",
+      "operatorName": "Borussia Dortmund",
+      "sourceUrl": "https://www.bvb.de/de/en/teams/football/youth/youth-teams.html",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 30,
-      "name": "Schalke",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-de-schalke",
+      "name": "Schalke 04 – Knappenschmiede",
+      "type": "club",
+      "operatorId": "de-schalke",
+      "code": "GER",
+      "operatorName": "FC Schalke 04",
+      "sourceUrl": "https://schalke04.de/knappenschmiede/personal/administration/",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 31,
-      "name": "Stuttgart",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-de-stuttgart",
+      "name": "VfB Stuttgart Nachwuchsleistungszentrum",
+      "type": "club",
+      "operatorId": "de-stuttgart",
+      "code": "GER",
+      "operatorName": "VfB Stuttgart",
+      "sourceUrl": "https://www.vfb.de/de/1893/junge-wilde/jugendkonzept/seite/leistungszentrum/",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 32,
-      "name": "Freiburg",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-de-freiburg",
+      "name": "Freiburger Fußballschule",
+      "type": "club",
+      "operatorId": "de-freiburg",
+      "code": "GER",
+      "operatorName": "SC Freiburg",
+      "sourceUrl": "https://www.scfreiburg.com/aktuell/nachrichten/verein/2026/27/25-jahre-ffs-interview-mit-steiert-und-saier/",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 33,
-      "name": "Atalanta",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-it-atalanta",
+      "name": "Atalanta Settore Giovanile",
+      "type": "club",
+      "operatorId": "it-atalanta",
+      "code": "ITA",
+      "operatorName": "Atalanta",
+      "sourceUrl": "https://www.atalanta.it/news/settore-giovanile-i-quadri-dell-attivita-agonistica-per-la-stagione-2025-2026",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 34,
-      "name": "Inter",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-it-inter",
+      "name": "Inter Settore Giovanile",
+      "type": "club",
+      "operatorId": "it-inter",
+      "code": "ITA",
+      "operatorName": "Inter",
+      "sourceUrl": "https://www.inter.it/it/notizie/settore-giovanile-inter-allenatori-stagione-2026-2027",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 35,
-      "name": "AC Milan",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-it-milan",
+      "name": "AC Milan Settore Giovanile",
+      "type": "club",
+      "operatorId": "it-milan",
+      "code": "ITA",
+      "operatorName": "AC Milan",
+      "sourceUrl": "https://www.acmilan.com/it/news/articoli/settore-giovanile/2026-08-16/settore-giovanile-gli-staff-tecnici-della-stagione-2026-27",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 36,
-      "name": "Roma",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-it-roma",
+      "name": "AS Roma Settore Giovanile",
+      "type": "club",
+      "operatorId": "it-roma",
+      "code": "ITA",
+      "operatorName": "AS Roma",
+      "sourceUrl": "https://www.asroma.com/it/notizie/75338/settore-giovanile-i-risultati",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 37,
-      "name": "Juventus",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-it-juventus",
+      "name": "Juventus Youth Sector",
+      "type": "club",
+      "operatorId": "it-juventus",
+      "code": "ITA",
+      "operatorName": "Juventus",
+      "sourceUrl": "https://jacademy.juventus.com/en/news/articles/boys-youth-sector-management-structure-finalised",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 38,
-      "name": "Anderlecht",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-be-anderlecht",
+      "name": "Anderlecht – Neerpede Academy",
+      "type": "club",
+      "operatorId": "be-anderlecht",
+      "code": "BEL",
+      "operatorName": "RSC Anderlecht",
+      "sourceUrl": "https://www.rsca.be/en/news/neerpede-season-2025-2026",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 39,
-      "name": "Genk",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-be-genk",
+      "name": "KRC Genk Talent Academy",
+      "type": "club",
+      "operatorId": "be-genk",
+      "code": "BEL",
+      "operatorName": "KRC Genk",
+      "sourceUrl": "https://www.krcgenk.be/nl/nieuws/4957/turkse-voetbalbond-doet-inspiratie-op-bij-krc-genk-talent-academy",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 40,
-      "name": "PSV",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-nl-psv",
+      "name": "PSV Academy",
+      "type": "club",
+      "operatorId": "nl-psv",
+      "code": "NED",
+      "operatorName": "PSV",
+      "sourceUrl": "https://www.psv.nl/en/media/article/news-staffing-psv-academy-2026-2027",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 41,
-      "name": "Feyenoord",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-nl-feyenoord",
+      "name": "Feyenoord Academy – Varkenoord",
+      "type": "club",
+      "operatorId": "nl-feyenoord",
+      "code": "NED",
+      "operatorName": "Feyenoord",
+      "sourceUrl": "https://www.feyenoord.com/en/our-club/locations/feyenoord-youth-academy",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 42,
-      "name": "AZ",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-nl-az",
+      "name": "AZ Jeugdopleiding",
+      "type": "club",
+      "operatorId": "nl-az",
+      "code": "NED",
+      "operatorName": "AZ",
+      "sourceUrl": "https://www.az.nl/jeugdopleiding",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 43,
-      "name": "Dinamo Zagreb",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-hr-dinamo-zagreb",
+      "name": "Dinamo Akademija",
+      "type": "club",
+      "operatorId": "ref-club-hr-dinamo-zagreb",
+      "code": "CRO",
+      "operatorName": "GNK Dinamo Zagreb",
+      "sourceUrl": "https://gnkdinamo.hr/hr/dinamo-akademija",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 44,
-      "name": "Red Star Belgrade",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-rs-crvena-zvezda",
+      "name": "Crvena zvezda Omladinska škola",
+      "type": "club",
+      "operatorId": "ref-club-rs-crvena-zvezda",
+      "code": "SRB",
+      "operatorName": "FK Crvena zvezda",
+      "sourceUrl": "https://www.crvenazvezdafk.com/sr-latn/vesti-kategorija/omladinska-shkola",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 45,
-      "name": "Partizan",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-rs-partizan",
+      "name": "Partizan Omladinska škola",
+      "type": "club",
+      "operatorId": "ref-club-rs-partizan",
+      "code": "SRB",
+      "operatorName": "FK Partizan",
+      "sourceUrl": "https://www.partizan.rs/vesti/5508/poceli-radovi-na-novom-internatu-partizanove-akademije",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 46,
-      "name": "River Plate",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-ar-river",
+      "name": "River Plate Formativas",
+      "type": "club",
+      "operatorId": "ar-river",
+      "code": "ARG",
+      "operatorName": "River Plate",
+      "sourceUrl": "https://www.riverplate.com/docs/socios/memoria-2025.pdf#page=22",
+      "note": "Official 2025 annual report, PDF page 22, visually inspected; identity only.",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 47,
@@ -442,8 +627,15 @@
     },
     {
       "position": 58,
-      "name": "Fluminense",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-br-fluminense",
+      "name": "Fluminense – Xerém",
+      "type": "club",
+      "operatorId": "br-fluminense",
+      "code": "BRA",
+      "operatorName": "Fluminense",
+      "sourceUrl": "https://www.fluminense.com.br/noticia/conheca-a-metodologia-de-formacao-da-base-do-fluminense",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 59,
@@ -500,17 +692,34 @@
     {
       "position": 68,
       "name": "Génération Foot",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING",
+      "reviewNote": "Official FC Metz identifies a partnership, not conclusive legal operation by Metz. Confirm Senegalese operator and club identity.",
+      "reviewSourceUrl": "https://www.fcmetz.com/articles/vincent-gomis-rejoint-le-fc-metz"
     },
     {
       "position": 69,
-      "name": "Diambars",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-academy-operator-diambars",
+      "name": "Institut Diambars",
+      "type": "independent",
+      "operatorId": "academy-operator-diambars",
+      "code": "SEN",
+      "operatorName": "Association Diambars",
+      "sourceUrl": "https://www.diambars.org/Institut.html",
+      "note": "Institute and Diambars FC are distinct entities; association operates the programme. Do not equate OM partnership with ownership.",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 70,
-      "name": "ASEC Mimosas",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-ci-asec-mimosas",
+      "name": "Académie MimoSifcom",
+      "type": "club",
+      "operatorId": "ref-club-ci-asec-mimosas",
+      "code": "CIV",
+      "operatorName": "ASEC Mimosas",
+      "sourceUrl": "https://www.asec.ci/academie",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 71,
@@ -539,8 +748,15 @@
     },
     {
       "position": 76,
-      "name": "Kaizer Chiefs",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-za-kaizer-chiefs",
+      "name": "Kaizer Chiefs Youth Development Academy",
+      "type": "club",
+      "operatorId": "ref-club-za-kaizer-chiefs",
+      "code": "RSA",
+      "operatorName": "Kaizer Chiefs",
+      "sourceUrl": "https://www.kaizerchiefs.com/news/loan-moves-academy-talents",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 77,
@@ -602,8 +818,16 @@
     },
     {
       "position": 86,
-      "name": "Al Hilal",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-sa-hilal",
+      "name": "Al Hilal Youth Academy",
+      "type": "club",
+      "operatorId": "sa-hilal",
+      "code": "KSA",
+      "operatorName": "Al Hilal",
+      "sourceUrl": "https://alhilal.com/ar/news/alhlal-ytaaqd-ma-5-mdrbyn-lqyadh-feath-alsnyh",
+      "note": "Club competitive youth teams, not the commercial branch network.",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 87,
@@ -671,8 +895,15 @@
     },
     {
       "position": 95,
-      "name": "Pachuca",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "id": "academy-mx-pachuca",
+      "name": "Pachuca Fuerzas Básicas",
+      "type": "club",
+      "operatorId": "ref-club-mx-pachuca",
+      "code": "MEX",
+      "operatorName": "CF Pachuca",
+      "sourceUrl": "https://tuzos.com.mx/el-alto-rendimiento-tuzo-en-el-apertura-2026/",
+      "status": "ADDED_VERIFIED_IDENTITY",
+      "batch": "B"
     },
     {
       "position": 96,
@@ -704,7 +935,11 @@
     {
       "position": 100,
       "name": "Fiji FA Academy",
-      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING",
+      "reviewNote": "FIFA confirms a named northern Fiji FA academy; generic candidate is ambiguous across multiple FFA academies. Do not silently substitute.",
+      "reviewSourceUrl": "https://inside.fifa.com/blogs/member-associations"
     }
-  ]
+  ],
+  "batchBAdded": 32,
+  "batchBReviewedButNotAdmitted": 2
 }
