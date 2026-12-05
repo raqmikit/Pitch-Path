@@ -16,6 +16,8 @@ import { PRIORITY_3H_CODES, PRIORITY_3H_SLOT_NOTES } from './priority3hNotes';
 
 import { PRIORITY_3I_CODES, PRIORITY_3I_SLOT_NOTES } from './priority3iNotes';
 
+import { PRIORITY_3J_GAP_REVIEWS } from './priority3jGapReviews';
+
 export const COVERAGE_POLICY_VERSION = 1;
 export const RANKING_SNAPSHOT = Object.freeze({
   edition: '2026-11-25', checkedOn: '2026-12-05',
@@ -93,6 +95,7 @@ export function auditDomesticCoverage(competitions:readonly CompetitionReference
         exception?'NOT_APPLICABLE':'MISSING';
       return {id:a.id+':'+slot,associationId:a.id,fifaCode:a.fifaCode,slot,status,competitions:identities,exception:exception??null,
         exceptionConflict:Boolean(exception&&matches.length),
+        gapReview: PRIORITY_3J_GAP_REVIEWS[a.fifaCode+':'+slot]??null,
         reviewNotes: PRIORITY_3I_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3I_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3H_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3H_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3G_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3G_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3F_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3F_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3E_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3E_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3D_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3D_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3C_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3C_SLOT_NOTES[a.fifaCode+':'+slot]!]:slot==='national-cup'&&PRIORITY_3B_CUP_NOTES[a.fifaCode]?[PRIORITY_3B_CUP_NOTES[a.fifaCode]!]:slot==='national-cup'&&PRIORITY_3A_CUP_NOTES[a.fifaCode]?[PRIORITY_3A_CUP_NOTES[a.fifaCode]!]:a.fifaCode==='MEX'&&slot==='national-cup'?[PRIORITY_1B_NOTES['mx-national-cup']]:a.fifaCode==='CAN'&&slot==='league-2'?[PRIORITY_2A_NOTES['ca-league-2']]:identities.flatMap(c=>{const note=PRIORITY_1B_NOTES[c.id as keyof typeof PRIORITY_1B_NOTES]??PRIORITY_2A_NOTES[c.id]??PRIORITY_2B_NOTES[c.id];return note?[note]:[];})};
     });
     const extraCompetitionIds=candidates.filter(c=>{const s=matchingSlot(c);return s===null||!required.includes(s);}).map(c=>c.id);
@@ -107,9 +110,11 @@ export function auditDomesticCoverage(competitions:readonly CompetitionReference
     missing:rows.filter(r=>r.status==='MISSING').length,
     notApplicable:rows.filter(r=>r.status==='NOT_APPLICABLE').length,
     conflicts:rows.filter(r=>r.exceptionConflict).length};
+  const unresolvedRows=rows.filter(r=>r.status==='MISSING'||r.status==='PRESENT_UNVERIFIED');
+  const gapResolution={reviewed:unresolvedRows.filter(r=>r.gapReview!==null).length,unreviewed:unresolvedRows.filter(r=>r.gapReview===null).map(r=>r.id),dispositions:unresolvedRows.reduce<Record<string,number>>((acc,r)=>{if(r.gapReview){const key=r.gapReview.disposition;acc[key]=(acc[key]??0)+1;}return acc;},{})};
   const unmappedDomesticIds=domestic.filter(c=>!c.governingId||!FIFA_ASSOCIATIONS.some(a=>a.id===c.governingId)).map(c=>c.id);
   const duplicateIds=competitions.filter((c,i)=>competitions.findIndex(x=>x.id===c.id)!==i).map(c=>c.id);
   const complete=counts.missing===0&&counts.unverified===0&&counts.conflicts===0&&unmappedDomesticIds.length===0&&duplicateIds.length===0;
-  return {version:COVERAGE_POLICY_VERSION,ranking:RANKING_SNAPSHOT,counts,complete,associations,unmappedDomesticIds,duplicateIds,
+  return {version:COVERAGE_POLICY_VERSION,ranking:RANKING_SNAPSHOT,counts,complete,associations,gapResolution,unmappedDomesticIds,duplicateIds,
     caveat:'Identity coverage only: group completeness, official rules, memberships and playable readiness require independent verification.'};
 }

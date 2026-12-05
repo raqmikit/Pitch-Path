@@ -190,5 +190,16 @@ assert.ok(batch3IRows.every(r=>r.reviewNotes.length>0));
 assert.equal(getCompetition('li-cup')?.kind,'national-cup');
 assert.equal(getCompetition('vg-fa-cup')?.kind,'national-cup');
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=381);
+// Priority 3J: the gap registry is advisory and cannot promote unverified slots.
+const unresolved3J=report.associations.flatMap(a=>a.rows).filter(r=>r.status==='MISSING'||r.status==='PRESENT_UNVERIFIED');
+assert.equal(unresolved3J.length,52);
+assert.equal(report.gapResolution.reviewed,52);
+assert.deepEqual(report.gapResolution.unreviewed,[]);
+assert.ok(unresolved3J.every(r=>r.gapReview&&r.gapReview.baselineStatus===r.status&&r.gapReview.priorSourceUrls.length>0&&r.gapReview.nextEvidence.length>0));
+assert.deepEqual(report.gapResolution.dispositions,{"HISTORICAL_OR_INTERRUPTED":16,"CLASSIFICATION_PENDING":14,"RESTART_OR_SUSPENSION":5,"PRIMARY_EVIDENCE_PENDING":4,"NO_CURRENT_COMPETITION_EVIDENCE":13});
+assert.equal(report.counts.verified,429);
+assert.equal(report.counts.notApplicable,1);
+assert.equal(report.complete,false);
+assert.equal(empty.counts.missing,481);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
