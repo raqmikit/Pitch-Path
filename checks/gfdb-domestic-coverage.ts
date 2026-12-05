@@ -51,5 +51,15 @@ assert.equal(getCompetition('fr-national')?.legacyEngineId,'fr-national');
 assert.equal(getCompetition('be-national-acff')?.nameEn,'Division 1 FFA');
 assert.equal(getCompetition('be-national-acff')?.legacyEngineId,'be-national-acff');
 assert.ok(firstBand.find(r=>r.fifaCode==='MEX'&&r.slot==='national-cup')?.status==='MISSING');
+// Priority 2A: sourced identities and unresolved Canadian second tier.
+for(const code of ['DEN','AUT','IRN','ECU','EGY','AUS','CIV','NGA','KOR']) assert.ok(report.associations.find(a=>a.fifaCode===code)?.rows.every(r=>r.status==='VERIFIED_IDENTITY'));
+const canada=report.associations.find(a=>a.fifaCode==='CAN')!;
+assert.ok(canada.rows.filter(r=>r.slot!=='league-2').every(r=>r.status==='VERIFIED_IDENTITY'));
+assert.equal(canada.rows.find(r=>r.slot==='league-2')?.status,'MISSING');
+assert.ok(canada.rows.find(r=>r.slot==='league-2')?.reviewNotes.length);
+assert.equal(getCompetition('eg-premier')?.legacyEngineId,'eg-premier');
+assert.equal(getCompetition('au-championship')?.tier,2);
+assert.ok(report.associations.find(a=>a.fifaCode==='IRN')?.rows.find(r=>r.slot==='league-2')?.reviewNotes.length);
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=69);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;

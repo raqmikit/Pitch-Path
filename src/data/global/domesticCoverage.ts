@@ -3,6 +3,7 @@ import { FIFA_ASSOCIATIONS } from './governance';
 import { COMPETITION_REFERENCES, type CompetitionReference } from './competitions';
 import { COMPETITION_RULES } from './competitionRules';
 import { PRIORITY_1B_NOTES } from './priority1bNotes';
+import { PRIORITY_2A_NOTES } from './priority2aNotes';
 
 export const COVERAGE_POLICY_VERSION = 1;
 export const RANKING_SNAPSHOT = Object.freeze({
@@ -58,7 +59,7 @@ export function auditDomesticCoverage(competitions:readonly CompetitionReference
         exception?'NOT_APPLICABLE':'MISSING';
       return {id:a.id+':'+slot,associationId:a.id,fifaCode:a.fifaCode,slot,status,competitions:identities,exception:exception??null,
         exceptionConflict:Boolean(exception&&matches.length),
-        reviewNotes: a.fifaCode==='MEX'&&slot==='national-cup'?[PRIORITY_1B_NOTES['mx-national-cup']]:identities.flatMap(c=>{const note=PRIORITY_1B_NOTES[c.id as keyof typeof PRIORITY_1B_NOTES];return note?[note]:[];})};
+        reviewNotes: a.fifaCode==='MEX'&&slot==='national-cup'?[PRIORITY_1B_NOTES['mx-national-cup']]:a.fifaCode==='CAN'&&slot==='league-2'?[PRIORITY_2A_NOTES['ca-league-2']]:identities.flatMap(c=>{const note=PRIORITY_1B_NOTES[c.id as keyof typeof PRIORITY_1B_NOTES]??PRIORITY_2A_NOTES[c.id];return note?[note]:[];})};
     });
     const extraCompetitionIds=candidates.filter(c=>{const s=matchingSlot(c);return s===null||!required.includes(s);}).map(c=>c.id);
     return {associationId:a.id,fifaCode:a.fifaCode,name:a.territoryLabelEn,confederation:a.confederationId,
