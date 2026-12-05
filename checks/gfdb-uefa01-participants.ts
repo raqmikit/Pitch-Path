@@ -3,11 +3,14 @@ import {UEFA_2026_INVENTORY as data,UEFA_2026_MISSING_PRIMARY,getUefa2026Partici
 import {CLUB_REFERENCES} from '../src/data/global/clubs';
 import {REFERENCE_MEMBERSHIPS} from '../src/data/global/clubMemberships';
 import {WORLD_CLUBS} from '../src/data/worldDatabase';
-assert.equal(CLUB_REFERENCES.length,1586);assert.equal(REFERENCE_MEMBERSHIPS.length,2234);assert.equal(WORLD_CLUBS.length,849);
+assert.equal(CLUB_REFERENCES.length,1692);assert.equal(REFERENCE_MEMBERSHIPS.length,2340);assert.equal(WORLD_CLUBS.length,849);
 assert.equal(data.clubs.length,237);
-assert.equal(UEFA_2026_MISSING_PRIMARY.length,87);
-assert.equal(data.counts.allUnique.primary,150);assert.equal(data.counts.allUnique.academyOnly,0);
-assert.equal(data.counts.leaguePhase.primary,94);
+assert.equal(UEFA_2026_MISSING_PRIMARY.length,72);
+assert.equal(data.counts.allUnique.primary,165);assert.equal(data.counts.allUnique.academyOnly,0);
+assert.equal(data.counts.leaguePhase.primary,96);
+assert.equal(getUefa2026Participant('BIH:Borac')?.referenceClubId,'ba-borac-banja-luka');
+assert.equal(getUefa2026Participant('MKD:Shkëndija')?.referenceClubId,'mk-shkendija');
+assert.equal(getUefa2026Participant('KOS:Drita')?.matchStatus,'MISSING_PRIMARY_REFERENCE');
 assert.equal(getUefa2026Participant('CZE:Slavia Praha')?.referenceClubId,'cz-slavia-praha');
 assert.equal(getUefa2026Participant('POL:Lech Poznań')?.referenceClubId,'pl-lech-poznan');
 assert.equal(getUefa2026Participant('SVK:S. Bratislava')?.referenceClubId,'sk-slovan-bratislava');

@@ -1,5 +1,10 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["ba-first-league-fbih","BIH","WWin Prva liga Federacije BiH",2,"https://nsfbih.ba/takmicenja/wwin-prva-liga-fbih"],
+  ["ba-first-league-rs","BIH","m:tel Prva liga Republike Srpske",2,"https://fsrs.org/prva-liga?prikaz=tabela"],
+  ["me-second-league","MNE","Meridianbet 2. CFL",2,"https://fscg.me/takmicenja/druga-liga/"],
+  ["al-first-division","ALB","Kategoria e Parë",2,"https://fshf.org/sq/hidhet-shorti-i-kategorise-se-pare-percaktohet-kalendari-i-plote-i-sezonit-2026-2027/"],
+  ["mk-second-league","MKD","Second MFL",2,"https://www.ffm.mk/sq/natprevaruvanje/vtora-mfl-26-27/"],
   ["rs-prva-liga","SRB","Prva liga Srbije",2,"https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27/?script=lat"],
   ["ro-liga2","ROU","Liga 2 Casa Pariurilor",2,"https://www.frf.ro/recomandate/cronica-etapa-2-liga-2-casa-pariurilor-patru-echipe-cu-punctaj-maxim-dupa-primele-doua-runde/"],
   ["bg-second-league","BUL","Second Professional Football League (MrBit)",2,"https://bpfl.bg/teams/vtora-liga"],

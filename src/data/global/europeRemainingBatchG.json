@@ -1,0 +1,706 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "baseCommit": "ce8f09d962445300281681d2e09523a0a3d6f4a3",
+  "leagues": [
+    {
+      "competitionId": "ba-premier-league",
+      "associationId": "fa-bih",
+      "tier": 1,
+      "seasonName": "WWin Liga BiH",
+      "sourceUrl": "https://www.nfsbih.ba/takmicenja/nogomet-muskarci/wwin-liga-bih?view=standings",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "ba-zrinjski",
+          "name": "HŠK Zrinjski",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-borac-banja-luka",
+          "name": "FK Borac Banja Luka",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-sarajevo",
+          "name": "FK Sarajevo",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-bsk-banja-luka",
+          "name": "BSK",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-radnik-bijeljina",
+          "name": "FK Radnik Bijeljina",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-siroki-brijeg",
+          "name": "NK Široki Brijeg",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-celik-zenica",
+          "name": "NK Čelik",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-velez-mostar",
+          "name": "FK Velež",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-zeljeznicar",
+          "name": "FK Željezničar",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-sloga-doboj",
+          "name": "FK Sloga Doboj",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "ba-first-league-fbih",
+      "associationId": "fa-bih",
+      "tier": 2,
+      "seasonName": "WWin Prva liga Federacije BiH",
+      "sourceUrl": "https://nsfbih.ba/takmicenja/wwin-prva-liga-fbih",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "ba-sloboda-tuzla",
+          "name": "FK Sloboda",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-travnik",
+          "name": "NK Travnik",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-posusje",
+          "name": "HŠK Posušje",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-stupcanica",
+          "name": "NK Stupčanica",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-gosk-gabela",
+          "name": "NK GOŠK",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-igman-konjic",
+          "name": "FK Igman",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-tosk-tesanj",
+          "name": "NK TOŠK",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-jedinstvo-bihac",
+          "name": "NK Jedinstvo",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-radnik-hadzici",
+          "name": "FK Radnik (H)",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-zvijezda-gradacac",
+          "name": "NK Zvijezda",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-vitez",
+          "name": "NK Vitez",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-buducnost-banovici",
+          "name": "FK Budućnost",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-bratstvo-gracanica",
+          "name": "NK Bratstvo",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-tomislav",
+          "name": "HNK Tomislav",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-rudar-kakanj",
+          "name": "FK Rudar (K)",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-capljina",
+          "name": "HNK Čapljina",
+          "parentClubId": null
+        }
+      ],
+      "regionalOrganizerName": "Nogometni savez Federacije BiH"
+    },
+    {
+      "competitionId": "ba-first-league-rs",
+      "associationId": "fa-bih",
+      "tier": 2,
+      "seasonName": "m:tel Prva liga Republike Srpske",
+      "sourceUrl": "https://fsrs.org/prva-liga?prikaz=tabela",
+      "expectedTeams": 14,
+      "teams": [
+        {
+          "id": "ba-laktasi",
+          "name": "Laktaši",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-leotar",
+          "name": "Leotar Trebinje",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-kozara-gradiska",
+          "name": "Kozara Gradiška",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-drina-zvornik",
+          "name": "Drina Zvornik",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-rudar-prijedor",
+          "name": "Rudar Prijedor",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-potkozarje",
+          "name": "Potkozarje Aleksandrovac",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-majevica",
+          "name": "Majevica Lopare",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-famos",
+          "name": "Famos Istočna Ilidža",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-omarska",
+          "name": "Omarska",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-romanija",
+          "name": "Romanija Pale",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-slavija",
+          "name": "Slavija Istočno Sarajevo",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-sutjeska-foca",
+          "name": "Sutjeska Foča",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-velez-nevesinje",
+          "name": "Velež Nevesinje",
+          "parentClubId": null
+        },
+        {
+          "id": "ba-zvijezda-09",
+          "name": "Zvijezda 09",
+          "parentClubId": null
+        }
+      ],
+      "regionalOrganizerName": "Fudbalski savez Republike Srpske"
+    },
+    {
+      "competitionId": "me-first-league",
+      "associationId": "fa-mne",
+      "tier": 1,
+      "seasonName": "Meridianbet 1. CFL",
+      "sourceUrl": "https://fscg.me/takmicenja/meridianbet-1-cfl/",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "me-otrant-olympic",
+          "name": "Otrant-Olympic",
+          "parentClubId": null
+        },
+        {
+          "id": "me-decic",
+          "name": "Dečić",
+          "parentClubId": null
+        },
+        {
+          "id": "me-mornar",
+          "name": "Mornar",
+          "parentClubId": null
+        },
+        {
+          "id": "me-buducnost",
+          "name": "Budućnost",
+          "parentClubId": null
+        },
+        {
+          "id": "me-sutjeska",
+          "name": "Sutjeska",
+          "parentClubId": null
+        },
+        {
+          "id": "me-petrovac",
+          "name": "Petrovac",
+          "parentClubId": null
+        },
+        {
+          "id": "me-bokelj",
+          "name": "Bokelj",
+          "parentClubId": null
+        },
+        {
+          "id": "me-jezero",
+          "name": "Jezero",
+          "parentClubId": null
+        },
+        {
+          "id": "me-mladost-dg",
+          "name": "OFK Mladost",
+          "parentClubId": null
+        },
+        {
+          "id": "me-arsenal-tivat",
+          "name": "Arsenal",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "me-second-league",
+      "associationId": "fa-mne",
+      "tier": 2,
+      "seasonName": "Meridianbet 2. CFL",
+      "sourceUrl": "https://fscg.me/takmicenja/druga-liga/",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "me-podgorica",
+          "name": "Podgorica",
+          "parentClubId": null
+        },
+        {
+          "id": "me-jedinstvo-bijelo-polje",
+          "name": "Jedinstvo",
+          "parentClubId": null
+        },
+        {
+          "id": "me-kom",
+          "name": "Kom",
+          "parentClubId": null
+        },
+        {
+          "id": "me-zeta",
+          "name": "Zeta",
+          "parentClubId": null
+        },
+        {
+          "id": "me-grbalj",
+          "name": "Grbalj",
+          "parentClubId": null
+        },
+        {
+          "id": "me-lovcen",
+          "name": "Lovćen",
+          "parentClubId": null
+        },
+        {
+          "id": "me-rudar-pljevlja",
+          "name": "Rudar",
+          "parentClubId": null
+        },
+        {
+          "id": "me-budva",
+          "name": "Budva",
+          "parentClubId": null
+        },
+        {
+          "id": "me-iskra",
+          "name": "Iskra",
+          "parentClubId": null
+        },
+        {
+          "id": "me-berane",
+          "name": "Berane",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "al-superiore",
+      "associationId": "fa-alb",
+      "tier": 1,
+      "seasonName": "Abissnet Superiore",
+      "sourceUrl": "https://fshf.org/sq/abissnet-superiore-2026-2027-hidhet-shorti-i-kalendarit-te-sezonit-te-ri/",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "al-partizani",
+          "name": "Partizani",
+          "parentClubId": null
+        },
+        {
+          "id": "al-teuta",
+          "name": "Teuta",
+          "parentClubId": null
+        },
+        {
+          "id": "al-laci",
+          "name": "Laçi",
+          "parentClubId": null
+        },
+        {
+          "id": "al-elbasani",
+          "name": "Elbasani",
+          "parentClubId": null
+        },
+        {
+          "id": "al-vllaznia",
+          "name": "Vllaznia",
+          "parentClubId": null
+        },
+        {
+          "id": "al-skenderbeu",
+          "name": "Skënderbeu",
+          "parentClubId": null
+        },
+        {
+          "id": "al-dinamo-city",
+          "name": "Dinamo City",
+          "parentClubId": null
+        },
+        {
+          "id": "al-vora",
+          "name": "Vora",
+          "parentClubId": null
+        },
+        {
+          "id": "al-egnatia",
+          "name": "Egnatia",
+          "parentClubId": null
+        },
+        {
+          "id": "al-tirana",
+          "name": "Tirana",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "al-first-division",
+      "associationId": "fa-alb",
+      "tier": 2,
+      "seasonName": "Kategoria e Parë",
+      "sourceUrl": "https://fshf.org/sq/hidhet-shorti-i-kategorise-se-pare-percaktohet-kalendari-i-plote-i-sezonit-2026-2027/",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "al-bylis",
+          "name": "KF Bylis",
+          "parentClubId": null
+        },
+        {
+          "id": "al-flamurtari",
+          "name": "FC Flamurtari",
+          "parentClubId": null
+        },
+        {
+          "id": "al-pogradeci",
+          "name": "KF Pogradeci",
+          "parentClubId": null
+        },
+        {
+          "id": "al-iliria",
+          "name": "KF Iliria",
+          "parentClubId": null
+        },
+        {
+          "id": "al-besa",
+          "name": "KF Besa",
+          "parentClubId": null
+        },
+        {
+          "id": "al-kastrioti",
+          "name": "KF Kastrioti",
+          "parentClubId": null
+        },
+        {
+          "id": "al-burreli",
+          "name": "KF Burreli",
+          "parentClubId": null
+        },
+        {
+          "id": "al-korabi",
+          "name": "KF Korabi",
+          "parentClubId": null
+        },
+        {
+          "id": "al-kukesi",
+          "name": "KF Kukësi",
+          "parentClubId": null
+        },
+        {
+          "id": "al-beselidhja",
+          "name": "KF Besëlidhja",
+          "parentClubId": null
+        },
+        {
+          "id": "al-oriku",
+          "name": "KF Oriku",
+          "parentClubId": null
+        },
+        {
+          "id": "al-sopoti",
+          "name": "KF Sopoti",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "mk-first-league",
+      "associationId": "fa-mkd",
+      "tier": 1,
+      "seasonName": "First MFL",
+      "sourceUrl": "https://www.ffm.mk/en/natprevaruvanje/prva-mfl27/",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "mk-tikvesh",
+          "name": "Tikvesh 1930",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-aresimi",
+          "name": "Aresimi 1973",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-vardar",
+          "name": "Vardar",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-bregalnica",
+          "name": "Bregalnica 2008",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-struga",
+          "name": "Struga-Trim-Lum",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-shkendija-arachinovo",
+          "name": "Shkendija Arachinovo 77",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-sileks",
+          "name": "Sileks",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-bashkimi",
+          "name": "Bashkimi 1947",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-shkendija",
+          "name": "Shkendija",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-skopje",
+          "name": "Skopje",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "mk-second-league",
+      "associationId": "fa-mkd",
+      "tier": 2,
+      "seasonName": "Second MFL",
+      "sourceUrl": "https://www.ffm.mk/sq/natprevaruvanje/vtora-mfl-26-27/",
+      "expectedTeams": 14,
+      "teams": [
+        {
+          "id": "mk-brera-strumica",
+          "name": "Brera Strumica",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-euromilk",
+          "name": "Euromilk GL",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-makedonija-gjp",
+          "name": "Makedonija GJ.P. 1932",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-teteks",
+          "name": "Teteks 1953",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-rabotnicki",
+          "name": "Rabotnički",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-kozuf",
+          "name": "Kozhufi Gjevgjeli",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-ohrid",
+          "name": "Ohrid Lihnidos",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-novaci",
+          "name": "Novaci 2005",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-shkupi",
+          "name": "Shkupi 1927",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-detonit",
+          "name": "Detonit Plaçkoviça",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-belasica",
+          "name": "Belasica",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-osogovo",
+          "name": "Osogovo",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-pelister",
+          "name": "Pelister",
+          "parentClubId": null
+        },
+        {
+          "id": "mk-kamyani",
+          "name": "Kamyani",
+          "parentClubId": null
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "ALB:Dinamo City": "al-dinamo-city",
+    "ALB:Egnatia": "al-egnatia",
+    "ALB:ElbasanI": "al-elbasani",
+    "ALB:Vllaznia": "al-vllaznia",
+    "BIH:Borac": "ba-borac-banja-luka",
+    "BIH:Sarajevo": "ba-sarajevo",
+    "BIH:Velež": "ba-velez-mostar",
+    "BIH:Zrinjski": "ba-zrinjski",
+    "MNE:Dečić": "me-decic",
+    "MNE:Mornar": "me-mornar",
+    "MNE:Petrovac": "me-petrovac",
+    "MNE:Sutjeska": "me-sutjeska",
+    "MKD:Shkëndija": "mk-shkendija",
+    "MKD:Sileks": "mk-sileks",
+    "MKD:Vardar": "mk-vardar"
+  },
+  "pendingLeagues": [
+    {
+      "competitionId": "xk-superliga",
+      "tier": 1,
+      "associationId": "fa-kvx",
+      "fifaCode": "KOS",
+      "status": "SECONDARY_PENDING",
+      "expectedTeams": 10,
+      "sourceUrl": "https://www.statfooty.com/leagues/superliga-kosovo?season=2026",
+      "officialSourceUrl": "https://ffk-kosova.com/garat/Albi-Mall-superliga",
+      "teams": [
+        "Prishtina",
+        "Malisheva",
+        "Drita",
+        "Gjilani",
+        "Ballkani",
+        "Dukagjini",
+        "Feronikeli 74",
+        "Drenica",
+        "Llapi",
+        "Vushtrria"
+      ]
+    },
+    {
+      "competitionId": null,
+      "proposedCompetitionId": "xk-first-league",
+      "tier": 2,
+      "associationId": "fa-kvx",
+      "fifaCode": "KOS",
+      "status": "SECONDARY_PENDING",
+      "expectedTeams": 18,
+      "sourceUrl": "https://kosovascore.com/public/tabelat?liga=liga-e-pare-kosoves-2026-2027&sporti=football",
+      "corroboratingSourceUrl": "https://varkosova.com/ligat-e-kosoves?league=raiffeisen-liga-e-pare",
+      "officialSourceUrl": "https://ffk-kosova.com/",
+      "teams": [
+        "Liria",
+        "Ferizaj",
+        "Prishtina e Re",
+        "Dinamo Ferizaj",
+        "Istogu",
+        "Vëllaznimi",
+        "Rilindja 1974",
+        "Trepça '89",
+        "Suhareka",
+        "2 Korriku",
+        "Vjosa",
+        "Ramiz Sadiku",
+        "Trepça",
+        "Kika",
+        "Besa Peja",
+        "Lepenci",
+        "Tefik Çanga",
+        "Mitrovica"
+      ]
+    }
+  ],
+  "notes": [
+    "Official federation lists for Bosnia, Montenegro, Albania and North Macedonia. Bosnia tier 2 has two parallel regional leagues, 16 FBiH and 14 RS. Regional organizer names documented; national governing association remains fa-bih for compatibility. Separate Velež Mostar and Velež Nevesinje, Radnik Bijeljina and Radnik Hadžići, Zvijezda and Zvijezda 09, and Shkendija and Shkendija Arachinovo. No unsupported reserve or legal identity claims.",
+    "Kosovo current official site rendered JavaScript shell on open; secondary lists staged without canonical IDs, domestic admission or UEFA mappings. Existing fa-kvx association (FIFA KOS) retained; no fa-kos duplicate. No inferred local memberships."
+  ]
+}
