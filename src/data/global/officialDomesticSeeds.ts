@@ -1889,6 +1889,237 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
     "Federation Cup",
     null,
     "https://www.guyanafootball.org/event/1687/"
+  ],
+  [
+    "in-isl",
+    "IND",
+    "Indian Super League",
+    1,
+    "https://www.the-aiff.com/competitions/isl"
+  ],
+  [
+    "tm-yokary-liga",
+    "TKM",
+    "Ýokary Liga",
+    1,
+    "https://www.tff.com.tm/"
+  ],
+  [
+    "tm-cup",
+    "TKM",
+    "Türkmenistanyň Kubogy",
+    null,
+    "https://www.turkmenistan.gov.tm/index.php/en/post/105983/2026-turkmenistan-football-cup-starts"
+  ],
+  [
+    "lr-first-division",
+    "LBR",
+    "LFA First Division",
+    1,
+    "https://www.liberiafa-lr.com/category/competitions/orange-first-division/"
+  ],
+  [
+    "lr-orange-cup",
+    "LBR",
+    "LFA Orange Cup",
+    null,
+    "https://www.liberiafa-lr.com/wp-content/uploads/2024/10/FINAL-LFA-2024-Leagues-Rules-and-Regulations.pdf#page=17"
+  ],
+  [
+    "et-premier-league",
+    "ETH",
+    "Ethiopian Premier League",
+    1,
+    "https://img.fifa.com/image/upload/jlr5corccbsef4n4brde.pdf#page=83"
+  ],
+  [
+    "et-cup",
+    "ETH",
+    "Ethiopian Cup",
+    null,
+    "https://img.fifa.com/image/upload/jlr5corccbsef4n4brde.pdf#page=83"
+  ],
+  [
+    "lv-virsliga",
+    "LVA",
+    "Virslīga",
+    1,
+    "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+  ],
+  [
+    "lv-cup",
+    "LVA",
+    "Latvijas kauss",
+    null,
+    "https://lff.lv/sacensibas/viriesi/latvijas-kauss/"
+  ],
+  [
+    "lt-a-lyga",
+    "LTU",
+    "A lyga (TOPLYGA)",
+    1,
+    "https://www.uefa.com/nationalassociations/LTU/domestic/league/1065/"
+  ],
+  [
+    "lt-lff-cup",
+    "LTU",
+    "LFF Taurė",
+    null,
+    "https://www.lff.lt/lygos/lff-taur-2026-pagrindinis-etapas/"
+  ],
+  [
+    "ls-premier-league",
+    "LES",
+    "Lesotho Premier League",
+    1,
+    "https://lefa.co.ls/?p=5167"
+  ],
+  [
+    "ye-first-division",
+    "YEM",
+    "Yemeni First Division",
+    1,
+    "https://yemenfa.co/"
+  ],
+  [
+    "ye-republic-cup",
+    "YEM",
+    "Republic of Yemen Cup",
+    null,
+    "https://yemenfa.co/post/lgn-almsabkat-tkr-fth-bab-alantkalat-othdd-moaaayd-omlaaab-rbaa-nhayy-kas-algmhory"
+  ],
+  [
+    "sg-premier-league",
+    "SGP",
+    "Singapore Premier League",
+    1,
+    "https://spl.sg/fixtures/"
+  ],
+  [
+    "sg-cup",
+    "SGP",
+    "Singapore Cup",
+    null,
+    "https://spl.sg/sgcup/fixtures/"
+  ],
+  [
+    "cf-super-ligue",
+    "CTA",
+    "Super Ligue nationale",
+    1,
+    "https://fcf-officiel.com/les-ligues/"
+  ],
+  [
+    "sb-s-league",
+    "SOL",
+    "SIFF S-League",
+    1,
+    "https://www.siff.com.sb/siff-s-league-2026-season-set-to-kick-off-in-june.htm"
+  ],
+  [
+    "hk-premier-league",
+    "HKG",
+    "Hong Kong Premier League",
+    1,
+    "https://www.hkfa.com/en/hkpl"
+  ],
+  [
+    "hk-fa-cup",
+    "HKG",
+    "Hong Kong FA Cup",
+    null,
+    "https://www.hkfa.com/en/hkpl/fa-cup"
+  ],
+  [
+    "fj-premier-league",
+    "FIJ",
+    "Fiji Premier League",
+    1,
+    "https://www.fijifootball.com.fj/competition-list/extra-premier-league-2026-2729072397/"
+  ],
+  [
+    "fj-fa-cup",
+    "FIJ",
+    "Fiji FA Cup Tournament (FACT)",
+    null,
+    "https://www.fijifootball.com.fj/archives-965/"
+  ],
+  [
+    "kn-premier-league",
+    "SKN",
+    "SKNFA Premier League",
+    1,
+    "https://sknfa.com/mfcr-old-road-united-jets-crowned-2025-2026-national-bank-group-sknfa-premier-league-champions/"
+  ],
+  [
+    "kn-fa-cup",
+    "SKN",
+    "SKNFA FA Cup",
+    null,
+    "https://sknfa.com/premier-league-teams-advance-to-fa-cup-quarter-finals/"
+  ],
+  [
+    "pr-liga",
+    "PUR",
+    "Liga Puerto Rico Primera División",
+    1,
+    "https://fpfpuertorico.com/liga-puerto-rico-lpr/"
+  ],
+  [
+    "nc-super-ligue",
+    "NCL",
+    "Super Ligue de Nouvelle-Calédonie",
+    1,
+    "https://www.fedcalfoot.com/Super-Ligue_r23.html"
+  ],
+  [
+    "nc-coupe",
+    "NCL",
+    "Coupe de Calédonie",
+    null,
+    "https://www.fedcalfoot.com/Le-tableau-final-de-la-COUPE-2026-sera-connu-le-mardi-9-juin--COUPE-DE-CALEDONIE-2026_a2007.html"
+  ],
+  [
+    "md-super-liga",
+    "MDA",
+    "Super Liga (Liga 7777.md)",
+    1,
+    "https://fmf.md/noutate/13639/comitetul-de-organizare-a-competitiilor-al-fmf-deciziile-din-28-mai"
+  ],
+  [
+    "md-cupa",
+    "MDA",
+    "Cupa Moldovei (Cupa Orange)",
+    null,
+    "https://fmf.md/home/fmf/documente?categorie=2&type=1"
+  ],
+  [
+    "pf-super-ligue",
+    "TAH",
+    "Super Ligue Techni-Bois",
+    1,
+    "https://www.ftf.pf/structuration-des-championnats-de-tahiti-et-de-moorea/"
+  ],
+  [
+    "pf-coupe-polynesie",
+    "TAH",
+    "Coupe de Polynésie",
+    null,
+    "https://www.ftf.pf/statuts-et-reglements/"
+  ],
+  [
+    "mm-national-league",
+    "MYA",
+    "Myanmar National League",
+    1,
+    "https://the-mff.org/2026/04/09/mnl-women-league-meeting-2026-27/"
+  ],
+  [
+    "vu-vff-champions-league",
+    "VAN",
+    "VFF Champions League (National Soccer League)",
+    1,
+    "https://www.oceaniafootball.com/ofc-champions-league-club-profile-ifira-black-bird-fc-vanuatu/"
   ]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({

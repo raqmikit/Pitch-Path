@@ -1,0 +1,61 @@
+# GFDB-09.3 — Priority 3F (2026-12-05)
+Parent e402bcc7421c9851f0066fe43ab8f9357d4d5568. Research ranks 141–160 of 25 November 2026 edition, confirmed edition date https://inside.fifa.com/fifa-rankings/world-ranking/men and matching secondary tables https://globalfootballrankings.com/rankings/fifa-world-ranking/men and https://www.fussball-wm.eu/en/world-ranking. Official rows inaccessible. Research order 141:IND, 142:TKM, 143:LBR, 144:ETH, 145:LVA, 146:LTU, 147:LES, 148:YEM, 149:SGP, 150:CTA, 151:SOL, 152:HKG, 153:FIJ, 154:SKN, 155:PUR, 156:NCL, 157:MDA, 158:TAH, 159:MYA, 160:VAN. 33 identity seeds (20 championship identities + 13 cups), 3 extra references. No old IDs deleted. Singapore FIFA code SGP resolves to existing fa-sin via catalogue mapping. No playable engine, live Supabase, production, save, main or GFDB-10 changes.
+## Identity sources
+- in-isl | IND | level 1 | Indian Super League | https://www.the-aiff.com/competitions/isl
+- tm-yokary-liga | TKM | level 1 | Ýokary Liga | https://www.tff.com.tm/
+- tm-cup | TKM | national cup | Türkmenistanyň Kubogy | https://www.turkmenistan.gov.tm/index.php/en/post/105983/2026-turkmenistan-football-cup-starts
+- lr-first-division | LBR | level 1 | LFA First Division | https://www.liberiafa-lr.com/category/competitions/orange-first-division/
+- lr-orange-cup | LBR | national cup | LFA Orange Cup | https://www.liberiafa-lr.com/wp-content/uploads/2024/10/FINAL-LFA-2024-Leagues-Rules-and-Regulations.pdf#page=17
+- et-premier-league | ETH | level 1 | Ethiopian Premier League | https://img.fifa.com/image/upload/jlr5corccbsef4n4brde.pdf#page=83
+- et-cup | ETH | national cup | Ethiopian Cup | https://img.fifa.com/image/upload/jlr5corccbsef4n4brde.pdf#page=83
+- lv-virsliga | LVA | level 1 | Virslīga | https://lff.lv/sacensibas/viriesi/virsliga/?p=2026
+- lv-cup | LVA | national cup | Latvijas kauss | https://lff.lv/sacensibas/viriesi/latvijas-kauss/
+- lt-a-lyga | LTU | level 1 | A lyga (TOPLYGA) | https://www.uefa.com/nationalassociations/LTU/domestic/league/1065/
+- lt-lff-cup | LTU | national cup | LFF Taurė | https://www.lff.lt/lygos/lff-taur-2026-pagrindinis-etapas/
+- ls-premier-league | LES | level 1 | Lesotho Premier League | https://lefa.co.ls/?p=5167
+- ye-first-division | YEM | level 1 | Yemeni First Division | https://yemenfa.co/
+- ye-republic-cup | YEM | national cup | Republic of Yemen Cup | https://yemenfa.co/post/lgn-almsabkat-tkr-fth-bab-alantkalat-othdd-moaaayd-omlaaab-rbaa-nhayy-kas-algmhory
+- sg-premier-league | SGP | level 1 | Singapore Premier League | https://spl.sg/fixtures/
+- sg-cup | SGP | national cup | Singapore Cup | https://spl.sg/sgcup/fixtures/
+- cf-super-ligue | CTA | level 1 | Super Ligue nationale | https://fcf-officiel.com/les-ligues/
+- sb-s-league | SOL | level 1 | SIFF S-League | https://www.siff.com.sb/siff-s-league-2026-season-set-to-kick-off-in-june.htm
+- hk-premier-league | HKG | level 1 | Hong Kong Premier League | https://www.hkfa.com/en/hkpl
+- hk-fa-cup | HKG | national cup | Hong Kong FA Cup | https://www.hkfa.com/en/hkpl/fa-cup
+- fj-premier-league | FIJ | level 1 | Fiji Premier League | https://www.fijifootball.com.fj/competition-list/extra-premier-league-2026-2729072397/
+- fj-fa-cup | FIJ | national cup | Fiji FA Cup Tournament (FACT) | https://www.fijifootball.com.fj/archives-965/
+- kn-premier-league | SKN | level 1 | SKNFA Premier League | https://sknfa.com/mfcr-old-road-united-jets-crowned-2025-2026-national-bank-group-sknfa-premier-league-champions/
+- kn-fa-cup | SKN | national cup | SKNFA FA Cup | https://sknfa.com/premier-league-teams-advance-to-fa-cup-quarter-finals/
+- pr-liga | PUR | level 1 | Liga Puerto Rico Primera División | https://fpfpuertorico.com/liga-puerto-rico-lpr/
+- nc-super-ligue | NCL | level 1 | Super Ligue de Nouvelle-Calédonie | https://www.fedcalfoot.com/Super-Ligue_r23.html
+- nc-coupe | NCL | national cup | Coupe de Calédonie | https://www.fedcalfoot.com/Le-tableau-final-de-la-COUPE-2026-sera-connu-le-mardi-9-juin--COUPE-DE-CALEDONIE-2026_a2007.html
+- md-super-liga | MDA | level 1 | Super Liga (Liga 7777.md) | https://fmf.md/noutate/13639/comitetul-de-organizare-a-competitiilor-al-fmf-deciziile-din-28-mai
+- md-cupa | MDA | national cup | Cupa Moldovei (Cupa Orange) | https://fmf.md/home/fmf/documente?categorie=2&type=1
+- pf-super-ligue | TAH | level 1 | Super Ligue Techni-Bois | https://www.ftf.pf/structuration-des-championnats-de-tahiti-et-de-moorea/
+- pf-coupe-polynesie | TAH | national cup | Coupe de Polynésie | https://www.ftf.pf/statuts-et-reglements/
+- mm-national-league | MYA | level 1 | Myanmar National League | https://the-mff.org/2026/04/09/mnl-women-league-meeting-2026-27/
+- vu-vff-champions-league | VAN | level 1 | VFF Champions League (National Soccer League) | https://www.oceaniafootball.com/ofc-champions-league-club-profile-ifira-black-bird-fc-vanuatu/
+## Additional references
+- in-aiff-super-cup | IND | league-cup | AIFF Super Cup | https://www.the-aiff.com/competitions/super-cup
+- ls-nedbank8 | LES | league-cup | Nedbank 8 | https://lefa.co.ls/?p=4089
+- sb-solomon-cup | SOL | regional | Solomon Cup | https://www.siff.com.sb/solrais-company-ltd-signs-on-as-official-rice-sponsor-for-solomon-cup-2026.htm
+## Qualified cases
+- IND:national-cup: AIFF explicitly calls its Super Cup an inter-league cup (ISL and Indian Football League), while March 2026 commercial RFP refers to Federation Cup or Super Cup as alternatives. Record the real Super Cup as an extra under policy v1, not a fictional separate Federation Cup. Separate current Federation Cup not confirmed; review classification because AIFF treats it as the principal cup. Evidence https://www.the-aiff.com/competitions/super-cup https://www.the-aiff.com/index.php/article/aiff-opens-bids-for-rfp-for-commercial-rights-of-club-competitions
+- LBR:national-cup: LFA 2024 regulations identify Orange Cup; indexed official PDF text available but opening/screenshot failed. 2026 final reported by national public broadcaster, with second-tier finalist corroborating cross-tier scope. Evidence https://www.liberiafa-lr.com/wp-content/uploads/2024/10/FINAL-LFA-2024-Leagues-Rules-and-Regulations.pdf#page=17 https://elbcnews.com/2026/05/01/blackman-warriors-and-shaita-fc-reach-lfa-orange-cup-final/
+- ETH:league-1: FIFA professional football country report indexed text p83 names Premier League; direct PDF redirects and screenshot unavailable. Current 2026/27 league independently corroborated; no full rules certified. Evidence https://img.fifa.com/image/upload/jlr5corccbsef4n4brde.pdf#page=83 https://soccer.et/competition/cbe-ethiopian-premier-league-2026-27/
+- ETH:national-cup: FIFA country report indexed text p83 names Ethiopia Cup; direct PDF redirects and screenshot unavailable. 2026 senior cup final independently corroborated, including continental entry of winner. Evidence https://img.fifa.com/image/upload/jlr5corccbsef4n4brde.pdf#page=83 https://www.thereporterethiopia.com/51767/
+- LES:national-cup: LeFA identifies Nedbank 8, limited-field tournament recorded as extra league cup. No separate current national cup confirmed; do not infer permanent absence. Evidence https://lefa.co.ls/?p=4089 https://newsdayonline.co.ls/kick4life-ready-for-nedbank-8/
+- SGP:national-cup: Singapore Cup is the named domestic senior cup of the professional league system, not the separate historical Singapore League Cup; official fixture page confirms 2025/26. Current 2026/27 edition not certified. Evidence https://spl.sg/sgcup/fixtures/ 
+- CTA:league-1: FCF announced the national Super Ligue in August 2025 and publishes a 2025/26 calendar page. No full current group or club allocation imported; separate regional Bangui leagues not equated with nationwide top tier. Evidence https://fcf-officiel.com/les-ligues/ https://fcf-officiel.com/fcfla-fcf-lance-la-super-ligue-nationale-pour-transformer-le-football-centrafricain/
+- CTA:national-cup: FCF history confirms Coupe Nationale identity; no current senior edition verified, retain MISSING. Evidence https://fcf-officiel.com/fcf/histoire/ https://www.rsssf.org/tablesc/cafrcuphist.html
+- SOL:national-cup: SIFF confirms 2026 Solomon Cup is contested by elite provincial representative teams, not a national club cup. Record extra regional competition only; no separate national senior club cup verified. Evidence https://www.siff.com.sb/solrais-company-ltd-signs-on-as-official-rice-sponsor-for-solomon-cup-2026.htm 
+- HKG:national-cup: HKFA's named FA Cup is distinct from its separately listed League Cup; traditional national FA cup identity counts, not a claim of open lower-tier entry. 2026/27 fixtures confirmed. Evidence https://www.hkfa.com/en/hkpl/fa-cup https://www.hkfa.com/en/hkpl
+- FIJ:national-cup: Fiji FA explicitly names Fiji FACT as the FA Cup tournament, distinct from its league and other tournaments. District-based format is not assumed to be a conventional open knockout. 2026 edition confirmed. Evidence https://www.fijifootball.com.fj/archives-965/ https://www.fijifootball.com.fj/semi-finalists-confirmed-for-bic-fiji-fact-2026/
+- PUR:national-cup: FPF national competition directory names Liga Puerto Rico but no current senior national club cup identified in retrieved sources. Do not invent a cup or substitute playoffs. Evidence https://fpfpuertorico.com/competencias-nacionales/ 
+- MDA:league-1: FMF changed competition branding from Super Liga to Liga 7777.md for 2025/26 through 2027/28; retain generic identity and current sponsor name, not a second league. Evidence https://fmf.md/noutate/13639/comitetul-de-organizare-a-competitiilor-al-fmf-deciziile-din-28-mai 
+- TAH:league-1: FTF decision of 14 Aug 2026 creates Super Ligue from top two teams each in Tahiti and Moorea local Ligue 1. This is the national championship final stage; regional leagues are not assumed merged into a conventional single league. Future first champion not asserted. Evidence https://www.ftf.pf/structuration-des-championnats-de-tahiti-et-de-moorea/ https://www.ftf.pf/statuts-et-reglements/
+- MYA:national-cup: MFF April 2026 meeting proposed replacing League Cup with a knockout competition; final named edition and rules not confirmed. Former General Aung San Shield not assumed revived. Keep MISSING. Evidence https://the-mff.org/2026/04/09/mnl-women-league-meeting-2026-27/ https://www.rsssf.org/tablesm/myancuphist.html
+- VAN:league-1: OFC confirms VFF national championship identity historically; national club championship 2026 independently corroborated, not the Port Vila league or continental OFC Pro League. No national conventional season format asserted. Evidence https://www.oceaniafootball.com/ofc-champions-league-club-profile-ifira-black-bird-fc-vanuatu/ https://www.rsssf.org/tablesv/vanuatu2026.html
+- VAN:national-cup: No current separate senior national club cup confirmed. The VFF Champions League is the national championship, not a second cup slot; local cups and provincial representative tournaments not counted. Evidence https://www.oceaniafootball.com/vanuatu/ https://www.rsssf.org/tablesv/vanuatu2026.html
+Seven missing cup slots, no new NOT_APPLICABLE exceptions. Some identity sources historic or scheduled and do not certify active current editions. Liberia and Ethiopia official indexed PDF text retrieved, full documents/screenshots inaccessible; corroborating current sources noted. The India inter-league cup classification deliberately retains policy v1 and flags AIFF principal-cup equivalence for later review. No invented rules, club memberships, fixture lists or engine integration.
+## Static inventory
+Global {"VERIFIED_IDENTITY":351,"PRESENT_UNVERIFIED":3,"MISSING":127,"NOT_APPLICABLE":1}; priority 1 {"VERIFIED_IDENTITY":79,"PRESENT_UNVERIFIED":0,"MISSING":1,"NOT_APPLICABLE":0}; priority 2 {"VERIFIED_IDENTITY":59,"PRESENT_UNVERIFIED":0,"MISSING":1,"NOT_APPLICABLE":0}; priority 3 {"VERIFIED_IDENTITY":213,"PRESENT_UNVERIFIED":3,"MISSING":125,"NOT_APPLICABLE":1}; batch {"VERIFIED_IDENTITY":33,"PRESENT_UNVERIFIED":0,"MISSING":7,"NOT_APPLICABLE":0}. Parent inventory plus validated delta, not TypeScript runtime. 482 unique slots; 211 associations. All acceptance gates retained; no manual Actions rerun at user's request, push may trigger workflow. Tests and acceptance pending.

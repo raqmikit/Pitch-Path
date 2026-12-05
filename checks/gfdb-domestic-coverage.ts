@@ -138,5 +138,19 @@ for(const [code,id] of [['PRK','kp-fa-cup-top-four'],['ZIM','zw-chibuku-super-cu
  assert.ok(report.associations.find(a=>a.fifaCode===code)?.extraCompetitionIds.includes(id));
 }
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=270);
+// Priority 3F: preserve association mapping and distinguish championship stages from extra cups.
+const batch3F=["IND","TKM","LBR","ETH","LVA","LTU","LES","YEM","SGP","CTA","SOL","HKG","FIJ","SKN","PUR","NCL","MDA","TAH","MYA","VAN"];
+const batch3FRows=report.associations.filter(a=>batch3F.includes(a.fifaCode)).flatMap(a=>a.rows);
+assert.equal(batch3FRows.length,40);
+assert.ok(batch3FRows.filter(r=>r.slot==='league-1').every(r=>r.status==='VERIFIED_IDENTITY'));
+assert.equal(batch3FRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,33);
+assert.deepEqual(batch3FRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),["CTA:national-cup","IND:national-cup","LES:national-cup","MYA:national-cup","PUR:national-cup","SOL:national-cup","VAN:national-cup"]);
+assert.ok(batch3FRows.filter(r=>r.status==='MISSING').every(r=>r.reviewNotes.length>0&&r.competitions.length===0));
+assert.equal(getCompetition('sg-premier-league')?.governingId,'fa-sin');
+assert.equal(getCompetition('sg-cup')?.governingId,'fa-sin');
+assert.equal(getCompetition('pf-super-ligue')?.tier,1);
+assert.equal(getCompetition('sb-solomon-cup')?.kind,'regional');
+for(const [code,id] of [['IND','in-aiff-super-cup'],['LES','ls-nedbank8'],['SOL','sb-solomon-cup']]) assert.ok(report.associations.find(a=>a.fifaCode===code)?.extraCompetitionIds.includes(id));
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=303);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
