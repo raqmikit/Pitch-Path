@@ -1,7 +1,6 @@
 import { combinedWorldCalendar } from '../../game/combinedWorldCalendar';
 import { currentCalendarDate } from "../../game/unifiedCalendarEngine";
 import { worldLeagueTable, careerLeagueClubs } from '../../game/worldCareerEngine';
-import { EUROPE_CATALOG, EUROPEAN_FORMATS } from '../../data/europeCatalog';
 import React, { useMemo, useState } from 'react';
 import { ContinentId, ManagerCareerState } from '../../types/career';
 import {
@@ -15,7 +14,7 @@ import {
   getDomesticCupDefsByCountry,
   getLeaguesByCountry,
 } from '../../data/worldDatabase';
-import { formatMoneyAr } from '../../game/managerEngine';
+import { formatMoneyAr, getEuropeEngineCatalogue } from '../../game/managerEngine';
 import { ClubCrest } from '../ClubCrest';
 
 interface WorldDatabaseTabProps {
@@ -45,6 +44,15 @@ export const WorldDatabaseTab: React.FC<WorldDatabaseTabProps> = ({
   const selectedLeague = leagues.find((l) => l.id === effectiveLeagueId) ?? leagues[0];
   const clubs = useMemo(() => careerLeagueClubs(career.worldCareer, effectiveLeagueId), [effectiveLeagueId, career.worldCareer]);
   const [copiedJson, setCopiedJson] = useState(false);
+  const europe = useMemo(() => getEuropeEngineCatalogue(), []);
+  const [europeAssociationId,setEuropeAssociationId] = useState('fa-eng');
+  const association = europe.associations.find(a=>a.id===europeAssociationId) ?? europe.associations[0];
+  const associationClubs = europe.clubs.filter(c=>c.associationId===association.id);
+  const associationCompetitions = europe.competitions.filter(c=>c.governingId===association.id);
+  const currentMembershipByClub = new Map(europe.currentMemberships.map(m=>[m.clubId,m]));
+  const europeanCompetitionById = new Map(europe.competitions.map(c=>[c.id,c]));
+  const nationalTeam = europe.nationalTeams.find(t=>t.associationId===association.id);
+
 
   const handleExportSnapshot = () => {
     const payload = {
@@ -104,18 +112,49 @@ export const WorldDatabaseTab: React.FC<WorldDatabaseTabProps> = ({
         </div>
       </section>
 
-      <section className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5 space-y-3">
-        <h2 className="font-bold text-xl">الموسوعة الأوروبية — V5.0 Preview</h2>
-        <p className="text-sm text-[var(--fcl-muted)]">دليل مرجعي قيد التحقق، لا يغير الدوريات القابلة للعب أو المسيرة الحالية.</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {EUROPE_CATALOG.map(([id,country,first,second,third,cup]) => <article key={id} className="rounded-lg border border-[var(--fcl-border)] p-3 min-w-0">
-            <h3 className="font-bold text-emerald-400">{country}</h3>
-            {[first,second,third].map((name,i)=><p key={name} className="text-sm break-words">{i+1}. {name}</p>)}
-            <p className="text-sm text-amber-300">{cup}</p>
+      <section aria-label="قاعدة بيانات UEFA" className="rounded-xl bg-[var(--fcl-card)] border border-[var(--fcl-border)] p-5 space-y-4">
+        <h2 className="font-bold text-xl">UEFA — قاعدة البيانات الأوروبية</h2>
+        <p className="text-sm text-[var(--fcl-muted)]">المصدر المرجعي المعتمد لمحرك المسيرة والبحث. العضويات الرسمية الحالية منفصلة عن عضويات المسيرة القديمة؛ قابلية اللعب تتطلب استكمال محاكاة المسابقات.</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+          <div className="rounded-lg border border-[var(--fcl-border)] p-2">الاتحادات: {europe.associations.length}</div>
+          <div className="rounded-lg border border-[var(--fcl-border)] p-2">المنتخبات: {europe.nationalTeams.length}</div>
+          <div className="rounded-lg border border-[var(--fcl-border)] p-2">الأندية المرجعية: {europe.clubs.length}</div>
+          <div className="rounded-lg border border-[var(--fcl-border)] p-2">عضويات الموسم: {europe.currentMemberships.length}</div>
+        </div>
+        <label className="block text-sm font-bold" htmlFor="uefa-association-select">الاتحاد الوطني</label>
+        <select id="uefa-association-select" className="w-full rounded-lg border border-[var(--fcl-border)] bg-[var(--fcl-surface)] p-2 text-[var(--fcl-text)]" value={association.id} onChange={e=>setEuropeAssociationId(e.target.value)}>
+          {europe.associations.map(a=><option key={a.id} value={a.id}>{a.nameAr??a.territoryLabelEn} ({a.fifaCode})</option>)}
+        </select>
+        <div className="rounded-lg border border-[var(--fcl-border)] p-3 space-y-1">
+          <h3 className="font-bold text-emerald-400">{association.officialName??association.nameAr??association.territoryLabelEn}</h3>
+          {nationalTeam&&<p className="text-sm">منتخب {nationalTeam.nameAr??nationalTeam.name} · {nationalTeam.fifaCode} · قائمة اللاعبين غير محملة</p>}
+          {association.id==='fa-rus'&&<p className="text-sm text-amber-300">العضوية الوطنية منفصلة عن أهلية المشاركة القارية؛ حالة التعليق في الجرد الأوروبي محفوظة.</p>}
+        </div>
+        <h3 className="font-bold">المسابقات المحلية ({associationCompetitions.length})</h3>
+        {associationCompetitions.length===0&&<p className="text-sm text-[var(--fcl-muted)]">لا توجد مسابقة مسجلة في النطاق الحالي.</p>}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+          {associationCompetitions.map(c=><article key={c.id} className="rounded-lg border border-[var(--fcl-border)] p-2 text-sm">
+            <div className="font-semibold">{c.nameAr??c.nameEn}</div>
+            <div className="text-[var(--fcl-muted)]">{c.kind}{c.tier!==null?' · الدرجة '+c.tier:''} · {c.evidence}</div>
           </article>)}
         </div>
-        <h3 className="font-bold">البطولات الأوروبية — النظام المرجعي</h3>
-        {EUROPEAN_FORMATS.map(f=><p key={f.name} className="text-sm">{f.name}: {f.clubs} نادياً، {f.matches} مباريات لكل نادٍ، 8 تأهل مباشر، 16 ملحق، 12 إقصاء.</p>)}
+        <h3 className="font-bold">الأندية ({associationClubs.length})</h3>
+        <div className="max-h-96 overflow-auto rounded-lg border border-[var(--fcl-border)] divide-y divide-[var(--fcl-border)]">
+          {associationClubs.map(c=>{
+            const m=currentMembershipByClub.get(c.id),l=m&&europeanCompetitionById.get(m.competitionId);
+            return <div key={c.id} className="p-2 text-sm"><div className="font-semibold">{c.name}{c.teamKind==='RESERVE'?' · رديف':c.teamKind==='FEDERATION_DEVELOPMENT'?' · تطوير':''}</div>
+              <div className="text-xs text-[var(--fcl-muted)]">{l?(l.nameAr??l.nameEn)+' · '+m!.edition:'لا توجد عضوية موسمية مؤكدة'}</div></div>;
+          })}
+        </div>
+        <h3 className="font-bold">المسابقات القارية للأندية</h3>
+        {europe.continentalInventory.competitions.map(c=><div key={c.competitionId} className="rounded-lg border border-[var(--fcl-border)] p-2 text-sm">
+          <strong>{europeanCompetitionById.get(c.competitionId)?.nameEn??c.competitionId}</strong>
+          <div className="text-[var(--fcl-muted)]">مرحلة الدوري: {c.groups.find(g=>g.stage==='LEAGUE_PHASE')?.participantKeys.length??0} · جميع المشاركات المسجلة: {c.groups.reduce((n,g)=>n+g.participantKeys.length,0)}</div>
+        </div>)}
+        {europe.competitions.filter(c=>c.governingId==='UEFA'&&c.kind==='super-cup').map(c=><p key={c.id} className="text-sm">{c.nameAr??c.nameEn}</p>)}
+        <h3 className="font-bold">مسابقات المنتخبات الوطنية</h3>
+        {europe.nationalTeamCompetitions.map(c=><p key={c.id} className="text-sm">{c.nameAr??c.nameEn} · {c.category}</p>)}
+        <p className="text-xs text-[var(--fcl-muted)]">لا تُستنتج قائمة المشاركين أو مواعيد المباريات أو نتائج المنتخبات من عضوية الاتحاد وحدها.</p>
       </section>
 
       {/* Interactive Hierarchical Explorer */}
