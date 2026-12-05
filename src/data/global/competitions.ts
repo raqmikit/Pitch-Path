@@ -128,7 +128,11 @@ export const PRIORITY_3F_ADDITIONAL_REFERENCES:readonly CompetitionReference[]=O
 export const PRIORITY_3G_ADDITIONAL_REFERENCES:readonly CompetitionReference[]=Object.freeze([
  Object.freeze({id:'cu-campeonato-nacional',nameEn:'Campeonato Nacional de Liga',nameAr:null,sex:'male',category:'senior',kind:'league',governingScope:'national',governingId:FIFA_ASSOCIATIONS.find(a=>a.fifaCode==='CUB')?.id??null,territoryIdLegacy:null,tier:1,legacyEngineId:null,evidence:'UNKNOWN',sourceUrl:"https://www.rsssf.org/tablesc/cuba2025.html",checkedOn:'2026-12-05',qualifiesFor:Object.freeze([])} as const)
 ]);
-export const COMPETITION_REFERENCES:readonly CompetitionReference[]=Object.freeze([...DOMESTIC_LEAGUE_REFERENCES,...DOMESTIC_CUP_REFERENCES,...DOMESTIC_SUPER_CUP_REFERENCES,...OFFICIAL_DOMESTIC_REFERENCES,...PRIORITY_3B_ADDITIONAL_REFERENCES,...PRIORITY_3C_ADDITIONAL_REFERENCES,...PRIORITY_3D_ADDITIONAL_REFERENCES,...PRIORITY_3E_ADDITIONAL_REFERENCES,...PRIORITY_3F_ADDITIONAL_REFERENCES,...PRIORITY_3G_ADDITIONAL_REFERENCES,...GLOBAL_COMPETITION_REFERENCES]);
+// Secondary-evidence identity only; not a verified or playable reference.
+export const PRIORITY_3H_ADDITIONAL_REFERENCES:readonly CompetitionReference[]=Object.freeze([
+ Object.freeze({id:'lk-fa-cup',nameEn:'Sri Lanka FA Cup',nameAr:null,sex:'male',category:'senior',kind:'national-cup',governingScope:'national',governingId:FIFA_ASSOCIATIONS.find(a=>a.fifaCode==='SRI')?.id??null,territoryIdLegacy:null,tier:null,legacyEngineId:null,evidence:'UNKNOWN',sourceUrl:"https://www.dailymirror.lk/print/sports/FFSL-to-revive-FA-Cup-after-five-year-gap/323-341140",checkedOn:'2026-12-05',qualifiesFor:Object.freeze([])} as const)
+]);
+export const COMPETITION_REFERENCES:readonly CompetitionReference[]=Object.freeze([...DOMESTIC_LEAGUE_REFERENCES,...DOMESTIC_CUP_REFERENCES,...DOMESTIC_SUPER_CUP_REFERENCES,...OFFICIAL_DOMESTIC_REFERENCES,...PRIORITY_3B_ADDITIONAL_REFERENCES,...PRIORITY_3C_ADDITIONAL_REFERENCES,...PRIORITY_3D_ADDITIONAL_REFERENCES,...PRIORITY_3E_ADDITIONAL_REFERENCES,...PRIORITY_3F_ADDITIONAL_REFERENCES,...PRIORITY_3G_ADDITIONAL_REFERENCES,...PRIORITY_3H_ADDITIONAL_REFERENCES,...GLOBAL_COMPETITION_REFERENCES]);
 const byId=new Map(COMPETITION_REFERENCES.map(c=>[c.id,c]));
 export const getCompetition=(id:string)=>byId.get(id);
 export const competitionsForAssociation=(id:string)=>getAssociation(id)?COMPETITION_REFERENCES.filter(c=>c.governingScope==='national'&&c.governingId===id):[];

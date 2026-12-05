@@ -2323,6 +2323,223 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
     "Championnat national intégral Ligue 1",
     1,
     "https://ftfa.td/linafoot-validation-du-chronogramme-des-play-off-pour-la-saison-sportive-2026-2027/"
+  ],
+  [
+    "bz-premier-league",
+    "BLZ",
+    "Premier League of Belize",
+    1,
+    "https://plbd1.com/"
+  ],
+  [
+    "bd-football-league",
+    "BAN",
+    "Bangladesh Football League",
+    1,
+    "https://www.bff.com.bd/category/circulars"
+  ],
+  [
+    "bd-federation-cup",
+    "BAN",
+    "Federation Cup",
+    null,
+    "https://www.bff.com.bd/category/circulars"
+  ],
+  [
+    "aw-division-honor",
+    "ARU",
+    "Division di Honor",
+    1,
+    "https://avbaruba.com/division-honor-2026-2027/"
+  ],
+  [
+    "aw-copa-betico-croes",
+    "ARU",
+    "Copa Betico Croes",
+    null,
+    "https://avbaruba.com/cbc-final-2026/"
+  ],
+  [
+    "dm-premier-league",
+    "DMA",
+    "DFA Premier League",
+    1,
+    "https://www.dominicafa.com/"
+  ],
+  [
+    "lk-super-league",
+    "SRI",
+    "Sri Lanka Super League",
+    1,
+    "https://www.the-afc.com/en/more/domestic_leagues.html/news/central-south-asia-wrap-tractor-fergana-on-shaky-ground-paro-defend-title"
+  ],
+  [
+    "er-club-championship",
+    "ERI",
+    "Eritrean Club Championship",
+    1,
+    "https://enff-online.com/altahrir-crowned-eritrean-club-champions-in-keren/"
+  ],
+  [
+    "la-league1",
+    "LAO",
+    "Lao League 1",
+    1,
+    "https://laoff.org.la/en/competition/pepsi_lao_league_1"
+  ],
+  [
+    "la-prime-minister-cup",
+    "LAO",
+    "Lao Prime Minister Cup",
+    null,
+    "https://laoff.org.la/en/competition/the_lao_prime_minister_cup"
+  ],
+  [
+    "ck-round-cup",
+    "COK",
+    "CIFA Rarotonga Round Cup",
+    1,
+    "https://www.cookislandsfootball.com/avatiu-fc-and-nikao-sokattak-fc-set-sights-on-2027-ofc-champions-league-campaign/"
+  ],
+  [
+    "ck-knockout-cup",
+    "COK",
+    "CIFA Knock-Out Cup",
+    null,
+    "https://www.oceaniafootball.com/cook-islands/"
+  ],
+  [
+    "ws-national-league",
+    "SAM",
+    "FFS National League (Men's Premier)",
+    1,
+    "https://www.footballsamoa.ws/2019-national-league-kicks-off/"
+  ],
+  [
+    "mn-premier-league",
+    "MNG",
+    "Mongolia Premier League",
+    1,
+    "https://www.the-afc.com/ar/livescores/asian_leagues/association/MA20"
+  ],
+  [
+    "as-national-league",
+    "ASA",
+    "FFAS National League",
+    1,
+    "https://www.ffas.as/pago-youth-repeats-as-2017-ffas-national-league-champions/"
+  ],
+  [
+    "bt-premier-league",
+    "BHU",
+    "Bhutan Premier League",
+    1,
+    "https://bhutanfootball.org/bob-premier-league-2026-season/"
+  ],
+  [
+    "mo-liga-elite",
+    "MAC",
+    "Liga de Elite",
+    1,
+    "https://img.fifa.com/image/upload/jlr5corccbsef4n4brde.pdf#page=37"
+  ],
+  [
+    "mo-taca",
+    "MAC",
+    "Taça de Macau",
+    null,
+    "https://img.fifa.com/image/upload/jlr5corccbsef4n4brde.pdf#page=37"
+  ],
+  [
+    "st-campeonato",
+    "STP",
+    "Campeonato Nacional",
+    1,
+    "https://federacaosantomensefutebol.st/futebol-nacional/"
+  ],
+  [
+    "st-taca",
+    "STP",
+    "Taça Nacional",
+    null,
+    "https://federacaosantomensefutebol.st/futebol-nacional/"
+  ],
+  [
+    "dj-division1",
+    "DJI",
+    "Championnat national de football (Division 1)",
+    1,
+    "https://fdf.dj/?page_id=605"
+  ],
+  [
+    "dj-coupe",
+    "DJI",
+    "Coupe de Djibouti",
+    null,
+    "https://fdf.dj/?page_id=86"
+  ],
+  [
+    "bn-super-league",
+    "BRU",
+    "Brunei Super League",
+    1,
+    "https://the-fabd.com/table/brunei-super-league/"
+  ],
+  [
+    "bn-fa-cup",
+    "BRU",
+    "Brunei FA Cup",
+    null,
+    "https://the-fabd.com/downloads/Rules%20and%20Regulation%20FA%20Cup%202022.pdf#page=1"
+  ],
+  [
+    "pk-challenge-cup",
+    "PAK",
+    "National Challenge Cup",
+    null,
+    "https://pff.com.pk/nationalchallengecup2026-kickoff/"
+  ],
+  [
+    "to-major-league",
+    "TGA",
+    "Tonga Major League",
+    1,
+    "https://www.oceaniafootball.com/nukuhetulu-fc-ready-for-history-making-ofc-mens-champions-league-debut/"
+  ],
+  [
+    "to-challenge-cup",
+    "TGA",
+    "Challenge Cup",
+    null,
+    "https://www.oceaniafootball.com/nukuhetulu-fc-ready-for-history-making-ofc-mens-champions-league-debut/"
+  ],
+  [
+    "so-premier-league",
+    "SOM",
+    "Somali Premier League",
+    1,
+    "https://footballsomalia.so/en/profile/"
+  ],
+  [
+    "so-daud-cup",
+    "SOM",
+    "General Da'ud Cup",
+    null,
+    "https://footballsomalia.so/en/tournaments/general-daud-cup/"
+  ],
+  [
+    "gi-football-league",
+    "GIB",
+    "Gibraltar Football League",
+    1,
+    "https://www.gibraltarfa.com/news/men-s-domestic-football-fixtures-confirmed-for-the-2026-27-season-866"
+  ],
+  [
+    "gi-rock-cup",
+    "GIB",
+    "Rock Cup",
+    null,
+    "https://www.gibraltarfa.com/news/men-s-domestic-football-fixtures-confirmed-for-the-2026-27-season-866"
   ]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({
