@@ -166,3 +166,5 @@ node_modules/.bin/tsx checks/uefa03h-integration.ts
 
 node_modules/.bin/tsx checks/uefa03h2-integrity.ts
 node checks/uefaGovernance.mjs
+
+node_modules/.bin/tsx checks/uefaCareerGovernance.ts

@@ -1,0 +1,2094 @@
+{
+  "edition": 2026,
+  "status": "PROVISIONAL_WITH_SUSPENSION_OVERLAY",
+  "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9",
+  "sourceDate": "2025-09-01",
+  "secondaryAggregateSource": "https://euroranking.net/en/access-list?season=2026",
+  "finalCircular": "https://editorial.uefa.com/resources/02a6-20c7e4bad9ad-4a4cf586592b-1000/20260603_circular_2026_33_en.zip",
+  "finalReady": false,
+  "note": "Transcribed preliminary domestic entry slots only. Russia excluded using separate 2026/27 suspension decision; titleholders, EPS, transfers and final rebalancing not included. Do not schedule from this list.",
+  "totals": {
+    "ucl": 79,
+    "uel": 44,
+    "uecl": 111
+  },
+  "rows": [
+    {
+      "rank": 1,
+      "association": "fa-eng",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-eng:ucl:CH",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-eng:ucl:N2",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-eng:ucl:N3",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-eng:ucl:N4",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N4"
+        },
+        {
+          "id": "fa-eng:uel:CW",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-eng:uel:N5",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N5"
+        },
+        {
+          "id": "fa-eng:uecl:N6",
+          "competition": "uecl",
+          "stage": "playoff",
+          "path": "main",
+          "selector": "N6"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 2,
+      "association": "fa-ita",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-ita:ucl:CH",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-ita:ucl:N2",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-ita:ucl:N3",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-ita:ucl:N4",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N4"
+        },
+        {
+          "id": "fa-ita:uel:CW",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-ita:uel:N5",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N5"
+        },
+        {
+          "id": "fa-ita:uecl:N6",
+          "competition": "uecl",
+          "stage": "playoff",
+          "path": "main",
+          "selector": "N6"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 3,
+      "association": "fa-esp",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-esp:ucl:CH",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-esp:ucl:N2",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-esp:ucl:N3",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-esp:ucl:N4",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N4"
+        },
+        {
+          "id": "fa-esp:uel:CW",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-esp:uel:N5",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N5"
+        },
+        {
+          "id": "fa-esp:uecl:N6",
+          "competition": "uecl",
+          "stage": "playoff",
+          "path": "main",
+          "selector": "N6"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 4,
+      "association": "fa-ger",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-ger:ucl:CH",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-ger:ucl:N2",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-ger:ucl:N3",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-ger:ucl:N4",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N4"
+        },
+        {
+          "id": "fa-ger:uel:CW",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-ger:uel:N5",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N5"
+        },
+        {
+          "id": "fa-ger:uecl:N6",
+          "competition": "uecl",
+          "stage": "playoff",
+          "path": "main",
+          "selector": "N6"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 5,
+      "association": "fa-fra",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-fra:ucl:CH",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-fra:ucl:N2",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-fra:ucl:N3",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-fra:ucl:N4",
+          "competition": "ucl",
+          "stage": "q3",
+          "path": "league",
+          "selector": "N4"
+        },
+        {
+          "id": "fa-fra:uel:CW",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-fra:uel:N5",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N5"
+        },
+        {
+          "id": "fa-fra:uecl:N6",
+          "competition": "uecl",
+          "stage": "playoff",
+          "path": "main",
+          "selector": "N6"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 6,
+      "association": "fa-ned",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-ned:ucl:CH",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-ned:ucl:N2",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-ned:ucl:N3",
+          "competition": "ucl",
+          "stage": "q3",
+          "path": "league",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-ned:uel:CW",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-ned:uel:N4",
+          "competition": "uel",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N4"
+        },
+        {
+          "id": "fa-ned:uecl:N5",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N5"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 7,
+      "association": "fa-por",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-por:ucl:CH",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-por:ucl:N2",
+          "competition": "ucl",
+          "stage": "q3",
+          "path": "league",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-por:uel:CW",
+          "competition": "uel",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-por:uel:N3",
+          "competition": "uel",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-por:uecl:N4",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N4"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 8,
+      "association": "fa-bel",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-bel:ucl:CH",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-bel:ucl:N2",
+          "competition": "ucl",
+          "stage": "q3",
+          "path": "league",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-bel:uel:CW",
+          "competition": "uel",
+          "stage": "playoff",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-bel:uel:N3",
+          "competition": "uel",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-bel:uecl:N4",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N4"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 9,
+      "association": "fa-cze",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-cze:ucl:CH",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-cze:ucl:N2",
+          "competition": "ucl",
+          "stage": "q3",
+          "path": "league",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-cze:uel:CW",
+          "competition": "uel",
+          "stage": "playoff",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-cze:uel:N3",
+          "competition": "uel",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-cze:uecl:N4",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N4"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 10,
+      "association": "fa-tur",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-tur:ucl:CH",
+          "competition": "ucl",
+          "stage": "league-phase",
+          "path": "direct",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-tur:ucl:N2",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "league",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-tur:uel:CW",
+          "competition": "uel",
+          "stage": "playoff",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-tur:uel:N3",
+          "competition": "uel",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-tur:uecl:N4",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N4"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 11,
+      "association": "fa-nor",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-nor:ucl:CH",
+          "competition": "ucl",
+          "stage": "playoff",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-nor:ucl:N2",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "league",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-nor:uel:CW",
+          "competition": "uel",
+          "stage": "playoff",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-nor:uel:N3",
+          "competition": "uel",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-nor:uecl:N4",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N4"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 12,
+      "association": "fa-gre",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-gre:ucl:CH",
+          "competition": "ucl",
+          "stage": "playoff",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-gre:ucl:N2",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "league",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-gre:uel:CW",
+          "competition": "uel",
+          "stage": "playoff",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-gre:uel:N3",
+          "competition": "uel",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-gre:uecl:N4",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N4"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 13,
+      "association": "fa-aut",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-aut:ucl:CH",
+          "competition": "ucl",
+          "stage": "playoff",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-aut:ucl:N2",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "league",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-aut:uel:CW",
+          "competition": "uel",
+          "stage": "q3",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-aut:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-aut:uecl:N4",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N4"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 14,
+      "association": "fa-sco",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-sco:ucl:CH",
+          "competition": "ucl",
+          "stage": "playoff",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-sco:ucl:N2",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "league",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-sco:uel:CW",
+          "competition": "uel",
+          "stage": "q3",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-sco:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-sco:uecl:N4",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N4"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 15,
+      "association": "fa-pol",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-pol:ucl:CH",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-pol:ucl:N2",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "league",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-pol:uel:CW",
+          "competition": "uel",
+          "stage": "q3",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-pol:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        },
+        {
+          "id": "fa-pol:uecl:N4",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N4"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 16,
+      "association": "fa-den",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-den:ucl:CH",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-den:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-den:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-den:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 17,
+      "association": "fa-sui",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-sui:ucl:CH",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-sui:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-sui:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-sui:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 18,
+      "association": "fa-isr",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-isr:ucl:CH",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-isr:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-isr:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-isr:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 19,
+      "association": "fa-cyp",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-cyp:ucl:CH",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-cyp:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-cyp:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-cyp:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 20,
+      "association": "fa-swe",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-swe:ucl:CH",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-swe:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-swe:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-swe:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 21,
+      "association": "fa-cro",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-cro:ucl:CH",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-cro:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-cro:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-cro:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 22,
+      "association": "fa-srb",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-srb:ucl:CH",
+          "competition": "ucl",
+          "stage": "q2",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-srb:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-srb:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-srb:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 23,
+      "association": "fa-ukr",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-ukr:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-ukr:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-ukr:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-ukr:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 24,
+      "association": "fa-hun",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-hun:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-hun:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-hun:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-hun:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 25,
+      "association": "fa-rou",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-rou:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-rou:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-rou:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-rou:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 26,
+      "association": "fa-rus",
+      "status": "SUSPENDED_2026_27",
+      "slots": [],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 27,
+      "association": "fa-svk",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-svk:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-svk:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-svk:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-svk:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 28,
+      "association": "fa-svn",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-svn:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-svn:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-svn:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-svn:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 29,
+      "association": "fa-bul",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-bul:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-bul:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-bul:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-bul:uecl:N3",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 30,
+      "association": "fa-aze",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-aze:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-aze:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-aze:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-aze:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 31,
+      "association": "fa-irl",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-irl:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-irl:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-irl:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-irl:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 32,
+      "association": "fa-mda",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-mda:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-mda:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-mda:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-mda:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 33,
+      "association": "fa-isl",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-isl:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-isl:uel:CW",
+          "competition": "uel",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-isl:uecl:N2",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-isl:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 34,
+      "association": "fa-bih",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-bih:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-bih:uecl:CW",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-bih:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-bih:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 35,
+      "association": "fa-arm",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-arm:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-arm:uecl:CW",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-arm:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-arm:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 36,
+      "association": "fa-lva",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-lva:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-lva:uecl:CW",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-lva:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-lva:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 37,
+      "association": "fa-kvx",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-kvx:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-kvx:uecl:CW",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-kvx:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-kvx:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 38,
+      "association": "fa-fin",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-fin:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-fin:uecl:CW",
+          "competition": "uecl",
+          "stage": "q2",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-fin:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-fin:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 39,
+      "association": "fa-kaz",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-kaz:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-kaz:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-kaz:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-kaz:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 40,
+      "association": "fa-fro",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-fro:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-fro:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-fro:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-fro:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 41,
+      "association": "fa-mlt",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-mlt:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-mlt:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-mlt:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-mlt:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 42,
+      "association": "fa-nir",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-nir:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-nir:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-nir:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-nir:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 43,
+      "association": "fa-ltu",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-ltu:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-ltu:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-ltu:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-ltu:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 44,
+      "association": "fa-lie",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-lie:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 45,
+      "association": "fa-est",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-est:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-est:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-est:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-est:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 46,
+      "association": "fa-alb",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-alb:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-alb:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-alb:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-alb:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 47,
+      "association": "fa-mne",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-mne:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-mne:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-mne:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-mne:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 48,
+      "association": "fa-lux",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-lux:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-lux:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-lux:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-lux:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 49,
+      "association": "fa-wal",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-wal:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-wal:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-wal:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-wal:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 50,
+      "association": "fa-geo",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-geo:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-geo:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-geo:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        },
+        {
+          "id": "fa-geo:uecl:N3",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N3"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 51,
+      "association": "fa-mkd",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-mkd:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-mkd:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-mkd:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 52,
+      "association": "fa-blr",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-blr:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-blr:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-blr:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 53,
+      "association": "fa-and",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-and:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-and:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-and:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 54,
+      "association": "fa-gib",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-gib:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-gib:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-gib:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    },
+    {
+      "rank": 55,
+      "association": "fa-smr",
+      "status": "PROVISIONAL",
+      "slots": [
+        {
+          "id": "fa-smr:ucl:CH",
+          "competition": "ucl",
+          "stage": "q1",
+          "path": "champions",
+          "selector": "CH"
+        },
+        {
+          "id": "fa-smr:uecl:CW",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "CW"
+        },
+        {
+          "id": "fa-smr:uecl:N2",
+          "competition": "uecl",
+          "stage": "q1",
+          "path": "main",
+          "selector": "N2"
+        }
+      ],
+      "source": "https://hns.family/files/documents/31713/Glasnik_39-2025.pdf#page=9"
+    }
+  ]
+}

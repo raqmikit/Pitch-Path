@@ -1,3 +1,4 @@
+import {assertCareerGovernanceRollover} from './uefaCareerGovernance';
 import {validateDomesticOverrides} from './unifiedDomesticCup';
 import { resolveGlobalConflicts } from "./globalConflictEngine";
 import { leagueRules, rankLeague } from './leagueRulesEngine';
@@ -130,7 +131,7 @@ export function worldLeagueResults(world:WorldCareer, leagueId:string, throughDa
 }
 export function worldLeagueTable(world:WorldCareer,leagueId:string,date:string,hour=17,calendar?:readonly WorldCalendarFixture[]){const ids=clubsInWorldLeague(world,leagueId);if(ids.length<2)return [];const results=worldLeagueResults(world,leagueId,date,hour,calendar);return rankLeague(standings(ids,results),results,worldLeaguePolicy(world,leagueId)?.rules??leagueRules(divisions.find(d=>d.id===leagueId)?.countryId??""));}
 export function finishWorldSeason(world:WorldCareer, actual?:{leagueId:string;results:Result[];cupWinners?:Record<string,string>;cupFinalists?:Record<string,string[]>; europeanAccess?:QualificationOptions; promotionScores?:import("./promotionEngine").PromotionScores; calendar?:readonly WorldCalendarFixture[]}):WorldCareer{
- if(hasCanonicalEuropeMembership(world))throw Error('UEFA season rollover requires canonical promotion and qualification rules');
+ assertCareerGovernanceRollover(world);
  const clubs=validateWorldCareer(world);
  const rankings:Record<string,string[]>={},champions:Record<string,string>={},cups:Record<string,string>={},cupFinalists:Record<string,string[]>={};
  for(const d of divisions){const ids=clubs.filter(c=>c.leagueId===d.id).map(c=>c.id);const results=actual?.leagueId===d.id?actual.results:worldLeagueResults(world,d.id,"9999-12-31",17,actual?.calendar);completedRanking(ids,results);rankings[d.id]=rankLeague(standings(ids,results),results,leagueRules(d.countryId)).map(r=>r.id);champions[d.id]=rankings[d.id][0];}

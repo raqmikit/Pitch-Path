@@ -901,6 +901,102 @@
       "status": "partial",
       "source": "https://www.figc.it/it/full-html?path=/federazione/la-federazione/organi/organi-federali",
       "scope": "Official description of statutory, sports justice and national/UEFA licensing instruments; edition clauses pending."
+    },
+    {
+      "association": "fa-ned",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.knvb.nl/competities/competitiezaken/licentiezaken/betaald-voetbal",
+      "scope": "Domestic professional licensing rules and September 2026 summary."
+    },
+    {
+      "association": "fa-ned",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.knvb.nl/competities/competitiezaken/tuchtzaken/betaald-voetbal",
+      "scope": "Disciplinary prosecutor, disciplinary and appeal committees."
+    },
+    {
+      "association": "fa-ned",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.knvb.nl/competities/competitiezaken/tuchtzaken/betaald-voetbal",
+      "scope": "Disciplinary prosecutor, disciplinary and appeal committees."
+    },
+    {
+      "association": "fa-nor",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotball.no/lov-og-reglement/?epiprojects=1",
+      "scope": "Official law, reactions, procedural, transfer and club licensing directory; full clauses not transcribed."
+    },
+    {
+      "association": "fa-nor",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotball.no/lov-og-reglement/?epiprojects=1",
+      "scope": "Official law, reactions, procedural, transfer and club licensing directory; full clauses not transcribed."
+    },
+    {
+      "association": "fa-nor",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotball.no/lov-og-reglement/?epiprojects=1",
+      "scope": "Official law, reactions, procedural, transfer and club licensing directory; full clauses not transcribed."
+    },
+    {
+      "association": "fa-nor",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotball.no/lov-og-reglement/?epiprojects=1",
+      "scope": "Official law, reactions, procedural, transfer and club licensing directory; full clauses not transcribed."
+    },
+    {
+      "association": "fa-nor",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotball.no/lov-og-reglement/?epiprojects=1",
+      "scope": "Official law, reactions, procedural, transfer and club licensing directory; full clauses not transcribed."
+    },
+    {
+      "association": "fa-sco",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.scottishfa.co.uk/en/club-licensing",
+      "scope": "2026 men's manual and decisions listed; 2027 regulations separate."
+    },
+    {
+      "association": "fa-sco",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.scottishfa.co.uk/en/football-governance/scottish-fa-handbook",
+      "scope": "2026/27 handbook directory; exact operative clauses not retrieved."
+    },
+    {
+      "association": "fa-sco",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.scottishfa.co.uk/en/football-governance/scottish-fa-handbook",
+      "scope": "2026/27 handbook directory; exact operative clauses not retrieved."
+    },
+    {
+      "association": "fa-den",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.dbu.dk/turneringer-og-resultater/love-og-regler/regler/",
+      "scope": "Disciplinary provisions directory."
     }
   ],
   "status": "PARTIAL_NATIONAL_EVIDENCE",
@@ -908,8 +1004,8 @@
   "coverage": {
     "associationCount": 55,
     "categorySlots": 330,
-    "partial": 70,
-    "missing": 260,
+    "partial": 82,
+    "missing": 248,
     "verifiedComplete": 0
   }
 }
