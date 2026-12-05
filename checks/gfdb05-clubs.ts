@@ -12,7 +12,7 @@ import {BATCH_F_TEAMS} from '../src/data/global/europeClubBatchF';
 import {CLUB_HOME_GEOGRAPHY_REVIEWS,CLUB_IDENTITY_REVIEWS} from '../src/data/global/europeClubIdentityReviews';
 import {initialWorldCareer,validateWorldCareer} from '../src/game/worldCareerEngine';
 const before=JSON.stringify([WORLD_CLUBS,WORLD_LEAGUES,WORLD_COUNTRIES,CLUB_REFERENCES,REFERENCE_MEMBERSHIPS]);
-assert.equal(WORLD_CLUBS.length,849);assert.equal(LEGACY_CLUB_REFERENCES.length,WORLD_CLUBS.length);assert.equal(IMPORTED_CLUB_REFERENCES.length,82);assert.equal(BATCH_C_CLUB_REFERENCES.length,12);assert.equal(BATCH_D_CLUB_REFERENCES.length,6);assert.equal(BATCH_E_CLUB_REFERENCES.length,13);assert.equal(BATCH_F_CLUB_REFERENCES.length,13);assert.equal(CLUB_REFERENCES.length,1137);assert.equal(new Set(CLUB_REFERENCES.map(c=>c.id)).size,CLUB_REFERENCES.length);
+assert.equal(WORLD_CLUBS.length,849);assert.equal(LEGACY_CLUB_REFERENCES.length,WORLD_CLUBS.length);assert.equal(IMPORTED_CLUB_REFERENCES.length,82);assert.equal(BATCH_C_CLUB_REFERENCES.length,12);assert.equal(BATCH_D_CLUB_REFERENCES.length,6);assert.equal(BATCH_E_CLUB_REFERENCES.length,13);assert.equal(BATCH_F_CLUB_REFERENCES.length,13);assert.equal(CLUB_REFERENCES.length,1255);assert.equal(new Set(CLUB_REFERENCES.map(c=>c.id)).size,CLUB_REFERENCES.length);
 assert.equal(LEGACY_MEMBERSHIPS.length,WORLD_CLUBS.length);
 const cities=new Set(LEGACY_CITY_REFERENCES.map(c=>c.id));
 for(const old of WORLD_CLUBS){
@@ -28,7 +28,7 @@ assert.equal(getClubReference('missing'),undefined);assert.equal(emptyClubSeason
 assert.equal(emptyClubSeasonProfile(CLUB_REFERENCES[0].id,'bad'),undefined);
 assert.equal(new Set(REFERENCE_MEMBERSHIPS.map(r=>JSON.stringify([r.clubId,r.competitionId,r.edition]))).size,REFERENCE_MEMBERSHIPS.length);
 for(const m of REFERENCE_MEMBERSHIPS){const c=getClubReference(m.clubId),l=getCompetition(m.competitionId);assert.ok(c&&l);assert.equal(l.kind,'league');if(m.crossAssociationSourceUrl){assert.equal(m.clubId,'li-vaduz');assert.equal(c.associationId,'fa-lie');assert.equal(l.governingId,'fa-sui');assert.equal(m.organizerAssociationId,l.governingId);assert.ok(m.crossAssociationSourceUrl.startsWith('https://'));}else assert.equal(l.governingId,c.associationId);assert.equal(l.tier,m.tier);assert.ok(Object.isFrozen(m));if(m.evidence==='VERIFIED'||m.evidence==='HISTORICAL')assert.ok(m.edition&&m.source.startsWith('https://'));else assert.equal(m.edition,null);}
-assert.equal(REFERENCE_MEMBERSHIPS.length,1650);
+assert.equal(REFERENCE_MEMBERSHIPS.length,1768);
 assert.equal(EUROPE_2026_MEMBERSHIPS.length,82);
 assert.equal(EUROPE_2026_MEMBERSHIPS.filter(m=>m.crossAssociationSourceUrl).length,1);
 assert.equal(IMPORTED_CLUB_REFERENCES.filter(c=>c.teamKind==='RESERVE').length,6);
@@ -51,7 +51,7 @@ assert.ok(getClubReference('ref-club-hr-dinamo-zagreb'));
 for(const [id,count] of [['ch-super-league',12],['ch-challenge-league',10],['ch-promotion-league',18],['hr-hnl',10],['hr-prva-nl',16],['hr-druga-nl',16]] as const)assert.equal(membershipsForEdition(id,'2026/27').length,count);
 assert.equal(BATCH_C_2026_MEMBERSHIPS.length,136);
 assert.equal(new Set(BATCH_C_2026_MEMBERSHIPS.map(m=>m.clubId)).size,136);
-assert.equal(REFERENCE_MEMBERSHIPS.filter(m=>m.evidence==='VERIFIED').length,801);
+assert.equal(REFERENCE_MEMBERSHIPS.filter(m=>m.evidence==='VERIFIED').length,919);
 for(const [id,count] of [['es-laliga',20],['es-segunda',22],['es-primera-a',20],['es-primera-b',20],['fr-ligue1',18],['fr-ligue2',18],['fr-national',18]] as const)assert.equal(membershipsForEdition(id,'2026/27').length,count);
 for(const c of BATCH_C_CLUB_REFERENCES){assert.equal(c.legacyClubId,null);assert.equal(getClubLegacySeed(c.id),undefined);assert.equal(legacyMembershipForClub(c.id),undefined);assert.equal(c.identityQuality,'UNKNOWN');}
 for(const m of BATCH_C_2026_MEMBERSHIPS){assert.equal(m.evidence,'VERIFIED');assert.ok(m.seasonCompetitionName);if(m.parentClubId)assert.equal(getClubReference(m.parentClubId)?.associationId,getClubReference(m.clubId)?.associationId);}
@@ -102,27 +102,33 @@ assert.ok(membershipsForEdition('de-liga3','2026/27').some(m=>m.clubId==='de-tsv
 assert.ok(!membershipsForEdition('de-liga3','2026/27').some(m=>m.clubId==='de-tsv-1860-munchen'));
 // Batch G cumulative audit: the reference layer, not a second career simulation.
 const nordicVerified=REFERENCE_MEMBERSHIPS.filter(m=>m.evidence==='VERIFIED'&&m.edition==='2026');
-assert.equal(nordicVerified.length,110);
-assert.equal(new Set(nordicVerified.map(m=>m.clubId)).size,110);
+assert.equal(nordicVerified.length,130);
+assert.equal(new Set(nordicVerified.map(m=>m.clubId)).size,130);
 assert.equal(nordicVerified.filter(m=>m.parentClubId).length,2);
 for(const [id,count] of [["no-eliteserien",16],["no-obos",16],["se-allsvenskan",16],["se-superettan",16],["fi-veikkausliiga",12],["fi-ykkosliiga",10],["is-besta-deild",12],["is-lengjudeild",12]] as const){assert.equal(membershipsForEdition(id,'2026').length,count);assert.equal(membershipsForEdition(id,'2026/27').length,0);}
 for(const r of nordicVerified){assert.equal(getClubReference(r.clubId)?.legacyClubId,null);if(r.parentClubId)assert.equal(getClubReference(r.clubId)?.parentClubId,r.parentClubId);}
 const currentVerified=REFERENCE_MEMBERSHIPS.filter(m=>m.evidence==='VERIFIED'&&m.edition==='2026/27');
-assert.equal(currentVerified.length,691);
-assert.equal(new Set(currentVerified.map(m=>m.clubId)).size,691);
-assert.equal(new Set(currentVerified.map(m=>m.competitionId)).size,40);
+assert.equal(currentVerified.length,789);
+assert.equal(new Set(currentVerified.map(m=>m.clubId)).size,789);
+assert.equal(new Set(currentVerified.map(m=>m.competitionId)).size,47);
 assert.equal(REFERENCE_MEMBERSHIPS.filter(m=>m.evidence==='HISTORICAL').length,40);
 assert.equal(REFERENCE_MEMBERSHIPS.filter(m=>m.evidence==='UNKNOWN').length,809);
-assert.deepEqual([1,2,3,4].map(t=>currentVerified.filter(m=>m.tier===t).length),[196,209,262,24]);
+assert.deepEqual([1,2,3,4].map(t=>currentVerified.filter(m=>m.tier===t).length),[236,267,262,24]);
 const currentById=new Map(currentVerified.map(m=>[m.clubId,m]));
 const reserveRows=currentVerified.filter(m=>m.parentClubId);
 assert.equal(reserveRows.length,40);
 for(const [id,count] of [['at-bundesliga',12],['at-2-liga',16],['dk-superliga',12],['dk-first-division',12]] as const)assert.equal(membershipsForEdition(id,'2026/27').length,count);
 for(const r of reserveRows){const p=currentById.get(r.parentClubId!);assert.ok(p&&!p.parentClubId&&p.clubId!==r.clubId);assert.equal(getClubReference(p.clubId)?.associationId,getClubReference(r.clubId)?.associationId);}
-assert.equal(CLUB_HOME_GEOGRAPHY_REVIEWS.length,7);
-for(const r of CLUB_HOME_GEOGRAPHY_REVIEWS){assert.equal(getClubReference(r.clubId)?.associationId,r.referenceAssociationId);assert.equal(getCompetition(currentById.get(r.clubId)!.competitionId)?.governingId,r.organizerAssociationId);assert.ok(r.sourceUrl.startsWith('https://'));}
+assert.equal(CLUB_HOME_GEOGRAPHY_REVIEWS.length,9);
+for(const r of CLUB_HOME_GEOGRAPHY_REVIEWS){assert.equal(getClubReference(r.clubId)?.associationId,r.referenceAssociationId);assert.equal(getCompetition((currentById.get(r.clubId)??nordicVerified.find(m=>m.clubId===r.clubId))!.competitionId)?.governingId,r.organizerAssociationId);assert.ok(r.sourceUrl.startsWith('https://'));}
 assert.equal(CLUB_IDENTITY_REVIEWS[0].clubId,'it-brescia');assert.equal(CLUB_IDENTITY_REVIEWS[0].previousLegalName,'Feralpisalò');assert.equal(CLUB_IDENTITY_REVIEWS[0].distinctFrom,'Brescia Calcio');assert.equal(currentById.get('it-brescia')?.participantName,'Union Brescia');
 assert.equal(getClubReference('it-union-brescia'),undefined);
+for(const [id,edition,count] of [["sco-premiership","2026/27",12],["sco-championship","2026/27",10],["ie-premier-division","2026",10],["ie-first-division","2026",10],["nir-premiership","2026/27",12],["nir-championship","2026/27",16],["wal-cymru-premier","2026/27",16],["wal-cymru-north","2026/27",16],["wal-cymru-south","2026/27",16]] as const)assert.equal(membershipsForEdition(id,edition).length,count);
+assert.equal(getClubReference('ie-derry-city')?.associationId,'fa-irl');
+assert.equal(getClubReference('nir-derry-city'),undefined);
+assert.equal(getClubReference('wal-the-new-saints')?.associationId,'fa-wal');
+assert.notEqual(getClubReference('nir-bangor')?.id,getClubReference('wal-bangor-city-1876')?.id);
+assert.notEqual(getClubReference('wal-newport-city')?.id,getClubReference('en-newport-county')?.id);
 const prior=membershipsForEdition('en-premier','2025/26');const current=membershipsForEdition('en-premier','2026/27');
 assert.equal(prior.length,20);assert.equal(current.length,20);assert.equal(PREMIER_2026_MEMBERSHIPS.length,20);
 assert.equal(membershipsForEdition('de-liga3','2025/26').length,20);assert.equal(membershipsForEdition('en-premier','2027/28').length,0);

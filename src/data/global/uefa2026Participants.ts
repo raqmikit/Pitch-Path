@@ -6,9 +6,10 @@ import {getCompetition} from './competitions';
 import {getAcademyClubOperator} from './globalAcademyAdditions';
 import {EUROPE_REMAINING_A_UEFA_MAP} from './europeRemainingA';
 import {EUROPE_REMAINING_B_UEFA_MAP} from './europeRemainingB';
+import {EUROPE_REMAINING_C_UEFA_MAP} from './europeRemainingC';
 export const UEFA_2026_ORIGINAL_INVENTORY=raw;
 const reconciled=raw.clubs.map(c=>{
- const id=EUROPE_REMAINING_A_UEFA_MAP[c.key]??EUROPE_REMAINING_B_UEFA_MAP[c.key];
+ const id=EUROPE_REMAINING_A_UEFA_MAP[c.key]??EUROPE_REMAINING_B_UEFA_MAP[c.key]??EUROPE_REMAINING_C_UEFA_MAP[c.key];
  if(!id)return Object.freeze({...c});
  if(c.matchStatus!=='MISSING_PRIMARY_REFERENCE')throw Error('UEFA reconciliation conflicts '+c.key);
  return Object.freeze({...c,referenceClubId:id,matchStatus:'PRIMARY_REFERENCE'});

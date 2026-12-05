@@ -76,7 +76,29 @@ export const CLUB_HOME_GEOGRAPHY_REVIEWS=Object.freeze([
     "checkedOn": "2026-12-05",
     "evidence": "VERIFIED",
     "note": "Home location is not a statement of exclusive federation affiliation; existing competition/legacy mapping retained."
-  }
+  },
+{
+  "clubId": "ie-derry-city",
+  "homeName": "Northern Ireland",
+  "homeCode": "GB-NIR",
+  "referenceAssociationId": "fa-irl",
+  "organizerAssociationId": "fa-irl",
+  "sourceUrl": "https://www.derrycityfc.net/club-history/",
+  "checkedOn": "2026-12-05",
+  "evidence": "VERIFIED",
+  "note": "Club history documents entry to FAI league in 1985; home location corroborated by https://www.derrycityfc.net/gdpr/."
+},
+{
+  "clubId": "wal-the-new-saints",
+  "homeName": "England",
+  "homeCode": "GB-ENG",
+  "referenceAssociationId": "fa-wal",
+  "organizerAssociationId": "fa-wal",
+  "sourceUrl": "https://tnsfc.co.uk/club-information/",
+  "checkedOn": "2026-12-05",
+  "evidence": "VERIFIED",
+  "note": "Park Hall home ground in Oswestry; https://tnsfc.co.uk/stadium/; Welsh league participation retained."
+}
 ].map(x=>Object.freeze(x)));
 export const CLUB_IDENTITY_REVIEWS=Object.freeze([Object.freeze({
   "clubId": "it-brescia",

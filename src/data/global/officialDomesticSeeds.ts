@@ -1,5 +1,10 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["sco-championship","SCO","Scottish Championship",2,"https://spfl.co.uk/league/championship"],
+  ["ie-first-division","IRL","League of Ireland First Division",2,"https://www.leagueofireland.ie/download_file/view/9c5ac478-3439-467e-9d76-d46f47ef4188/"],
+  ["nir-championship","NIR","NIFL Championship",2,"https://www.nifootballleague.com/about-us/"],
+  ["wal-cymru-north","WAL","Cymru North",2,"https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/"],
+  ["wal-cymru-south","WAL","Cymru South",2,"https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/"],
   ["fi-ykkosliiga","FIN","Ykkösliiga",2,"https://www-assets.palloliitto.fi/62562/1773917277-jalkapallokirja_2026.pdf#page=429"],
   ["is-lengjudeild","ISL","Lengjudeild karla",2,"https://www.ksi.is/oll-mot/mot?id=7025540"],
   [

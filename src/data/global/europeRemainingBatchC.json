@@ -1,0 +1,709 @@
+{
+  "checkedOn": "2026-12-05",
+  "baseCommit": "1766147bb0e604787977416dbc268ee1158c306c",
+  "leagues": [
+    {
+      "competitionId": "sco-premiership",
+      "associationId": "fa-sco",
+      "tier": 1,
+      "seasonName": "Scottish Premiership",
+      "edition": "2026/27",
+      "sourceUrl": "https://spfl.co.uk/league/championship",
+      "teams": [
+        {
+          "id": "sco-rangers",
+          "name": "Rangers",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-celtic",
+          "name": "Celtic",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-hearts",
+          "name": "Heart of Midlothian",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-falkirk",
+          "name": "Falkirk",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-st-johnstone",
+          "name": "St Johnstone",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-dundee-united",
+          "name": "Dundee United",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-motherwell",
+          "name": "Motherwell",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-aberdeen",
+          "name": "Aberdeen",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-hibernian",
+          "name": "Hibernian",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-dundee",
+          "name": "Dundee",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-st-mirren",
+          "name": "St Mirren",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-kilmarnock",
+          "name": "Kilmarnock",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "sco-championship",
+      "associationId": "fa-sco",
+      "tier": 2,
+      "seasonName": "Scottish Championship",
+      "edition": "2026/27",
+      "sourceUrl": "https://spfl.co.uk/league/championship",
+      "teams": [
+        {
+          "id": "sco-partick-thistle",
+          "name": "Partick Thistle",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-dunfermline-athletic",
+          "name": "Dunfermline Athletic",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-livingston",
+          "name": "Livingston",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-stenhousemuir",
+          "name": "Stenhousemuir",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-raith-rovers",
+          "name": "Raith Rovers",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-inverness-ct",
+          "name": "Inverness Caledonian Thistle",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-ayr-united",
+          "name": "Ayr United",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-arbroath",
+          "name": "Arbroath",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-greenock-morton",
+          "name": "Greenock Morton",
+          "parentClubId": null
+        },
+        {
+          "id": "sco-queens-park",
+          "name": "Queen's Park",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "ie-premier-division",
+      "associationId": "fa-irl",
+      "tier": 1,
+      "seasonName": "League of Ireland Premier Division",
+      "edition": "2026",
+      "sourceUrl": "https://www.leagueofireland.ie/download_file/view/302b0d77-4331-4cce-b977-0a207a7a7700/",
+      "teams": [
+        {
+          "id": "ie-derry-city",
+          "name": "Derry City",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-sligo-rovers",
+          "name": "Sligo Rovers",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-galway-united",
+          "name": "Galway United",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-drogheda-united",
+          "name": "Drogheda United",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-waterford",
+          "name": "Waterford",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-shelbourne",
+          "name": "Shelbourne",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-shamrock-rovers",
+          "name": "Shamrock Rovers",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-dundalk",
+          "name": "Dundalk",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-bohemians",
+          "name": "Bohemians",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-st-patricks-athletic",
+          "name": "St Patrick's Athletic",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "ie-first-division",
+      "associationId": "fa-irl",
+      "tier": 2,
+      "seasonName": "League of Ireland First Division",
+      "edition": "2026",
+      "sourceUrl": "https://www.leagueofireland.ie/download_file/view/9c5ac478-3439-467e-9d76-d46f47ef4188/",
+      "teams": [
+        {
+          "id": "ie-athlone-town",
+          "name": "Athlone Town",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-finn-harps",
+          "name": "Finn Harps",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-bray-wanderers",
+          "name": "Bray Wanderers",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-longford-town",
+          "name": "Longford Town",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-cobh-ramblers",
+          "name": "Cobh Ramblers",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-wexford",
+          "name": "Wexford",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-cork-city",
+          "name": "Cork City",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-treaty-united",
+          "name": "Treaty United",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-ucd",
+          "name": "UCD",
+          "parentClubId": null
+        },
+        {
+          "id": "ie-kerry",
+          "name": "Kerry FC",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "nir-premiership",
+      "associationId": "fa-nir",
+      "tier": 1,
+      "seasonName": "NIFL Premiership",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.nifootballleague.com/about-us/",
+      "teams": [
+        {
+          "id": "nir-ballymena-united",
+          "name": "Ballymena United",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-bangor",
+          "name": "Bangor",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-carrick-rangers",
+          "name": "Carrick Rangers",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-cliftonville",
+          "name": "Cliftonville",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-coleraine",
+          "name": "Coleraine",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-crusaders",
+          "name": "Crusaders",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-dungannon-swifts",
+          "name": "Dungannon Swifts",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-glentoran",
+          "name": "Glentoran",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-limavady-united",
+          "name": "Limavady United",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-larne",
+          "name": "Larne",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-linfield",
+          "name": "Linfield",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-portadown",
+          "name": "Portadown",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "nir-championship",
+      "associationId": "fa-nir",
+      "tier": 2,
+      "seasonName": "NIFL Championship",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.nifootballleague.com/about-us/",
+      "teams": [
+        {
+          "id": "nir-annagh-united",
+          "name": "Annagh United",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-ards",
+          "name": "Ards",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-armagh-city",
+          "name": "Armagh City",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-ballinamallard-united",
+          "name": "Ballinamallard United",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-dundela",
+          "name": "Dundela",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-glenavon",
+          "name": "Glenavon",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-hw-welders",
+          "name": "Harland & Wolff Welders",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-institute",
+          "name": "Institute",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-loughgall",
+          "name": "Loughgall",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-moyola-park",
+          "name": "Moyola Park",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-newington",
+          "name": "Newington",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-newry-city",
+          "name": "Newry City",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-queens-university",
+          "name": "Queen's University",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-rathfriland-rangers",
+          "name": "Rathfriland Rangers",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-strabane-athletic",
+          "name": "Strabane Athletic",
+          "parentClubId": null
+        },
+        {
+          "id": "nir-warrenpoint-town",
+          "name": "Warrenpoint Town",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "wal-cymru-premier",
+      "associationId": "fa-wal",
+      "tier": 1,
+      "seasonName": "Cymru Premier",
+      "edition": "2026/27",
+      "sourceUrl": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/",
+      "teams": [
+        {
+          "id": "wal-airbus-uk-broughton",
+          "name": "Airbus UK Broughton",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-ammanford",
+          "name": "Ammanford",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-barry-town-united",
+          "name": "Barry Town United",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-briton-ferry-llansawel",
+          "name": "Briton Ferry Llansawel",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-caernarfon-town",
+          "name": "Caernarfon Town",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-cambrian-united",
+          "name": "Cambrian United",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-cardiff-met",
+          "name": "Cardiff Met",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-colwyn-bay",
+          "name": "Colwyn Bay",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-connahs-quay",
+          "name": "Connah's Quay Nomads",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-flint-town-united",
+          "name": "Flint Town United",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-haverfordwest-county",
+          "name": "Haverfordwest County",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-holywell-town",
+          "name": "Holywell Town",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-llandudno",
+          "name": "Llandudno",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-penybont",
+          "name": "Penybont",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-the-new-saints",
+          "name": "The New Saints",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-trefelin",
+          "name": "Trefelin",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "wal-cymru-north",
+      "associationId": "fa-wal",
+      "tier": 2,
+      "seasonName": "Cymru North",
+      "edition": "2026/27",
+      "sourceUrl": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/",
+      "teams": [
+        {
+          "id": "wal-bala-town",
+          "name": "Bala Town",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-bangor-city-1876",
+          "name": "Bangor City 1876",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-brickfield-rangers",
+          "name": "Brickfield Rangers",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-buckley-town",
+          "name": "Buckley Town",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-caersws",
+          "name": "Caersws",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-denbigh-town",
+          "name": "Denbigh Town",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-gresford-athletic",
+          "name": "Gresford Athletic",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-guilsfield",
+          "name": "Guilsfield",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-holyhead-hotspur",
+          "name": "Holyhead Hotspur",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-llanuwchllyn",
+          "name": "Llanuwchllyn",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-mold-alexandra",
+          "name": "Mold Alexandra",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-newtown",
+          "name": "Newtown",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-penrhyncoch",
+          "name": "Penrhyncoch",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-porthmadog",
+          "name": "Porthmadog",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-rhyl-1879",
+          "name": "Rhyl 1879",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-ruthin-town",
+          "name": "Ruthin Town",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "wal-cymru-south",
+      "associationId": "fa-wal",
+      "tier": 2,
+      "seasonName": "Cymru South",
+      "edition": "2026/27",
+      "sourceUrl": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/",
+      "teams": [
+        {
+          "id": "wal-aberystwyth-town",
+          "name": "Aberystwyth Town",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-afan-lido",
+          "name": "Afan Lido",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-baglan-dragons",
+          "name": "Baglan Dragons",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-caerau-ely",
+          "name": "Caerau Ely",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-caerphilly-athletic",
+          "name": "Caerphilly Athletic",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-cardiff-draconians",
+          "name": "Cardiff Draconians",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-carmarthen-town",
+          "name": "Carmarthen Town",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-llanelli-town",
+          "name": "Llanelli Town",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-llantwit-major",
+          "name": "Llantwit Major",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-newport-city",
+          "name": "Newport City",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-pontardawe-town",
+          "name": "Pontardawe Town",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-pontypridd-united",
+          "name": "Pontypridd United",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-pure-swansea",
+          "name": "Pure Swansea",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-treowen-stars",
+          "name": "Treowen Stars",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-trethomas-bluebirds",
+          "name": "Trethomas Bluebirds",
+          "parentClubId": null
+        },
+        {
+          "id": "wal-ynyshir-albions",
+          "name": "Ynyshir Albions",
+          "parentClubId": null
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "SCO:Celtic": "sco-celtic",
+    "SCO:Hearts": "sco-hearts",
+    "SCO:Hibernian": "sco-hibernian",
+    "SCO:Motherwell": "sco-motherwell",
+    "SCO:Rangers": "sco-rangers",
+    "IRL:Bohemians": "ie-bohemians",
+    "IRL:Derry": "ie-derry-city",
+    "IRL:Shamrock Rovers": "ie-shamrock-rovers",
+    "IRL:Shelbourne": "ie-shelbourne",
+    "NIR:Coleraine": "nir-coleraine",
+    "NIR:Glentoran": "nir-glentoran",
+    "NIR:Larne": "nir-larne",
+    "NIR:Linfield": "nir-linfield",
+    "WAL:Caernarfon": "wal-caernarfon-town",
+    "WAL:Connah's Quay": "wal-connahs-quay",
+    "WAL:Penybont": "wal-penybont",
+    "WAL:The New Saints": "wal-the-new-saints"
+  },
+  "notes": [
+    "Ireland calendar-year 2026; other three 2026/27. Official SPFL tables retrieved through indexed primary source; NIFL official complete membership list; FAW confirmed league composition; LOI official fixture PDFs page 2 visually inspected. Licence eligibility is not league membership: Cork City and UCD are in First Division. No 2027 membership inferred.",
+    "Derry City reference association IRL and geographic home Northern Ireland; The New Saints reference association WAL and home stadium England. No dual club IDs; distinct Bangor (NIR) and Bangor City 1876 (WAL), Newport City and Newport County, Pure Swansea and Swansea City."
+  ]
+}
