@@ -3,7 +3,7 @@ import {UEFA_2026_INVENTORY as data,UEFA_2026_MISSING_PRIMARY,getUefa2026Partici
 import {CLUB_REFERENCES} from '../src/data/global/clubs';
 import {REFERENCE_MEMBERSHIPS} from '../src/data/global/clubMemberships';
 import {WORLD_CLUBS} from '../src/data/worldDatabase';
-assert.equal(CLUB_REFERENCES.length,1379);assert.equal(REFERENCE_MEMBERSHIPS.length,1892);assert.equal(WORLD_CLUBS.length,849);
+assert.equal(CLUB_REFERENCES.length,1460);assert.equal(REFERENCE_MEMBERSHIPS.length,2108);assert.equal(WORLD_CLUBS.length,849);
 assert.equal(data.clubs.length,237);
 assert.equal(UEFA_2026_MISSING_PRIMARY.length,103);
 assert.equal(data.counts.allUnique.primary,134);

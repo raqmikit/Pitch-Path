@@ -1,5 +1,9 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["gr-gamma-7","GRE","Gamma Ethniki — Group 7",3,"https://www.epo.gr/el/competition/3/stage/1407/group/2072/matches"],
+  ["gr-gamma-8","GRE","Gamma Ethniki — Group 8",3,"https://www.epo.gr/el/competition/3/stage/1407/group/2073/matches"],
+  ["gr-gamma-9","GRE","Gamma Ethniki — Group 9",3,"https://www.epo.gr/el/competition/3/stage/1407/group/2074/matches"],
+  ["gr-gamma-10","GRE","Gamma Ethniki — Group 10",3,"https://www.epo.gr/el/competition/3/stage/1407/group/2075/matches"],
   ["cz-second-league","CZE","Chance Národní Liga",2,"https://www.chnliga.cz/tabulka/2026"],
   ["sk-second-league","SVK","MONACObet liga",2,"https://sportnet.sme.sk/futbalnet/z/sfz/s/monacobet-liga/timy/"],
   ["sco-championship","SCO","Scottish Championship",2,"https://spfl.co.uk/league/championship"],
@@ -2570,6 +2574,14 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
   ["sm-coppa-titano","SMR","Coppa Titano",null,"https://www.fsgc.sm/en/single-news/coppa-titano-2026-2027-ci-siamo-/2318"]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({
+  "gr-gamma-1": "https://www.epo.gr/el/competition/3/stage/1407/group/2066/matches",
+  "gr-gamma-2": "https://www.epo.gr/el/competition/3/stage/1407/group/2067/matches",
+  "gr-gamma-3": "https://www.epo.gr/el/competition/3/stage/1407/group/2068/matches",
+  "gr-gamma-4": "https://www.epo.gr/el/competition/3/stage/1407/group/2069/matches",
+  "gr-gamma-5": "https://www.epo.gr/el/competition/3/stage/1407/group/2070/matches",
+  "gr-gamma-6": "https://www.epo.gr/el/competition/3/stage/1407/group/2071/matches",
+  "tr-second-white": "https://www.tff.org/Default.aspx?grupID=3541&hafta=11&pageID=976",
+  "tr-second-red": "https://www.tff.org/Default.aspx?grupID=3542&hafta=9&pageID=976",
   "ma-botola1": "https://prod-media.frmf.ma/media/reglement-des-competitions-de-la-frmf-2025-692c20e648d7b004323130.pdf#page=12",
   "ma-botola2": "https://prod-media.frmf.ma/media/reglement-des-competitions-de-la-frmf-2025-692c20e648d7b004323130.pdf#page=12",
   "ma-coupe-du-trone": "https://prod-media.frmf.ma/media/reglement-des-competitions-de-la-frmf-2025-692c20e648d7b004323130.pdf#page=11",

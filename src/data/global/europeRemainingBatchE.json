@@ -1,0 +1,1467 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "baseCommit": "bf184b9d0abb9354aa9e7a109aa57cfaeb1f9a64",
+  "leagues": [
+    {
+      "competitionId": "gr-super",
+      "tier": 1,
+      "associationId": "fa-gre",
+      "seasonName": "Super League Greece",
+      "sourceUrl": "https://www.olympiacos.org/2026/07/16/i-klirosi-tou-olympiakou-sti-stoiximan-super-league/",
+      "expectedTeams": 14,
+      "teams": [
+        {
+          "id": "gr-olympiacos",
+          "name": "Olympiacos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-atromitos",
+          "name": "Atromitos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-asteras-tripolis",
+          "name": "Asteras Aktor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-volos",
+          "name": "Volos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-ofi-crete",
+          "name": "OFI",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-levadiakos",
+          "name": "Levadiakos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-panathinaikos",
+          "name": "Panathinaikos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-panetolikos",
+          "name": "Panetolikos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-kalamata",
+          "name": "Kalamata",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-kifisia",
+          "name": "Kifisia",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-paok",
+          "name": "PAOK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-iraklis",
+          "name": "Iraklis",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-aris",
+          "name": "Aris",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-aek-athens",
+          "name": "AEK Athens",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-super2",
+      "tier": 2,
+      "associationId": "fa-gre",
+      "seasonName": "Superbet League 2",
+      "sourceUrl": "https://www.sl2.gr/teams",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "gr-asteras-tripolis-b",
+          "name": "Asteras Aktor B",
+          "parentClubId": "gr-asteras-tripolis",
+          "newReference": false
+        },
+        {
+          "id": "gr-kallithea",
+          "name": "Athens Kallithea",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-ae-larissa",
+          "name": "AEL",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-anagennisi-karditsa",
+          "name": "Anagennisi Karditsa",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-apollon-kalamarias",
+          "name": "Apollon Kalamarias",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-marko",
+          "name": "Marko",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-ellas-syrou",
+          "name": "Ellas Syrou",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-zakynthos",
+          "name": "Zakynthos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-nestos-chrysoupolis",
+          "name": "Nestos Chrysoupolis",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-niki-volos",
+          "name": "Niki Volos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-olympiacos-b",
+          "name": "Olympiacos B",
+          "parentClubId": "gr-olympiacos",
+          "newReference": false
+        },
+        {
+          "id": "gr-panthrakikos",
+          "name": "Panthrakikos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-panionios",
+          "name": "Panionios",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-panserraikos",
+          "name": "Panserraikos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-paok-b",
+          "name": "PAOK B",
+          "parentClubId": "gr-paok",
+          "newReference": false
+        },
+        {
+          "id": "gr-pyrgos",
+          "name": "PAS Pyrgos",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-gamma-1",
+      "tier": 3,
+      "associationId": "fa-gre",
+      "seasonName": "Gamma Ethniki — Group 1",
+      "sourceUrl": "https://www.epo.gr/el/competition/3/stage/1407/group/2066/matches",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "gr-doxa-drama",
+          "name": "Doxa Drama",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-xanthi",
+          "name": "AO Xanthi",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-orfeas-eleftheroupolis",
+          "name": "Orfeas Eleftheroupolis",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-kavala",
+          "name": "AO Kavala",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-ardas-kastaneon",
+          "name": "Ardas Kastaneon",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-pontion-neas-amisou",
+          "name": "PAO Pontion Neas Amisou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-apollon-paralimniou",
+          "name": "Apollon Paralimniou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-aetos-ofryniou",
+          "name": "Aetos Ofryniou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-enosi-thrakis-koutsou",
+          "name": "Enosi Thrakis-Koutsou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-doxa-neou-sidirochoriou",
+          "name": "Doxa Neou Sidirochoriou",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-gamma-2",
+      "tier": 3,
+      "associationId": "fa-gre",
+      "seasonName": "Gamma Ethniki — Group 2",
+      "sourceUrl": "https://www.epo.gr/el/competition/3/stage/1407/group/2067/matches",
+      "expectedTeams": 11,
+      "teams": [
+        {
+          "id": "gr-astir-agiou-nikolaou",
+          "name": "Astir Agiou Nikolaou (Chalkidiki)",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-iraklis-thermaikou",
+          "name": "Iraklis Thermaikou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-foinikas-polichnis",
+          "name": "Foinikas Polichnis",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-poseidon-nea-michaniona",
+          "name": "Poseidon Nea Michaniona",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-paok-kristonis",
+          "name": "PAOK Kristonis",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-bam",
+          "name": "BAM",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-makedonikos",
+          "name": "Makedonikos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-ae-polykastrou",
+          "name": "AE Polykastrou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-panedessaikos-2024",
+          "name": "Panedessaikos 2024",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-akrites-sykeon",
+          "name": "Akrites Sykeon",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-kilkisiakos",
+          "name": "Kilkisiakos",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-gamma-3",
+      "tier": 3,
+      "associationId": "fa-gre",
+      "seasonName": "Gamma Ethniki — Group 3",
+      "sourceUrl": "https://www.epo.gr/el/competition/3/stage/1407/group/2068/matches",
+      "expectedTeams": 11,
+      "teams": [
+        {
+          "id": "gr-veria",
+          "name": "Veria 1960",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-makedonikos-siatistas",
+          "name": "Makedonikos Siatistas",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-doxa-mascholouriou",
+          "name": "Doxa Mascholouriou 1967",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-pas-giannina",
+          "name": "PAS Giannina",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-eordaikos",
+          "name": "Eordaikos Ptolemaidas",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-anagennisi-artas",
+          "name": "Anagennisi Artas",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-naousa",
+          "name": "Naousa",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-kastoria",
+          "name": "Kastoria 1980",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-megas-alexandros-florinas",
+          "name": "Megas Alexandros Florinas",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-thyella-katsikas",
+          "name": "Thyella Katsikas",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-vatolakkou",
+          "name": "AS Vatolakkou",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-gamma-4",
+      "tier": 3,
+      "associationId": "fa-gre",
+      "seasonName": "Gamma Ethniki — Group 4",
+      "sourceUrl": "https://www.epo.gr/el/competition/3/stage/1407/group/2069/matches",
+      "expectedTeams": 11,
+      "teams": [
+        {
+          "id": "gr-trikala",
+          "name": "AO Trikala",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-ethnikos-neou-keramidiou",
+          "name": "Ethnikos Neou Keramidiou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-ermis-exochis",
+          "name": "Ermis Exochis",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-sarakinos-volou",
+          "name": "Sarakinos Volou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-elassona",
+          "name": "Elassona",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-rigas-feraios",
+          "name": "Rigas Feraios",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-pierikos",
+          "name": "Pierikos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-anthoupoli",
+          "name": "Anthoupoli Larissas",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-karitsa",
+          "name": "AE Karitsa",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-digenis-neochoriou",
+          "name": "Digenis Neochoriou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-iraklis-larissas",
+          "name": "Iraklis Larissas",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-gamma-5",
+      "tier": 3,
+      "associationId": "fa-gre",
+      "seasonName": "Gamma Ethniki — Group 5",
+      "sourceUrl": "https://www.epo.gr/el/competition/3/stage/1407/group/2070/matches",
+      "expectedTeams": 11,
+      "teams": [
+        {
+          "id": "gr-nea-artaki",
+          "name": "Nea Artaki",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-lamia",
+          "name": "PAS Lamia 1964",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-karystos",
+          "name": "AO Karystos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-diagoras-agias-paraskevis",
+          "name": "Diagoras Agias Paraskevis",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-anagennisi-schimatariou",
+          "name": "Anagennisi Schimatariou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-fokikos",
+          "name": "Fokikos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-tamynaikos",
+          "name": "Tamynaikos Aliveriou",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-kifissos",
+          "name": "APS Kifissos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-asteras-stavrou",
+          "name": "Astir Lianokladiou",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-thiva",
+          "name": "AO Thiva",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-agrafa",
+          "name": "AO Agrafon",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-gamma-6",
+      "tier": 3,
+      "associationId": "fa-gre",
+      "seasonName": "Gamma Ethniki — Group 6",
+      "sourceUrl": "https://www.epo.gr/el/competition/3/stage/1407/group/2071/matches",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "gr-panaigialeios",
+          "name": "Panaigialeios",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-panachaiki",
+          "name": "Panachaiki",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-preveza",
+          "name": "PAS Preveza 2016",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-atromitos-patron",
+          "name": "Atromitos Patron",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-pallixouriakos",
+          "name": "Pallixouriakos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-panagriniakos",
+          "name": "Panagriniakos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-aris-filiaton",
+          "name": "Aris Filiaton",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-tilikratis",
+          "name": "Tilikratis Lefkadas",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-platarias",
+          "name": "AO Platarias",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-of-agiou-matthaiou",
+          "name": "OF Agiou Matthaiou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-levante",
+          "name": "AO Levante",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-lefkimmi",
+          "name": "AE Lefkimmi",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-gamma-7",
+      "tier": 3,
+      "associationId": "fa-gre",
+      "seasonName": "Gamma Ethniki — Group 7",
+      "sourceUrl": "https://www.epo.gr/el/competition/3/stage/1407/group/2072/matches",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "gr-loutraki",
+          "name": "AO Loutraki",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-pelops-kiatou",
+          "name": "Pelops Kiatou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-asteras-amaliadas",
+          "name": "Asteras Amaliadas",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-miltiadis",
+          "name": "AO Miltiadis",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-iraklis-xylokastrou",
+          "name": "Iraklis Xylokastrou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-panargiakos",
+          "name": "Panargiakos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-panthouriakos",
+          "name": "Panthouriakos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-telos-agras",
+          "name": "Telos Agras",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-asteras-vlachioti",
+          "name": "Asteras Vlachioti",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-ermis-kiveriou",
+          "name": "Ermis Kiveriou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-korinthos",
+          "name": "PAS Korinthos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-panthyreatikos",
+          "name": "Panthyreatikos",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-gamma-8",
+      "tier": 3,
+      "associationId": "fa-gre",
+      "seasonName": "Gamma Ethniki — Group 8",
+      "sourceUrl": "https://www.epo.gr/el/competition/3/stage/1407/group/2073/matches",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "gr-apollon-smyrnis",
+          "name": "Apollon Smyrnis",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-doxa-vyrona",
+          "name": "Doxa Vyrona",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-egaleo",
+          "name": "Egaleo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-diagoras-rhodes",
+          "name": "GS Diagoras",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-ethnikos-piraeus",
+          "name": "Ethnikos Piraeus",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-aer-afantou",
+          "name": "AER Afantou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-rouf",
+          "name": "PAO Rouf",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-enosi-amfialis",
+          "name": "Enosi Amfialis",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-proodeftiki",
+          "name": "Proodeftiki",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-ialysos",
+          "name": "Ialysos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-apollon-kalythion",
+          "name": "Apollon Kalythion",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-ionikos",
+          "name": "Ionikos Nikaias",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-gamma-9",
+      "tier": 3,
+      "associationId": "fa-gre",
+      "seasonName": "Gamma Ethniki — Group 9",
+      "sourceUrl": "https://www.epo.gr/el/competition/3/stage/1407/group/2074/matches",
+      "expectedTeams": 11,
+      "teams": [
+        {
+          "id": "gr-asteras-varis",
+          "name": "Kyanous Astir Varis",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-ilisiakos",
+          "name": "Ilisiakos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-pannaxiakos",
+          "name": "Pannaxiakos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-thyella-rafinas",
+          "name": "Thyella Rafinas",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-mykonos",
+          "name": "AE Mykonou",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-asteras-magoulas",
+          "name": "Asteras Magoulas",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-nea-ionia",
+          "name": "AO Neas Ionias",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-ilioupoli",
+          "name": "Ilioupoli",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-ethnikos-asteras-kaisarianis",
+          "name": "Ethnikos Asteras Kaisarianis 1927",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-acharnaikos",
+          "name": "Acharnaikos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-saronikos-anavyssou",
+          "name": "Saronikos Anavyssou",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "gr-gamma-10",
+      "tier": 3,
+      "associationId": "fa-gre",
+      "seasonName": "Gamma Ethniki — Group 10",
+      "sourceUrl": "https://www.epo.gr/el/competition/3/stage/1407/group/2075/matches",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "gr-chania",
+          "name": "PS Chania Poli",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-po-atsaleniou",
+          "name": "PO Atsaleniou",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-giouchtas",
+          "name": "Giouchtas",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-rethymniakos",
+          "name": "Rethymniakos",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-agios-nikolaos",
+          "name": "Agios Nikolaos Crete",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-ergotelis",
+          "name": "Ergotelis",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "gr-tympaki",
+          "name": "AO Tympaki",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-platanias",
+          "name": "Platanias",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-panakrotiriakos",
+          "name": "Panakrotiriakos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-episkopi",
+          "name": "Episkopi",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-chersonisos",
+          "name": "OSF Chersonisos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "gr-neapoli-lasithi",
+          "name": "AE Neapoleos Lasithi",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "tr-super",
+      "tier": 1,
+      "associationId": "fa-tur",
+      "seasonName": "Trendyol Süper Lig",
+      "sourceUrl": "https://www.tff.org/Default.aspx?hafta=26&pageID=198",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "tr-galatasaray",
+          "name": "Galatasaray",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-trabzonspor",
+          "name": "Trabzonspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-besiktas",
+          "name": "Beşiktaş",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-amed-sk",
+          "name": "Amed SK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-fenerbahce",
+          "name": "Fenerbahçe",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-basaksehir",
+          "name": "İstanbul Başakşehir",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-kasimpasa",
+          "name": "Kasımpaşa",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-kocaelispor",
+          "name": "Kocaelispor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-caykur-rizespor",
+          "name": "Çaykur Rizespor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-goztepe",
+          "name": "Göztepe",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-corum-fk",
+          "name": "Çorum FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-genclerbirligi",
+          "name": "Gençlerbirliği",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-erzurumspor-fk",
+          "name": "Erzurumspor FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-alanyaspor",
+          "name": "Alanyaspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-konyaspor",
+          "name": "Konyaspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-samsunspor",
+          "name": "Samsunspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-gaziantep-fk",
+          "name": "Gaziantep FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-eyupspor",
+          "name": "Eyüpspor",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "tr-first",
+      "tier": 2,
+      "associationId": "fa-tur",
+      "seasonName": "Trendyol 1. Lig",
+      "sourceUrl": "https://www.tff.org/Default.aspx?hafta=5&pageID=142",
+      "expectedTeams": 20,
+      "teams": [
+        {
+          "id": "tr-batman-petrolspor",
+          "name": "Batman Petrolspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-bursaspor",
+          "name": "Bursaspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-sariyer",
+          "name": "Sarıyer",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-kayserispor",
+          "name": "Kayserispor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-mardin-1969-spor",
+          "name": "Mardin 1969 Spor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-igdir-fk",
+          "name": "Iğdır FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-ankara-keciorengucu",
+          "name": "Ankara Keçiörengücü",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-manisa-fk",
+          "name": "Manisa FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-muglaspor",
+          "name": "Muğlaspor",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "tr-fatih-karagumruk",
+          "name": "Fatih Karagümrük",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-bandirmaspor",
+          "name": "Bandırmaspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-antalyaspor",
+          "name": "Antalyaspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-pendikspor",
+          "name": "Pendikspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-esenler-erokspor",
+          "name": "Esenler Erokspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-bodrum-fk",
+          "name": "Bodrum FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-umraniyespor",
+          "name": "Ümraniyespor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-sivasspor",
+          "name": "Sivasspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-vanspor-fk",
+          "name": "Van Spor FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-istanbulspor",
+          "name": "İstanbulspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-boluspor",
+          "name": "Boluspor",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "tr-second-white",
+      "tier": 3,
+      "associationId": "fa-tur",
+      "seasonName": "Nesine 2. Lig — Beyaz Grup",
+      "sourceUrl": "https://www.tff.org/Default.aspx?grupID=3541&hafta=11&pageID=976",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "tr-elazigspor",
+          "name": "Elazığspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-guzide-gebzespor",
+          "name": "Güzide Gebze Spor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-musspor",
+          "name": "Muş Spor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-aliaga-fk",
+          "name": "Aliağa FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-corlu-spor-1947",
+          "name": "Çorlu Spor 1947",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "tr-inegol-kafkas",
+          "name": "İnegöl Kafkas",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "tr-sanliurfaspor",
+          "name": "Şanlıurfaspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-erbaaspor",
+          "name": "Erbaaspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-menemen-fk",
+          "name": "Menemen FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-sebat-spor",
+          "name": "Sebat Spor",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "tr-sincan-belediyesi-ankaraspor",
+          "name": "Ankaraspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-isparta-32-spor",
+          "name": "Isparta 32 Spor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-somaspor",
+          "name": "Somaspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-68-aksaray-belediyespor",
+          "name": "68 Aksaray Belediye Spor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-kastamonuspor",
+          "name": "Kastamonuspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-arnavutkoy-belediyespor",
+          "name": "Arnavutköy Belediyespor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-hatayspor",
+          "name": "Hatayspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-adana-demirspor",
+          "name": "Adana Demirspor",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "tr-second-red",
+      "tier": 3,
+      "associationId": "fa-tur",
+      "seasonName": "Nesine 2. Lig — Kırmızı Grup",
+      "sourceUrl": "https://www.tff.org/Default.aspx?grupID=3542&hafta=9&pageID=976",
+      "expectedTeams": 17,
+      "teams": [
+        {
+          "id": "tr-52-orduspor",
+          "name": "52 Orduspor FK",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "tr-sakaryaspor",
+          "name": "Sakaryaspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-adana-01-fk",
+          "name": "Adana 01 FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-ankara-demirspor",
+          "name": "Ankara Demirspor",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "tr-24-erzincanspor",
+          "name": "Erzincan Futbol Yatırımları",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-1461-trabzon-fk",
+          "name": "1461 Trabzon FK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-kahramanmaras-istiklalspor",
+          "name": "Kahramanmaraş İstiklalspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-12-bingol-spor",
+          "name": "12 Bingöl Spor",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "tr-beyoglu-yeni-carsi",
+          "name": "Beyoğlu Yeni Çarşı",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "tr-karacabey-belediyespor",
+          "name": "Karacabey Belediyespor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-kutahyaspor",
+          "name": "Kütahyaspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-ankaragucu",
+          "name": "MKE Ankaragücü",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-serik-belediyespor",
+          "name": "Serik Spor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-fethiyespor",
+          "name": "Fethiyespor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-kirklarelispor",
+          "name": "Kırklarelispor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-inegolspor",
+          "name": "İnegölspor",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "tr-iskenderunspor",
+          "name": "İskenderunspor",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Greek first tier verified from Olympiacos official season fixture list (all 13 opponents). League 2 single 16-team table from official league, format confirmation https://www.sl2.gr/eidiseis/superbet-league-2-h-nea-epohi-xekina. Greek third tier ten current EPO tables override preliminary July allocation https://www.epo.gr/el/arthra/g-ethniki-oi-omiloi-tis-sezon-2026-27; 113 teams. Turkish TFF 18+20+18+17. Red group confirmed by fixture heading and disciplinary notice; white group by TFF group-table and fixture source. Membership only, no standings or engine change.",
+    "Existing candidate IDs retained, including gr-asteras-stavrou (current displayed Astir Lianokladiou), gr-chania (current PS Chania Poli), gr-veria (Veria 1960), gr-kastoria (Kastoria 1980), gr-pyrgos (PAS Pyrgos), tr-24-erzincanspor (Erzincan Futbol Yatirimlari) and tr-sincan-belediyesi-ankaraspor (Ankaraspor). These mappings are season-level candidate identity reconciliation, not legal succession certification. Distinguish Kifissos and Kifisia, Astir Agiou Nikolaou in group 2 and Agios Nikolaos Crete in group 10. Legacy candidate IDs outside current rosters retained."
+  ]
+}
