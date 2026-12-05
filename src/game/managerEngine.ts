@@ -19,12 +19,12 @@ import { validatePromotionSnapshot } from "../lib/cloudRows";
 import { europeanTitleHolders } from "./championsCareerEngine";
 import { seasonSuperCup } from "./superCupCareer";
 import { orderCupEntrants, usesExtraTime, twoLegStage, aggregateScore } from './domesticCupRules';
-import { leaguePlan, leagueRules, rankLeague } from './leagueRulesEngine';
+import { leaguePlan, leagueRules, rankLeague, type LeagueRules } from './leagueRulesEngine';
 import { persistCalendarSchedule, advanceCalendar, addDays, leagueDate, weekday, nextCalendarEvent, cupDate, seasonReady, advanceEuropeanWorld, currentCalendarDate, worldSeasonCompletionDate } from "./unifiedCalendarEngine";
 import { travelPlan, travelRecord } from "./travelCalendarEngine";
 import { afterMatchFitness, medicalStaffLevel, matchReadiness } from "./medicalEngine";
 import { trainingAbility, rollPlayerLifecycle, progressPlayer, individualAttributes } from './playerEngine';
-import { worldLeagueRoundDate, initialEuropeWorldCareer, hasCanonicalEuropeMembership, canManageEuropeClub, isEuropeCareerLeaguePlayable, initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
+import { worldLeaguePolicy, worldLeagueRoundDate, initialEuropeWorldCareer, hasCanonicalEuropeMembership, canManageEuropeClub, isEuropeCareerLeaguePlayable, initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
 import { repairSavedTactics, ensureAdvancedTactics, getFormationMeta } from './tacticsAndDevEngine';
 import { professionalCareer, trackProfessionalCareer, isUnemployed, endEmployment, reviewEmployment } from './professionalCareer';
 import {
@@ -359,9 +359,9 @@ export function generateLeagueSchedule(clubIds: string[]): Fixture[] {
   });
 }
 
-export function sortLeagueTable(rows: LeagueRow[], countryId='', fixtures: Fixture[]=[]): LeagueRow[] {
+export function sortLeagueTable(rows: LeagueRow[], countryId='', fixtures: Fixture[]=[], rules?:LeagueRules): LeagueRow[] {
   const results=fixtures.flatMap(f=>f.played&&f.homeGoals!==null&&f.awayGoals!==null?[{round:f.round,home:f.homeClubId,away:f.awayClubId,homeGoals:f.homeGoals,awayGoals:f.awayGoals}]:[]);
-  return rankLeague(rows.map(r=>({id:r.clubId,points:r.points,gf:r.goalsFor,ga:r.goalsAgainst,row:r})),results,leagueRules(countryId)).map(r=>r.row);
+  return rankLeague(rows.map(r=>({id:r.clubId,points:r.points,gf:r.goalsFor,ga:r.goalsAgainst,row:r})),results,rules??leagueRules(countryId)).map(r=>r.row);
 }
 
 function buildInitialTable(leagueId: string, world?: ManagerCareerState["worldCareer"]): LeagueRow[] {
@@ -1151,7 +1151,7 @@ export function simulateDueLeagueOpponents(state:ManagerCareerState,date:string,
   table=applyResultToTable(table,f.homeClubId,f.awayClubId,hg,ag);for(const [id,g] of [[f.homeClubId,hg],[f.awayClubId,ag]] as const){const p=scorers.get(id+'-scorer');if(p&&g>0&&rand()<.65)p.goals+=Math.min(2,g);}changed=true;
   return {...f,played:true,playedDate:scheduled,homeGoals:hg,awayGoals:ag};
  });
- return changed?{...state,fixtures,table:sortLeagueTable(table,state.countryId,fixtures),topScorers:[...scorers.values()].sort((a,b)=>b.goals-a.goals)}:state;
+ return changed?{...state,fixtures,table:sortLeagueTable(table,state.countryId,fixtures,worldLeaguePolicy(state.worldCareer,state.leagueId)?.rules),topScorers:[...scorers.values()].sort((a,b)=>b.goals-a.goals)}:state;
 }
 
 export function recordManagerMatchAndAdvance(
@@ -1292,7 +1292,7 @@ export function recordManagerMatchAndAdvance(
     .sort((a, b) => b.goals - a.goals || b.assists - a.assists)
     .slice(0, 16);
 
-  const sortedTable = sortLeagueTable(nextTable,state.countryId,nextFixtures);
+  const sortedTable = sortLeagueTable(nextTable,state.countryId,nextFixtures,worldLeaguePolicy(state.worldCareer,state.leagueId)?.rules);
   const nextUserRound=nextFixtures.find(f=>!f.played&&(f.homeClubId===state.clubId||f.awayClubId===state.clubId))?.round;
   const seasonCompleted = input.calendarStrict ? nextUserRound===undefined : state.currentRound >= state.totalRounds;
   if(input.calendarStrict && seasonCompleted && nextFixtures.some(f=>!f.played))return state;

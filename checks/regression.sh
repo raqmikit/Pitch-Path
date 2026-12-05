@@ -149,3 +149,5 @@ node_modules/.bin/tsx checks/gfdb-europe-final-audit.ts
 node_modules/.bin/tsx checks/uefa02-membership.ts
 
 node_modules/.bin/tsx checks/uefa03-leagues.ts
+
+node_modules/.bin/tsx checks/uefa03b-rules.ts

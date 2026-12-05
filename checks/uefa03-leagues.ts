@@ -14,7 +14,7 @@ const byLeague=new Map<string,typeof calendar>();
 for(const f of calendar){const list=byLeague.get(f.competitionId)??[];list.push(f);byLeague.set(f.competitionId,list);}
 for(const g of groups){
  const p=worldLeaguePolicy(world,g.competitionId)!;
- assert.equal(p.edition,g.edition);assert.equal(p.rulesStatus,'SIMULATION');
+ assert.equal(p.edition,g.edition);assert.ok(['SIMULATION','PARTIAL_SOURCE'].includes(p.rulesStatus));
  assert.deepEqual(clubsInWorldLeague(world,g.competitionId).sort(),[...g.clubIds].sort());
  const events=byLeague.get(g.competitionId)!;
  assert.equal(events.length,g.clubIds.length*(g.clubIds.length-1));

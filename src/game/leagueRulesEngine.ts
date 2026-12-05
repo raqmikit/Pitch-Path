@@ -1,5 +1,5 @@
 import { leagueFixtures, type Result } from './competitionEngine';
-export type LeagueRules = { win:number; draw:number; loss:number; legs:1|2; tieBreak:'overall'|'head-to-head'; status:'simulation' };
+export type LeagueRules = { win:number; draw:number; loss:number; legs:1|2; tieBreak:'overall'|'head-to-head'|'premier-league'|'rfef'|'serie-a'; status:'simulation' };
 // Explicit simulation policy; official country-specific exceptions remain pending.
 export function leagueRules(countryId:string):LeagueRules {return {win:3,draw:1,loss:0,legs:2,tieBreak:countryId==='spain'?'head-to-head':'overall',status:'simulation'};}
 export function leaguePlan(ids:readonly string[],rules:LeagueRules){const fixtures=leagueFixtures(ids,rules.legs===2);return {fixtures,rounds:Math.max(...fixtures.map(f=>f.round)),matches:fixtures.length};}
@@ -7,6 +7,35 @@ type Row={id:string;points:number;gf:number;ga:number};
 export function rankLeague<T extends Row>(rows:readonly T[],results:readonly Result[],rules:LeagueRules):T[]{
  const overall=(a:T,b:T)=>b.points-a.points||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.id.localeCompare(b.id);
  const sorted=[...rows].sort(overall);if(rules.tieBreak==='overall')return sorted;
+ if(rules.tieBreak==='premier-league'||rules.tieBreak==='rfef'||rules.tieBreak==='serie-a'){
+  // Keep the legacy comparator untouched. Official sporting criteria are
+  // applied only on the canonical path; final unresolved ties are DISPLAY ONLY.
+  const aggregate=(a:T,b:T)=>b.points-a.points||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf;
+  const same=(a:T,b:T)=>rules.tieBreak==='premier-league'?aggregate(a,b)===0:a.points===b.points;
+  for(let i=0;i<sorted.length;){
+   let j=i+1;while(j<sorted.length&&same(sorted[i],sorted[j]))j++;
+   const group=sorted.slice(i,j),ids=new Set(group.map(r=>r.id));
+   const games=results.filter(r=>ids.has(r.home)&&ids.has(r.away));
+   const pairs=new Set(games.map(r=>JSON.stringify([r.home,r.away])));
+   // Until all mutual games are played, use aggregate provisional ranking.
+   if(group.length>1&&games.length===group.length*(group.length-1)&&pairs.size===games.length){
+    const mini=new Map(group.map(r=>[r.id,{p:0,gd:0,away:0}]));
+    for(const f of games){const h=mini.get(f.home)!,a=mini.get(f.away)!;h.gd+=f.homeGoals-f.awayGoals;a.gd+=f.awayGoals-f.homeGoals;a.away+=f.awayGoals;
+     h.p+=f.homeGoals>f.awayGoals?rules.win:f.homeGoals===f.awayGoals?rules.draw:rules.loss;
+     a.p+=f.awayGoals>f.homeGoals?rules.win:f.awayGoals===f.homeGoals?rules.draw:rules.loss;
+    }
+    const compare=(a:T,b:T)=>{
+     const x=mini.get(a.id)!,y=mini.get(b.id)!;
+     if(rules.tieBreak==='premier-league')return y.p-x.p||y.away-x.away||overall(a,b);
+     if(rules.tieBreak==='rfef'&&group.length===2)return y.gd-x.gd||overall(a,b);
+     return y.p-x.p||y.gd-x.gd||overall(a,b);
+    };
+    sorted.splice(i,group.length,...group.sort(compare));
+   }
+   i=j;
+  }
+  return sorted;
+ }
  for(let i=0;i<sorted.length;){let j=i+1;while(j<sorted.length&&sorted[j].points===sorted[i].points)j++;
  const group=sorted.slice(i,j);const ids=new Set(group.map(r=>r.id));const games=results.filter(r=>ids.has(r.home)&&ids.has(r.away));
  const pairs=new Set(games.map(r=>JSON.stringify([r.home,r.away])));
