@@ -16,8 +16,9 @@ export function leagueFixtures(ids:readonly string[], double=true):Fixture[] {
 /** Same fixture engine for one, two or three encounters per pair. The third
  * cycle balances home totals deterministically (13/14 for ten clubs).
  * Allocation is synthetic; it does not assert an official annual home draw. */
-export function leagueFixturesForLegs(ids:readonly string[],legs:1|2|3=2):Fixture[]{
+export function leagueFixturesForLegs(ids:readonly string[],legs:1|2|3|4=2):Fixture[]{
  const initial=leagueFixtures(ids,legs!==1);
+ if(legs===4){const offset=ids.length+ids.length%2-1;return [...initial,...initial.map(f=>({...f,round:f.round+2*offset}))];}
  if(legs!==3)return initial;
  const rounds=ids.length+ids.length%2-1;
  const index=new Map(ids.map((id,i)=>[id,i]));

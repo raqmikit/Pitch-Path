@@ -1,5 +1,5 @@
 import { leagueFixturesForLegs, type Result } from './competitionEngine';
-export type LeagueRules = { win:number; draw:number; loss:number; legs:1|2|3; tieBreak:'overall'|'head-to-head'|'premier-league'|'rfef'|'serie-a'; status:'simulation' };
+export type LeagueRules = { win:number; draw:number; loss:number; legs:1|2|3|4; tieBreak:'overall'|'head-to-head'|'premier-league'|'rfef'|'serie-a'|'austria'; status:'simulation' };
 // Explicit simulation policy; official country-specific exceptions remain pending.
 export function leagueRules(countryId:string):LeagueRules {return {win:3,draw:1,loss:0,legs:2,tieBreak:countryId==='spain'?'head-to-head':'overall',status:'simulation'};}
 export function leaguePlan(ids:readonly string[],rules:LeagueRules){const fixtures=leagueFixturesForLegs(ids,rules.legs);return {fixtures,rounds:Math.max(...fixtures.map(f=>f.round)),matches:fixtures.length};}
@@ -7,7 +7,7 @@ type Row={id:string;points:number;gf:number;ga:number};
 export function rankLeague<T extends Row>(rows:readonly T[],results:readonly Result[],rules:LeagueRules):T[]{
  const overall=(a:T,b:T)=>b.points-a.points||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.id.localeCompare(b.id);
  const sorted=[...rows].sort(overall);if(rules.tieBreak==='overall')return sorted;
- if(rules.tieBreak==='premier-league'||rules.tieBreak==='rfef'||rules.tieBreak==='serie-a'){
+ if(rules.tieBreak==='premier-league'||rules.tieBreak==='rfef'||rules.tieBreak==='serie-a'||rules.tieBreak==='austria'){
   // Keep the legacy comparator untouched. Official sporting criteria are
   // applied only on the canonical path; final unresolved ties are DISPLAY ONLY.
   const aggregate=(a:T,b:T)=>b.points-a.points||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf;
@@ -19,14 +19,15 @@ export function rankLeague<T extends Row>(rows:readonly T[],results:readonly Res
    const pairs=new Set(games.map(r=>JSON.stringify([r.home,r.away])));
    // Until all mutual games are played, use aggregate provisional ranking.
    if(group.length>1&&games.length===group.length*(group.length-1)&&pairs.size===games.length){
-    const mini=new Map(group.map(r=>[r.id,{p:0,gd:0,away:0}]));
-    for(const f of games){const h=mini.get(f.home)!,a=mini.get(f.away)!;h.gd+=f.homeGoals-f.awayGoals;a.gd+=f.awayGoals-f.homeGoals;a.away+=f.awayGoals;
+    const mini=new Map(group.map(r=>[r.id,{p:0,gd:0,away:0,gf:0}]));
+    for(const f of games){const h=mini.get(f.home)!,a=mini.get(f.away)!;h.gd+=f.homeGoals-f.awayGoals;a.gd+=f.awayGoals-f.homeGoals;a.away+=f.awayGoals;h.gf+=f.homeGoals;a.gf+=f.awayGoals;
      h.p+=f.homeGoals>f.awayGoals?rules.win:f.homeGoals===f.awayGoals?rules.draw:rules.loss;
      a.p+=f.awayGoals>f.homeGoals?rules.win:f.awayGoals===f.homeGoals?rules.draw:rules.loss;
     }
     const compare=(a:T,b:T)=>{
      const x=mini.get(a.id)!,y=mini.get(b.id)!;
      if(rules.tieBreak==='premier-league')return y.p-x.p||y.away-x.away||overall(a,b);
+     if(rules.tieBreak==='austria')return y.p-x.p||y.gd-x.gd||y.gf-x.gf||overall(a,b);
      if(rules.tieBreak==='rfef'&&group.length===2)return y.gd-x.gd||overall(a,b);
      return y.p-x.p||y.gd-x.gd||overall(a,b);
     };
