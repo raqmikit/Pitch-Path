@@ -30,6 +30,8 @@ export interface ClubReference {
  /** Optional on pre-existing legacy records; explicit on imported participants. */
  readonly teamKind?:'FIRST_TEAM'|'RESERVE'|'FEDERATION_DEVELOPMENT';readonly parentClubId?:string|null;
  readonly developmentOperatorAssociationId?:string|null;
+ /** Season-scoped role evidence, independent of legacy identity and career data. */
+ readonly teamKindEvidence?:Readonly<{edition:string;sourceUrl:string;checkedOn:string}>;
 }
 export interface ClubLegacySeed {
  readonly clubId:string;readonly stadiumLabel:string|null;readonly stadiumQuality:'UNKNOWN';
@@ -38,11 +40,32 @@ export interface ClubLegacySeed {
  readonly objectiveAr:string;readonly targetRank:number;readonly economicQuality:'ESTIMATED';
  readonly sportingQuality:'ESTIMATED';readonly currencyCode:null;
 }
+// Reconcile only explicit, verified reserve relationships from existing seasonal snapshots.
+// Legacy display names, IDs, seed data and historical membership records remain untouched.
+type RoleEvidenceRow=Readonly<{id:string;parentClubId:string|null;associationId:string;edition:string;sourceUrl:string;checkedOn:string}>;
+type ReferenceRole=Readonly<{teamKind:'FIRST_TEAM'|'RESERVE';parentClubId:string|null;teamKindEvidence:Readonly<{edition:string;sourceUrl:string;checkedOn:string}>}>;
+const roleRows:readonly RoleEvidenceRow[]=[...BATCH_C_TEAMS,...BATCH_D_TEAMS,...BATCH_E_TEAMS,...BATCH_F_TEAMS,...EUROPE_REMAINING_E_TEAMS];
+const roleRowsById=new Map(roleRows.map(t=>[t.id,t]));
+const legacyRoleIds=new Set(WORLD_CLUBS.map(c=>c.id));
+const legacyRoles=new Map<string,ReferenceRole>();
+const addLegacyRole=(t:RoleEvidenceRow,teamKind:'FIRST_TEAM'|'RESERVE',parentClubId:string|null)=>{
+ if(!legacyRoleIds.has(t.id))return;
+ if(!t.sourceUrl.startsWith('https://'))throw Error('Missing role evidence '+t.id);
+ const prior=legacyRoles.get(t.id);
+ if(prior){if(prior.teamKind!==teamKind||prior.parentClubId!==parentClubId||prior.teamKindEvidence.edition!==t.edition)throw Error('Conflicting legacy club role '+t.id);return;}
+ legacyRoles.set(t.id,Object.freeze({teamKind,parentClubId,teamKindEvidence:Object.freeze({edition:t.edition,sourceUrl:t.sourceUrl,checkedOn:t.checkedOn})}));
+};
+for(const t of roleRows)if(t.parentClubId){
+ const parent=roleRowsById.get(t.parentClubId);
+ if(!parent||parent.parentClubId||parent.associationId!==t.associationId||parent.edition!==t.edition)throw Error('Invalid legacy reserve source '+t.id);
+ addLegacyRole(t,'RESERVE',parent.id);
+ addLegacyRole(parent,'FIRST_TEAM',null);
+}
 const countryById=new Map(WORLD_COUNTRIES.map(c=>[c.id,c]));
 export const LEGACY_CLUB_REFERENCES:readonly ClubReference[]=Object.freeze(WORLD_CLUBS.map(c=>{
  const country=countryById.get(c.countryId);const association=country&&associationForLegacyCountry(country);const territory=country&&territoryForLegacyCountry(country);
  if(!association||!territory)throw Error('Missing club geography: '+c.id);
- return Object.freeze({id:c.id,legacyClubId:c.id,name:c.name,shortName:c.shortName,sex:'male' as const,associationId:association.id,territoryId:territory.id,cityId:cityForLegacyClub(c.id)?.id??null,foundedOn:null,legalName:null,historicalNames:Object.freeze([]),licensedCrestUrl:null,identityQuality:'UNKNOWN' as const,source:'legacy:src/data/worldDatabase.ts'});
+ return Object.freeze({id:c.id,legacyClubId:c.id,name:c.name,shortName:c.shortName,sex:'male' as const,associationId:association.id,territoryId:territory.id,cityId:cityForLegacyClub(c.id)?.id??null,foundedOn:null,legalName:null,historicalNames:Object.freeze([]),licensedCrestUrl:null,identityQuality:'UNKNOWN' as const,source:'legacy:src/data/worldDatabase.ts',...legacyRoles.get(c.id)});
 }));
 const legacyIds=new Set(LEGACY_CLUB_REFERENCES.map(c=>c.id));
 export const IMPORTED_CLUB_REFERENCES:readonly ClubReference[]=Object.freeze(IMPORTED_EUROPEAN_TEAMS.map(t=>{

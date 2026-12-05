@@ -201,101 +201,154 @@
       "tier": 2,
       "seasonName": "Armenian First League",
       "edition": "2026/27",
-      "sourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+      "sourceUrl": "https://www.ffa.am/hy/first-league/table",
       "expectedTeams": 14,
       "teams": [
         {
           "id": "am-urartu-2",
           "name": "Urartu-2",
           "parentClubId": "am-urartu",
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "ՈՒրարտու-2"
         },
         {
           "id": "am-shirak-2",
           "name": "Shirak-2",
           "parentClubId": "am-shirak",
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "Շիրակ-2"
         },
         {
           "id": "am-ararat-2",
           "name": "Ararat-2",
           "parentClubId": "am-ararat",
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "Արարատ-2"
         },
         {
           "id": "am-avshar-ararat",
           "name": "FC Avshar Ararat",
           "parentClubId": null,
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "Ավշար Արարատ"
         },
         {
           "id": "am-andranik",
           "name": "Andranik",
           "parentClubId": null,
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "Անդրանիկ"
         },
         {
           "id": "am-sardarapat-2",
           "name": "Sardarapat-2",
           "parentClubId": "am-sardarapat",
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "Սարդարապատ ՖԱ-2"
         },
         {
           "id": "am-bentonit",
           "name": "Bentonit",
           "parentClubId": null,
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "Բենտոնիտ"
         },
         {
           "id": "am-mika",
           "name": "Mika",
           "parentClubId": null,
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "ՄԻԿԱ"
         },
         {
           "id": "am-ararat-armenia-2",
           "name": "Ararat-Armenia-2",
           "parentClubId": "am-ararat-armenia",
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "Արարատ-Արմենիա-2"
         },
         {
           "id": "am-lernayin-artsakh",
           "name": "Lernayin Artsakh",
           "parentClubId": null,
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "Լեռնային Արցախ"
         },
         {
           "id": "am-bkma-2",
           "name": "BKMA-2",
           "parentClubId": "am-bkma",
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+          "officialTableLabel": "ԲԿՄԱ-2"
         },
         {
           "id": "am-pyunik-academy",
           "name": "Pyunik Academy",
           "parentClubId": "am-pyunik",
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/home"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/home",
+          "officialTableLabel": "Փյունիկ Ակադեմիա"
         },
         {
           "id": "am-noah-2",
           "name": "Noah-2",
           "parentClubId": "am-noah",
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/home"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/home",
+          "officialTableLabel": "Նոա-2"
         },
         {
           "id": "am-olympia",
           "name": "Olympia",
           "parentClubId": null,
-          "evidenceSourceUrl": "https://www.fcurartu.am/en/home"
+          "evidenceSourceUrl": "https://www.ffa.am/hy/first-league/table",
+          "previousEvidenceSourceUrl": "https://www.fcurartu.am/en/home",
+          "officialTableLabel": "Օլիմպիա"
         }
       ],
       "supportingSourceUrls": [
+        "https://www.fcurartu.am/en/news/urartu-2-/",
         "https://www.fcurartu.am/en/home",
         "https://fcpyunik.am/en/article/2408",
         "https://www.fcpyunik.am/en/article/2449",
         "https://fcpyunik.am/en/articles/pyunik-two",
-        "https://www.rsssf.org/tablesa/arme2027.html"
-      ]
+        "https://www.rsssf.org/tablesa/arme2027.html",
+        "https://www.ffa.am/hy/first-league",
+        "https://www.ffa.am/en/news/armenian-first-league-olympia-fourth-victory"
+      ],
+      "finalValidation": {
+        "status": "FEDERATION_DIRECT_TABLE_AND_ROUND_16",
+        "checkedOn": "2026-12-05",
+        "roundReportDate": "2026-12-03",
+        "previousLeagueSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+        "activeEntries": 14,
+        "excludedNameObservations": [
+          {
+            "reportedName": "Հայք",
+            "latinLabel": "Hayq",
+            "status": "EXCLUDED",
+            "canonicalId": null
+          },
+          {
+            "reportedName": "Գանձասար-2",
+            "latinLabel": "Gandzasar-2",
+            "status": "EXCLUDED",
+            "canonicalId": null
+          }
+        ],
+        "note": "FFA matches page explicitly states both teams removed. Do not infer exclusion date, annulment, legal identity or create reference/membership rows under the fixed-count validation scope."
+      }
     },
     {
       "competitionId": "az-premier-league",
@@ -645,6 +698,7 @@
   ],
   "notes": [
     "Georgia official 2026 club directory, corroborated by Georgian labels https://erovnuliliga.ge/ge/clubs. Merani is Martvili. Armenia tier 1 official Pyunik season schedule and current table https://fcpyunik.am/en/standings; tier 2 combines Urartu-2 official news archive and August gallery with Pyunik official match reports; all 14 active participants corroborated by RSSSF, not a direct FFA table. Olympia label kept without city assumption; Avshar Ararat distinct from Ararat. Azerbaijan AFFA opening-round fixture calendar and PFL opening round announcement for I Liqa (hosted on reserves subdomain but title and fixtures explicitly I Liqa). Kazakhstan official KFF league indexed final 2026 table and official round-one results (all 14 second-tier teams); Batyr renamed from Ekibastuz per league. No 2027 membership inferred.",
-    "UEFA mappings reconcile identities against existing UEFA-01 snapshot only; not independent revalidation of continental competition allocations. All clubs use existing national associations and territory records. Six Kazakh and eight Armenian reserve sides linked to first teams."
+    "UEFA mappings reconcile identities against existing UEFA-01 snapshot only; not independent revalidation of continental competition allocations. All clubs use existing national associations and territory records. Six Kazakh and eight Armenian reserve sides linked to first teams.",
+    "Final Validation 2026-12-05: FFA official first league table directly accessed and all 14 active team identities matched; FFA round-16 report dated 2026-12-03 covers all seven pairings. Previous club evidence retained. FFA fixtures explicitly report Hayq and Gandzasar-2 removed; record source observations only, not additional membership or canonical IDs. No roster or reserve-parent change."
   ]
 }

@@ -1,0 +1,372 @@
+{
+  "baseCommit": "2d7e0c459d7cb565c931310f4cae8bc95d73c33b",
+  "checkedOn": "2026-12-05",
+  "status": "SOURCE_GAPS_REDUCED_RUNTIME_PENDING",
+  "baseline": {
+    "clubReferences": 2192,
+    "memberships": 2840,
+    "verified": 1990,
+    "historical": 41,
+    "unknown": 809,
+    "engineClubs": 849,
+    "currentSeasonEntriesAllTiers": 1991,
+    "currentSeasonGroupsAllTiers": 137
+  },
+  "totals": {
+    "associations": 55,
+    "domesticTier1Associations": 54,
+    "domesticTier2Associations": 52,
+    "groups": 109,
+    "tier1Entries": 735,
+    "tier2Entries": 822,
+    "historicalEntries": 1,
+    "calendar2026Entries": 304,
+    "season2026_27Entries": 1253
+  },
+  "snapshotTotals": {
+    "rows": 1991,
+    "groups": 137,
+    "reserves": 91,
+    "top2Reserves": 68
+  },
+  "fingerprintMethod": "FNV-1a 32-bit over UTF-16 code units of sorted JSON tuple lines [canonical club ID,competition ID,edition,tier,parent ID or null]; change detector, not cryptographic proof. Runtime checks compare exact tuple lists as well.",
+  "snapshots": [
+    {
+      "file": "europeClubMembershipBatchA.json",
+      "rows": 82,
+      "groups": 6,
+      "reserves": 6,
+      "top2Reserves": 1,
+      "fingerprint": "b3bf25d9"
+    },
+    {
+      "file": "europeClubMembershipBatchC.json",
+      "rows": 136,
+      "groups": 7,
+      "reserves": 7,
+      "top2Reserves": 2,
+      "fingerprint": "e682a998"
+    },
+    {
+      "file": "europeClubMembershipBatchD.json",
+      "rows": 148,
+      "groups": 8,
+      "reserves": 4,
+      "top2Reserves": 3,
+      "fingerprint": "48071ea8"
+    },
+    {
+      "file": "europeClubMembershipBatchE.json",
+      "rows": 117,
+      "groups": 7,
+      "reserves": 15,
+      "top2Reserves": 8,
+      "fingerprint": "353032b9"
+    },
+    {
+      "file": "europeClubMembershipBatchF.json",
+      "rows": 156,
+      "groups": 8,
+      "reserves": 5,
+      "top2Reserves": 0,
+      "fingerprint": "757f72df"
+    },
+    {
+      "file": "europeRemainingBatchA.json",
+      "rows": 52,
+      "groups": 4,
+      "reserves": 3,
+      "top2Reserves": 3,
+      "fingerprint": "99ce8fc7"
+    },
+    {
+      "file": "europeRemainingBatchB.json",
+      "rows": 110,
+      "groups": 8,
+      "reserves": 2,
+      "top2Reserves": 2,
+      "fingerprint": "f792092c"
+    },
+    {
+      "file": "europeRemainingBatchC.json",
+      "rows": 118,
+      "groups": 9,
+      "reserves": 0,
+      "top2Reserves": 0,
+      "fingerprint": "fe3b7f1f"
+    },
+    {
+      "file": "europeRemainingBatchD.json",
+      "rows": 124,
+      "groups": 8,
+      "reserves": 4,
+      "top2Reserves": 4,
+      "fingerprint": "2d5b3fa1"
+    },
+    {
+      "file": "europeRemainingBatchE.json",
+      "rows": 216,
+      "groups": 16,
+      "reserves": 3,
+      "top2Reserves": 3,
+      "fingerprint": "45b2bb48"
+    },
+    {
+      "file": "europeRemainingBatchF.json",
+      "rows": 126,
+      "groups": 8,
+      "reserves": 2,
+      "top2Reserves": 2,
+      "fingerprint": "3480fa71"
+    },
+    {
+      "file": "europeRemainingBatchG.json",
+      "rows": 134,
+      "groups": 11,
+      "reserves": 0,
+      "top2Reserves": 0,
+      "fingerprint": "212f4aaf"
+    },
+    {
+      "file": "europeRemainingBatchH.json",
+      "rows": 120,
+      "groups": 9,
+      "reserves": 7,
+      "top2Reserves": 7,
+      "fingerprint": "948abcd7"
+    },
+    {
+      "file": "europeRemainingBatchI.json",
+      "rows": 98,
+      "groups": 8,
+      "reserves": 14,
+      "top2Reserves": 14,
+      "fingerprint": "f74801fd"
+    },
+    {
+      "file": "europeRemainingBatchJ.json",
+      "rows": 70,
+      "groups": 6,
+      "reserves": 13,
+      "top2Reserves": 13,
+      "fingerprint": "891258f3"
+    },
+    {
+      "file": "europeRemainingBatchK.json",
+      "rows": 88,
+      "groups": 6,
+      "reserves": 0,
+      "top2Reserves": 0,
+      "fingerprint": "665c4b34"
+    },
+    {
+      "file": "europeRemainingBatchL.json",
+      "rows": 96,
+      "groups": 8,
+      "reserves": 6,
+      "top2Reserves": 6,
+      "fingerprint": "36641117"
+    }
+  ],
+  "legacyReserveReferenceCorrections": [
+    {
+      "clubId": "es-celta-fortuna",
+      "parentClubId": "es-celta-vigo"
+    },
+    {
+      "clubId": "es-real-sociedad-b",
+      "parentClubId": "es-sociedad"
+    },
+    {
+      "clubId": "es-bilbao-athletic",
+      "parentClubId": "es-athletic"
+    },
+    {
+      "clubId": "es-atletico-madrid-b",
+      "parentClubId": "es-atletico"
+    },
+    {
+      "clubId": "es-real-madrid-castilla",
+      "parentClubId": "es-realmadrid"
+    },
+    {
+      "clubId": "es-villarreal-b",
+      "parentClubId": "es-villarreal"
+    },
+    {
+      "clubId": "pt-benfica-b",
+      "parentClubId": "pt-benfica"
+    },
+    {
+      "clubId": "pt-porto-b",
+      "parentClubId": "pt-fc-porto"
+    },
+    {
+      "clubId": "pt-sporting-cp-b",
+      "parentClubId": "pt-sporting-cp"
+    },
+    {
+      "clubId": "pt-vitoria-sc-b",
+      "parentClubId": "pt-vitoria-sc"
+    },
+    {
+      "clubId": "be-club-nxt",
+      "parentClubId": "be-club-brugge"
+    },
+    {
+      "clubId": "be-jong-genk",
+      "parentClubId": "be-genk"
+    },
+    {
+      "clubId": "be-jong-gent",
+      "parentClubId": "be-gent"
+    },
+    {
+      "clubId": "be-rsca-futures",
+      "parentClubId": "be-anderlecht"
+    },
+    {
+      "clubId": "be-union-saint-gilloise-b",
+      "parentClubId": "be-union-saint-gilloise"
+    },
+    {
+      "clubId": "nl-jong-ajax",
+      "parentClubId": "nl-ajax"
+    },
+    {
+      "clubId": "nl-jong-az",
+      "parentClubId": "nl-az"
+    },
+    {
+      "clubId": "nl-jong-psv",
+      "parentClubId": "nl-psv"
+    },
+    {
+      "clubId": "nl-jong-utrecht",
+      "parentClubId": "nl-fc-utrecht"
+    },
+    {
+      "clubId": "nl-jong-almere-city",
+      "parentClubId": "nl-almere-city"
+    },
+    {
+      "clubId": "nl-jong-sparta-rotterdam",
+      "parentClubId": "nl-sparta-rotterdam"
+    },
+    {
+      "clubId": "de-vfb-stuttgart-ii",
+      "parentClubId": "de-stuttgart"
+    },
+    {
+      "clubId": "de-tsg-hoffenheim-ii",
+      "parentClubId": "de-tsg-hoffenheim"
+    },
+    {
+      "clubId": "it-juventus-next-gen",
+      "parentClubId": "it-juventus"
+    },
+    {
+      "clubId": "it-atalanta-u23",
+      "parentClubId": "it-atalanta"
+    },
+    {
+      "clubId": "it-inter-u23",
+      "parentClubId": "it-inter"
+    },
+    {
+      "clubId": "gr-asteras-tripolis-b",
+      "parentClubId": "gr-asteras-tripolis"
+    },
+    {
+      "clubId": "gr-olympiacos-b",
+      "parentClubId": "gr-olympiacos"
+    },
+    {
+      "clubId": "gr-paok-b",
+      "parentClubId": "gr-paok"
+    }
+  ],
+  "sourceReviews": [
+    {
+      "competitionId": "am-first-league",
+      "edition": "2026/27",
+      "status": "FEDERATION_DIRECT_CONFIRMED",
+      "activeEntries": 14,
+      "reserveEntries": 8,
+      "officialTableUrl": "https://www.ffa.am/hy/first-league/table",
+      "officialFixturesUrl": "https://www.ffa.am/hy/first-league",
+      "officialRoundReportUrl": "https://www.ffa.am/en/news/armenian-first-league-olympia-fourth-victory",
+      "officialRoundReportDate": "2026-12-03",
+      "officialNamesById": {
+        "am-olympia": "Օլիմպիա",
+        "am-bkma-2": "ԲԿՄԱ-2",
+        "am-bentonit": "Բենտոնիտ",
+        "am-andranik": "Անդրանիկ",
+        "am-avshar-ararat": "Ավշար Արարատ",
+        "am-lernayin-artsakh": "Լեռնային Արցախ",
+        "am-sardarapat-2": "Սարդարապատ ՖԱ-2",
+        "am-mika": "ՄԻԿԱ",
+        "am-urartu-2": "ՈՒրարտու-2",
+        "am-ararat-2": "Արարատ-2",
+        "am-noah-2": "Նոա-2",
+        "am-pyunik-academy": "Փյունիկ Ակադեմիա",
+        "am-shirak-2": "Շիրակ-2",
+        "am-ararat-armenia-2": "Արարատ-Արմենիա-2"
+      },
+      "excludedNameObservations": [
+        {
+          "reportedName": "Հայք",
+          "latinLabel": "Hayq",
+          "status": "EXCLUDED",
+          "canonicalId": null
+        },
+        {
+          "reportedName": "Գանձասար-2",
+          "latinLabel": "Gandzasar-2",
+          "status": "EXCLUDED",
+          "canonicalId": null
+        }
+      ],
+      "priorSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+    },
+    {
+      "competitionId": "xk-first-league",
+      "edition": "2026/27",
+      "status": "OFFICIAL_CLUB_COMPLETE_FEDERATION_FORMAT_CONFIRMED_DIRECT_TABLE_PENDING",
+      "entries": 18,
+      "officialClubSource": "https://prishtinaere.com/",
+      "formatSourceUrl": "https://www.ffk-ks.com/wp-content/uploads/2025/02/Rregullorja-e-Garave-e-Liges-se-Pare-dhe-Kupes-edicioni-2024-2025.pdf#page=21",
+      "formatArticle": "23.4",
+      "printedPage": 22,
+      "corroboratingTable": "https://kosovascore.com/public/tabelat?liga=liga-e-pare-kosoves-2026-2027&sporti=football",
+      "directAttempts": [
+        "https://www.ffk-ks.com/liga-e-pare/",
+        "https://ffk-kosova.com/garat/Liga-e-Par%C3%AB"
+      ],
+      "note": "Full club fixture evidence and format rule verified; first URL empty, second inaccessible. No federation-direct table claimed."
+    },
+    {
+      "competitionId": "ad-segona-divisio",
+      "edition": "2026/27",
+      "status": "OFFICIAL_INDEXED_FIXTURE_DIRECT_TABLE_PENDING",
+      "entries": 7,
+      "officialIndexedFixtureUrl": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&codgrupo=732800&fecha_filtrada=2026-11-22+12%3A00%3A00&id_evento=732799&jornada=9&tipo=3&ver_evento=1",
+      "directAttempts": [
+        "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=732800",
+        "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=732799&codgrupo=732800"
+      ],
+      "corroboratingSources": [
+        "https://globalsportsarchive.com/en/soccer/competition/lliga-grup-pirineu-2026-2027/80676",
+        "https://www.lapreferente.com/index.php?IDpartido=4930165"
+      ],
+      "note": "Official indexed fixture shows both clubs on 22 November 2026, but direct group page redirects to login and table retrieval fails. Independent page confirms both clubs in senior football; season header on GSA is inconsistent, use dated fixtures and previously stored season-specific evidence, not its header. Prior-season official and futsal tables explicitly excluded."
+    }
+  ],
+  "remaining": [
+    "Direct federation table for Andorra tier 2.",
+    "Direct federation participant table for Kosovo tier 2 (format and club evidence confirmed).",
+    "Other previously documented evidence limitations remain, including Belgium tier 3 club-published lists and indexed federation pages; no full fresh direct retrieval of all 55 sites.",
+    "Full TypeScript and cumulative regression pending: local git ls-remote failed DNS for github.com; GitHub Actions deferred by request.",
+    "Excluded Armenian teams recorded as source observations only; if historical entrants are later required as canonical rows, obtain exclusion decision dates and explicit scope approval rather than changing baseline counts."
+  ]
+}

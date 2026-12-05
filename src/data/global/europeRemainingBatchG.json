@@ -711,7 +711,8 @@
       "officialCheckedOn": "2026-12-05",
       "supportingSourceUrls": [
         "https://varkosova.com/ligat-e-kosoves?league=raiffeisen-liga-e-pare",
-        "https://kosovascore.com/public/tabelat?liga=liga-e-pare-kosoves-2026-2027&sporti=football"
+        "https://kosovascore.com/public/tabelat?liga=liga-e-pare-kosoves-2026-2027&sporti=football",
+        "https://www.ffk-ks.com/wp-content/uploads/2025/02/Rregullorja-e-Garave-e-Liges-se-Pare-dhe-Kupes-edicioni-2024-2025.pdf#page=21"
       ],
       "teams": [
         {
@@ -858,7 +859,21 @@
           "evidenceRound": 7,
           "evidenceKind": "LEAGUE_OPPONENT"
         }
-      ]
+      ],
+      "finalValidation": {
+        "status": "OFFICIAL_CLUB_ROSTER_AND_FEDERATION_FORMAT_DIRECT_TABLE_PENDING",
+        "checkedOn": "2026-12-05",
+        "formatSourceUrl": "https://www.ffk-ks.com/wp-content/uploads/2025/02/Rregullorja-e-Garave-e-Liges-se-Pare-dhe-Kupes-edicioni-2024-2025.pdf#page=21",
+        "formatArticle": "23.4",
+        "printedPage": 22,
+        "format": "Single league, 18 clubs from 2025/26",
+        "clubRoundCoverage": "17 distinct league opponents in rounds 1–17; round 18 repeats Trepça ’89; cup fixture excluded.",
+        "directFederationTableAttempt": "https://www.ffk-ks.com/liga-e-pare/",
+        "directFederationTableStatus": "EMPTY_TABLE",
+        "newFederationSiteAttempt": "https://ffk-kosova.com/",
+        "newFederationSiteStatus": "JAVASCRIPT_SHELL",
+        "note": "Older federation regulation supports format, not a 2026/27 participant list. Official club fixtures and current secondary table independently match the 18 existing IDs."
+      }
     }
   ],
   "uefaMappings": {
@@ -886,7 +901,8 @@
   "notes": [
     "Official federation lists for Bosnia, Montenegro, Albania and North Macedonia. Bosnia tier 2 has two parallel regional leagues, 16 FBiH and 14 RS. Regional organizer names documented; national governing association remains fa-bih for compatibility. Separate Velež Mostar and Velež Nevesinje, Radnik Bijeljina and Radnik Hadžići, Zvijezda and Zvijezda 09, and Shkendija and Shkendija Arachinovo. No unsupported reserve or legal identity claims.",
     "Kosovo current official site rendered JavaScript shell on open; secondary lists staged without canonical IDs, domestic admission or UEFA mappings. Existing fa-kvx association (FIFA KOS) retained; no fa-kos duplicate. No inferred local memberships.",
-    "G.2 resolves prior Kosovo candidate lists without name changes; official source labels preserved, including Dinamo and Suhareka 23; no legal identity or historical succession claim. Distinct Trepça and Trepça '89; Prishtina and Prishtina e Re. Stable fa-kvx and FIFA KOS."
+    "G.2 resolves prior Kosovo candidate lists without name changes; official source labels preserved, including Dinamo and Suhareka 23; no legal identity or historical succession claim. Distinct Trepça and Trepça '89; Prishtina and Prishtina e Re. Stable fa-kvx and FIFA KOS.",
+    "Final Validation 2026-12-05: FFK regulation art. 23.4, printed p.22, visually reviewed, confirms single 18-club league from 2025/26. Official Prishtina e Re season fixtures re-read: 17 unique league opponents, self, exclude cup. Direct federation first-league table still not retrievable; source basis remains club-published, not federation-direct."
   ],
   "priorPendingLeagues": [
     {

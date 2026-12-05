@@ -64,4 +64,65 @@ const phase=inventory.competitions.flatMap(c=>c.groups[0].participantKeys);
 assert.equal(phase.length,108);assert.equal(new Set(phase).size,108);assert.ok(phase.every(k=>participantKeys.has(k)));
 const competitionRows=inventory.competitions.flatMap(c=>c.groups.flatMap(g=>g.participantKeys));assert.equal(competitionRows.length,322);assert.equal(new Set(competitionRows).size,237);assert.ok(competitionRows.every(k=>participantKeys.has(k)));
 assert.equal(UEFA_2026_ASSOCIATION_STATUS.find(a=>a.associationId==='fa-rus')?.status,'SUSPENDED_UNTIL_FURTHER_NOTICE');
-console.log('Europe Final Audit: structural reference coverage PASS; direct-source caveats retained');
+// Final validation below retains the original structural assertions.
+
+// Final Validation: exact source snapshot membership tuples, not just totals.
+import validation from '../src/data/global/europeFinalValidation2026.json';
+import snap0 from '../src/data/global/europeClubMembershipBatchA.json';
+import snap1 from '../src/data/global/europeClubMembershipBatchC.json';
+import snap2 from '../src/data/global/europeClubMembershipBatchD.json';
+import snap3 from '../src/data/global/europeClubMembershipBatchE.json';
+import snap4 from '../src/data/global/europeClubMembershipBatchF.json';
+import snap5 from '../src/data/global/europeRemainingBatchA.json';
+import snap6 from '../src/data/global/europeRemainingBatchB.json';
+import snap7 from '../src/data/global/europeRemainingBatchC.json';
+import snap8 from '../src/data/global/europeRemainingBatchD.json';
+import snap9 from '../src/data/global/europeRemainingBatchE.json';
+import snap10 from '../src/data/global/europeRemainingBatchF.json';
+import snap11 from '../src/data/global/europeRemainingBatchG.json';
+import snap12 from '../src/data/global/europeRemainingBatchH.json';
+import snap13 from '../src/data/global/europeRemainingBatchI.json';
+import snap14 from '../src/data/global/europeRemainingBatchJ.json';
+import snap15 from '../src/data/global/europeRemainingBatchK.json';
+import snap16 from '../src/data/global/europeRemainingBatchL.json';
+type AuditSourceSnapshot={edition?:string;leagues:readonly {competitionId:string;tier:number;edition?:string;teams:readonly {id:string;parentClubId?:string|null}[]}[]};
+const validationSnapshots:readonly AuditSourceSnapshot[]=[snap0,snap1,snap2,snap3,snap4,snap5,snap6,snap7,snap8,snap9,snap10,snap11,snap12,snap13,snap14,snap15,snap16];
+const canonical=(id:string|null)=>id==='hr-dinamo-zagreb'?'ref-club-hr-dinamo-zagreb':id;
+const fingerprint=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(16).padStart(8,'0');};
+const allSnapshotTuples:string[]=[];
+assert.equal(validationSnapshots.length,17);
+assert.equal(validation.snapshots.length,validationSnapshots.length);
+for(let i=0;i<validationSnapshots.length;i++){
+ const raw=validationSnapshots[i], expected=validation.snapshots[i];
+ const rows=raw.leagues.flatMap(l=>l.teams.map(t=>({id:canonical(t.id),competitionId:l.competitionId,edition:l.edition??raw.edition,tier:l.tier,parentId:canonical(t.parentClubId??null)})));
+ const tuples=rows.map(t=>JSON.stringify([t.id,t.competitionId,t.edition,t.tier,t.parentId])).sort();
+ assert.equal(rows.length,expected.rows,expected.file);
+ assert.equal(raw.leagues.length,expected.groups,expected.file);
+ assert.equal(new Set(rows.map(t=>JSON.stringify([t.id,t.edition]))).size,rows.length,expected.file);
+ assert.equal(rows.filter(t=>t.parentId).length,expected.reserves,expected.file);
+ assert.equal(rows.filter(t=>t.parentId&&t.tier<=2).length,expected.top2Reserves,expected.file);
+ assert.equal(fingerprint(tuples.join('\n')),expected.fingerprint,expected.file);
+ for(const t of rows)if(t.parentId){assert.ok(rows.some(p=>p.id===t.parentId&&p.edition===t.edition&&!p.parentId),expected.file+' '+t.id);}
+ allSnapshotTuples.push(...tuples);
+}
+assert.equal(allSnapshotTuples.length,validation.snapshotTotals.rows);
+assert.equal(new Set(allSnapshotTuples).size,allSnapshotTuples.length);
+assert.deepEqual(allSnapshotTuples.sort(),current.map(m=>JSON.stringify([m.clubId,m.competitionId,m.edition,m.tier,m.parentClubId??null])).sort());
+assert.equal(validation.legacyReserveReferenceCorrections.length,29);
+for(const pair of validation.legacyReserveReferenceCorrections){
+ const club=getClubReference(pair.clubId),parent=getClubReference(pair.parentClubId);
+ assert.ok(club&&parent);assert.equal(club.legacyClubId,club.id);assert.equal(club.teamKind,'RESERVE');assert.equal(club.parentClubId,parent.id);
+ assert.equal(club.teamKindEvidence?.edition,'2026/27');assert.ok(club.teamKindEvidence?.sourceUrl.startsWith('https://'));
+ assert.equal(parent.teamKind,'FIRST_TEAM');assert.equal(parent.parentClubId,null);
+ assert.equal(current.find(m=>m.clubId===club.id)?.parentClubId,parent.id);
+}
+const armReview=validation.sourceReviews.find(s=>s.competitionId==='am-first-league')!;
+const armMembers=membershipsForEdition('am-first-league','2026/27');
+assert.equal(armReview.status,'FEDERATION_DIRECT_CONFIRMED');assert.equal(armMembers.length,14);
+assert.equal(armMembers.filter(m=>m.parentClubId).length,8);
+assert.ok(armMembers.every(m=>m.source==="https://www.ffa.am/hy/first-league/table"));
+assert.deepEqual(armMembers.map(m=>m.clubId).sort(),Object.keys({"am-olympia":"Օլիմպիա","am-bkma-2":"ԲԿՄԱ-2","am-bentonit":"Բենտոնիտ","am-andranik":"Անդրանիկ","am-avshar-ararat":"Ավշար Արարատ","am-lernayin-artsakh":"Լեռնային Արցախ","am-sardarapat-2":"Սարդարապատ ՖԱ-2","am-mika":"ՄԻԿԱ","am-urartu-2":"ՈՒրարտու-2","am-ararat-2":"Արարատ-2","am-noah-2":"Նոա-2","am-pyunik-academy":"Փյունիկ Ակադեմիա","am-shirak-2":"Շիրակ-2","am-ararat-armenia-2":"Արարատ-Արմենիա-2"}).sort());
+assert.equal(getClubReference('am-hayq'),undefined);
+assert.equal(validation.sourceReviews.find(s=>s.competitionId==='xk-first-league')?.status,'OFFICIAL_CLUB_COMPLETE_FEDERATION_FORMAT_CONFIRMED_DIRECT_TABLE_PENDING');
+assert.equal(validation.sourceReviews.find(s=>s.competitionId==='ad-segona-divisio')?.status,'OFFICIAL_INDEXED_FIXTURE_DIRECT_TABLE_PENDING');
+console.log('Europe Final Validation: exact snapshot comparison and legacy reserve role checks PASS; source caveats remain');
