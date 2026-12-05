@@ -1,0 +1,21 @@
+{
+  "edition": 2026,
+  "checkedOn": "2026-12-05",
+  "decisions": [
+    {
+      "id": "fa-rus",
+      "scope": "association",
+      "from": 2026,
+      "to": 2026,
+      "competition": "all",
+      "status": "exclude",
+      "source": "https://www.uefa.com/news-media/news/0272-148df1faf082-6e50b5ea1f84-1000--fifa-uefa-suspend-russian-clubs-and-national-teams/",
+      "confirmation": "https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/",
+      "note": "Confirmed for 2026/27 only in this snapshot; official suspension until further notice. Do not infer future reinstatement or auto-apply to domestic competitions."
+    }
+  ],
+  "accessCircular": {
+    "status": "LINK_LOCATED_ZIP_NOT_READ",
+    "url": "https://editorial.uefa.com/resources/02a6-20c7e4bad9ad-4a4cf586592b-1000/20260603_circular_2026_33_en.zip"
+  }
+}

@@ -9,3 +9,12 @@ Base 7279b6cb0acbdea826b7f6e94b8c44ceda1db528. Scope: six requested governance t
 Sources (consulted 2026-12-05):
 https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27-Online (Art. 3, 4, Annex D.2–D.8)
 https://documents.uefa.com/r/UEFA-Club-Licensing-and-Financial-Sustainability-Regulations-2026-Online
+
+## Follow-up verification (2026-12-05)
+- D.2 reference period separation, D.8 association tie-break and unresolved ties; no alphabetical official ranking. D.4 historical rule edition explicitly scoped. The reference-period arithmetic for future editions is a simulation assumption pending edition verification. The closing ledger checks a caller-supplied complete expected fixture manifest, ratified score, club ownership, competition stages, and duplicates; points and history are returned without mutating caller state. It is not automatically wired into WorldCareer and requires independently verified manifest and ranks/rounds, entitlement and special coefficient decisions. Future rules must be verified before closing with the same formula; synthetic tests do not establish official future rules. Zero entitlement remains a blocking special case. Not a full calendar or qualification generator.
+- National evidence now 70/330 partial and 260 missing; sources from official national federation indexes, not all clauses retrieved. Confirmed Russia suspension stored for 2026/27 only; no domestic consequences or assumed future reinstatement. Circular 33 located in official UEFA index but ZIP unavailable; do not claim access-list closure.
+- Executed exact retrieved-and-updated function bodies and both assertion functions in isolated JS: 137+21 assertions PASS; actual 55-row national matrix and confirmed exclusion also checked. Node wrapper/full TypeScript/build/regression not run. Canonical and legacy career paths unchanged; no main/production/Supabase/save/GFDB-10 changes.
+Sources:
+https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/D.2-Reference-periods-for-rankings-Online
+https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/D.8-Equal-coefficients-Online
+https://www.uefa.com/news-media/documents/circular-letters/

@@ -789,6 +789,118 @@
       "status": "partial",
       "source": "https://www.lfv.li/news?cHash=dcd0ce03c9827ccc9c0a53fc82250ebb&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=2628",
       "scope": "Two licensing levels: national cup and UEFA; individual club evidence must be separately recorded."
+    },
+    {
+      "association": "fa-fra",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fff.fr/11-les-reglements/151-les-statuts-et-reglements-de-la-fff.html",
+      "scope": "2026/27 official catalogue; statutes, disciplinary annex, licence issue and UEFA club licensing annex."
+    },
+    {
+      "association": "fa-fra",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fff.fr/11-les-reglements/151-les-statuts-et-reglements-de-la-fff.html",
+      "scope": "2026/27 official catalogue; statutes, disciplinary annex, licence issue and UEFA club licensing annex."
+    },
+    {
+      "association": "fa-fra",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fff.fr/11-les-reglements/151-les-statuts-et-reglements-de-la-fff.html",
+      "scope": "2026/27 official catalogue; statutes, disciplinary annex, licence issue and UEFA club licensing annex."
+    },
+    {
+      "association": "fa-fra",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fff.fr/11-les-reglements/151-les-statuts-et-reglements-de-la-fff.html",
+      "scope": "2026/27 official catalogue; statutes, disciplinary annex, licence issue and UEFA club licensing annex."
+    },
+    {
+      "association": "fa-ger",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.dfb.de/ueber-uns/verbandsrecht/satzung-und-ordnungen",
+      "scope": "Official 2026 DFB statutes and legal/procedural regulations directory; individual clauses pending."
+    },
+    {
+      "association": "fa-ger",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.dfb.de/ueber-uns/verbandsrecht/satzung-und-ordnungen",
+      "scope": "Official 2026 DFB statutes and legal/procedural regulations directory; individual clauses pending."
+    },
+    {
+      "association": "fa-ger",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.dfb.de/ueber-uns/verbandsrecht/satzung-und-ordnungen",
+      "scope": "Official 2026 DFB statutes and legal/procedural regulations directory; individual clauses pending."
+    },
+    {
+      "association": "fa-eng",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.thefa.com/football-rules-governance?la=en",
+      "scope": "2026/27 handbook, disciplinary notices and player registration directory."
+    },
+    {
+      "association": "fa-eng",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.thefa.com/football-rules-governance?la=en",
+      "scope": "2026/27 handbook, disciplinary notices and player registration directory."
+    },
+    {
+      "association": "fa-esp",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://rfef.es/es/federacion/transparencia/estatutos",
+      "scope": "Statutes effective 13 November 2026; detailed clauses pending."
+    },
+    {
+      "association": "fa-esp",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://rfef.es/es/federacion/normativas-y-circulares/codigo-disciplinario",
+      "scope": "Disciplinary code ratified 3 March 2026; detailed clauses pending."
+    },
+    {
+      "association": "fa-ita",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.figc.it/it/full-html?path=/federazione/la-federazione/organi/organi-federali",
+      "scope": "Official description of statutory, sports justice and national/UEFA licensing instruments; edition clauses pending."
+    },
+    {
+      "association": "fa-ita",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.figc.it/it/full-html?path=/federazione/la-federazione/organi/organi-federali",
+      "scope": "Official description of statutory, sports justice and national/UEFA licensing instruments; edition clauses pending."
+    },
+    {
+      "association": "fa-ita",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.figc.it/it/full-html?path=/federazione/la-federazione/organi/organi-federali",
+      "scope": "Official description of statutory, sports justice and national/UEFA licensing instruments; edition clauses pending."
     }
   ],
   "status": "PARTIAL_NATIONAL_EVIDENCE",
@@ -796,8 +908,8 @@
   "coverage": {
     "associationCount": 55,
     "categorySlots": 330,
-    "partial": 56,
-    "missing": 274,
+    "partial": 70,
+    "missing": 260,
     "verifiedComplete": 0
   }
 }
