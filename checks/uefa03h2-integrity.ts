@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {initialEuropeWorldCareer,europeCareerGroups,worldCalendar,worldLeagueStageStatus,worldLeaguePolicy,validateWorldCareer,validateCanonicalCareerSnapshot,syncCanonicalLeagueResults} from '../src/game/worldCareerEngine';
+import {createUnifiedManagerCareer,HANSI_FLICK_PRESET} from '../src/game/managerEngine';
+import {hydrateCareerSnapshot,buildCareerRow} from '../src/lib/cloudRows';
+import {careerCompetitions} from '../src/game/competitionRegistry';
+import {hubRules} from '../src/game/competitionHub';
+import {europeLeagueRoundDate} from '../src/game/europeLeaguePolicy';
+import {assertRegularLock,regularStageComplete,regularKey} from '../src/game/canonicalLeagueIntegrity';
+const world=initialEuropeWorldCareer(),groups=europeCareerGroups(),calendar=worldCalendar(world);
+assert.equal(groups.length,137);assert.equal(Object.keys(world.membership).length,1990);assert.equal(calendar.length,30691);
+for(const g of groups){
+ const p=worldLeaguePolicy(world,g.competitionId)!;
+ const fs=calendar.filter(f=>f.competitionId===g.competitionId);
+ assert.equal(worldLeagueStageStatus(world,g.competitionId,'9999-12-31',17,fs)!.complete,true);
+ assert.equal(worldLeagueStageStatus(world,g.competitionId,'9999-12-31',17,[fs[0],...fs.slice(0,-1)])!.complete,false);
+ assert.equal(worldLeagueStageStatus(world,g.competitionId,'9999-12-31',17,fs)!.finalAdjudicationAllowed,false);
+ for(let i=1;i<=p.expectedRounds!;i++)assert.ok(europeLeagueRoundDate(p,i,p.expectedRounds!)>=p.start);
+}
+assert.deepEqual(worldLeaguePolicy(world,'pt-liga3-a')!.phase!.sharedStageGroups,['pt-liga3-a','pt-liga3-b']);
+const state=createUnifiedManagerCareer({...HANSI_FLICK_PRESET,clubId:'es-barcelona',eraId:'2026'});
+validateCanonicalCareerSnapshot(state);
+assert.deepEqual(hydrateCareerSnapshot(JSON.parse(JSON.stringify(buildCareerRow('uefa03h2',state).state))),state);
+const f=calendar.find(f=>f.competitionId===state.leagueId)!;
+const fixture={round:f.round,homeClubId:f.home,awayClubId:f.away,played:true,playedDate:f.date,homeGoals:1,awayGoals:0};
+const synced=syncCanonicalLeagueResults(world,state.leagueId,[fixture])!;
+validateWorldCareer(JSON.parse(JSON.stringify(synced)));
+assert.throws(()=>syncCanonicalLeagueResults(world,state.leagueId,[{...fixture,round:999}]));
+assert.throws(()=>syncCanonicalLeagueResults(world,state.leagueId,[{...fixture,playedDate:'2025-01-01'}]));
+const invalidKey=regularKey(world.season,state.leagueId,999,f.home,f.away);
+assert.throws(()=>validateWorldCareer({...world,simulationDates:{[invalidKey]:f.date},leagueScoreOverrides:{[invalidKey]:[1,0]}}));
+assert.throws(()=>validateCanonicalCareerSnapshot({...state,fixtures:[{...state.fixtures[0],round:999},...state.fixtures.slice(1)]}));
+assert.throws(()=>validateCanonicalCareerSnapshot({...state,table:[{...state.table[0],points:99},...state.table.slice(1)]}));
+const complete=state.fixtures.map(f=>({...f,played:true,homeGoals:1,awayGoals:0}));
+assert.equal(careerCompetitions({...state,fixtures:complete}).find(c=>c.id===state.leagueId)!.status,'active');
+assert.equal(worldLeagueStageStatus(world,state.leagueId,'9999-12-31',17,calendar,state.fixtures)!.complete,false);
+assert.ok(hubRules(state,state.leagueId).some(s=>s.includes('الحسم النهائي')));
+console.log('UEFA-03H2 integration PASS');

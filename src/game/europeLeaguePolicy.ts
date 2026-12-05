@@ -1,8 +1,8 @@
-import {addDays} from './seasonDates';
+import {addDays,isCalendarDate} from './seasonDates';
 import {leagueRules, type LeagueRules} from './leagueRulesEngine';
 export type LeagueEdition='2026'|'2026/27';
 export type EuropeLeaguePolicy={edition:LeagueEdition;rules:LeagueRules;calendarStatus:'SOURCED_WINDOW'|'PARTIAL_WINDOW'|'SIMULATION_WINDOW';sourceUrl:string|null;start:string;end:string;rulesStatus:'SIMULATION'|'PARTIAL_SOURCE';format:'DOUBLE_ROUND_ROBIN_SIMULATION'|'REGULAR_DOUBLE_ROUND_ROBIN'|'REGULAR_TRIPLE_ROUND_ROBIN'|'REGULAR_QUADRUPLE_ROUND_ROBIN'|'REGULAR_SINGLE_ROUND_ROBIN';expectedClubs?:number;expectedRounds?:number;rankingSource:string|null;pending:string|null;phase?:PhaseAudit;nominalRoundDates?:readonly string[];roundAnchors?:readonly {round:number;date:string}[];};
-export type PhaseAudit={formatSource:string;phase:'REGULAR_FINAL'|'PROMOTION_PLAYOFF'|'SPLIT_CHAMPIONSHIP_RELEGATION'|'EUROPE_AND_RELEGATION_PLAYOFFS'|'PERIOD_AND_PROMOTION_PLAYOFFS'|'UNVERIFIED_FINAL'|'MEMBERSHIP_CONFLICT';formatVerified?:boolean;officialClubs?:number;directPromotion?:number;directRelegation?:number;playoffRanks?:readonly [number,number];playoffLegs?:number;playoffFinalSeed?:number;reserveTopTier?:'PROHIBITED'|'UNRESOLVED'|'PARENT_IN_TARGET';reserveSource?:string;periodMatches?:readonly number[];destinationLeague?:string;externalPlayoffRank?:number;playoffLadder?:readonly number[];carryover?:'FULL'|'HALF_ROUNDING_PENDING'|'MUTUAL_HALF_FLOOR';middleGroup?:{ranks:readonly [number,number];rounds:number};mixedNextStage?:{topRanks:readonly [number,number];lowerRanks:readonly [number,number];externalTeams:number};historicalExclusion?:string;lowerStageLabel?:'CHALLENGE';reserveRelegation?:'PROHIBITED';nextEditionClubs?:number;officialSeasonEnd?:string;placementPlayoffRanks?:readonly [number,number];placementPlayoffLegs?:number;relegationGroupRanks?:readonly [number,number];postRegularRounds?:number;postRegularSource?:string;closingSource?:string;split?:{qualifyingRanks:readonly [number,number];championshipGroups:number;championshipTeams:number;championshipRounds:number;relegationGroups:number;relegationTeamsPerGroup:number;relegationRounds:number}};
+export type PhaseAudit={formatSource:string;phase:'REGULAR_FINAL'|'PROMOTION_PLAYOFF'|'SPLIT_CHAMPIONSHIP_RELEGATION'|'EUROPE_AND_RELEGATION_PLAYOFFS'|'PERIOD_AND_PROMOTION_PLAYOFFS'|'UNVERIFIED_FINAL'|'MEMBERSHIP_CONFLICT';formatVerified?:boolean;sharedStageGroups?:readonly string[];officialClubs?:number;directPromotion?:number;directRelegation?:number;playoffRanks?:readonly [number,number];playoffLegs?:number;playoffFinalSeed?:number;reserveTopTier?:'PROHIBITED'|'UNRESOLVED'|'PARENT_IN_TARGET';reserveSource?:string;periodMatches?:readonly number[];destinationLeague?:string;externalPlayoffRank?:number;playoffLadder?:readonly number[];carryover?:'FULL'|'HALF_ROUNDING_PENDING'|'MUTUAL_HALF_FLOOR';middleGroup?:{ranks:readonly [number,number];rounds:number};mixedNextStage?:{topRanks:readonly [number,number];lowerRanks:readonly [number,number];externalTeams:number};historicalExclusion?:string;lowerStageLabel?:'CHALLENGE';reserveRelegation?:'PROHIBITED';nextEditionClubs?:number;officialSeasonEnd?:string;placementPlayoffRanks?:readonly [number,number];placementPlayoffLegs?:number;relegationGroupRanks?:readonly [number,number];postRegularRounds?:number;postRegularSource?:string;closingSource?:string;split?:{qualifyingRanks:readonly [number,number];championshipGroups:number;championshipTeams:number;championshipRounds:number;relegationGroups:number;relegationTeamsPerGroup:number;relegationRounds:number}};
 type AuditEntry={id:string;edition?:LeagueEdition;simulationEnd?:string;legs?:1|2|3|4;nominalRoundDates?:readonly string[];roundAnchors?:readonly {round:number;date:string}[];clubs:number;rounds:number;start:string|null;end:string|null;calendarSource:string|null;rank:LeagueRules['tieBreak']|null;rankingSource:string|null;pending:string};
 // 19 registered groups, official organizers' publications, 2026/27. Regular
 // rounds only. Generated matchdays are never described as official fixtures.
@@ -269,7 +269,11 @@ export const UEFA03C_AUDIT:readonly (AuditEntry&PhaseAudit)[]=[
       "relegationGroups": 2,
       "relegationTeamsPerGroup": 6,
       "relegationRounds": 10
-    }
+    },
+    "sharedStageGroups": [
+      "pt-liga3-a",
+      "pt-liga3-b"
+    ]
   },
   {
     "id": "pt-liga3-b",
@@ -294,7 +298,11 @@ export const UEFA03C_AUDIT:readonly (AuditEntry&PhaseAudit)[]=[
       "relegationGroups": 2,
       "relegationTeamsPerGroup": 6,
       "relegationRounds": 10
-    }
+    },
+    "sharedStageGroups": [
+      "pt-liga3-a",
+      "pt-liga3-b"
+    ]
   },
   {
     "id": "nl-eredivisie",
@@ -2531,12 +2539,15 @@ export function europeLeaguePolicy(leagueId:string,edition:LeagueEdition,associa
 export function europeLeagueRoundDate(policy:EuropeLeaguePolicy,round:number,totalRounds:number):string{
  if(!Number.isSafeInteger(round)||!Number.isSafeInteger(totalRounds)||round<1||round>totalRounds)throw Error('Invalid round');
  if(policy.expectedRounds!==undefined&&policy.expectedRounds!==totalRounds)throw Error('Audited round count mismatch');
+ if(!isCalendarDate(policy.start)||!isCalendarDate(policy.end)||policy.start>policy.end)throw Error('Invalid season window');
  if(policy.nominalRoundDates){
-  if(policy.nominalRoundDates.length!==totalRounds)throw Error('Nominal calendar length mismatch');
+  const ds=policy.nominalRoundDates;
+  if(ds.length!==totalRounds||ds[0]!==policy.start||ds[ds.length-1]!==policy.end||ds.some((d,i)=>!isCalendarDate(d)||(i>0&&Date.parse(d)-Date.parse(ds[i-1])<172800000)))throw Error('Invalid nominal round dates');
   return policy.nominalRoundDates[round-1];
  }
  if(policy.roundAnchors?.length&&totalRounds>1){
   const anchors=[{round:1,date:policy.start},...policy.roundAnchors,{round:totalRounds,date:policy.end}];
+  if(anchors.some((a,i)=>!Number.isSafeInteger(a.round)||!isCalendarDate(a.date)||(i>0&&(a.round<=anchors[i-1].round||Date.parse(a.date)-Date.parse(anchors[i-1].date)<172800000*(a.round-anchors[i-1].round)))))throw Error('Invalid calendar anchors');
   const right=anchors.findIndex(a=>a.round>=round);
   if(right===0)return anchors[0].date;
   const a=anchors[right-1],b=anchors[right],span=Math.round((Date.parse(b.date)-Date.parse(a.date))/86400000);

@@ -1,6 +1,6 @@
 import {validateCompetitionHistory} from "../game/competitionHistory";
 import { validateCompetitionStatistics } from "../game/competitionStatistics";
-import { validateWorldCareer } from '../game/worldCareerEngine';
+import { validateWorldCareer,validateCanonicalCareerSnapshot } from '../game/worldCareerEngine';
 import type { ManagerCareerState, MatchSummary } from '../types/career';
 import {buildHallOfFameMutableFields,buildManagerCareerMutableFields,buildMatchLogFields,sanitizeId} from './careerCloudPayloads';
 const isSafeUid = (uid: string) => /^[a-zA-Z0-9_-]{1,128}$/.test(uid);
@@ -9,6 +9,7 @@ export function buildCareerRow(uid: string, state: ManagerCareerState) {
     throw new Error('Invalid owner UID');
   }
   if (state.worldCareer !== undefined) validateWorldCareer(state.worldCareer);
+  validateCanonicalCareerSnapshot(state);
   validatePromotionSnapshot(state);
   validateCompetitionStatistics(state);
   validateCompetitionHistory(state);
@@ -87,6 +88,7 @@ export function hydrateCareerSnapshot(raw: unknown): ManagerCareerState {
   const state = raw as ManagerCareerState;
   if (state.version !== 2 || !state.coach || !Array.isArray(state.squad)) throw Error("Invalid remote career");
   if (state.worldCareer !== undefined) validateWorldCareer(state.worldCareer);
+  validateCanonicalCareerSnapshot(state);
   validatePromotionSnapshot(state);
   validateCompetitionStatistics(state);
   validateCompetitionHistory(state);

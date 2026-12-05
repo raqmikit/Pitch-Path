@@ -12,6 +12,7 @@ import {championsCareer,type CareerEuropeanCup} from './championsCareerEngine';
 import {competitionEntrants} from './competitionStatistics';
 import {competitionFinanceReport} from './competitionFinance';
 import {leagueRules} from './leagueRulesEngine';
+import {worldLeaguePolicy} from './worldCareerEngine';
 import {CUP_RULES} from './domesticCupRules';
 import {SUPER_CUP_RULES} from './superCupEngine';
 import {getLeagueById} from '../data/worldDatabase';
@@ -61,6 +62,8 @@ export function hubSummary(state:ManagerCareerState,id:string,rows:readonly HubM
  const finance=competitionFinanceReport(state).entries.filter(e=>e.competitionId===id);return {entrants,wins,draws,losses,gf,ga,played:played.length,next:mine.find(f=>!f.played),last:played[played.length-1],finance,total:finance.reduce((n,e)=>n+e.amount,0)};
 }
 export function hubRules(state:ManagerCareerState,id:string):string[]{
+ const p=worldLeaguePolicy(state.worldCareer,id);if(p)return [`الفوز ${p.rules.win} نقاط · التعادل ${p.rules.draw} · الخسارة ${p.rules.loss}`,`${p.rules.legs} مواجهات لكل خصم · ${p.expectedRounds??'غير محدد'} جولة عادية`,p.rulesStatus==='PARTIAL_SOURCE'?'معايير ترتيب موثقة جزئياً':'قواعد ترتيب مؤقتة للمحاكاة','الحسم النهائي والمراحل الإضافية والصعود والهبوط غير معتمدة بعد.'];
+ if(state.worldCareer?.membershipSource==='UEFA_2026_REFERENCE')return ['هذه المسابقة غير مفعلة في المسيرة الأوروبية الحالية.'];
  if(id===state.leagueId){const r=leagueRules(state.countryId),l=getLeagueById(id);return [`الفوز ${r.win} نقاط · التعادل ${r.draw} · الخسارة ${r.loss}`,`${r.legs} مواجهات لكل خصم`,r.tieBreak==='head-to-head'?'المواجهات المباشرة ضمن قواعد الترتيب':'فارق الأهداف ضمن قواعد الترتيب',`الصعود: ${l.promotionSpots} · الهبوط: ${l.relegationSpots} · التأهل القاري: ${l.continentalSpots} (مواقع النموذج)`,`جائزة البطل في النموذج: ${l.prizeMoneyChampion.toLocaleString()} €`];}
  const c=state.board.domesticCups?.find(c=>c.id===id&&c.season===state.season);if(c){const r=CUP_RULES[c.id];return ['خروج المغلوب',`${c.stageCount??4} أدوار`,r.earlyEntryLowerTiers?'دخول مبكر للدرجات الدنيا':'قرعة حسب النموذج',!c.legacySingleLeg&&r.twoLegSemiFinalTarget?'نصف النهائي ذهاب وإياب':'أدوار بنظام مباراة واحدة',`جائزة البطل في النموذج: ${c.prizeMoneyWinner.toLocaleString()} €`];}
  if(id==='ucl'||id==='europa'||id==='conference'){const c=championsCareer(state,id);return [`${c.entrants.length} نادياً · ${id==='conference'?6:8} مباريات لكل نادٍ في مرحلة الدوري`,'المراكز 1–8: دور 16 · 9–24: الملحق · 25–36: إقصاء','الأدوار الإقصائية ذهاب وإياب، النهائي مباراة واحدة',c.restrictedDraw?'القرعة اجتازت قيود المحرك':'قرعة بديلة غير مطابقة لجميع قيود UEFA'];}

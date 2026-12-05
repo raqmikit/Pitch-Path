@@ -63,7 +63,7 @@ export const WorldDatabaseTab: React.FC<WorldDatabaseTabProps> = ({
     if(activeEuropeGroup.competitionId===career.leagueId)return career.table.map(r=>({id:r.clubId,played:r.played,points:r.points,gf:r.goalsFor,ga:r.goalsAgainst}));
     return worldLeagueTable(career.worldCareer,activeEuropeGroup.competitionId,currentCalendarDate(career),career.board.clock?.hour??8,combinedWorldCalendar(career));
   },[canonical,career,activeEuropeGroup?.competitionId]);
-  const stageStatus=useMemo(()=>canonical&&career.worldCareer&&activeEuropeGroup?worldLeagueStageStatus(career.worldCareer,activeEuropeGroup.competitionId,currentCalendarDate(career),career.board.clock?.hour??8):null,[canonical,career,activeEuropeGroup?.competitionId]);
+  const stageStatus=useMemo(()=>canonical&&career.worldCareer&&activeEuropeGroup?worldLeagueStageStatus(career.worldCareer,activeEuropeGroup.competitionId,currentCalendarDate(career),career.board.clock?.hour??8,combinedWorldCalendar(career),activeEuropeGroup.competitionId===career.leagueId?career.fixtures:undefined):null,[canonical,career,activeEuropeGroup?.competitionId]);
   const referenceClubNames=useMemo(()=>new Map(europe.clubs.map(c=>[c.id,c.name])),[europe]);
 
 
@@ -160,6 +160,7 @@ export const WorldDatabaseTab: React.FC<WorldDatabaseTabProps> = ({
           {canonical?<div className="overflow-x-auto"><p className="text-xs text-amber-300">نتائج اللعبة لا نتائج حقيقية. {groupPolicy?.rules.legs===1?'مواجهة واحدة لكل زوج من الأندية':groupPolicy?.rules.legs===4?'أربع مواجهات لكل زوج من الأندية':groupPolicy?.rules.legs===3?'ثلاث مواجهات لكل زوج من الأندية':groupPolicy?.format==='REGULAR_DOUBLE_ROUND_ROBIN'?'عدد الجولات العادية مطابق للجرد المدقق':'نظام ذهاب وإياب للمحاكاة'}؛ {groupPolicy?.rulesStatus==='PARTIAL_SOURCE'?'معايير ترتيب موثقة جزئياً، والحسم النهائي غير معتمد':'ترتيب محاكاة'}؛ {groupPolicy?.calendarStatus==='SOURCED_WINDOW'?'حدود جولات موسمية موثقة، مواعيد مولدة':groupPolicy?.calendarStatus==='PARTIAL_WINDOW'?'حدود موسمية موثقة جزئياً، مواعيد مولدة':'تقويم مولد'}. {groupPolicy?.pending&&' توجد قواعد نهائية قيد التدقيق.'}</p>
             {stageStatus&&<div className="text-xs border border-[var(--fcl-border)] p-2 rounded space-y-1">
               <p>{stageStatus.status==='MEMBERSHIP_CONFLICT'?'تعارض عدد الأندية مع اللائحة الرسمية؛ النتائج غير معتمدة للحسم النهائي':stageStatus.complete?'انتهت المرحلة العادية — الحسم النهائي معلق':'المرحلة العادية'}</p>
+              {stageStatus.phase.sharedStageGroups&&<p>المرحلة التالية مشتركة بين المجموعات: {stageStatus.phase.sharedStageGroups.join(' / ')}؛ الأعداد أدناه تخص المرحلة المشتركة.</p>}
               {stageStatus.phase.split&&<p>مرحلة التتويج: {stageStatus.phase.split.championshipTeams} نادٍ / {stageStatus.phase.split.championshipRounds} جولة؛ {stageStatus.phase.lowerStageLabel==='CHALLENGE'?'مجموعة التحدي':'البقاء والهبوط'}: {stageStatus.phase.split.relegationGroups} مجموعة من {stageStatus.phase.split.relegationTeamsPerGroup} / {stageStatus.phase.split.relegationRounds} جولات. التنفيذ النهائي معلق.</p>}
               {stageStatus.phase.middleGroup&&<p>مجموعة وسطى: المراكز {stageStatus.phase.middleGroup.ranks.join('–')} / {stageStatus.phase.middleGroup.rounds} جولات، التنفيذ معلق.</p>}
               {stageStatus.phase.mixedNextStage&&<p>تتأهل المراكز {stageStatus.phase.mixedNextStage.topRanks.join('–')} لمرحلة التتويج؛ المراكز {stageStatus.phase.mixedNextStage.lowerRanks.join('–')} تنضم إلى {stageStatus.phase.mixedNextStage.externalTeams} أندية من الدرجة الثانية. التنفيذ معلق.</p>}
@@ -177,7 +178,7 @@ export const WorldDatabaseTab: React.FC<WorldDatabaseTabProps> = ({
               {stageStatus.phase.periodMatches&&<p>فترات الموسم: {stageStatus.phase.periodMatches.join(' / ')} مباريات؛ نتائج الفترات غير معتمدة.</p>}
               {stageStatus.phase.directRelegation!==undefined&&<p>عدد الهابطين المباشرين في اللائحة: {stageStatus.phase.directRelegation}</p>}
               {stageStatus.phase.reserveTopTier==='PROHIBITED'&&<p>الفرق B غير مؤهلة للصعود للدرجة الأولى.</p>}
-              <a href={stageStatus.phase.formatSource} target="_blank" rel="noreferrer" className="underline">مصدر نظام المسابقة</a>
+              {stageStatus.phase.formatSource&&<a href={stageStatus.phase.formatSource} target="_blank" rel="noreferrer" className="underline">مصدر نظام المسابقة</a>}
             </div>}
             <table className="w-full text-xs text-right"><thead><tr><th>م</th><th>النادي</th><th>لعب</th><th>فارق</th><th>نقاط</th></tr></thead><tbody>
               {liveEuropeTable.map((r,i)=><tr key={r.id} className="border-t border-[var(--fcl-border)]"><td>{i+1}</td><td>{referenceClubNames.get(r.id)??r.id}</td><td>{r.played}</td><td>{r.gf-r.ga}</td><td>{r.points}</td></tr>)}

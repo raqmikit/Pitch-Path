@@ -24,7 +24,7 @@ import { persistCalendarSchedule, advanceCalendar, addDays, leagueDate, weekday,
 import { travelPlan, travelRecord } from "./travelCalendarEngine";
 import { afterMatchFitness, medicalStaffLevel, matchReadiness } from "./medicalEngine";
 import { trainingAbility, rollPlayerLifecycle, progressPlayer, individualAttributes } from './playerEngine';
-import { syncCanonicalLeagueResults, worldLeaguePolicy, worldLeagueRoundDate, initialEuropeWorldCareer, hasCanonicalEuropeMembership, canManageEuropeClub, isEuropeCareerLeaguePlayable, initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
+import { validateCanonicalCareerSnapshot, syncCanonicalLeagueResults, worldLeaguePolicy, worldLeagueRoundDate, initialEuropeWorldCareer, hasCanonicalEuropeMembership, canManageEuropeClub, isEuropeCareerLeaguePlayable, initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
 import { repairSavedTactics, ensureAdvancedTactics, getFormationMeta } from './tacticsAndDevEngine';
 import { professionalCareer, trackProfessionalCareer, isUnemployed, endEmployment, reviewEmployment } from './professionalCareer';
 import {
@@ -574,7 +574,10 @@ export function createUnifiedManagerCareer(config:NewManagerConfig):ManagerCaree
   const world=initialEuropeWorldCareer();
   if(!canManageEuropeClub(world,profile.id))throw Error('هذا النادي أو مجموعته لا يملك جميع متطلبات المحاكاة بعد.');
   const state=createManagerCareerBase(config,world);
-  return {...state,worldCareer:world,professional:professionalCareer(state)};
+  const first=state.fixtures.find(f=>f.homeClubId===state.clubId||f.awayClubId===state.clubId);
+  const start=worldLeagueRoundDate(world,state.leagueId,1,state.totalRounds)!;
+  const date=addDays(start,-6);
+  return {...state,currentRound:first?.round??1,board:{...state.board,clock:{...DEFAULT_CLOCK,date,dayIndex:weekday(date)}},worldCareer:world,professional:professionalCareer(state)};
  }
  const state=createManagerCareer(config);
  return state.worldCareer?{...state,worldCareer:{...state.worldCareer,domesticCupOverrides:initialDomesticEditions(state.season)}}:state;
@@ -3244,6 +3247,7 @@ export function playDomesticCupRound(
 
 export function saveManagerCareerToStorage(state: ManagerCareerState, uid?: string): boolean {
   try {
+    if(hasCanonicalEuropeMembership(state.worldCareer)){validateWorldCareer(state.worldCareer!);validateCanonicalCareerSnapshot(state);}
     localStorage.setItem(uid ? `${MANAGER_STORAGE_KEY}:${uid}` : MANAGER_STORAGE_KEY, JSON.stringify(state));
     return true;
   } catch {
@@ -3261,6 +3265,7 @@ export function loadManagerCareerFromStorage(uid?: string): ManagerCareerState |
       return null;
     }
     if(parsed.worldCareer)validateWorldCareer(parsed.worldCareer);
+    validateCanonicalCareerSnapshot(parsed);
     validatePromotionSnapshot(parsed);
     validateCompetitionStatistics(parsed);
     validateCompetitionHistory(parsed);

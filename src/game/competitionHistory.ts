@@ -2,7 +2,7 @@ import type {ManagerCareerState} from '../types/career';
 import {WORLD_LEAGUES, DOMESTIC_CUPS_CATALOG} from '../data/worldDatabase';
 import {careerCompetitionResults,type CompetitionResult,teamCompetitionStatistics} from './competitionStatistics';
 import {count} from './competitionMatchDetails';
-import {worldLeagueResults, type WorldCareer} from './worldCareerEngine';
+import {worldLeagueResults,worldLeaguePolicy, type WorldCareer} from './worldCareerEngine';
 import {worldExtraCompetitions} from './worldExtraCompetitions';
 import {worldDomesticCalendar} from './worldDomesticCalendar';
 import {combinedWorldCalendar} from './combinedWorldCalendar';
@@ -34,8 +34,8 @@ export function archiveCompetitionSeason(s:ManagerCareerState,nextWorld?:WorldCa
  const rows=(id:string):HistoryRow[]=>local.filter(r=>r.competitionId===id);
  const cupPhase=(stage:number,leg?:number)=>`round-${stage}${leg?`-leg-${leg}`:''}`;
  const world=s.worldCareer,finished=world?.season===s.season&&nextWorld?.season===s.season+1?nextWorld.lastSeason:undefined;
- const ranking=finished?.rankings?.[s.leagueId]??rankLeague(s.table.map(r=>({id:r.clubId,points:r.points,gf:r.goalsFor,ga:r.goalsAgainst})),s.fixtures.flatMap(f=>f.played&&count(f.homeGoals)&&count(f.awayGoals)?[{round:f.round,home:f.homeClubId,away:f.awayClubId,homeGoals:f.homeGoals,awayGoals:f.awayGoals}]:[]),leagueRules(s.countryId)).map(r=>r.id);
- const leagueComplete=s.fixtures.length>0&&s.fixtures.every(f=>f.played&&count(f.homeGoals)&&count(f.awayGoals));
+ const ranking=finished?.rankings?.[s.leagueId]??rankLeague(s.table.map(r=>({id:r.clubId,points:r.points,gf:r.goalsFor,ga:r.goalsAgainst})),s.fixtures.flatMap(f=>f.played&&count(f.homeGoals)&&count(f.awayGoals)?[{round:f.round,home:f.homeClubId,away:f.awayClubId,homeGoals:f.homeGoals,awayGoals:f.awayGoals}]:[]),worldLeaguePolicy(s.worldCareer,s.leagueId)?.rules??leagueRules(s.countryId)).map(r=>r.id);
+ const leagueComplete=s.worldCareer?.membershipSource!=='UEFA_2026_REFERENCE'&&s.fixtures.length>0&&s.fixtures.every(f=>f.played&&count(f.homeGoals)&&count(f.awayGoals));
  add(s.leagueId,'career',rows(s.leagueId),{complete:leagueComplete,champion:leagueComplete?ranking[0]:undefined,runnerUp:leagueComplete?ranking[1]:undefined,ranking});
  for(const c of s.board.domesticCups??[]){if(c.season!==s.season)continue;const champion=c.completed?c.championClubId??undefined:undefined;const final=c.ties.filter(t=>t.played&&t.stage===c.currentStage).slice(-1)[0];const ties=new Map(c.ties.map(t=>[t.id,t]));const results=rows(c.id).map(r=>{const t=ties.get(r.id);const pen=t?.decidedByPenalties?t.penScoreAr?.match(/^(\d+)-(\d+)/):undefined;return {...r,phase:t?cupPhase(t.stage,t.leg):r.phase,...(pen?{penalties:[Number(pen[1]),Number(pen[2])] as [number,number]}:{})};});add(c.id,'career',results,{complete:!!champion,champion,runnerUp:opponent(champion,final?.homeClubId,final?.awayClubId)});}
  if(s.continentId==='europe')for(const id of ['ucl','europa','conference'] as const){const c=championsCareer(s,id),champion=c.knockout?.champion;const final=c.knockout?.stages.find(t=>t.name==='final')?.ties[0]?.fixtures[0];const phase=europeanPhase(c);const stages=new Map<string,{phase:string;winner?:string;penalties?:[number,number]}>();for(const stage of c.knockout?.stages??[])for(const tie of stage.ties)tie.results.forEach((_,j)=>{const last=j===tie.fixtures.length-1;stages.set(`${id}-${s.season}-${tie.id}-${j}`,{phase:`${stage.name}-leg-${j+1}`,...(last&&tie.winner?{winner:tie.winner}:{}),...(last&&tie.penalties?{penalties:[tie.penalties.home,tie.penalties.away]}:{})});});const results=rows(id).map(r=>({...r,...stages.get(r.id)}));if(results.length||champion)add(id,'career',results,{complete:!!champion,champion,runnerUp:opponent(champion,final?.home,final?.away),...(phase.complete?{ranking:phase.ranks.map(r=>r.id)}:{})});}
