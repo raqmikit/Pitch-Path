@@ -1,8 +1,8 @@
-import { leagueFixtures, type Result } from './competitionEngine';
-export type LeagueRules = { win:number; draw:number; loss:number; legs:1|2; tieBreak:'overall'|'head-to-head'|'premier-league'|'rfef'|'serie-a'; status:'simulation' };
+import { leagueFixturesForLegs, type Result } from './competitionEngine';
+export type LeagueRules = { win:number; draw:number; loss:number; legs:1|2|3; tieBreak:'overall'|'head-to-head'|'premier-league'|'rfef'|'serie-a'; status:'simulation' };
 // Explicit simulation policy; official country-specific exceptions remain pending.
 export function leagueRules(countryId:string):LeagueRules {return {win:3,draw:1,loss:0,legs:2,tieBreak:countryId==='spain'?'head-to-head':'overall',status:'simulation'};}
-export function leaguePlan(ids:readonly string[],rules:LeagueRules){const fixtures=leagueFixtures(ids,rules.legs===2);return {fixtures,rounds:Math.max(...fixtures.map(f=>f.round)),matches:fixtures.length};}
+export function leaguePlan(ids:readonly string[],rules:LeagueRules){const fixtures=leagueFixturesForLegs(ids,rules.legs);return {fixtures,rounds:Math.max(...fixtures.map(f=>f.round)),matches:fixtures.length};}
 type Row={id:string;points:number;gf:number;ga:number};
 export function rankLeague<T extends Row>(rows:readonly T[],results:readonly Result[],rules:LeagueRules):T[]{
  const overall=(a:T,b:T)=>b.points-a.points||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.id.localeCompare(b.id);

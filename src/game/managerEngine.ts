@@ -350,10 +350,10 @@ export function computeAverageStamina(squad: SquadPlayer[]): number {
   return Math.round(group.reduce((acc, p) => acc + matchReadiness(p), 0) / group.length);
 }
 
-export function generateLeagueSchedule(clubIds: string[]): Fixture[] {
+export function generateLeagueSchedule(clubIds: string[],rules?:LeagueRules): Fixture[] {
   if(clubIds.length<2) return [];
   const counts = new Map<number,number>();
-  return leaguePlan(clubIds,leagueRules('')).fixtures.map(f=>{
+  return leaguePlan(clubIds,rules??leagueRules('')).fixtures.map(f=>{
     const index=counts.get(f.round)??0;counts.set(f.round,index+1);
     return {id:`r${f.round}-m${index}`,round:f.round,homeClubId:f.home,awayClubId:f.away,played:false,homeGoals:null,awayGoals:null};
   });
@@ -594,7 +594,7 @@ function createManagerCareerBase(config: NewManagerConfig, world?:ManagerCareerS
   const country = getCountryById(club.countryId);
   const squad = generateClubSquad(club);
   const leagueClubs = careerLeagueClubs(world,league.id);
-  const fixtures = generateLeagueSchedule(leagueClubs.map((c) => c.id));
+  const fixtures = generateLeagueSchedule(leagueClubs.map((c) => c.id),worldLeaguePolicy(world,league.id)?.rules);
   const table = buildInitialTable(league.id,world);
   const topScorers = buildInitialTopScorers(league.id, club.id, squad,world);
 
@@ -656,7 +656,7 @@ function createManagerCareerBase(config: NewManagerConfig, world?:ManagerCareerS
     version: 2,
     season: 1,
     currentRound: 1,
-    totalRounds: (leagueClubs.length + leagueClubs.length % 2 - 1) * 2,
+    totalRounds: Math.max(0,...fixtures.map(f=>f.round)),
     continentId: club.continentId,
     countryId: club.countryId,
     leagueId: league.id,

@@ -1,9 +1,9 @@
 import {addDays} from './seasonDates';
 import {leagueRules, type LeagueRules} from './leagueRulesEngine';
 export type LeagueEdition='2026'|'2026/27';
-export type EuropeLeaguePolicy={edition:LeagueEdition;rules:LeagueRules;calendarStatus:'SOURCED_WINDOW'|'PARTIAL_WINDOW'|'SIMULATION_WINDOW';sourceUrl:string|null;start:string;end:string;rulesStatus:'SIMULATION'|'PARTIAL_SOURCE';format:'DOUBLE_ROUND_ROBIN_SIMULATION'|'REGULAR_DOUBLE_ROUND_ROBIN';expectedClubs?:number;expectedRounds?:number;rankingSource:string|null;pending:string|null;phase?:PhaseAudit;};
-export type PhaseAudit={formatSource:string;phase:'REGULAR_FINAL'|'PROMOTION_PLAYOFF'|'SPLIT_CHAMPIONSHIP_RELEGATION'|'EUROPE_AND_RELEGATION_PLAYOFFS'|'PERIOD_AND_PROMOTION_PLAYOFFS'|'UNVERIFIED_FINAL'|'MEMBERSHIP_CONFLICT';formatVerified?:boolean;officialClubs?:number;directPromotion?:number;directRelegation?:number;playoffRanks?:readonly [number,number];playoffLegs?:number;playoffFinalSeed?:number;reserveTopTier?:'PROHIBITED'|'UNRESOLVED';reserveSource?:string;periodMatches?:readonly number[];split?:{qualifyingRanks:readonly [number,number];championshipGroups:number;championshipTeams:number;championshipRounds:number;relegationGroups:number;relegationTeamsPerGroup:number;relegationRounds:number}};
-type AuditEntry={id:string;clubs:number;rounds:number;start:string|null;end:string|null;calendarSource:string|null;rank:LeagueRules['tieBreak']|null;rankingSource:string|null;pending:string};
+export type EuropeLeaguePolicy={edition:LeagueEdition;rules:LeagueRules;calendarStatus:'SOURCED_WINDOW'|'PARTIAL_WINDOW'|'SIMULATION_WINDOW';sourceUrl:string|null;start:string;end:string;rulesStatus:'SIMULATION'|'PARTIAL_SOURCE';format:'DOUBLE_ROUND_ROBIN_SIMULATION'|'REGULAR_DOUBLE_ROUND_ROBIN'|'REGULAR_TRIPLE_ROUND_ROBIN';expectedClubs?:number;expectedRounds?:number;rankingSource:string|null;pending:string|null;phase?:PhaseAudit;nominalRoundDates?:readonly string[];roundAnchors?:readonly {round:number;date:string}[];};
+export type PhaseAudit={formatSource:string;phase:'REGULAR_FINAL'|'PROMOTION_PLAYOFF'|'SPLIT_CHAMPIONSHIP_RELEGATION'|'EUROPE_AND_RELEGATION_PLAYOFFS'|'PERIOD_AND_PROMOTION_PLAYOFFS'|'UNVERIFIED_FINAL'|'MEMBERSHIP_CONFLICT';formatVerified?:boolean;officialClubs?:number;directPromotion?:number;directRelegation?:number;playoffRanks?:readonly [number,number];playoffLegs?:number;playoffFinalSeed?:number;reserveTopTier?:'PROHIBITED'|'UNRESOLVED'|'PARENT_IN_TARGET';reserveSource?:string;periodMatches?:readonly number[];destinationLeague?:string;externalPlayoffRank?:number;playoffLadder?:readonly number[];postRegularRounds?:number;postRegularSource?:string;closingSource?:string;split?:{qualifyingRanks:readonly [number,number];championshipGroups:number;championshipTeams:number;championshipRounds:number;relegationGroups:number;relegationTeamsPerGroup:number;relegationRounds:number}};
+type AuditEntry={id:string;edition?:LeagueEdition;legs?:1|2|3;nominalRoundDates?:readonly string[];roundAnchors?:readonly {round:number;date:string}[];clubs:number;rounds:number;start:string|null;end:string|null;calendarSource:string|null;rank:LeagueRules['tieBreak']|null;rankingSource:string|null;pending:string};
 // 19 registered groups, official organizers' publications, 2026/27. Regular
 // rounds only. Generated matchdays are never described as official fixtures.
 export const UEFA03B_AUDIT:readonly AuditEntry[]=[
@@ -643,20 +643,334 @@ export const UEFA03C_AUDIT:readonly (AuditEntry&PhaseAudit)[]=[
     "formatVerified": false
   }
 ];
-const byId=new Map<string,AuditEntry&Partial<PhaseAudit>>([...UEFA03B_AUDIT,...UEFA03C_AUDIT].map(x=>[x.id,x]));
+// Calendar-year entries must be selected by their own edition, not by the manager's August start.
+export const UEFA03D_AUDIT:readonly (AuditEntry&PhaseAudit)[]=[
+  {
+    "id": "dk-superliga",
+    "edition": "2026/27",
+    "clubs": 12,
+    "rounds": 22,
+    "start": "2026-07-26",
+    "end": "2027-03-21",
+    "calendarSource": "https://divisionsforeningen.dk/datoplaner-herre-dm/",
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Published nominal round dates (not kickoff dates); rounds 23–32 and European playoff 33 confirmed by organizer. Second-stage allocation and detailed tie-break/promotion rules still require regulation audit.",
+    "formatSource": "https://cms.divisionsforeningen.dk/assets/34cac0fc-4df5-4650-aa74-4022a138638a",
+    "phase": "SPLIT_CHAMPIONSHIP_RELEGATION",
+    "nominalRoundDates": [
+      "2026-07-26",
+      "2026-08-02",
+      "2026-08-09",
+      "2026-08-16",
+      "2026-08-23",
+      "2026-08-30",
+      "2026-09-06",
+      "2026-09-13",
+      "2026-09-20",
+      "2026-10-11",
+      "2026-10-18",
+      "2026-10-25",
+      "2026-11-01",
+      "2026-11-08",
+      "2026-11-22",
+      "2026-11-29",
+      "2026-12-06",
+      "2027-02-21",
+      "2027-02-28",
+      "2027-03-07",
+      "2027-03-14",
+      "2027-03-21"
+    ],
+    "postRegularRounds": 10,
+    "postRegularSource": "https://cms.divisionsforeningen.dk/assets/34cac0fc-4df5-4650-aa74-4022a138638a"
+  },
+  {
+    "id": "dk-first-division",
+    "edition": "2026/27",
+    "clubs": 12,
+    "rounds": 22,
+    "start": "2026-07-26",
+    "end": "2027-03-21",
+    "calendarSource": "https://divisionsforeningen.dk/datoplaner-herre-dm/",
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Rounds 1–22 regular, 23–32 final stage; detailed grouping, carryover and licensing not implemented.",
+    "formatSource": "https://cms.divisionsforeningen.dk/assets/34cac0fc-4df5-4650-aa74-4022a138638a",
+    "phase": "SPLIT_CHAMPIONSHIP_RELEGATION",
+    "nominalRoundDates": [
+      "2026-07-26",
+      "2026-08-02",
+      "2026-08-09",
+      "2026-08-16",
+      "2026-08-23",
+      "2026-08-30",
+      "2026-09-06",
+      "2026-09-13",
+      "2026-09-20",
+      "2026-10-11",
+      "2026-10-18",
+      "2026-10-25",
+      "2026-11-01",
+      "2026-11-08",
+      "2026-11-22",
+      "2026-11-29",
+      "2026-12-06",
+      "2027-02-21",
+      "2027-02-28",
+      "2027-03-07",
+      "2027-03-14",
+      "2027-03-21"
+    ],
+    "postRegularRounds": 10,
+    "postRegularSource": "https://cms.divisionsforeningen.dk/assets/34cac0fc-4df5-4650-aa74-4022a138638a"
+  },
+  {
+    "id": "se-allsvenskan",
+    "edition": "2026",
+    "clubs": 16,
+    "rounds": 30,
+    "start": "2026-04-04",
+    "end": "2026-11-29",
+    "calendarSource": "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-allsvenskan-2026",
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Rank 14 faces winner of Superettan 3/4 playoff, two legs. Full final ranking and direct relegation regulation pending.",
+    "formatSource": "https://www.svenskfotboll.se/serier-cuper/kvalspel/kval",
+    "phase": "PROMOTION_PLAYOFF",
+    "externalPlayoffRank": 14,
+    "playoffLegs": 2,
+    "roundAnchors": [
+      {
+        "round": 10,
+        "date": "2026-05-30"
+      },
+      {
+        "round": 11,
+        "date": "2026-07-04"
+      }
+    ]
+  },
+  {
+    "id": "se-superettan",
+    "edition": "2026",
+    "clubs": 16,
+    "rounds": 30,
+    "start": "2026-04-04",
+    "end": "2026-11-07",
+    "calendarSource": "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-for-superettan-2026/",
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Ranks 3 and 4 play two legs, winner meets Allsvenskan 14; ranks 13–14 play against Ettan runners-up. Other final criteria pending.",
+    "formatSource": "https://www.svenskfotboll.se/serier-cuper/kvalspel/kval",
+    "phase": "PROMOTION_PLAYOFF",
+    "playoffRanks": [
+      3,
+      4
+    ],
+    "playoffLegs": 2,
+    "externalPlayoffRank": 14
+  },
+  {
+    "id": "no-eliteserien",
+    "edition": "2026",
+    "clubs": 16,
+    "rounds": 30,
+    "start": "2026-03-14",
+    "end": "2026-12-06",
+    "calendarSource": "https://www.fotball.no/turneringer/eliteserien/2025/slik-spilles-eliteserien-2026/",
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Rank 14 meets OBOS playoff winner over two legs; 17 and 21 December. Full final ranking/direct relegation regulation pending.",
+    "formatSource": "https://www.fotball.no/tema/nff-nyheter/2026/slik-spilles-kvalifiseringskampene/",
+    "phase": "PROMOTION_PLAYOFF",
+    "externalPlayoffRank": 14,
+    "playoffLegs": 2
+  },
+  {
+    "id": "no-obos",
+    "edition": "2026",
+    "clubs": 16,
+    "rounds": 30,
+    "start": "2026-04-05",
+    "end": "2026-11-08",
+    "calendarSource": "https://www.fotball.no/turneringer/obosligaen/2025/slik-spilles-obos-ligaen-2026/",
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Rank 5 meets 6, winner visits 4, winner visits 3; final against Eliteserien 14 over two legs. Rank 14 also has a lower-tier playoff. No final movements executed.",
+    "formatSource": "https://www.fotball.no/tema/nff-nyheter/2026/slik-spilles-kvalifiseringskampene/",
+    "phase": "PROMOTION_PLAYOFF",
+    "playoffRanks": [
+      3,
+      6
+    ],
+    "externalPlayoffRank": 14,
+    "playoffLegs": 2,
+    "playoffLadder": [
+      5,
+      6,
+      4,
+      3
+    ]
+  },
+  {
+    "id": "fi-veikkausliiga",
+    "edition": "2026",
+    "clubs": 12,
+    "rounds": 22,
+    "start": "2026-04-04",
+    "end": "2026-08-31",
+    "calendarSource": "https://www.veikkausliiga.com/uutiset/2025/12/19/veikkausliigan-runkosarjan-2026-otteluohjelma-julkaistaan-ennatyksellisen-varhain-avauspaiva-44-aivan-taynna-otteluita",
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Top six play double round robin (10 more); bottom six single round robin (5 more). Bottom place relegated, 11th faces Ykkösliiga 2 in two legs. Second-stage fixture allocation and ranking pending.",
+    "formatSource": "https://www.veikkausliiga.com/veikkausliiga/sarjajarjestelma",
+    "phase": "SPLIT_CHAMPIONSHIP_RELEGATION",
+    "split": {
+      "qualifyingRanks": [
+        1,
+        6
+      ],
+      "championshipGroups": 1,
+      "championshipTeams": 6,
+      "championshipRounds": 10,
+      "relegationGroups": 1,
+      "relegationTeamsPerGroup": 6,
+      "relegationRounds": 5
+    },
+    "directRelegation": 1,
+    "externalPlayoffRank": 11,
+    "playoffLegs": 2
+  },
+  {
+    "id": "fi-ykkosliiga",
+    "edition": "2026",
+    "clubs": 10,
+    "rounds": 27,
+    "start": "2026-04-01",
+    "end": "2026-10-17",
+    "calendarSource": "https://www-assets.palloliitto.fi/62562/1774195903-ykkosliiga2026.pdf",
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Official season guide p.2 confirms triple round robin, winner promoted, second plays top-tier 11, last relegated and ninth plays survival qualifier. PDF text retrieved but screenshot unavailable. Actual home allocation and reserve eligibility need review.",
+    "formatSource": "https://www-assets.palloliitto.fi/62562/1774195903-ykkosliiga2026.pdf",
+    "phase": "PROMOTION_PLAYOFF",
+    "legs": 3,
+    "directPromotion": 1,
+    "directRelegation": 1,
+    "playoffRanks": [
+      2,
+      2
+    ],
+    "externalPlayoffRank": 11,
+    "reserveTopTier": "UNRESOLVED"
+  },
+  {
+    "id": "is-besta-deild",
+    "edition": "2026",
+    "clubs": 12,
+    "rounds": 22,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "KSÍ publishes 22-match initial table and upper/lower stages; 27 matches total shown in upper stage. Exact dates and detailed final regulation pending.",
+    "formatSource": "https://www.ksi.is/oll-mot/mot?id=7025510",
+    "phase": "SPLIT_CHAMPIONSHIP_RELEGATION",
+    "split": {
+      "qualifyingRanks": [
+        1,
+        6
+      ],
+      "championshipGroups": 1,
+      "championshipTeams": 6,
+      "championshipRounds": 5,
+      "relegationGroups": 1,
+      "relegationTeamsPerGroup": 6,
+      "relegationRounds": 5
+    },
+    "postRegularSource": "https://www.ksi.is/oll-mot/mot?banner-tab=overview&id=7025527&toggle=rounds"
+  },
+  {
+    "id": "is-lengjudeild",
+    "edition": "2026",
+    "clubs": 12,
+    "rounds": 22,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Official KSÍ 22-match regular table and separate playoff competition. Participant eligibility, precise rounds/dates and final regulation pending.",
+    "formatSource": "https://www.ksi.is/oll-mot/mot?id=7025540",
+    "phase": "PROMOTION_PLAYOFF",
+    "postRegularSource": "https://www.ksi.is/oll-mot/mot?id=7025545"
+  },
+  {
+    "id": "fo-premier-league",
+    "edition": "2026",
+    "clubs": 10,
+    "rounds": 27,
+    "start": "2026-03-08",
+    "end": "2026-10-31",
+    "calendarSource": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+    "rank": "overall",
+    "rankingSource": "https://www.fsf.fo/fsf/logir-og-reglur-2/kappingarreglur/kappingarreglugerdin/",
+    "pending": "FSF arts 4/4a/5/7: 27 games, 13/14 home allocation with annual rotation. Numerical ordering conditional on equal attendance; neutral deciding match and lots unresolved. Relegation 9/10 subject to eligible promotion and playoff exceptions.",
+    "formatSource": "https://www.fsf.fo/fsf/logir-og-reglur-2/kappingarreglur/kappingarreglugerdin/",
+    "phase": "PROMOTION_PLAYOFF",
+    "legs": 3,
+    "externalPlayoffRank": 9,
+    "closingSource": "https://www.fsf.fo/byrja-klokkan-14-og-15-leygardagin/"
+  },
+  {
+    "id": "fo-first-division",
+    "edition": "2026",
+    "clubs": 10,
+    "rounds": 27,
+    "start": "2026-03-07",
+    "end": null,
+    "calendarSource": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+    "rank": "overall",
+    "rankingSource": "https://www.fsf.fo/fsf/logir-og-reglur-2/kappingarreglur/kappingarreglugerdin/",
+    "pending": "FSF arts 4a/7: triple round robin; parent club cannot have two teams in destination tier. Best eligible team up; second eligible rank 2–3 direct, 4–8 playoff with top tier rank 9, 9–10 no second promotion. Licensing, attendance, home rotation and cascading relegation pending.",
+    "formatSource": "https://www.fsf.fo/fsf/logir-og-reglur-2/kappingarreglur/kappingarreglugerdin/",
+    "phase": "PROMOTION_PLAYOFF",
+    "legs": 3,
+    "reserveTopTier": "PARENT_IN_TARGET",
+    "reserveSource": "https://www.fsf.fo/fsf/logir-og-reglur-2/kappingarreglur/kappingarreglugerdin/",
+    "destinationLeague": "fo-premier-league",
+    "externalPlayoffRank": 9
+  }
+];
+const byId=new Map<string,AuditEntry&Partial<PhaseAudit>>([...UEFA03B_AUDIT,...UEFA03C_AUDIT,...UEFA03D_AUDIT].map(x=>[x.id,x]));
 export function europeLeaguePolicy(leagueId:string,edition:LeagueEdition,associationId:string,legacyCountryId?:string):EuropeLeaguePolicy{
- const row=edition==='2026/27'?byId.get(leagueId):undefined;
+ const candidate=byId.get(leagueId);
+ const row=candidate&&(candidate.edition??'2026/27')===edition?candidate:undefined;
  const base=leagueRules(legacyCountryId??(associationId==='fa-esp'?'spain':''));
- const rules:LeagueRules=row?.rank?{...base,tieBreak:row.rank}:base;
+ const rules:LeagueRules={...base,...(row?.rank?{tieBreak:row.rank}:{}),...(row?.legs?{legs:row.legs}:{})};
  return {edition,rules,calendarStatus:row?.calendarSource?(row.start&&row.end?'SOURCED_WINDOW':'PARTIAL_WINDOW'):'SIMULATION_WINDOW',
   sourceUrl:row?.calendarSource??null,start:row?.start??(edition==='2026'?'2026-03-01':'2026-08-15'),
   end:row?.end??(edition==='2026'?'2026-11-30':'2027-05-31'),
-  rulesStatus:row?.rankingSource?'PARTIAL_SOURCE':'SIMULATION',format:row&&row.formatVerified!==false?'REGULAR_DOUBLE_ROUND_ROBIN':'DOUBLE_ROUND_ROBIN_SIMULATION',
-  expectedClubs:row?.clubs,expectedRounds:row?.rounds,rankingSource:row?.rankingSource??null,pending:row?.pending??null,phase:row?.phase?row as AuditEntry&PhaseAudit:undefined};
+  rulesStatus:row?.rankingSource?'PARTIAL_SOURCE':'SIMULATION',format:row&&row.formatVerified!==false?(rules.legs===3?'REGULAR_TRIPLE_ROUND_ROBIN':'REGULAR_DOUBLE_ROUND_ROBIN'):'DOUBLE_ROUND_ROBIN_SIMULATION',
+  expectedClubs:row?.clubs,expectedRounds:row?.rounds,rankingSource:row?.rankingSource??null,pending:row?.pending??null,phase:row?.phase?row as AuditEntry&PhaseAudit:undefined,nominalRoundDates:row?.nominalRoundDates,roundAnchors:row?.roundAnchors};
 }
 export function europeLeagueRoundDate(policy:EuropeLeaguePolicy,round:number,totalRounds:number):string{
  if(!Number.isSafeInteger(round)||!Number.isSafeInteger(totalRounds)||round<1||round>totalRounds)throw Error('Invalid round');
  if(policy.expectedRounds!==undefined&&policy.expectedRounds!==totalRounds)throw Error('Audited round count mismatch');
+ if(policy.nominalRoundDates){
+  if(policy.nominalRoundDates.length!==totalRounds)throw Error('Nominal calendar length mismatch');
+  return policy.nominalRoundDates[round-1];
+ }
+ if(policy.roundAnchors?.length&&totalRounds>1){
+  const anchors=[{round:1,date:policy.start},...policy.roundAnchors,{round:totalRounds,date:policy.end}];
+  const right=anchors.findIndex(a=>a.round>=round);
+  if(right===0)return anchors[0].date;
+  const a=anchors[right-1],b=anchors[right],span=Math.round((Date.parse(b.date)-Date.parse(a.date))/86400000);
+  if(span<2*(b.round-a.round))throw Error('Insufficient anchored season window');
+  return addDays(a.date,Math.floor((round-a.round)*span/(b.round-a.round)));
+ }
  const days=Math.round((Date.parse(policy.end)-Date.parse(policy.start))/86400000);
  if(totalRounds>1&&days<2*(totalRounds-1))throw Error('Insufficient season window');
  return addDays(policy.start,totalRounds===1?0:Math.floor((round-1)*days/(totalRounds-1)));

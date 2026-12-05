@@ -13,6 +13,21 @@ export function leagueFixtures(ids:readonly string[], double=true):Fixture[] {
  }
  return double?[...first,...first.map(f=>({round:f.round+rounds,home:f.away,away:f.home}))]:first;
 }
+/** Same fixture engine for one, two or three encounters per pair. The third
+ * cycle balances home totals deterministically (13/14 for ten clubs).
+ * Allocation is synthetic; it does not assert an official annual home draw. */
+export function leagueFixturesForLegs(ids:readonly string[],legs:1|2|3=2):Fixture[]{
+ const initial=leagueFixtures(ids,legs!==1);
+ if(legs!==3)return initial;
+ const rounds=ids.length+ids.length%2-1;
+ const index=new Map(ids.map((id,i)=>[id,i]));
+ const third=initial.filter(f=>f.round<=rounds).map(f=>{
+  const a=index.get(f.home)!,b=index.get(f.away)!,d=(b-a+ids.length)%ids.length;
+  const keep=d<ids.length/2||(d===ids.length/2&&a<b);
+  return {round:f.round+2*rounds,home:keep?f.home:f.away,away:keep?f.away:f.home};
+ });
+ return [...initial,...third];
+}
 export function standings(ids:readonly string[], results:readonly Result[]) {
  validate(ids); const rows=new Map(ids.map(id=>[id,{id,played:0,wins:0,draws:0,losses:0,gf:0,ga:0,points:0}])); const seen=new Set<string>();
  for(const m of results){const h=rows.get(m.home),a=rows.get(m.away); const key=JSON.stringify([m.round,m.home,m.away]);
