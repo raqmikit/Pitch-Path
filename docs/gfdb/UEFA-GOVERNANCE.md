@@ -18,3 +18,10 @@ Sources:
 https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/D.2-Reference-periods-for-rankings-Online
 https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/D.8-Equal-coefficients-Online
 https://www.uefa.com/news-media/documents/circular-letters/
+
+## Access aggregate and licence criteria
+UEFA's 1 June EPS article confirms domestic direct allocations (25), two titleholder/rebalanced and two EPS, plus 5 champions-path and 2 league-path qualifiers. UCL qualifying recap confirms 29 direct + 7 qualifiers; UEL 13 direct + 12 own qualifiers + 11 UCL transfers; UECL 24 own play-off winners + 12 UEL play-off transfers. All 108 positions reconcile. UEL recap conflates the origin of the 11 transfers; retain aggregate only and note discrepancy with UCL Q3 league-path and play-off results. Full national slot and entry-stage matrix still pending. Historical Russian association coefficient 4.333 is sourced for 2025/26 ONLY; no extrapolation. New special-case handler requires season-specific sourced decision. Six licence criterion categories now available as a conservative assessment helper, separate from the actual authority's decision. No actual club licensing data invented. Isolated exact function bodies passed 168 assertions and actual aggregate/national evidence checks. No full checkout: GitHub DNS failure; Node wrapper, application regression and build not executed. No automatic career activation, no main/Supabase/save mutation.
+Sources:
+https://www.uefa.com/uefachampionsleague/news/02a2-1fdbe9a25733-8d37ff5f9226-1000--2026-27-uefa-cha/
+https://www.uefa.com/nationalassociations/uefarankings/country/
+https://documents.uefa.com/r/UEFA-Club-Licensing-and-Financial-Sustainability-Regulations-2026/Article-1-Scope-of-application-Online

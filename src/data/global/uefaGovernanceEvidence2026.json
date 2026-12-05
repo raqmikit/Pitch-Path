@@ -17,5 +17,58 @@
   "accessCircular": {
     "status": "LINK_LOCATED_ZIP_NOT_READ",
     "url": "https://editorial.uefa.com/resources/02a6-20c7e4bad9ad-4a4cf586592b-1000/20260603_circular_2026_33_en.zip"
+  },
+  "historicalSpecialCoefficients": [
+    {
+      "association": "fa-rus",
+      "season": 2025,
+      "points": 4.333,
+      "source": "https://www.uefa.com/nationalassociations/uefarankings/country/",
+      "scope": "Men's 2025/26 decision only; no automatic continuation in later editions."
+    }
+  ],
+  "accessSummary": {
+    "edition": 2026,
+    "sourceStatus": "AGGREGATE_CONFIRMED_FULL_ASSOCIATION_SLOTS_PENDING",
+    "ucl": {
+      "domesticDirect": {
+        "fa-eng": 4,
+        "fa-ita": 4,
+        "fa-esp": 4,
+        "fa-ger": 4,
+        "fa-fra": 3,
+        "fa-ned": 2,
+        "fa-por": 1,
+        "fa-bel": 1,
+        "fa-cze": 1,
+        "fa-tur": 1
+      },
+      "titleholderOrRebalanced": 2,
+      "eps": [
+        "fa-eng",
+        "fa-esp"
+      ],
+      "qualifyingChampions": 5,
+      "qualifyingLeague": 2,
+      "direct": 29,
+      "total": 36,
+      "source": "https://www.uefa.com/uefachampionsleague/news/02a2-1fdbe9a25733-8d37ff5f9226-1000--2026-27-uefa-cha/",
+      "qualifyingSource": "https://www.uefa.com/uefachampionsleague/news/02a6-20e5a8be4e63-ae971c582f8c-1000--champions-league-qualifying-fixtures-results-dates-how-it-/"
+    },
+    "uel": {
+      "direct": 13,
+      "ownQualifying": 12,
+      "fromUclQualifying": 11,
+      "total": 36,
+      "source": "https://www.uefa.com/uefaeuropaleague/news/02a6-20e5db0029dd-8241a8d00925-1000--europa-league-qualifying-fixtures-results-dates-how-it-works/",
+      "note": "UEL recap labels all 11 as play-off losers; UCL recap specifies seven play-off losers and four Q3 league-path losers. Preserve combined number only."
+    },
+    "uecl": {
+      "direct": 0,
+      "ownQualifying": 24,
+      "fromUelPlayoff": 12,
+      "total": 36,
+      "source": "https://www.uefa.com/uefaconferenceleague/news/02a6-20e5e911587f-cc10425958b3-1000--conference-league-qualifying-fixtures-dates-how-it-works/"
+    }
   }
 }
