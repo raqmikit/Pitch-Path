@@ -1,5 +1,7 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["cz-second-league","CZE","Chance Národní Liga",2,"https://www.chnliga.cz/tabulka/2026"],
+  ["sk-second-league","SVK","MONACObet liga",2,"https://sportnet.sme.sk/futbalnet/z/sfz/s/monacobet-liga/timy/"],
   ["sco-championship","SCO","Scottish Championship",2,"https://spfl.co.uk/league/championship"],
   ["ie-first-division","IRL","League of Ireland First Division",2,"https://www.leagueofireland.ie/download_file/view/9c5ac478-3439-467e-9d76-d46f47ef4188/"],
   ["nir-championship","NIR","NIFL Championship",2,"https://www.nifootballleague.com/about-us/"],

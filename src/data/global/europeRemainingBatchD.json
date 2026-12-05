@@ -1,0 +1,731 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "baseCommit": "fd3b02d345e7a8a5735898a2120e36deb9babc77",
+  "leagues": [
+    {
+      "competitionId": "cz-first-league",
+      "associationId": "fa-cze",
+      "tier": 1,
+      "seasonName": "Chance Liga",
+      "sourceUrl": "https://www.chanceliga.cz/tabulka/2027/aktualni?id_stage=1&order=3&order_direction=1",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "cz-banik-ostrava",
+          "name": "FC Baník Ostrava",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-sparta-praha",
+          "name": "AC Sparta Praha",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-zlin",
+          "name": "FC Zlín",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-sigma-olomouc",
+          "name": "SK Sigma Olomouc",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-pardubice",
+          "name": "FK Pardubice",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-slovan-liberec",
+          "name": "FC Slovan Liberec",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-hradec-kralove",
+          "name": "FC Hradec Králové",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-jablonec",
+          "name": "FK Jablonec",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-zbrojovka-brno",
+          "name": "FC Zbrojovka Brno",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-slavia-praha",
+          "name": "SK Slavia Praha",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-artis-brno",
+          "name": "SK Artis Brno",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-teplice",
+          "name": "FK Teplice",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-mlada-boleslav",
+          "name": "FK Mladá Boleslav",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-slovacko",
+          "name": "1. FC Slovácko",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-bohemians-1905",
+          "name": "Bohemians Praha 1905",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-viktoria-plzen",
+          "name": "FC Viktoria Plzeň",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "cz-second-league",
+      "associationId": "fa-cze",
+      "tier": 2,
+      "seasonName": "Chance Národní Liga",
+      "sourceUrl": "https://www.chnliga.cz/tabulka/2026",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "cz-vysocina-jihlava",
+          "name": "FC Vysočina Jihlava",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-karvina",
+          "name": "MFK Karviná",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-dukla-praha",
+          "name": "FK Dukla Praha",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-pribram",
+          "name": "Fotbal Příbram",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-taborsko",
+          "name": "FC SILON Táborsko",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-vlasim",
+          "name": "FC Sellier & Bellot Vlašim",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-arsenal-ceska-lipa",
+          "name": "FK Arsenal Česká Lípa",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-viktoria-zizkov",
+          "name": "FK Viktoria Žižkov",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-usti-nad-labem",
+          "name": "FK VIAGEM Ústí nad Labem",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-banik-ostrava-b",
+          "name": "FC Baník Ostrava B",
+          "parentClubId": "cz-banik-ostrava"
+        },
+        {
+          "id": "cz-slavia-praha-b",
+          "name": "SK Slavia Praha B",
+          "parentClubId": "cz-slavia-praha"
+        },
+        {
+          "id": "cz-opava",
+          "name": "Slezský FC Opava",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-kladno",
+          "name": "SK Kladno",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-prostejov",
+          "name": "1. SK Prostějov",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-trinec",
+          "name": "FK Třinec",
+          "parentClubId": null
+        },
+        {
+          "id": "cz-hanacka-slavia-kromeriz",
+          "name": "SK Hanácká Slavia Kroměříž",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "pl-ekstraklasa",
+      "associationId": "fa-pol",
+      "tier": 1,
+      "seasonName": "Ekstraklasa",
+      "sourceUrl": "https://ekstraklasa.org/tabela/2026-2027/",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "pl-lech-poznan",
+          "name": "Lech Poznań",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-gornik-zabrze",
+          "name": "Górnik Zabrze",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-legia-warszawa",
+          "name": "Legia Warszawa",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-zaglebie-lubin",
+          "name": "Zagłębie Lubin",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-piast-gliwice",
+          "name": "Piast Gliwice",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-pogon-szczecin",
+          "name": "Pogoń Szczecin",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-wisla-krakow",
+          "name": "Wisła Kraków",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-gks-katowice",
+          "name": "GKS Katowice",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-jagiellonia-bialystok",
+          "name": "Jagiellonia Białystok",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-korona-kielce",
+          "name": "Korona Kielce",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-motor-lublin",
+          "name": "Motor Lublin",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-cracovia",
+          "name": "Cracovia",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-widzew-lodz",
+          "name": "Widzew Łódź",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-rakow-czestochowa",
+          "name": "Raków Częstochowa",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-wisla-plock",
+          "name": "Wisła Płock",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-radomiak-radom",
+          "name": "Radomiak Radom",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-slask-wroclaw",
+          "name": "Śląsk Wrocław",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-wieczysta-krakow",
+          "name": "Wieczysta Kraków",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "pl-i-liga",
+      "associationId": "fa-pol",
+      "tier": 2,
+      "seasonName": "Betclic 1 Liga",
+      "sourceUrl": "https://www.pzpn.pl/public/system/files/articles/13809/7378-Terminarz%20Betclic%201%20Ligi%202026-2027.pdf",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "pl-bruk-bet-termalica",
+          "name": "Bruk-Bet Termalica",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-ruch-chorzow",
+          "name": "Ruch Chorzów",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-lechia-gdansk",
+          "name": "Lechia Gdańsk",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-pogon-grodzisk-mazowiecki",
+          "name": "Pogoń Grodzisk Mazowiecki",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-miedz-legnica",
+          "name": "Miedź Legnica",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-podbeskidzie-bielsko-biala",
+          "name": "Podbeskidzie Bielsko-Biała",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-odra-opole",
+          "name": "Odra Opole",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-arka-gdynia",
+          "name": "Arka Gdynia",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-pogon-siedlce",
+          "name": "Pogoń Siedlce",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-lks-lodz",
+          "name": "ŁKS Łódź",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-polonia-bytom",
+          "name": "Polonia Bytom",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-warta-poznan",
+          "name": "Warta Poznań",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-puszcza-niepolomice",
+          "name": "Puszcza Niepołomice",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-polonia-warszawa",
+          "name": "Polonia Warszawa",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-stal-rzeszow",
+          "name": "Stal Rzeszów",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-chrobry-glogow",
+          "name": "Chrobry Głogów",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-unia-skierniewice",
+          "name": "Unia Skierniewice",
+          "parentClubId": null
+        },
+        {
+          "id": "pl-stal-mielec",
+          "name": "Stal Mielec",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "sk-first-league",
+      "associationId": "fa-svk",
+      "tier": 1,
+      "seasonName": "Niké liga",
+      "sourceUrl": "https://www.nikeliga.sk/tabulka",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "sk-dac-1904",
+          "name": "FC DAC 1904 Dunajská Streda",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-slovan-bratislava",
+          "name": "ŠK Slovan Bratislava",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-zilina",
+          "name": "MŠK Žilina",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-spartak-trnava",
+          "name": "FC Spartak Trnava",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-podbrezova",
+          "name": "FK Železiarne Podbrezová",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-kosice",
+          "name": "FC Košice",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-dukla-banska-bystrica",
+          "name": "MFK Dukla Banská Bystrica",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-zemplin-michalovce",
+          "name": "MFK Zemplín Michalovce",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-komarno",
+          "name": "KFC Komárno",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-skalica",
+          "name": "MFK Skalica",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-ruzomberok",
+          "name": "MFK Ružomberok",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-trencin",
+          "name": "AS Trenčín",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "sk-second-league",
+      "associationId": "fa-svk",
+      "tier": 2,
+      "seasonName": "MONACObet liga",
+      "sourceUrl": "https://sportnet.sme.sk/futbalnet/z/sfz/s/monacobet-liga/timy/",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "sk-petrzalka",
+          "name": "FC Petržalka",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-slovan-galanta",
+          "name": "FC Slovan Galanta",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-tatran-presov",
+          "name": "FC Tatran Prešov",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-vion-zlate-moravce",
+          "name": "FC ViOn Zlaté Moravce - Vráble",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-samorin",
+          "name": "FC ŠTK 1914 Šamorín",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-banik-lehota",
+          "name": "FK Baník Lehota pod Vtáčnikom",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-inter-bratislava",
+          "name": "FK Inter Bratislava",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-pohronie",
+          "name": "FK Pohronie",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-humenne",
+          "name": "FK Humenné",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-bytca",
+          "name": "MFK Bytča",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-tatran-liptovsky-mikulas",
+          "name": "MFK Tatran Liptovský Mikuláš",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-zvolen",
+          "name": "MFK Zvolen",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-povazska-bystrica",
+          "name": "MŠK Považská Bystrica",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-zilina-b",
+          "name": "MŠK Žilina B",
+          "parentClubId": "sk-zilina"
+        },
+        {
+          "id": "sk-dynamo-malzenice",
+          "name": "OFK Dynamo Malženice",
+          "parentClubId": null
+        },
+        {
+          "id": "sk-slovan-bratislava-b",
+          "name": "ŠK Slovan Bratislava B",
+          "parentClubId": "sk-slovan-bratislava"
+        }
+      ]
+    },
+    {
+      "competitionId": "hu-nb1",
+      "associationId": "fa-hun",
+      "tier": 1,
+      "seasonName": "OTP Bank Liga",
+      "sourceUrl": "https://adatbank.mlsz.hu/league/67/0/33586/26.html",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "hu-puskas-akademia",
+          "name": "Puskás Akadémia FC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-vasas",
+          "name": "Vasas FC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-gyori-eto",
+          "name": "ETO FC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-ujpest",
+          "name": "Újpest FC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-paksi",
+          "name": "Paksi FC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-ferencvaros",
+          "name": "Ferencvárosi TC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-kisvarda",
+          "name": "Kisvárda Master Good",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-debrecen",
+          "name": "DVSC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-zalaegerszeg",
+          "name": "ZTE FC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-mtk-budapest",
+          "name": "MTK Budapest",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-nyiregyhaza",
+          "name": "Nyíregyháza Spartacus FC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-honved",
+          "name": "Kispest–Honvéd FC",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "hu-nb2",
+      "associationId": "fa-hun",
+      "tier": 2,
+      "seasonName": "Merkantil Bank Liga",
+      "sourceUrl": "https://adatbank.mlsz.hu/league/67/0/33587/11.html",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "hu-csakvar",
+          "name": "Aqvital FC Csákvár",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-bvsc-zuglo",
+          "name": "BVSC-Zugló",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-diosgyor",
+          "name": "DVTK",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-ajka",
+          "name": "FC Ajka",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-nagykanizsa",
+          "name": "FC Nagykanizsa",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-gyirmot",
+          "name": "Gyirmót FC Győr",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-kozarmisleny",
+          "name": "HR-Rent Kozármisleny",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-karcag",
+          "name": "Karcagi SC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-kecskemet",
+          "name": "Kecskeméti TE",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-kazincbarcika",
+          "name": "Kolorcity Kazincbarcika SC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-mezokovesd",
+          "name": "Mezőkövesd Zsóry FC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-soroksar",
+          "name": "Soroksár SC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-szeged-csanad",
+          "name": "Szeged-Csanád Grosics Akadémia",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-szentlorinc",
+          "name": "Szentlőrinc",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-tiszakecske",
+          "name": "Tiszakécskei LC",
+          "parentClubId": null
+        },
+        {
+          "id": "hu-videoton-fehervar",
+          "name": "Videoton FC Fehérvár",
+          "parentClubId": null
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "CZE:Hradec Králové": "cz-hradec-kralove",
+    "CZE:Jablonec": "cz-jablonec",
+    "CZE:Slavia Praha": "cz-slavia-praha",
+    "CZE:Sparta Praha": "cz-sparta-praha",
+    "CZE:Viktoria Plzeň": "cz-viktoria-plzen",
+    "HUN:Debrecen": "hu-debrecen",
+    "HUN:Ferencváros": "hu-ferencvaros",
+    "HUN:Győri ETO": "hu-gyori-eto",
+    "HUN:Paksi": "hu-paksi",
+    "POL:Górnik Zabrze": "pl-gornik-zabrze",
+    "POL:Jagiellonia": "pl-jagiellonia-bialystok",
+    "POL:Katowice": "pl-gks-katowice",
+    "POL:Lech Poznań": "pl-lech-poznan",
+    "POL:Raków": "pl-rakow-czestochowa",
+    "SVK:DAC 1904": "sk-dac-1904",
+    "SVK:S. Bratislava": "sk-slovan-bratislava",
+    "SVK:Spartak Trnava": "sk-spartak-trnava",
+    "SVK:Žilina": "sk-zilina"
+  },
+  "notes": [
+    "Eight official participant sources: Czech league tables, Polish Ekstraklasa table and PZPN first-division schedule (PDF page 1 visually inspected), Slovak Niké league and SFZ Futbalnet team list hosted on Sportnet, Hungarian MLSZ data bank.",
+    "Four reserve teams explicitly linked. Do not equate clubs with similar city or sponsor names; no legal identity/finance/players or inferred qualification imported. Poland tier 2 uses official season schedule rather than licensing eligibility or stale fantasy lists."
+  ]
+}
