@@ -157,3 +157,5 @@ node_modules/.bin/tsx checks/uefa03c-formats.ts
 node_modules/.bin/tsx checks/uefa03d-nordic.ts
 
 node_modules/.bin/tsx checks/uefa03e-central.ts
+
+node_modules/.bin/tsx checks/uefa03f-balkans.ts

@@ -75,6 +75,11 @@ export function worldLeagueStageStatus(world:WorldCareer,id:string,date:string,h
  const complete=events.length===ids.length*(ids.length-1)*policy.rules.legs/2&&events.every(f=>f.date<date||f.date===date&&f.kickoffHour<=hour);
  const status=phase.phase==='MEMBERSHIP_CONFLICT'?'MEMBERSHIP_CONFLICT':complete?'AWAITING_FINAL_ADJUDICATION':'REGULAR_STAGE';
  return {status,phase,scheduled:events.length,complete,finalAdjudicationAllowed:false as const,
+  reserveRelegation:(clubId:string)=>{
+   if(!ids.includes(clubId))throw Error('Not a member of this group');
+   const club=getClubReference(clubId);if(!club)throw Error('Unknown reference identity');
+   return phase.reserveRelegation==='PROHIBITED'&&(!!club.parentClubId||club.teamKind==='RESERVE')?'BLOCKED_RELEGATION':'REVIEW_REQUIRED';
+  },
   reservePromotion:(clubId:string)=>{
    if(!ids.includes(clubId))throw Error('Not a member of this group');
    const club=getClubReference(clubId);

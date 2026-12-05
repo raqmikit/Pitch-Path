@@ -1,9 +1,9 @@
 import {addDays} from './seasonDates';
 import {leagueRules, type LeagueRules} from './leagueRulesEngine';
 export type LeagueEdition='2026'|'2026/27';
-export type EuropeLeaguePolicy={edition:LeagueEdition;rules:LeagueRules;calendarStatus:'SOURCED_WINDOW'|'PARTIAL_WINDOW'|'SIMULATION_WINDOW';sourceUrl:string|null;start:string;end:string;rulesStatus:'SIMULATION'|'PARTIAL_SOURCE';format:'DOUBLE_ROUND_ROBIN_SIMULATION'|'REGULAR_DOUBLE_ROUND_ROBIN'|'REGULAR_TRIPLE_ROUND_ROBIN'|'REGULAR_QUADRUPLE_ROUND_ROBIN';expectedClubs?:number;expectedRounds?:number;rankingSource:string|null;pending:string|null;phase?:PhaseAudit;nominalRoundDates?:readonly string[];roundAnchors?:readonly {round:number;date:string}[];};
-export type PhaseAudit={formatSource:string;phase:'REGULAR_FINAL'|'PROMOTION_PLAYOFF'|'SPLIT_CHAMPIONSHIP_RELEGATION'|'EUROPE_AND_RELEGATION_PLAYOFFS'|'PERIOD_AND_PROMOTION_PLAYOFFS'|'UNVERIFIED_FINAL'|'MEMBERSHIP_CONFLICT';formatVerified?:boolean;officialClubs?:number;directPromotion?:number;directRelegation?:number;playoffRanks?:readonly [number,number];playoffLegs?:number;playoffFinalSeed?:number;reserveTopTier?:'PROHIBITED'|'UNRESOLVED'|'PARENT_IN_TARGET';reserveSource?:string;periodMatches?:readonly number[];destinationLeague?:string;externalPlayoffRank?:number;playoffLadder?:readonly number[];carryover?:'FULL';placementPlayoffRanks?:readonly [number,number];placementPlayoffLegs?:number;relegationGroupRanks?:readonly [number,number];postRegularRounds?:number;postRegularSource?:string;closingSource?:string;split?:{qualifyingRanks:readonly [number,number];championshipGroups:number;championshipTeams:number;championshipRounds:number;relegationGroups:number;relegationTeamsPerGroup:number;relegationRounds:number}};
-type AuditEntry={id:string;edition?:LeagueEdition;legs?:1|2|3|4;nominalRoundDates?:readonly string[];roundAnchors?:readonly {round:number;date:string}[];clubs:number;rounds:number;start:string|null;end:string|null;calendarSource:string|null;rank:LeagueRules['tieBreak']|null;rankingSource:string|null;pending:string};
+export type EuropeLeaguePolicy={edition:LeagueEdition;rules:LeagueRules;calendarStatus:'SOURCED_WINDOW'|'PARTIAL_WINDOW'|'SIMULATION_WINDOW';sourceUrl:string|null;start:string;end:string;rulesStatus:'SIMULATION'|'PARTIAL_SOURCE';format:'DOUBLE_ROUND_ROBIN_SIMULATION'|'REGULAR_DOUBLE_ROUND_ROBIN'|'REGULAR_TRIPLE_ROUND_ROBIN'|'REGULAR_QUADRUPLE_ROUND_ROBIN'|'REGULAR_SINGLE_ROUND_ROBIN';expectedClubs?:number;expectedRounds?:number;rankingSource:string|null;pending:string|null;phase?:PhaseAudit;nominalRoundDates?:readonly string[];roundAnchors?:readonly {round:number;date:string}[];};
+export type PhaseAudit={formatSource:string;phase:'REGULAR_FINAL'|'PROMOTION_PLAYOFF'|'SPLIT_CHAMPIONSHIP_RELEGATION'|'EUROPE_AND_RELEGATION_PLAYOFFS'|'PERIOD_AND_PROMOTION_PLAYOFFS'|'UNVERIFIED_FINAL'|'MEMBERSHIP_CONFLICT';formatVerified?:boolean;officialClubs?:number;directPromotion?:number;directRelegation?:number;playoffRanks?:readonly [number,number];playoffLegs?:number;playoffFinalSeed?:number;reserveTopTier?:'PROHIBITED'|'UNRESOLVED'|'PARENT_IN_TARGET';reserveSource?:string;periodMatches?:readonly number[];destinationLeague?:string;externalPlayoffRank?:number;playoffLadder?:readonly number[];carryover?:'FULL'|'HALF_ROUNDING_PENDING';reserveRelegation?:'PROHIBITED';nextEditionClubs?:number;officialSeasonEnd?:string;placementPlayoffRanks?:readonly [number,number];placementPlayoffLegs?:number;relegationGroupRanks?:readonly [number,number];postRegularRounds?:number;postRegularSource?:string;closingSource?:string;split?:{qualifyingRanks:readonly [number,number];championshipGroups:number;championshipTeams:number;championshipRounds:number;relegationGroups:number;relegationTeamsPerGroup:number;relegationRounds:number}};
+type AuditEntry={id:string;edition?:LeagueEdition;simulationEnd?:string;legs?:1|2|3|4;nominalRoundDates?:readonly string[];roundAnchors?:readonly {round:number;date:string}[];clubs:number;rounds:number;start:string|null;end:string|null;calendarSource:string|null;rank:LeagueRules['tieBreak']|null;rankingSource:string|null;pending:string};
 // 19 registered groups, official organizers' publications, 2026/27. Regular
 // rounds only. Generated matchdays are never described as official fixtures.
 export const UEFA03B_AUDIT:readonly AuditEntry[]=[
@@ -1269,7 +1269,426 @@ export const UEFA03E_AUDIT:readonly (AuditEntry&PhaseAudit)[]=[
     ]
   }
 ];
-const byId=new Map<string,AuditEntry&Partial<PhaseAudit>>([...UEFA03B_AUDIT,...UEFA03C_AUDIT,...UEFA03D_AUDIT,...UEFA03E_AUDIT].map(x=>[x.id,x]));
+export const UEFA03F_AUDIT:readonly (AuditEntry&PhaseAudit)[]=[
+  {
+    "id": "hr-hnl",
+    "edition": "2026/27",
+    "clubs": 10,
+    "rounds": 36,
+    "start": "2026-07-31",
+    "end": "2027-05-23",
+    "calendarSource": "https://hns.family/files/documents/33080/Propozicije%20natjecanja%20SuperSport%20HNL%2026-27.pdf",
+    "rank": "overall",
+    "rankingSource": "https://hns.family/files/documents/33080/Propozicije%20natjecanja%20SuperSport%20HNL%2026-27.pdf",
+    "pending": "HNS article 3: 36 rounds and official season window. Article 34 uses aggregate criteria during season; special final sporting ties use mutual results and fair play. Final adjudication not implemented. November 2025 decision delays ninth-place playoff until 2027/28.",
+    "formatSource": "https://hns.family/files/documents/33080/Propozicije%20natjecanja%20SuperSport%20HNL%2026-27.pdf",
+    "phase": "REGULAR_FINAL",
+    "legs": 4,
+    "directRelegation": 1,
+    "postRegularSource": "https://hns.family/files/documents/32073/Glasnik_48-2025.pdf"
+  },
+  {
+    "id": "hr-prva-nl",
+    "edition": "2026/27",
+    "clubs": 16,
+    "rounds": 30,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "August 2025 decision specifies 16/30, November 2025 amendment changes future structure; exact 2026/27 competition-specific clauses still pending. November decision confirms B sides cannot promote to HNL or relegate at end of 2026/27.",
+    "formatSource": "https://hns.family/files/documents/31661/Odluka%20o%20sustavu%20%20stalnih%20natjecanja%20.pdf",
+    "phase": "UNVERIFIED_FINAL",
+    "formatVerified": false,
+    "reserveTopTier": "PROHIBITED",
+    "reserveRelegation": "PROHIBITED",
+    "reserveSource": "https://hns.family/files/documents/32073/Glasnik_48-2025.pdf",
+    "directPromotion": 1,
+    "postRegularSource": "https://hns.family/files/documents/32073/Glasnik_48-2025.pdf"
+  },
+  {
+    "id": "hr-druga-nl",
+    "edition": "2026/27",
+    "clubs": 16,
+    "rounds": 30,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Latest decision allows up to 16; registered 16 retained, double round robin provisional pending full current rules; winner direct, two bottom down, third-bottom qualification; calendar pending.",
+    "formatSource": "https://hns.family/files/documents/32073/Glasnik_48-2025.pdf",
+    "phase": "UNVERIFIED_FINAL",
+    "formatVerified": false,
+    "directPromotion": 1,
+    "directRelegation": 2,
+    "externalPlayoffRank": 14
+  },
+  {
+    "id": "rs-superliga",
+    "edition": "2026/27",
+    "clubs": 14,
+    "rounds": 26,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "FSS reform article 4: transitional 14 clubs, then six/eight single round robin, four relegated, 12 teams next edition. Current detailed ranking, carryover and dates pending.",
+    "formatSource": "https://fss.rs/wp-content/uploads/2019/07/Odluka-o-planu-reorganizacije-sistema-takmicenja-FSS.pdf",
+    "phase": "SPLIT_CHAMPIONSHIP_RELEGATION",
+    "split": {
+      "qualifyingRanks": [
+        1,
+        6
+      ],
+      "championshipGroups": 1,
+      "championshipTeams": 6,
+      "championshipRounds": 5,
+      "relegationGroups": 1,
+      "relegationTeamsPerGroup": 8,
+      "relegationRounds": 7
+    },
+    "directRelegation": 4,
+    "nextEditionClubs": 12,
+    "postRegularSource": "https://fss.rs/io-fss-odlucio-liga-sa-12-klubova-za-novu-eru-srpskog-fudbala/?script=lat"
+  },
+  {
+    "id": "rs-prva-liga",
+    "edition": "2026/27",
+    "clubs": 16,
+    "rounds": 30,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "FSS article 4: 30 regular rounds, then 6/10 single round robin; two promoted, six relegated. Full current implementation clauses and calendar pending.",
+    "formatSource": "https://fss.rs/wp-content/uploads/2019/07/Odluka-o-planu-reorganizacije-sistema-takmicenja-FSS.pdf",
+    "phase": "SPLIT_CHAMPIONSHIP_RELEGATION",
+    "split": {
+      "qualifyingRanks": [
+        1,
+        6
+      ],
+      "championshipGroups": 1,
+      "championshipTeams": 6,
+      "championshipRounds": 5,
+      "relegationGroups": 1,
+      "relegationTeamsPerGroup": 10,
+      "relegationRounds": 9
+    },
+    "directPromotion": 2,
+    "directRelegation": 6
+  },
+  {
+    "id": "si-prvaliga",
+    "edition": "2026/27",
+    "clubs": 10,
+    "rounds": 18,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Official 2026/27 composition in snapshot; full current format and calendar not established in this audit. Preserve provisional double cycle, not a claim of official season length.",
+    "formatSource": "https://www.nzs.si/sites/default/files/media/document/17-26_Sestava%20%C4%8Dlanskih%20lig%20v%20TL2627.pdf#page=1",
+    "phase": "UNVERIFIED_FINAL",
+    "formatVerified": false
+  },
+  {
+    "id": "si-second-league",
+    "edition": "2026/27",
+    "clubs": 16,
+    "rounds": 30,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "NZS 13 November current report: round 15 concludes first half; 30 regular rounds inferred, tie-break/promotion and full dates pending.",
+    "formatSource": "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga",
+    "phase": "UNVERIFIED_FINAL"
+  },
+  {
+    "id": "ba-premier-league",
+    "edition": "2026/27",
+    "clubs": 10,
+    "rounds": 18,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Current federation standings; exact total format and calendar not confirmed; provisional simulation only.",
+    "formatSource": "https://www.nfsbih.ba/takmicenja/nogomet-muskarci/wwin-liga-bih?view=standings",
+    "phase": "UNVERIFIED_FINAL",
+    "formatVerified": false
+  },
+  {
+    "id": "ba-first-league-fbih",
+    "edition": "2026/27",
+    "clubs": 16,
+    "rounds": 30,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Registered regional group; current full competition regulations, promotion links and calendar pending.",
+    "formatSource": "https://nsfbih.ba/takmicenja/wwin-prva-liga-fbih",
+    "phase": "UNVERIFIED_FINAL",
+    "formatVerified": false
+  },
+  {
+    "id": "ba-first-league-rs",
+    "edition": "2026/27",
+    "clubs": 14,
+    "rounds": 26,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Registered distinct regional group; current full regulations, promotion links and calendar pending.",
+    "formatSource": "https://fsrs.org/prva-liga?prikaz=tabela",
+    "phase": "UNVERIFIED_FINAL",
+    "formatVerified": false
+  },
+  {
+    "id": "me-first-league",
+    "edition": "2026/27",
+    "clubs": 10,
+    "rounds": 36,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "FSCG article 5 verifies 36 regular rounds, article 6 simultaneous final three rounds with exceptions. Current exact dates and movement rules pending.",
+    "formatSource": "https://fscg.me/files/documents/7209/Propozicije%20Meridianbet%201CFL.pdf",
+    "phase": "UNVERIFIED_FINAL",
+    "legs": 4
+  },
+  {
+    "id": "me-second-league",
+    "edition": "2026/27",
+    "clubs": 10,
+    "rounds": 36,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "FSCG article 5 verifies 36 rounds; exact dates, ranking and promotion playoff pending.",
+    "formatSource": "https://fscg.me/files/documents/7207/Propozicije%20Meridianbet%202CFL.pdf",
+    "phase": "UNVERIFIED_FINAL",
+    "legs": 4
+  },
+  {
+    "id": "ro-superliga",
+    "edition": "2026/27",
+    "clubs": 16,
+    "rounds": 30,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Current LPF table describes top six 10 rounds and bottom ten nine rounds; regular double cycle, final point rounding and tie criteria pending. Bottom two down; playout ranks 7/8 face Liga 2 ranks 3/4.",
+    "formatSource": "https://lpf.ro/liga-1",
+    "phase": "SPLIT_CHAMPIONSHIP_RELEGATION",
+    "split": {
+      "qualifyingRanks": [
+        1,
+        6
+      ],
+      "championshipGroups": 1,
+      "championshipTeams": 6,
+      "championshipRounds": 10,
+      "relegationGroups": 1,
+      "relegationTeamsPerGroup": 10,
+      "relegationRounds": 9
+    },
+    "directRelegation": 2
+  },
+  {
+    "id": "ro-liga2",
+    "edition": "2026/27",
+    "clubs": 22,
+    "rounds": 21,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "FRF continuing format effective since 2024/25, 22 teams one cycle then six and two groups of eight. 2026/27 current regular-stage reports corroborate season; exact 2026/27 stage regulation and calendar pending.",
+    "formatSource": "https://www.frf.ro/recomandate/modificari-in-sistemul-competitional-al-ligii-2-casa-pariurilor-numarul-de-echipe-creste-la-22/",
+    "phase": "SPLIT_CHAMPIONSHIP_RELEGATION",
+    "legs": 1,
+    "split": {
+      "qualifyingRanks": [
+        1,
+        6
+      ],
+      "championshipGroups": 1,
+      "championshipTeams": 6,
+      "championshipRounds": 10,
+      "relegationGroups": 2,
+      "relegationTeamsPerGroup": 8,
+      "relegationRounds": 7
+    },
+    "formatVerified": false,
+    "postRegularSource": "https://www.frf.ro/cat/competitii/competitii-masculin/liga-2-casa-pariurilor/page/2/"
+  },
+  {
+    "id": "bg-first-league",
+    "edition": "2026/27",
+    "clubs": 14,
+    "rounds": 26,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Current organizer roster; detailed phase structure and calendar pending; no previous-season format asserted.",
+    "formatSource": "https://bpfl.bg/teams/efbet-liga",
+    "phase": "UNVERIFIED_FINAL",
+    "formatVerified": false
+  },
+  {
+    "id": "bg-second-league",
+    "edition": "2026/27",
+    "clubs": 18,
+    "rounds": 34,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "June 2026 organizer announcement defines relegation ranks 14–20, but snapshot registers 18. Do not infer missing clubs or apply seven relegations; obtain current revised rules and withdrawal decisions. Reserve eligibility pending.",
+    "formatSource": "https://bpfl.bg/news/vazni-promeni-viev-vtora-liga-ot-sezon-20262027",
+    "phase": "MEMBERSHIP_CONFLICT",
+    "officialClubs": 20,
+    "formatVerified": false,
+    "reserveTopTier": "UNRESOLVED"
+  },
+  {
+    "id": "al-superiore",
+    "edition": "2026/27",
+    "clubs": 10,
+    "rounds": 27,
+    "start": "2026-08-22",
+    "end": null,
+    "calendarSource": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+    "rank": null,
+    "rankingSource": null,
+    "pending": "FSHF 2026/27 new format: 27 regular rounds, then six teams double cycle and four teams triple cycle, points halved before phases. Rounding unverified; last relegated and ninth-place equivalent plays runner-up of second-tier playoff. Season expands to 12 in 2027/28. Regular closing date not published here.",
+    "formatSource": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-se-miraton-ndryshimin-e-formatit-te-kampionatit-abissnet-superiore-per-sezonet-2026-2027-2027-2028-dhe-2028-2029/",
+    "phase": "SPLIT_CHAMPIONSHIP_RELEGATION",
+    "legs": 3,
+    "split": {
+      "qualifyingRanks": [
+        1,
+        6
+      ],
+      "championshipGroups": 1,
+      "championshipTeams": 6,
+      "championshipRounds": 10,
+      "relegationGroups": 1,
+      "relegationTeamsPerGroup": 4,
+      "relegationRounds": 9
+    },
+    "carryover": "HALF_ROUNDING_PENDING",
+    "directRelegation": 1,
+    "externalPlayoffRank": 9,
+    "nextEditionClubs": 12,
+    "officialSeasonEnd": "2027-05-09",
+    "simulationEnd": "2027-03-01"
+  },
+  {
+    "id": "al-first-division",
+    "edition": "2026/27",
+    "clubs": 12,
+    "rounds": 33,
+    "start": "2026-09-05",
+    "end": "2027-05-02",
+    "calendarSource": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+    "rank": null,
+    "rankingSource": null,
+    "pending": "FSHF 2 September 2026: 33 rounds, top two direct, 3–6 playoff winner direct and runner-up faces top-tier penultimate team. Actual home draw, final tie criteria and playoff dates pending.",
+    "formatSource": "https://fshf.org/sq/kategoria-e-pare-2026-2027-nis-te-shtunen-risia-e-edicionit-te-ri-premton-me-shume-emocione-gare/",
+    "phase": "PROMOTION_PLAYOFF",
+    "legs": 3,
+    "directPromotion": 2,
+    "playoffRanks": [
+      3,
+      6
+    ]
+  },
+  {
+    "id": "mk-first-league",
+    "edition": "2026/27",
+    "clubs": 10,
+    "rounds": 36,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "FFM 2026/27 articles 2–3 verify ten teams and four cycles, 36 matches each. Calendar and final movement/tie criteria pending.",
+    "formatSource": "https://www.ffm.mk/wp-content/uploads/2026/07/propozicii-prva-mfl-sezona-2026-2027.pdf",
+    "phase": "UNVERIFIED_FINAL",
+    "legs": 4
+  },
+  {
+    "id": "mk-second-league",
+    "edition": "2026/27",
+    "clubs": 14,
+    "rounds": 26,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "FFM articles 2–3 verify 14 teams, two cycles. Calendar and final movement/tie criteria pending.",
+    "formatSource": "https://www.ffm.mk/wp-content/uploads/2026/07/propozicii-vtora-mfl-sezona-2026-2027.pdf",
+    "phase": "UNVERIFIED_FINAL"
+  },
+  {
+    "id": "xk-superliga",
+    "edition": "2026/27",
+    "clubs": 10,
+    "rounds": 18,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Current reference roster preserved; full season regulation and calendar pending, no official cycle count asserted.",
+    "formatSource": "https://ffk-kosova.com/garat/Albi-Mall-superliga",
+    "phase": "UNVERIFIED_FINAL",
+    "formatVerified": false
+  },
+  {
+    "id": "xk-first-league",
+    "edition": "2026/27",
+    "clubs": 18,
+    "rounds": 34,
+    "start": null,
+    "end": null,
+    "calendarSource": null,
+    "rank": null,
+    "rankingSource": null,
+    "pending": "Club evidence and previously audited format source preserved; federation direct table and current season rule text still pending. No new claim of full official certification.",
+    "formatSource": "https://prishtinaere.com/",
+    "phase": "UNVERIFIED_FINAL",
+    "formatVerified": false,
+    "postRegularSource": "https://www.ffk-ks.com/wp-content/uploads/2025/02/Rregullorja-e-Garave-e-Liges-se-Pare-dhe-Kupes-edicioni-2024-2025.pdf#page=21"
+  }
+];
+const byId=new Map<string,AuditEntry&Partial<PhaseAudit>>([...UEFA03B_AUDIT,...UEFA03C_AUDIT,...UEFA03D_AUDIT,...UEFA03E_AUDIT,...UEFA03F_AUDIT].map(x=>[x.id,x]));
 export function europeLeaguePolicy(leagueId:string,edition:LeagueEdition,associationId:string,legacyCountryId?:string):EuropeLeaguePolicy{
  const candidate=byId.get(leagueId);
  const row=candidate&&(candidate.edition??'2026/27')===edition?candidate:undefined;
@@ -1277,8 +1696,8 @@ export function europeLeaguePolicy(leagueId:string,edition:LeagueEdition,associa
  const rules:LeagueRules={...base,...(row?.rank?{tieBreak:row.rank}:{}),...(row?.legs?{legs:row.legs}:{})};
  return {edition,rules,calendarStatus:row?.calendarSource?(row.start&&row.end?'SOURCED_WINDOW':'PARTIAL_WINDOW'):'SIMULATION_WINDOW',
   sourceUrl:row?.calendarSource??null,start:row?.start??(edition==='2026'?'2026-03-01':'2026-08-15'),
-  end:row?.end??(edition==='2026'?'2026-11-30':'2027-05-31'),
-  rulesStatus:row?.rankingSource?'PARTIAL_SOURCE':'SIMULATION',format:row&&row.formatVerified!==false?(rules.legs===4?'REGULAR_QUADRUPLE_ROUND_ROBIN':rules.legs===3?'REGULAR_TRIPLE_ROUND_ROBIN':'REGULAR_DOUBLE_ROUND_ROBIN'):'DOUBLE_ROUND_ROBIN_SIMULATION',
+  end:row?.end??row?.simulationEnd??(edition==='2026'?'2026-11-30':'2027-05-31'),
+  rulesStatus:row?.rankingSource?'PARTIAL_SOURCE':'SIMULATION',format:row&&row.formatVerified!==false?(rules.legs===1?'REGULAR_SINGLE_ROUND_ROBIN':rules.legs===4?'REGULAR_QUADRUPLE_ROUND_ROBIN':rules.legs===3?'REGULAR_TRIPLE_ROUND_ROBIN':'REGULAR_DOUBLE_ROUND_ROBIN'):'DOUBLE_ROUND_ROBIN_SIMULATION',
   expectedClubs:row?.clubs,expectedRounds:row?.rounds,rankingSource:row?.rankingSource??null,pending:row?.pending??null,phase:row?.phase?row as AuditEntry&PhaseAudit:undefined,nominalRoundDates:row?.nominalRoundDates,roundAnchors:row?.roundAnchors};
 }
 export function europeLeagueRoundDate(policy:EuropeLeaguePolicy,round:number,totalRounds:number):string{
