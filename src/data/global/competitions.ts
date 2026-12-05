@@ -4,6 +4,7 @@ import {SUPER_CUP_RULES} from '../../game/superCupEngine';
 import {leagueRules} from '../../game/leagueRulesEngine';
 import {FIFA_ASSOCIATIONS,getAssociation,associationForLegacyCountry,type ConfederationId,type DataQuality} from './governance';
 import {OFFICIAL_DOMESTIC_SEEDS,LEGACY_IDENTITY_SOURCES,LEGACY_REFERENCE_NAMES} from './officialDomesticSeeds';
+import {admitCompetitionCatalogue} from './competitionAdmission';
 export type CompetitionKind='league'|'national-cup'|'league-cup'|'super-cup'|'continental-club'|'international-club'|'national-team'|'qualification'|'friendly'|'regional'|'youth-club';
 export type AgeCategory='senior'|'olympic'|'u23'|'u21'|'u20'|'u19'|'u17'|'u16'|'u15';
 export interface CompetitionReference {
@@ -128,7 +129,7 @@ export const PRIORITY_3H_ADDITIONAL_REFERENCES:readonly CompetitionReference[]=O
 ]);
 export const PRIORITY_3I_ADDITIONAL_REFERENCES:readonly CompetitionReference[]=Object.freeze([
 ]);
-export const COMPETITION_REFERENCES:readonly CompetitionReference[]=Object.freeze([...DOMESTIC_LEAGUE_REFERENCES,...DOMESTIC_CUP_REFERENCES,...DOMESTIC_SUPER_CUP_REFERENCES,...OFFICIAL_DOMESTIC_REFERENCES,...PRIORITY_3B_ADDITIONAL_REFERENCES,...PRIORITY_3C_ADDITIONAL_REFERENCES,...PRIORITY_3D_ADDITIONAL_REFERENCES,...PRIORITY_3E_ADDITIONAL_REFERENCES,...PRIORITY_3F_ADDITIONAL_REFERENCES,...PRIORITY_3G_ADDITIONAL_REFERENCES,...PRIORITY_3H_ADDITIONAL_REFERENCES,...PRIORITY_3I_ADDITIONAL_REFERENCES,...GLOBAL_COMPETITION_REFERENCES]);
+export const COMPETITION_REFERENCES:readonly CompetitionReference[]=admitCompetitionCatalogue([...DOMESTIC_LEAGUE_REFERENCES,...DOMESTIC_CUP_REFERENCES,...DOMESTIC_SUPER_CUP_REFERENCES,...OFFICIAL_DOMESTIC_REFERENCES,...PRIORITY_3B_ADDITIONAL_REFERENCES,...PRIORITY_3C_ADDITIONAL_REFERENCES,...PRIORITY_3D_ADDITIONAL_REFERENCES,...PRIORITY_3E_ADDITIONAL_REFERENCES,...PRIORITY_3F_ADDITIONAL_REFERENCES,...PRIORITY_3G_ADDITIONAL_REFERENCES,...PRIORITY_3H_ADDITIONAL_REFERENCES,...PRIORITY_3I_ADDITIONAL_REFERENCES,...GLOBAL_COMPETITION_REFERENCES]);
 const byId=new Map(COMPETITION_REFERENCES.map(c=>[c.id,c]));
 export const getCompetition=(id:string)=>byId.get(id);
 export const competitionsForAssociation=(id:string)=>getAssociation(id)?COMPETITION_REFERENCES.filter(c=>c.governingScope==='national'&&c.governingId===id):[];

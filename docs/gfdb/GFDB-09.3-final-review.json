@@ -1,0 +1,59 @@
+{
+  "method": "Source-level extraction and committed inventory cross-check; not runtime TypeScript/CI.",
+  "associationCount": 211,
+  "requirements": 482,
+  "counts": {
+    "VERIFIED_IDENTITY": 429,
+    "PRESENT_UNVERIFIED": 0,
+    "MISSING": 52,
+    "NOT_APPLICABLE": 1
+  },
+  "sourceCatalogueIds": {
+    "legacyLeagues": 55,
+    "legacyCups": 12,
+    "legacySuperCups": 9,
+    "officialDomestic": 381,
+    "additionalVerifiedDomestic": 9,
+    "global": 59,
+    "total": 525
+  },
+  "duplicateIds": [],
+  "missingInventoryIds": [],
+  "retiredIdsAbsent": [
+    "kp-premier-league",
+    "lk-fa-cup",
+    "bj-coupe",
+    "ai-presidents-cup",
+    "cu-campeonato-nacional",
+    "jm-challenge-cup",
+    "tc-ppl-cup",
+    "vi-presidents-cup",
+    "kp-fa-cup-top-four"
+  ],
+  "explicitRuleTargetIds": [
+    "ucl",
+    "europa",
+    "conference",
+    "en-premier",
+    "fifa-world-cup",
+    "mens-olympic-football"
+  ],
+  "globalCompatibilityIds": [
+    "conmebol-u17",
+    "conmebol-u20",
+    "copa-america",
+    "international-friendly",
+    "libertadores",
+    "recopa",
+    "sudamericana",
+    "wcq-afc",
+    "wcq-caf",
+    "wcq-concacaf",
+    "wcq-conmebol",
+    "wcq-ofc",
+    "wcq-uefa"
+  ],
+  "legacyCompatibilityIdCount": 76,
+  "runtimeTests": "DEFERRED",
+  "complete": false
+}

@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { COMPETITION_REFERENCES, OFFICIAL_DOMESTIC_REFERENCES, getCompetition } from '../src/data/global/competitions';
 import { auditDomesticCoverage, requiredSlots } from '../src/data/global/domesticCoverage';
+import {admitCompetitionCatalogue,inspectCompetitionCatalogue,RETIRED_UNVERIFIED_COMPETITION_IDS} from '../src/data/global/competitionAdmission';
+import {COMPETITION_RULES} from '../src/data/global/competitionRules';
+import {REFERENCE_MEMBERSHIPS} from '../src/data/global/clubMemberships';
+import {getClubReference} from '../src/data/global/clubs';
 const before=JSON.stringify(COMPETITION_REFERENCES);
 const report=auditDomesticCoverage();
 assert.equal(report.associations.length,211);
@@ -207,5 +211,28 @@ assert.equal(report.counts.missing,52);
 assert.equal(report.counts.unverified,0);
 assert.equal(report.associations.flatMap(a=>a.rows).filter(r=>r.removedUnverifiedIds.length>0&&r.status==='MISSING'&&r.competitions.length===0).length,8);
 assert.ok(!report.associations.find(a=>a.fifaCode==='PRK')?.extraCompetitionIds.includes('kp-fa-cup-top-four'));
+// Final admission and relationship regression. Fixtures and save records are never written.
+const admission=inspectCompetitionCatalogue(COMPETITION_REFERENCES);
+assert.deepEqual(admission.errors,[]);
+assert.equal(admission.ok,true);
+for(const id of RETIRED_UNVERIFIED_COMPETITION_IDS)assert.equal(getCompetition(id),undefined);
+for(const r of COMPETITION_RULES)assert.ok(getCompetition(r.competitionId));
+for(const m of REFERENCE_MEMBERSHIPS){
+ const c=getClubReference(m.clubId),l=getCompetition(m.competitionId);
+ assert.ok(c&&l);assert.equal(l.kind,'league');assert.equal(l.governingId,c.associationId);assert.equal(l.tier,m.tier);
+}
+const sample=OFFICIAL_DOMESTIC_REFERENCES[0]!;
+const candidate={...sample,id:'test-only-admission-probe'};
+assert.equal(inspectCompetitionCatalogue([candidate]).ok,true);
+assert.throws(()=>admitCompetitionCatalogue([{...candidate,evidence:'UNKNOWN'}]));
+assert.throws(()=>admitCompetitionCatalogue([{...candidate,evidence:'UNKNOWN',legacyEngineId:candidate.id}]));
+assert.throws(()=>admitCompetitionCatalogue([{...candidate,sourceUrl:null}]));
+assert.throws(()=>admitCompetitionCatalogue([{...candidate,sourceUrl:'http://example.invalid'}]));
+assert.throws(()=>admitCompetitionCatalogue([{...candidate,checkedOn:'2026-02-30'}]));
+assert.throws(()=>admitCompetitionCatalogue([{...candidate,governingId:'missing-fa'}]));
+assert.throws(()=>admitCompetitionCatalogue([candidate,candidate]));
+assert.throws(()=>admitCompetitionCatalogue([{...candidate,qualifiesFor:['missing-target']}]));
+assert.throws(()=>admitCompetitionCatalogue([{...candidate,id:RETIRED_UNVERIFIED_COMPETITION_IDS[0]!}]));
+assert.equal(JSON.stringify(COMPETITION_REFERENCES),before);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
