@@ -2120,6 +2120,209 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
     "VFF Champions League (National Soccer League)",
     1,
     "https://www.oceaniafootball.com/ofc-champions-league-club-profile-ifira-black-bird-fc-vanuatu/"
+  ],
+  [
+    "mt-premier-league",
+    "MLT",
+    "Malta Premier",
+    1,
+    "https://www.mfa.com.mt/competitions/"
+  ],
+  [
+    "mt-fa-trophy",
+    "MLT",
+    "FA Trophy",
+    null,
+    "https://www.mfa.com.mt/news/competitions/draws-held-for-meridianbet-fa-trophy-preliminary-round-and-round-of-32/"
+  ],
+  [
+    "lc-premier-league",
+    "LCA",
+    "SLFA Premier League",
+    1,
+    "https://stluciafa.org/en/fixtures/tournaments"
+  ],
+  [
+    "ag-premier-division",
+    "ATG",
+    "ABFA Premier Division",
+    1,
+    "https://abfafootball.com/fixtures"
+  ],
+  [
+    "ag-fa-cup",
+    "ATG",
+    "ABFA FA Cup (Knockout Cup)",
+    null,
+    "https://abfafootball.com/"
+  ],
+  [
+    "vc-premier-league",
+    "VIN",
+    "Vincy Soccer Premier League",
+    1,
+    "https://svgff.org/about/"
+  ],
+  [
+    "sz-premier-league",
+    "SWZ",
+    "MTN Premier League",
+    1,
+    "https://nfas.org.sz/mtn-premier-league/"
+  ],
+  [
+    "sz-ingwenyama-cup",
+    "SWZ",
+    "Ingwenyama Cup",
+    null,
+    "https://nfas.org.sz/ingwenyama-cup/"
+  ],
+  [
+    "pg-premier-soccer-league",
+    "PNG",
+    "Premier Soccer League",
+    1,
+    "https://pngfootball.com.pg/wp-content/uploads/2024/10/PNGFA-Statutes.pdf#page=28"
+  ],
+  [
+    "gd-premier-league",
+    "GRN",
+    "GFA Premier League",
+    1,
+    "https://grenadafa.com/"
+  ],
+  [
+    "af-champions-league",
+    "AFG",
+    "Afghanistan Champions League",
+    1,
+    "https://assets.the-afc.com/migration/a/f/aff-statutes-edition-2020#page=35"
+  ],
+  [
+    "ss-premier-league",
+    "SSD",
+    "South Sudan Premier League",
+    1,
+    "https://ssff.ss/news/2026/ssff-releases-official-first-round-fixtures-for-202627-south-sudan-premier-league"
+  ],
+  [
+    "ss-national-cup",
+    "SSD",
+    "South Sudan National Cup",
+    null,
+    "https://ssff.ss/page/rules-and-regulations"
+  ],
+  [
+    "bm-premier-division",
+    "BER",
+    "BFA Premier Division",
+    1,
+    "https://www.bermudafa.com/competitions/hub"
+  ],
+  [
+    "bm-fa-cup",
+    "BER",
+    "BFA FA Cup",
+    null,
+    "https://www.bermudafa.com/competitions/hub"
+  ],
+  [
+    "mv-dhivehi-premier",
+    "MDV",
+    "Dhivehi Premier League",
+    1,
+    "https://sports.gov.mv/en/news/commissioner-of-sports-attended-the-closing-ceremony-of-fa-cup-2026"
+  ],
+  [
+    "mv-fa-cup",
+    "MDV",
+    "Maldives FA Cup",
+    null,
+    "https://sports.gov.mv/en/news/commissioner-of-sports-attended-the-closing-ceremony-of-fa-cup-2026"
+  ],
+  [
+    "ad-primera-divisio",
+    "AND",
+    "Primera Divisió (Lliga Multisegur Assegurances)",
+    1,
+    "https://www.faf.ad/pnfg/NPcd/NFG_Mov_LstCompeticiones?cod_primaria=&competicion=1&rt=1"
+  ],
+  [
+    "ad-copa-constitucio",
+    "AND",
+    "Copa Constitució",
+    null,
+    "https://www.faf.ad/pnfg/NNws_LstNews?cod_primaria=3001749&cod_secundaria=3001766"
+  ],
+  [
+    "bb-premier-league",
+    "BRB",
+    "BFA Premier League",
+    1,
+    "https://barbadosfa.com/news/bfa-recognises-top-performers-and-clubs-for-the-2026-football-season/"
+  ],
+  [
+    "bb-champions-cup",
+    "BRB",
+    "BFA Champions Cup (Knockout)",
+    null,
+    "https://barbadosfa.net/champions-cup/"
+  ],
+  [
+    "kh-premier-league",
+    "CAM",
+    "Cambodian Premier League",
+    1,
+    "https://www.the-afc.com/en/livescores/asian_leagues/association/MA02"
+  ],
+  [
+    "kh-hun-sen-cup",
+    "CAM",
+    "Hun Sen Cup",
+    null,
+    "https://assets.the-afc.com/downloads/member-associations/Statutes__Electoral_Codes/Cambodia/FFC-Statutes---English-Version-%28upd-27Mar2026%29.pdf#page=36"
+  ],
+  [
+    "tw-premier-league",
+    "TPE",
+    "Taiwan Football Premier League",
+    1,
+    "https://www.ctfa.com.tw/2026-a"
+  ],
+  [
+    "tw-presidents-cup",
+    "TPE",
+    "President's Cup",
+    null,
+    "https://www.ctfa.com.tw/index.php?Itemid=6869&id=7682&option=com_content&view=article"
+  ],
+  [
+    "np-national-league",
+    "NEP",
+    "ANFA National League",
+    1,
+    "https://the-anfa.com/index.php/news-detail/2471"
+  ],
+  [
+    "mu-super-league",
+    "MRI",
+    "National Super League",
+    1,
+    "https://mauritiusfa.mu/about-mfa/"
+  ],
+  [
+    "mu-mfa-cup",
+    "MRI",
+    "MFA Cup",
+    null,
+    "https://mauritiusfa.mu/"
+  ],
+  [
+    "td-ligue1",
+    "CHA",
+    "Championnat national intégral Ligue 1",
+    1,
+    "https://ftfa.td/linafoot-validation-du-chronogramme-des-play-off-pour-la-saison-sportive-2026-2027/"
   ]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({

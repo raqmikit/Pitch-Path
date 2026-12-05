@@ -1,0 +1,58 @@
+# GFDB-09.3 — Priority 3G (2026-12-05)
+Parent 46a128f43560feb6b3b3bf5963cf2ded49974af7. Research ranks 161–180 of 25 November 2026 edition: FIFA date https://inside.fifa.com/fifa-rankings/world-ranking/men?dateId=id18217 ; official rows inaccessible. Two matching secondary tables https://globalfootballrankings.com/rankings/fifa-world-ranking/men and https://www.fussball-wm.eu/en/world-ranking. Research order 161:MLT, 162:CUB, 163:LCA, 164:ATG, 165:VIN, 166:SWZ, 167:PNG, 168:GRN, 169:AFG, 170:SSD, 171:BER, 172:MDV, 173:AND, 174:BRB, 175:MSR, 176:CAM, 177:TPE, 178:NEP, 179:MRI, 180:CHA. 29 sourced identities (18 leagues + 11 cups), one secondary-evidence league. All previous identifiers and extras retained; no engine/save/live Supabase/production/main/GFDB-10 changes.
+## Identity sources
+- mt-premier-league | MLT | level 1 | Malta Premier | https://www.mfa.com.mt/competitions/
+- mt-fa-trophy | MLT | national cup | FA Trophy | https://www.mfa.com.mt/news/competitions/draws-held-for-meridianbet-fa-trophy-preliminary-round-and-round-of-32/
+- lc-premier-league | LCA | level 1 | SLFA Premier League | https://stluciafa.org/en/fixtures/tournaments
+- ag-premier-division | ATG | level 1 | ABFA Premier Division | https://abfafootball.com/fixtures
+- ag-fa-cup | ATG | national cup | ABFA FA Cup (Knockout Cup) | https://abfafootball.com/
+- vc-premier-league | VIN | level 1 | Vincy Soccer Premier League | https://svgff.org/about/
+- sz-premier-league | SWZ | level 1 | MTN Premier League | https://nfas.org.sz/mtn-premier-league/
+- sz-ingwenyama-cup | SWZ | national cup | Ingwenyama Cup | https://nfas.org.sz/ingwenyama-cup/
+- pg-premier-soccer-league | PNG | level 1 | Premier Soccer League | https://pngfootball.com.pg/wp-content/uploads/2024/10/PNGFA-Statutes.pdf#page=28
+- gd-premier-league | GRN | level 1 | GFA Premier League | https://grenadafa.com/
+- af-champions-league | AFG | level 1 | Afghanistan Champions League | https://assets.the-afc.com/migration/a/f/aff-statutes-edition-2020#page=35
+- ss-premier-league | SSD | level 1 | South Sudan Premier League | https://ssff.ss/news/2026/ssff-releases-official-first-round-fixtures-for-202627-south-sudan-premier-league
+- ss-national-cup | SSD | national cup | South Sudan National Cup | https://ssff.ss/page/rules-and-regulations
+- bm-premier-division | BER | level 1 | BFA Premier Division | https://www.bermudafa.com/competitions/hub
+- bm-fa-cup | BER | national cup | BFA FA Cup | https://www.bermudafa.com/competitions/hub
+- mv-dhivehi-premier | MDV | level 1 | Dhivehi Premier League | https://sports.gov.mv/en/news/commissioner-of-sports-attended-the-closing-ceremony-of-fa-cup-2026
+- mv-fa-cup | MDV | national cup | Maldives FA Cup | https://sports.gov.mv/en/news/commissioner-of-sports-attended-the-closing-ceremony-of-fa-cup-2026
+- ad-primera-divisio | AND | level 1 | Primera Divisió (Lliga Multisegur Assegurances) | https://www.faf.ad/pnfg/NPcd/NFG_Mov_LstCompeticiones?cod_primaria=&competicion=1&rt=1
+- ad-copa-constitucio | AND | national cup | Copa Constitució | https://www.faf.ad/pnfg/NNws_LstNews?cod_primaria=3001749&cod_secundaria=3001766
+- bb-premier-league | BRB | level 1 | BFA Premier League | https://barbadosfa.com/news/bfa-recognises-top-performers-and-clubs-for-the-2026-football-season/
+- bb-champions-cup | BRB | national cup | BFA Champions Cup (Knockout) | https://barbadosfa.net/champions-cup/
+- kh-premier-league | CAM | level 1 | Cambodian Premier League | https://www.the-afc.com/en/livescores/asian_leagues/association/MA02
+- kh-hun-sen-cup | CAM | national cup | Hun Sen Cup | https://assets.the-afc.com/downloads/member-associations/Statutes__Electoral_Codes/Cambodia/FFC-Statutes---English-Version-%28upd-27Mar2026%29.pdf#page=36
+- tw-premier-league | TPE | level 1 | Taiwan Football Premier League | https://www.ctfa.com.tw/2026-a
+- tw-presidents-cup | TPE | national cup | President's Cup | https://www.ctfa.com.tw/index.php?Itemid=6869&id=7682&option=com_content&view=article
+- np-national-league | NEP | level 1 | ANFA National League | https://the-anfa.com/index.php/news-detail/2471
+- mu-super-league | MRI | level 1 | National Super League | https://mauritiusfa.mu/about-mfa/
+- mu-mfa-cup | MRI | national cup | MFA Cup | https://mauritiusfa.mu/
+- td-ligue1 | CHA | level 1 | Championnat national intégral Ligue 1 | https://ftfa.td/linafoot-validation-du-chronogramme-des-play-off-pour-la-saison-sportive-2026-2027/
+## Pending-evidence identity
+- cu-campeonato-nacional | CUB | level 1 | UNKNOWN | https://www.rsssf.org/tablesc/cuba2025.html
+## Qualified cases
+- CUB:league-1: Campeonato Nacional de Liga 2025 is documented by RSSSF; direct federation or government competition evidence not retrieved, no 2026 edition verified. Retain identity UNKNOWN, not VERIFIED. Evidence https://www.rsssf.org/tablesc/cuba2025.html https://www.sofascore.com/es-la/football/tournament/cuba/cuba-campeonato-nacional/32245
+- CUB:national-cup: No current separate senior national club cup identified; regional cups and Apertura/Clausura finals not substitutes. Evidence https://www.rsssf.org/tablesc/cuba2025.html 
+- LCA:league-1: SLFA tournament directory identifies Premier League and First Division, historical 2021 record; no current 2026 season asserted. Evidence https://stluciafa.org/en/fixtures/tournaments 
+- LCA:national-cup: SLFA directory lists Island Cup 2019/2021; current senior club scope and edition not certified. President's Cup is a club promotion qualifier, not a substitute. Retain MISSING. Evidence https://stluciafa.org/en/fixtures/tournaments https://www.stluciafa.org/en/about-us/office-of-the-president/the-president-s-cup
+- VIN:national-cup: SVGFF describes national club championship and tiers; no separate current senior national club cup retrieved. Youth cups not counted. Evidence https://svgff.org/about/ https://thevincentian.com/footballers-receive-awards-aplenty-p34178-139.htm
+- PNG:league-1: PNGFA statute art.68 names National Soccer League Premier Competition; 2026 Premier Soccer League identity corroborated by public reporting and results. PDF screenshot attempted but inaccessible. Evidence https://pngfootball.com.pg/wp-content/uploads/2024/10/PNGFA-Statutes.pdf#page=28 https://www.thenational.com.pg/psl-launches-season-with-expanded-line-up/
+- PNG:national-cup: PNGFA statute art.68 names Football Association Cup for men and women, but no current senior men's national edition verified. Keep MISSING for current coverage, not permanent absence; screenshot failed. Evidence https://pngfootball.com.pg/wp-content/uploads/2024/10/PNGFA-Statutes.pdf#page=28 
+- GRN:league-1: GFA website identifies Premier League (2024 review), 2024/25 federation press release corroborates. No 2026 season rules certified. Evidence https://grenadafa.com/ https://nowgrenada.com/2025/03/over-340000-in-prize-monies-awarded-to-clubs-by-gfa/
+- GRN:national-cup: No separate current senior club national cup verified on GFA site; national-team Caribbean Cup and youth cups do not qualify. Evidence https://grenadafa.com/ 
+- AFG:league-1: AFF statute art.66 names Champions League; 2026 sixth season corroborated by Ariana News and RSSSF. PDF screenshot attempted but inaccessible. Do not equate domestic Champions League with AFC competition. Evidence https://assets.the-afc.com/migration/a/f/aff-statutes-edition-2020#page=35 https://www.ariananews.af/abu-muslim-farah-beat-sarsabz-yashlar-3-0-in-sixth-season-of-acl-opener/
+- AFG:national-cup: No separate current senior national knockout verified. Domestic Champions League already occupies level-one identity; AFC Challenge League is continental. Evidence https://assets.the-afc.com/migration/a/f/aff-statutes-edition-2020#page=35 https://www.rsssf.org/tablesa/afgh2026b.html
+- MDV:league-1: Maldivian sports ministry confirms league and FA Cup resumed after two-year hiatus; AFC confirms 2025/26 league winner. No current 2026/27 season rules inferred. Evidence https://sports.gov.mv/en/news/commissioner-of-sports-attended-the-closing-ceremony-of-fa-cup-2026 https://www.the-afc.com/en/club/afc_challenge_league.html/news/challengeleague-set-for-preliminary-stage-showdowns
+- MSR:league-1: Historical Montserrat Championship not confirmed active in 2026. FIFA appointed normalisation committee 31 Jan 2026. Current MFA site focuses on national teams and development; absence of evidence is not certified absence. Evidence https://montserratfa.org/2026/ https://inside.fifa.com/associations/MSR
+- MSR:national-cup: No current separate national club cup established; retain MISSING without declaring permanent exception. Evidence https://montserratfa.org/2026/ 
+- CAM:national-cup: FFC statute art.73 p36 explicitly names Hun Sen Cup separately from youth/women competitions; screenshot inspected. AFC confirms 2025/26 domestic double, not complete current regulations. Evidence https://assets.the-afc.com/downloads/member-associations/Statutes__Electoral_Codes/Cambodia/FFC-Statutes---English-Version-%28upd-27Mar2026%29.pdf#page=36 https://www.the-afc.com/en/club/afc_champions_league_two.html/news/quest-glory-ignite-acltwo
+- TPE:national-cup: CTFA official May 2025 announcement confirms inaugural restored nationwide senior President's Cup with clubs from first and second tiers plus other adult teams. Identity confirmed; 2026 edition not established. Evidence https://www.ctfa.com.tw/index.php?Itemid=6869&id=7682&option=com_content&view=article 
+- NEP:league-1: ANFA National League 2082 launched Jan 2026, drawing A Division and regional qualifiers. National championship identity, not assumed conventional pyramid or a permanent replacement for Martyr's Memorial A Division. Evidence https://the-anfa.com/index.php/news-detail/2471 https://www.the-anfa.com/index.php/news-detail/2454
+- NEP:national-cup: ANFA sanctions several local invitational knockout tournaments, but no separate current nationwide senior club cup verified. Do not substitute regional Gold Cups. Evidence https://the-anfa.com/news-detail/1723 
+- CHA:league-1: FTFA confirms 12-club integral national Ligue 1 and provincial champion qualification playoffs; no actual club memberships imported. Evidence https://ftfa.td/linafoot-validation-du-chronogramme-des-play-off-pour-la-saison-sportive-2026-2027/ 
+- CHA:national-cup: FTFA confirms vice-champion qualified to CAF Confederation Cup. No current separate senior Coupe du Tchad edition verified; continental cup not domestic. Evidence https://ftfa.td/communique-du-president-de-la-ftfa/ https://ftfa.td/coupe-de-la-confederation/
+Ten missing slots: nine cups and Montserrat league; no new NOT_APPLICABLE exception. Historical identity evidence does not certify current season. Cambodia statute screenshot verified; PNG and Afghanistan screenshots attempted but inaccessible, retrieved text and independent current corroboration. Barbados Champions Cup official knockout page and 2026 awards establish identity; not assumed open entry rules. No fabricated memberships, rules or fixtures. 
+## Static inventory
+Global {"VERIFIED_IDENTITY":380,"PRESENT_UNVERIFIED":4,"MISSING":97,"NOT_APPLICABLE":1}; priority 1 {"VERIFIED_IDENTITY":79,"PRESENT_UNVERIFIED":0,"MISSING":1,"NOT_APPLICABLE":0}; priority 2 {"VERIFIED_IDENTITY":59,"PRESENT_UNVERIFIED":0,"MISSING":1,"NOT_APPLICABLE":0}; priority 3 {"VERIFIED_IDENTITY":242,"PRESENT_UNVERIFIED":4,"MISSING":95,"NOT_APPLICABLE":1}; batch {"VERIFIED_IDENTITY":29,"PRESENT_UNVERIFIED":1,"MISSING":10,"NOT_APPLICABLE":0}. Parent inventory plus validated delta, not TypeScript runtime. 482 unique slots; 211 associations. All acceptance gates retained; no manual Actions rerun at user's request, push may trigger workflow. Tests and acceptance pending.

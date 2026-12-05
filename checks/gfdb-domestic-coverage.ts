@@ -152,5 +152,17 @@ assert.equal(getCompetition('pf-super-ligue')?.tier,1);
 assert.equal(getCompetition('sb-solomon-cup')?.kind,'regional');
 for(const [code,id] of [['IND','in-aiff-super-cup'],['LES','ls-nedbank8'],['SOL','sb-solomon-cup']]) assert.ok(report.associations.find(a=>a.fifaCode===code)?.extraCompetitionIds.includes(id));
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=303);
+// Priority 3G: evidence classes and national cup gaps remain distinct.
+const batch3G=["MLT","CUB","LCA","ATG","VIN","SWZ","PNG","GRN","AFG","SSD","BER","MDV","AND","BRB","MSR","CAM","TPE","NEP","MRI","CHA"];
+const batch3GRows=report.associations.filter(a=>batch3G.includes(a.fifaCode)).flatMap(a=>a.rows);
+assert.equal(batch3GRows.length,40);
+assert.equal(batch3GRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,29);
+assert.deepEqual(batch3GRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),["AFG:national-cup","CHA:national-cup","CUB:national-cup","GRN:national-cup","LCA:national-cup","MSR:league-1","MSR:national-cup","NEP:national-cup","PNG:national-cup","VIN:national-cup"]);
+assert.deepEqual(batch3GRows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode+':'+r.slot),['CUB:league-1']);
+assert.ok(batch3GRows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.reviewNotes.length>0));
+assert.equal(getCompetition('cu-campeonato-nacional')?.evidence,'UNKNOWN');
+assert.equal(getCompetition('tw-presidents-cup')?.kind,'national-cup');
+assert.equal(getCompetition('np-national-league')?.tier,1);
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=332);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
