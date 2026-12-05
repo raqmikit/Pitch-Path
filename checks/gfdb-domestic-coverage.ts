@@ -82,5 +82,22 @@ assert.deepEqual(batch3ARows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode).
 assert.ok(batch3ARows.filter(r=>r.status==='MISSING').every(r=>r.reviewNotes.length>0&&r.competitions.length===0));
 assert.equal(getCompetition('sa-roshn')?.legacyEngineId,'sa-roshn');
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=129);
+// Priority 3B: preserve Kosovo stable federation ID and distinguish cup classifications.
+const batch3B=['QAT','IRQ','NIR','TUN','ALB','UAE','JAM','HON','GHA','ISL','CPV','JOR','MKD','GEO','FIN','ISR','MNE','KOS','BOL','GUI'];
+const batch3BRows=report.associations.filter(a=>batch3B.includes(a.fifaCode)).flatMap(a=>a.rows);
+assert.equal(batch3BRows.length,40);
+assert.ok(batch3BRows.filter(r=>r.slot==='league-1').every(r=>r.status==='VERIFIED_IDENTITY'));
+assert.equal(batch3BRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,37);
+assert.deepEqual(batch3BRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode).sort(),['BOL','HON']);
+assert.deepEqual(batch3BRows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode),['JAM']);
+assert.ok(batch3BRows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.reviewNotes.length>0));
+assert.equal(getCompetition('xk-superliga')?.governingId,'fa-kvx');
+assert.equal(getCompetition('xk-cup')?.governingId,'fa-kvx');
+assert.equal(getCompetition('jm-challenge-cup')?.evidence,'UNKNOWN');
+assert.equal(getCompetition('bo-copa-division-profesional')?.kind,'league-cup');
+assert.ok(report.associations.find(a=>a.fifaCode==='BOL')?.extraCompetitionIds.includes('bo-copa-division-profesional'));
+assert.equal(getCompetition('qa-qsl')?.legacyEngineId,'qa-qsl');
+assert.equal(getCompetition('tn-ligue1')?.legacyEngineId,'tn-ligue1');
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=164);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;

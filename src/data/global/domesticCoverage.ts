@@ -6,6 +6,7 @@ import { PRIORITY_1B_NOTES } from './priority1bNotes';
 import { PRIORITY_2A_NOTES } from './priority2aNotes';
 import { PRIORITY_2B_NOTES } from './priority2bNotes';
 import { PRIORITY_3A_CODES, PRIORITY_3A_CUP_NOTES } from './priority3aNotes';
+import { PRIORITY_3B_CODES, PRIORITY_3B_CUP_NOTES } from './priority3bNotes';
 
 export const COVERAGE_POLICY_VERSION = 1;
 export const RANKING_SNAPSHOT = Object.freeze({
@@ -16,8 +17,10 @@ export const RANKING_SNAPSHOT = Object.freeze({
   verificationNote: 'Official page confirms edition date; both secondary tables agree on all top 40 positions. Official row data not accessible; retain SECONDARY classification.',
   orderingSource: 'https://betimate.com/en/fifa-ranking',
   orderingEvidence: 'SECONDARY' as const,
-  scope: 'Top 40 boundary membership; positions 41–60 transcribed from two matching secondary tables for research order only. Exact ranks 61–211 are not asserted.',
-  researchBatch3A: PRIORITY_3A_CODES
+  scope: 'Top 40 boundary membership; positions 41–80 transcribed from matching secondary tables for research order only. Exact ranks 81–211 are not asserted.',
+  researchBatch3A: PRIORITY_3A_CODES,
+  researchBatch3B: PRIORITY_3B_CODES,
+  batch3BCorroboration: 'https://globalfootballrankings.com/rankings/fifa-world-ranking/men'
 });
 const top20 = 'ESP ARG FRA ENG POR BRA MAR BEL NED COL GER SUI MEX ITA CRO USA JPN SEN NOR URU'.split(' ');
 const next20 = 'DEN AUT IRN ECU CAN EGY AUS CIV NGA KOR PAR ALG TUR SWE RUS UKR HUN POL COD GRE'.split(' ');
@@ -48,7 +51,7 @@ function identitySources(c:CompetitionReference):string[] {
 export function auditDomesticCoverage(competitions:readonly CompetitionReference[]=COMPETITION_REFERENCES) {
   const memberCodes=new Set(FIFA_ASSOCIATIONS.map(a=>a.fifaCode));
   if(FIFA_ASSOCIATIONS.length!==211||memberCodes.size!==211||new Set(PRIORITY_FIFA_CODES).size!==40||
-    PRIORITY_FIFA_CODES.some(code=>!memberCodes.has(code))||PRIORITY_3A_CODES.some(code=>!memberCodes.has(code)||PRIORITY_FIFA_CODES.includes(code))||new Set(PRIORITY_3A_CODES).size!==20) throw new Error('Invalid FIFA membership or ranking boundary snapshot');
+    PRIORITY_FIFA_CODES.some(code=>!memberCodes.has(code))||PRIORITY_3A_CODES.some(code=>!memberCodes.has(code)||PRIORITY_FIFA_CODES.includes(code))||new Set(PRIORITY_3A_CODES).size!==20||PRIORITY_3B_CODES.some(code=>!memberCodes.has(code)||PRIORITY_FIFA_CODES.includes(code)||PRIORITY_3A_CODES.some(previous=>previous===String(code)))||new Set(PRIORITY_3B_CODES).size!==20) throw new Error('Invalid FIFA membership or ranking boundary snapshot');
   const domestic=competitions.filter(c=>c.governingScope==='national'&&c.category==='senior'&&c.sex==='male');
   const associations=FIFA_ASSOCIATIONS.map(a=>{
     const candidates=domestic.filter(c=>c.governingId===a.id);
@@ -65,7 +68,7 @@ export function auditDomesticCoverage(competitions:readonly CompetitionReference
         exception?'NOT_APPLICABLE':'MISSING';
       return {id:a.id+':'+slot,associationId:a.id,fifaCode:a.fifaCode,slot,status,competitions:identities,exception:exception??null,
         exceptionConflict:Boolean(exception&&matches.length),
-        reviewNotes: slot==='national-cup'&&PRIORITY_3A_CUP_NOTES[a.fifaCode]?[PRIORITY_3A_CUP_NOTES[a.fifaCode]!]:a.fifaCode==='MEX'&&slot==='national-cup'?[PRIORITY_1B_NOTES['mx-national-cup']]:a.fifaCode==='CAN'&&slot==='league-2'?[PRIORITY_2A_NOTES['ca-league-2']]:identities.flatMap(c=>{const note=PRIORITY_1B_NOTES[c.id as keyof typeof PRIORITY_1B_NOTES]??PRIORITY_2A_NOTES[c.id]??PRIORITY_2B_NOTES[c.id];return note?[note]:[];})};
+        reviewNotes: slot==='national-cup'&&PRIORITY_3B_CUP_NOTES[a.fifaCode]?[PRIORITY_3B_CUP_NOTES[a.fifaCode]!]:slot==='national-cup'&&PRIORITY_3A_CUP_NOTES[a.fifaCode]?[PRIORITY_3A_CUP_NOTES[a.fifaCode]!]:a.fifaCode==='MEX'&&slot==='national-cup'?[PRIORITY_1B_NOTES['mx-national-cup']]:a.fifaCode==='CAN'&&slot==='league-2'?[PRIORITY_2A_NOTES['ca-league-2']]:identities.flatMap(c=>{const note=PRIORITY_1B_NOTES[c.id as keyof typeof PRIORITY_1B_NOTES]??PRIORITY_2A_NOTES[c.id]??PRIORITY_2B_NOTES[c.id];return note?[note]:[];})};
     });
     const extraCompetitionIds=candidates.filter(c=>{const s=matchingSlot(c);return s===null||!required.includes(s);}).map(c=>c.id);
     return {associationId:a.id,fifaCode:a.fifaCode,name:a.territoryLabelEn,confederation:a.confederationId,

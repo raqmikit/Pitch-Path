@@ -902,6 +902,251 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
     "Uzbekistan Cup",
     null,
     "https://pfl.uz/news/ozbekiston-kubogining-guruh-bosqichida-ishtirokchilar-savatlarga-ajratiladi"
+  ],
+  [
+    "qa-amir-cup",
+    "QAT",
+    "Amir Cup",
+    null,
+    "https://www.qfa.qa/en/competition/cup/amir-cup"
+  ],
+  [
+    "iq-stars-league",
+    "IRQ",
+    "Iraq Stars League",
+    1,
+    "https://iraqstarsleague.com/news/iraq-stars-league-2026-2027-season-officially-launched-with-high-profile-ceremony"
+  ],
+  [
+    "iq-cup",
+    "IRQ",
+    "Iraq Cup",
+    null,
+    "https://assets.the-afc.com/downloads/member-associations/Statutes__Electoral_Codes/Iraq/Statutes-English.pdf#page=44"
+  ],
+  [
+    "nir-premiership",
+    "NIR",
+    "NIFL Premiership",
+    1,
+    "https://www.nifootballleague.com/about-us/"
+  ],
+  [
+    "nir-irish-cup",
+    "NIR",
+    "Irish Cup",
+    null,
+    "https://www.irishfa.com/news/2026/july/clearer-water-irish-cup-competition-structure-confirmed-for-202627-season"
+  ],
+  [
+    "tn-coupe",
+    "TUN",
+    "Coupe de Tunisie",
+    null,
+    "https://www.ftf.org.tn/fr/coupe-de-tunisie-resultats-et-classement/"
+  ],
+  [
+    "al-superiore",
+    "ALB",
+    "Kategoria Superiore",
+    1,
+    "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/"
+  ],
+  [
+    "al-cup",
+    "ALB",
+    "Kupa e Shqipërisë",
+    null,
+    "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/"
+  ],
+  [
+    "ae-pro-league",
+    "UAE",
+    "UAE Pro League",
+    1,
+    "https://www.uaefa.ae/en/competitions"
+  ],
+  [
+    "ae-president-cup",
+    "UAE",
+    "UAE President's Cup",
+    null,
+    "https://www.uaefa.ae/en/competitions"
+  ],
+  [
+    "jm-premier-league",
+    "JAM",
+    "Jamaica Premier League",
+    1,
+    "https://www.concacaf.com/competitions/caribbean-cup/news/qualified-teams-confirmed-for-2026-caribbean-cup"
+  ],
+  [
+    "hn-liga-nacional",
+    "HON",
+    "Liga Nacional",
+    1,
+    "https://www.lnphn.com/2026/06/21/liga-nacional-de-futbol-presenta-nuevo-formato-de-competencia-para-la-temporada-2026-2027/"
+  ],
+  [
+    "gh-premier-league",
+    "GHA",
+    "Ghana Premier League",
+    1,
+    "https://www.ghanafa.org/ghana-premier-league-2026-27-season-fixtures-released"
+  ],
+  [
+    "gh-fa-cup",
+    "GHA",
+    "Ghana FA Cup",
+    null,
+    "https://www.ghanafa.org/preliminary-round-groupings-for-2026-27-mtn-fa-cup-announced-ahead-of-tuesdays-draw"
+  ],
+  [
+    "is-besta-deild",
+    "ISL",
+    "Besta deild karla",
+    1,
+    "https://www.ksi.is/oll-mot/mot?banner-tab=overview&id=7025510"
+  ],
+  [
+    "is-cup",
+    "ISL",
+    "Mjólkurbikar karla",
+    null,
+    "https://www.ksi.is/um-ksi/frettir/motamal/mjolkurbikarinn-2026-hefst-i-vikunni/"
+  ],
+  [
+    "cv-national",
+    "CPV",
+    "Campeonato Nacional de Cabo Verde",
+    1,
+    "https://fcf.cv/bfd_download/regulamento-competicoes-da-fcf/#page=3"
+  ],
+  [
+    "cv-taca",
+    "CPV",
+    "Taça de Cabo Verde",
+    null,
+    "https://fcf.cv/bfd_download/regulamento-competicoes-da-fcf/#page=3"
+  ],
+  [
+    "jo-pro-league",
+    "JOR",
+    "Jordanian Pro League",
+    1,
+    "https://jfa.jo/news.php?id=31275&title=%D8%B3%D8%AD%D8%A8-%D9%82%D8%B1%D8%B9%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A-%D9%84%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-CFI-%D9%88%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1"
+  ],
+  [
+    "jo-fa-cup",
+    "JOR",
+    "Jordan FA Cup",
+    null,
+    "https://jfa.jo/news.php?id=31275&title=%D8%B3%D8%AD%D8%A8-%D9%82%D8%B1%D8%B9%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A-%D9%84%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-CFI-%D9%88%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1"
+  ],
+  [
+    "mk-first-league",
+    "MKD",
+    "First Macedonian Football League",
+    1,
+    "https://www.ffm.mk/en/vardar-se-vrati-na-tronot-vo-pmfl/"
+  ],
+  [
+    "mk-cup",
+    "MKD",
+    "Macedonian Cup",
+    null,
+    "https://www.ffm.mk/en/izvleceni-osminafinalnite-dvojki-vo-kupot-na-makedonija/"
+  ],
+  [
+    "ge-erovnuli",
+    "GEO",
+    "Erovnuli Liga",
+    1,
+    "https://gff.ge/en"
+  ],
+  [
+    "ge-cup",
+    "GEO",
+    "David Kipiani Georgian Cup",
+    null,
+    "https://gff.ge/en"
+  ],
+  [
+    "fi-veikkausliiga",
+    "FIN",
+    "Veikkausliiga",
+    1,
+    "https://www.veikkausliiga.com/uutiset/2025/12/10/liigalisenssi-kaikille-veikkausliigaseuroille-kaudelle-2026"
+  ],
+  [
+    "fi-suomen-cup",
+    "FIN",
+    "Suomen Cup",
+    null,
+    "https://www-assets.palloliitto.fi/62562/1768387037-miesten-suomen-cup-ja-regions-cup-roots-saannot-2026.pdf#page=1"
+  ],
+  [
+    "il-premier-league",
+    "ISR",
+    "Israeli Premier League",
+    1,
+    "https://www.football.org.il/en/leagues/games/?league_id=40"
+  ],
+  [
+    "il-state-cup",
+    "ISR",
+    "Israel State Cup",
+    null,
+    "https://www.football.org.il/en/associationen/aboutassociation/about/"
+  ],
+  [
+    "me-first-league",
+    "MNE",
+    "Montenegrin First League (1. CFL)",
+    1,
+    "https://fscg.me/index.php/"
+  ],
+  [
+    "me-cup",
+    "MNE",
+    "Kup Crne Gore",
+    null,
+    "https://fscg.me/index.php/"
+  ],
+  [
+    "xk-superliga",
+    "KOS",
+    "Kosovo Superliga",
+    1,
+    "https://ffk-kosova.com/garat/Albi-Mall-superliga"
+  ],
+  [
+    "xk-cup",
+    "KOS",
+    "Kosovan Cup",
+    null,
+    "https://pt.uefa.com/nationalassociations/kos/domestic/cup/5088/"
+  ],
+  [
+    "bo-division-profesional",
+    "BOL",
+    "Liga de la División Profesional",
+    1,
+    "https://fbf.com.bo/torneos/division-profesional/"
+  ],
+  [
+    "gn-ligue1",
+    "GUI",
+    "Ligue 1",
+    1,
+    "https://www.feguifoot.com/2026/04/24/le-president-de-la-fgf-adresse-ses-felicitations-au-horoya-ac-et-au-hafia-fc/"
+  ],
+  [
+    "gn-coupe",
+    "GUI",
+    "Coupe Nationale",
+    null,
+    "https://www.cafonline.com/caf-champions-league/news/djoliba-complete-double-horoya-nouadhibou-and-bo-rangers-among-champions-as-wafu-a-clubs-prepare-for-caf-competitions/"
   ]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({
@@ -955,7 +1200,9 @@ export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.fr
   "tr-cup": "https://www.tff.org/default.aspx?1181pg=19&pageID=88",
   "gr-super": "https://www.epo.gr/el/arthra/apofaseis-protobathmioy-organoy-adeiodotisis-30",
   "gr-cup": "https://www.epo.gr/el/arthra/h-prokiryxi-toy-superbet-kypelloy-elladas-2026-27",
-  "sa-roshn": "https://www.spl.com.sa/en/news/spl-announces-2026-27-rsl-fixture-schedule"
+  "sa-roshn": "https://www.spl.com.sa/en/news/spl-announces-2026-27-rsl-fixture-schedule",
+  "qa-qsl": "https://www.qfa.qa/en/competition/league/qatar-stars-league",
+  "tn-ligue1": "https://www.ftf.org.tn/fr/ligue-1-resultats-et-classement/"
 });
 
 // Current reference display labels only; legacy playable names and IDs are untouched.

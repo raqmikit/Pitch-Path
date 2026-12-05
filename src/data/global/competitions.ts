@@ -2,7 +2,7 @@
 import {WORLD_COUNTRIES,WORLD_LEAGUES,DOMESTIC_CUPS_CATALOG} from '../worldDatabase';
 import {SUPER_CUP_RULES} from '../../game/superCupEngine';
 import {leagueRules} from '../../game/leagueRulesEngine';
-import {getAssociation,associationForLegacyCountry,type ConfederationId,type DataQuality} from './governance';
+import {FIFA_ASSOCIATIONS,getAssociation,associationForLegacyCountry,type ConfederationId,type DataQuality} from './governance';
 import {OFFICIAL_DOMESTIC_SEEDS,LEGACY_IDENTITY_SOURCES,LEGACY_REFERENCE_NAMES} from './officialDomesticSeeds';
 export type CompetitionKind='league'|'national-cup'|'league-cup'|'super-cup'|'continental-club'|'international-club'|'national-team'|'qualification'|'friendly'|'regional'|'youth-club';
 export type AgeCategory='senior'|'olympic'|'u23'|'u21'|'u20'|'u19'|'u17'|'u16'|'u15';
@@ -95,8 +95,13 @@ export const GLOBAL_COMPETITION_REFERENCES=Object.freeze([
  ...seeds.map(([id,nameEn,kind,governingId,category,source,legacyEngineId])=>Object.freeze({id,nameEn,nameAr:null,sex:'male' as const,category,kind,governingScope:governingId==='fifa'?'international' as const:'continental' as const,governingId,territoryIdLegacy:null,tier:null,legacyEngineId:legacyEngineId??null,evidence:(source==='CONMEBOL'||kind==='friendly'?'UNKNOWN':'VERIFIED') as DataQuality,sourceUrl:sources[source],checkedOn:'2026-12-03',qualifiesFor:Object.freeze([...(links[id]??[])])})),
  ...(['AFC','CAF','CONCACAF','CONMEBOL','OFC','UEFA'] as const).map(governingId=>Object.freeze({id:'wcq-'+governingId.toLowerCase(),nameEn:'FIFA World Cup qualifying — '+governingId,nameAr:null,sex:'male' as const,category:'senior' as const,kind:'qualification' as const,governingScope:'continental' as const,governingId,territoryIdLegacy:null,tier:null,legacyEngineId:null,evidence:'UNKNOWN' as const,sourceUrl:sources.FIFA,checkedOn:'2026-12-03',qualifiesFor:Object.freeze(['fifa-world-cup'])}))
 ] satisfies readonly CompetitionReference[]);
-export const OFFICIAL_DOMESTIC_REFERENCES:readonly CompetitionReference[]=Object.freeze(OFFICIAL_DOMESTIC_SEEDS.map(([id,code,nameEn,tier,sourceUrl])=>Object.freeze({id,nameEn,nameAr:null,sex:'male' as const,category:'senior' as const,kind:tier===null?'national-cup' as const:'league' as const,governingScope:'national' as const,governingId:'fa-'+code.toLowerCase(),territoryIdLegacy:null,tier,legacyEngineId:null,evidence:'VERIFIED' as const,sourceUrl,checkedOn:'2026-12-05',qualifiesFor:Object.freeze([])})));
-export const COMPETITION_REFERENCES:readonly CompetitionReference[]=Object.freeze([...DOMESTIC_LEAGUE_REFERENCES,...DOMESTIC_CUP_REFERENCES,...DOMESTIC_SUPER_CUP_REFERENCES,...OFFICIAL_DOMESTIC_REFERENCES,...GLOBAL_COMPETITION_REFERENCES]);
+export const OFFICIAL_DOMESTIC_REFERENCES:readonly CompetitionReference[]=Object.freeze(OFFICIAL_DOMESTIC_SEEDS.map(([id,code,nameEn,tier,sourceUrl])=>Object.freeze({id,nameEn,nameAr:null,sex:'male' as const,category:'senior' as const,kind:tier===null?'national-cup' as const:'league' as const,governingScope:'national' as const,governingId:FIFA_ASSOCIATIONS.find(a=>a.fifaCode===code)?.id??null,territoryIdLegacy:null,tier,legacyEngineId:null,evidence:'VERIFIED' as const,sourceUrl,checkedOn:'2026-12-05',qualifiesFor:Object.freeze([])})));
+// Additional real cups: pending direct evidence and league cup are kept separate from official national slot seeds.
+export const PRIORITY_3B_ADDITIONAL_REFERENCES:readonly CompetitionReference[]=Object.freeze([
+ Object.freeze({id:'jm-challenge-cup',nameEn:'Popeyes Challenge Cup',nameAr:null,sex:'male',category:'senior',kind:'national-cup',governingScope:'national',governingId:'fa-jam',territoryIdLegacy:null,tier:null,legacyEngineId:null,evidence:'UNKNOWN',sourceUrl:"https://jamaica-gleaner.com/article/20260514/challenge-cup-sets-stage-revival-community-football",checkedOn:'2026-12-05',qualifiesFor:Object.freeze([])} as const),
+ Object.freeze({id:'bo-copa-division-profesional',nameEn:'Copa de la División Profesional (Copa Paceña)',nameAr:null,sex:'male',category:'senior',kind:'league-cup',governingScope:'national',governingId:'fa-bol',territoryIdLegacy:null,tier:null,legacyEngineId:null,evidence:'VERIFIED',sourceUrl:'https://fbf.com.bo/copa-pacena-2026/',checkedOn:'2026-12-05',qualifiesFor:Object.freeze([])} as const)
+]);
+export const COMPETITION_REFERENCES:readonly CompetitionReference[]=Object.freeze([...DOMESTIC_LEAGUE_REFERENCES,...DOMESTIC_CUP_REFERENCES,...DOMESTIC_SUPER_CUP_REFERENCES,...OFFICIAL_DOMESTIC_REFERENCES,...PRIORITY_3B_ADDITIONAL_REFERENCES,...GLOBAL_COMPETITION_REFERENCES]);
 const byId=new Map(COMPETITION_REFERENCES.map(c=>[c.id,c]));
 export const getCompetition=(id:string)=>byId.get(id);
 export const competitionsForAssociation=(id:string)=>getAssociation(id)?COMPETITION_REFERENCES.filter(c=>c.governingScope==='national'&&c.governingId===id):[];

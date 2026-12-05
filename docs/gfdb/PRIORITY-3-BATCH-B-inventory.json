@@ -1,0 +1,4521 @@
+{
+  "method": "Batch 3A static inventory plus validated additive delta; not runtime",
+  "rankingEdition": "2026-11-25",
+  "researchRanks": [
+    {
+      "rank": 61,
+      "code": "QAT",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 62,
+      "code": "IRQ",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 63,
+      "code": "NIR",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 64,
+      "code": "TUN",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 65,
+      "code": "ALB",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 66,
+      "code": "UAE",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 67,
+      "code": "JAM",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 68,
+      "code": "HON",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 69,
+      "code": "GHA",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 70,
+      "code": "ISL",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 71,
+      "code": "CPV",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 72,
+      "code": "JOR",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 73,
+      "code": "MKD",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 74,
+      "code": "GEO",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 75,
+      "code": "FIN",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 76,
+      "code": "ISR",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 77,
+      "code": "MNE",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 78,
+      "code": "KOS",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 79,
+      "code": "BOL",
+      "evidence": "SECONDARY"
+    },
+    {
+      "rank": 80,
+      "code": "GUI",
+      "evidence": "SECONDARY"
+    }
+  ],
+  "counts": {
+    "VERIFIED_IDENTITY": 212,
+    "PRESENT_UNVERIFIED": 1,
+    "MISSING": 268,
+    "NOT_APPLICABLE": 1
+  },
+  "topCounts": {
+    "VERIFIED_IDENTITY": 79,
+    "PRESENT_UNVERIFIED": 0,
+    "MISSING": 1,
+    "NOT_APPLICABLE": 0
+  },
+  "priority2Counts": {
+    "VERIFIED_IDENTITY": 59,
+    "PRESENT_UNVERIFIED": 0,
+    "MISSING": 1,
+    "NOT_APPLICABLE": 0
+  },
+  "priority3Counts": {
+    "VERIFIED_IDENTITY": 74,
+    "PRESENT_UNVERIFIED": 1,
+    "MISSING": 266,
+    "NOT_APPLICABLE": 1
+  },
+  "batchCounts": {
+    "VERIFIED_IDENTITY": 37,
+    "PRESENT_UNVERIFIED": 1,
+    "MISSING": 2,
+    "NOT_APPLICABLE": 0
+  },
+  "extraCompetitionIds": [
+    "bo-copa-division-profesional"
+  ],
+  "rows": [
+    {
+      "code": "AFG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AFG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AUS",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "au-a-league-men"
+      ],
+      "identitySources": [
+        {
+          "id": "au-a-league-men",
+          "sourceUrl": "https://aleagues.com.au/ladders/a-league-men/"
+        }
+      ]
+    },
+    {
+      "code": "AUS",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "au-championship"
+      ],
+      "identitySources": [
+        {
+          "id": "au-championship",
+          "sourceUrl": "https://footballaustralia.com.au/news/football-australia-announces-outcome-third-rfp-national-second-tier?page=4"
+        }
+      ]
+    },
+    {
+      "code": "AUS",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "au-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "au-cup",
+          "sourceUrl": "https://footballaustralia.com.au/news/hahn-australia-cup-2026-round-32-entrants-and-draw-details-confirmed?page=12"
+        }
+      ]
+    },
+    {
+      "code": "BHR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BHR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BAN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BAN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BHU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BHU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BRU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BRU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CHN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CHN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TPE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TPE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PRK",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PRK",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HKG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HKG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IND",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IND",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IDN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IDN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IRN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ir-pro-league"
+      ],
+      "identitySources": [
+        {
+          "id": "ir-pro-league",
+          "sourceUrl": "https://www.the-afc.com/en/more/domestic_leagues.html/news/central-south-asia-wrap-ir-iran-welcomes-new-season-east-bengal-clinch-durand-cup"
+        }
+      ]
+    },
+    {
+      "code": "IRN",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ir-azadegan"
+      ],
+      "identitySources": [
+        {
+          "id": "ir-azadegan",
+          "sourceUrl": "https://assets.the-afc.com/downloads/asian-cup/AC-2027-BID-BOOK-IR-IRAN.pdf#page=46"
+        }
+      ]
+    },
+    {
+      "code": "IRN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ir-hazfi"
+      ],
+      "identitySources": [
+        {
+          "id": "ir-hazfi",
+          "sourceUrl": "https://www.the-afc.com/en/more/domestic_leagues.html/news/central-south-asia-wrap-esteghlal-claim-record-eighth-hazfi-cup-curtain-falls-on-bangladesh-premier-league"
+        }
+      ]
+    },
+    {
+      "code": "IRQ",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "iq-stars-league"
+      ],
+      "identitySources": [
+        {
+          "id": "iq-stars-league",
+          "sourceUrl": "https://iraqstarsleague.com/news/iraq-stars-league-2026-2027-season-officially-launched-with-high-profile-ceremony"
+        }
+      ]
+    },
+    {
+      "code": "IRQ",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "iq-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "iq-cup",
+          "sourceUrl": "https://assets.the-afc.com/downloads/member-associations/Statutes__Electoral_Codes/Iraq/Statutes-English.pdf#page=44"
+        }
+      ]
+    },
+    {
+      "code": "JPN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jp-j1"
+      ]
+    },
+    {
+      "code": "JPN",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jp-j2"
+      ]
+    },
+    {
+      "code": "JPN",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jp-j3"
+      ]
+    },
+    {
+      "code": "JPN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jp-emperors-cup"
+      ]
+    },
+    {
+      "code": "JOR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jo-pro-league"
+      ],
+      "identitySources": [
+        {
+          "id": "jo-pro-league",
+          "sourceUrl": "https://jfa.jo/news.php?id=31275&title=%D8%B3%D8%AD%D8%A8-%D9%82%D8%B1%D8%B9%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A-%D9%84%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-CFI-%D9%88%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1"
+        }
+      ]
+    },
+    {
+      "code": "JOR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jo-fa-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "jo-fa-cup",
+          "sourceUrl": "https://jfa.jo/news.php?id=31275&title=%D8%B3%D8%AD%D8%A8-%D9%82%D8%B1%D8%B9%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A-%D9%84%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-CFI-%D9%88%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1"
+        }
+      ]
+    },
+    {
+      "code": "KOR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "kr-k-league1"
+      ],
+      "identitySources": [
+        {
+          "id": "kr-k-league1",
+          "sourceUrl": "https://www.kleague.com/about/competition.do"
+        }
+      ]
+    },
+    {
+      "code": "KOR",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "kr-k-league2"
+      ],
+      "identitySources": [
+        {
+          "id": "kr-k-league2",
+          "sourceUrl": "https://www.kleague.com/about/competition.do"
+        }
+      ]
+    },
+    {
+      "code": "KOR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "kr-korea-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "kr-korea-cup",
+          "sourceUrl": "https://www.kfa.or.kr/competition/korea_cup.php"
+        }
+      ]
+    },
+    {
+      "code": "KUW",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KUW",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KGZ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KGZ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LAO",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LAO",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAC",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAC",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAS",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAS",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MDV",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MDV",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MNG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MNG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MYA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MYA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NEP",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NEP",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "OMA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "OMA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PAK",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PAK",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PLE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PLE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PHI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PHI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "QAT",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "qa-qsl"
+      ],
+      "identitySources": [
+        {
+          "id": "qa-qsl",
+          "sourceUrl": "https://www.qfa.qa/en/competition/league/qatar-stars-league"
+        }
+      ]
+    },
+    {
+      "code": "QAT",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "qa-amir-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "qa-amir-cup",
+          "sourceUrl": "https://www.qfa.qa/en/competition/cup/amir-cup"
+        }
+      ]
+    },
+    {
+      "code": "KSA",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "sa-roshn"
+      ],
+      "identitySources": [
+        {
+          "id": "sa-roshn",
+          "sourceUrl": "https://www.spl.com.sa/en/news/spl-announces-2026-27-rsl-fixture-schedule"
+        }
+      ]
+    },
+    {
+      "code": "KSA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "sa-king-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "sa-king-cup",
+          "sourceUrl": "https://www.saff.com.sa/en/news.php?id=4287"
+        }
+      ]
+    },
+    {
+      "code": "SGP",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SGP",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SRI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SRI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SYR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SYR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TJK",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TJK",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "THA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "THA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TLS",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TLS",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TKM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TKM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "UAE",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ae-pro-league"
+      ],
+      "identitySources": [
+        {
+          "id": "ae-pro-league",
+          "sourceUrl": "https://www.uaefa.ae/en/competitions"
+        }
+      ]
+    },
+    {
+      "code": "UAE",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ae-president-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "ae-president-cup",
+          "sourceUrl": "https://www.uaefa.ae/en/competitions"
+        }
+      ]
+    },
+    {
+      "code": "UZB",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "uz-superliga"
+      ],
+      "identitySources": [
+        {
+          "id": "uz-superliga",
+          "sourceUrl": "https://pfl.uz/news/superliga-qurasi-gotsport-kompaniyasi-bilan-hamkorlikda-otkaziladi"
+        }
+      ]
+    },
+    {
+      "code": "UZB",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "uz-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "uz-cup",
+          "sourceUrl": "https://pfl.uz/news/ozbekiston-kubogining-guruh-bosqichida-ishtirokchilar-savatlarga-ajratiladi"
+        }
+      ]
+    },
+    {
+      "code": "VIE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "YEM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "YEM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ALG",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "dz-ligue1"
+      ],
+      "identitySources": [
+        {
+          "id": "dz-ligue1",
+          "sourceUrl": "https://www.cafonline.com/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%85%D9%88%D9%84%D9%88%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-%D8%AA%D8%AA%D9%88%D8%AC-%D8%A8%D9%84%D9%82%D8%A8-%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D8%A9-%D9%84%D9%84%D9%85%D8%B1%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9-%D8%AA%D9%88%D8%A7%D9%84%D9%8A%D8%A7-%D9%88%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1%D8%A9-%D9%81%D9%8A-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%87%D8%A7/"
+        }
+      ]
+    },
+    {
+      "code": "ALG",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "dz-ligue2"
+      ],
+      "identitySources": [
+        {
+          "id": "dz-ligue2",
+          "sourceUrl": "https://www.lnfa.dz/files/document/lahkam-lqanwnyh-lkhash-bbtwlat-lhwah-lmt-lqh-balmwsm-lryady-2027-2026_69f8ee6d8f493.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "code": "ALG",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "dz-coupe"
+      ],
+      "identitySources": [
+        {
+          "id": "dz-coupe",
+          "sourceUrl": "https://www.faf.dz/wp-content/uploads/2025/01/STATUTS-2025.pdf#page=35"
+        }
+      ]
+    },
+    {
+      "code": "ANG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ANG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BEN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BEN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BOT",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BOT",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BFA",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "bf-ligue1"
+      ],
+      "identitySources": [
+        {
+          "id": "bf-ligue1",
+          "sourceUrl": "https://fbf.bf/home-shop-copy/"
+        }
+      ]
+    },
+    {
+      "code": "BFA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "bf-coupe"
+      ],
+      "identitySources": [
+        {
+          "id": "bf-coupe",
+          "sourceUrl": "https://fbf.bf/coupe-du-faso/"
+        }
+      ]
+    },
+    {
+      "code": "BDI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BDI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CPV",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cv-national"
+      ],
+      "identitySources": [
+        {
+          "id": "cv-national",
+          "sourceUrl": "https://fcf.cv/bfd_download/regulamento-competicoes-da-fcf/#page=3"
+        }
+      ]
+    },
+    {
+      "code": "CPV",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cv-taca"
+      ],
+      "identitySources": [
+        {
+          "id": "cv-taca",
+          "sourceUrl": "https://fcf.cv/bfd_download/regulamento-competicoes-da-fcf/#page=3"
+        }
+      ]
+    },
+    {
+      "code": "CMR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cm-elite-one"
+      ],
+      "identitySources": [
+        {
+          "id": "cm-elite-one",
+          "sourceUrl": "https://fecafoot-officiel.com/actualite/championnats-professionnels-mtn-elite-one-et-mtn-elite-two-edition-2026-2027-cest-parti/2026/11/04/"
+        }
+      ]
+    },
+    {
+      "code": "CMR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cm-coupe"
+      ],
+      "identitySources": [
+        {
+          "id": "cm-coupe",
+          "sourceUrl": "https://fecafoot-officiel.com/actualite/voici-les-decisions-relatives-a-la-commission-de-lhomme-du-match-de-la-finale-de-la-coupe-du-cameroun-2026/2026/11/27/"
+        }
+      ]
+    },
+    {
+      "code": "CTA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CTA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CHA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CHA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CGO",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CGO",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COD",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cd-ligue1"
+      ],
+      "identitySources": [
+        {
+          "id": "cd-ligue1",
+          "sourceUrl": "https://fecofa.cd/en/news/linafoot-25-clubs-en-l1-championnat-direct-la-saison-prochaine"
+        }
+      ]
+    },
+    {
+      "code": "COD",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cd-ligue2"
+      ],
+      "identitySources": [
+        {
+          "id": "cd-ligue2",
+          "sourceUrl": "https://fecofa.cd/en/news/linafoot-25-clubs-en-l1-championnat-direct-la-saison-prochaine"
+        }
+      ]
+    },
+    {
+      "code": "COD",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cd-coupe"
+      ],
+      "identitySources": [
+        {
+          "id": "cd-coupe",
+          "sourceUrl": "https://fecofa.cd/fr/actualites/coupe-du-congo-le-dc-virunga-vainqueur-de-la-60eme-edition-2"
+        }
+      ]
+    },
+    {
+      "code": "CIV",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ci-ligue1"
+      ],
+      "identitySources": [
+        {
+          "id": "ci-ligue1",
+          "sourceUrl": "https://www.cafonline.com/caf-champions-league/news/asec-rangers-and-medeama-lead-wafu-b-clubs-into-african-campaign/"
+        }
+      ]
+    },
+    {
+      "code": "CIV",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ci-ligue2"
+      ],
+      "identitySources": [
+        {
+          "id": "ci-ligue2",
+          "sourceUrl": "https://www.fifciv.com/?q=categories%2Fligue2"
+        }
+      ]
+    },
+    {
+      "code": "CIV",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ci-coupe"
+      ],
+      "identitySources": [
+        {
+          "id": "ci-coupe",
+          "sourceUrl": "https://www.fifciv.com/?q=coupe-nationale-2026-le-co-korhogo-entre-dans-l%E2%80%99histoire"
+        }
+      ]
+    },
+    {
+      "code": "DJI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DJI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "EGY",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "eg-premier"
+      ],
+      "identitySources": [
+        {
+          "id": "eg-premier",
+          "sourceUrl": "https://efa.com.eg/ar/%D8%A3%D9%86%D8%AF%D9%8A%D8%A9/"
+        }
+      ]
+    },
+    {
+      "code": "EGY",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "eg-second-a"
+      ],
+      "identitySources": [
+        {
+          "id": "eg-second-a",
+          "sourceUrl": "https://efa.com.eg/ar/%D8%A8%D8%B7%D9%88%D9%84%D8%A7%D8%AA/"
+        }
+      ]
+    },
+    {
+      "code": "EGY",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "eg-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "eg-cup",
+          "sourceUrl": "https://www.efa.com.eg/ar/%D8%A8%D8%B7%D9%88%D9%84%D8%A7%D8%AA/%D9%83%D8%A3%D8%B3-%D9%85%D8%B5%D8%B1/"
+        }
+      ]
+    },
+    {
+      "code": "EQG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "EQG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ERI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ERI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SWZ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SWZ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ETH",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ETH",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GAB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GAB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GHA",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "gh-premier-league"
+      ],
+      "identitySources": [
+        {
+          "id": "gh-premier-league",
+          "sourceUrl": "https://www.ghanafa.org/ghana-premier-league-2026-27-season-fixtures-released"
+        }
+      ]
+    },
+    {
+      "code": "GHA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "gh-fa-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "gh-fa-cup",
+          "sourceUrl": "https://www.ghanafa.org/preliminary-round-groupings-for-2026-27-mtn-fa-cup-announced-ahead-of-tuesdays-draw"
+        }
+      ]
+    },
+    {
+      "code": "GUI",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "gn-ligue1"
+      ],
+      "identitySources": [
+        {
+          "id": "gn-ligue1",
+          "sourceUrl": "https://www.feguifoot.com/2026/04/24/le-president-de-la-fgf-adresse-ses-felicitations-au-horoya-ac-et-au-hafia-fc/"
+        }
+      ]
+    },
+    {
+      "code": "GUI",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "gn-coupe"
+      ],
+      "identitySources": [
+        {
+          "id": "gn-coupe",
+          "sourceUrl": "https://www.cafonline.com/caf-champions-league/news/djoliba-complete-double-horoya-nouadhibou-and-bo-rangers-among-champions-as-wafu-a-clubs-prepare-for-caf-competitions/"
+        }
+      ]
+    },
+    {
+      "code": "GNB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GNB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KEN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KEN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LES",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LES",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBY",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBY",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAD",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAD",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MWI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MWI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MLI",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ml-ligue1"
+      ],
+      "identitySources": [
+        {
+          "id": "ml-ligue1",
+          "sourceUrl": "https://femafoot.com/competitions/ligue-1-orange/"
+        }
+      ]
+    },
+    {
+      "code": "MLI",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ml-coupe"
+      ],
+      "identitySources": [
+        {
+          "id": "ml-coupe",
+          "sourceUrl": "https://femafoot.com/competitions/coupe-du-mali/"
+        }
+      ]
+    },
+    {
+      "code": "MTN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MTN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MRI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MRI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ma-botola1"
+      ]
+    },
+    {
+      "code": "MAR",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ma-botola2"
+      ]
+    },
+    {
+      "code": "MAR",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ma-national-amateur"
+      ]
+    },
+    {
+      "code": "MAR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ma-coupe-du-trone"
+      ]
+    },
+    {
+      "code": "MOZ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MOZ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NIG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NIG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NGA",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ng-npfl"
+      ],
+      "identitySources": [
+        {
+          "id": "ng-npfl",
+          "sourceUrl": "https://npfl.com.ng/about/"
+        }
+      ]
+    },
+    {
+      "code": "NGA",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ng-nnl"
+      ],
+      "identitySources": [
+        {
+          "id": "ng-nnl",
+          "sourceUrl": "https://thenff.com/aluo-excited-as-nnl-stages-draw-for-super-four-tourney-in-lagos-on-friday/"
+        }
+      ]
+    },
+    {
+      "code": "NGA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ng-federation-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "ng-federation-cup",
+          "sourceUrl": "https://thenff.com/nff-unveils-president-federation-cup-round-of-64-fixtures-asaba-to-host-grand-finale/"
+        }
+      ]
+    },
+    {
+      "code": "RWA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "RWA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "STP",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "STP",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SEN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "sn-ligue1"
+      ]
+    },
+    {
+      "code": "SEN",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "sn-ligue2"
+      ]
+    },
+    {
+      "code": "SEN",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "sn-national1"
+      ]
+    },
+    {
+      "code": "SEN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "sn-coupe"
+      ]
+    },
+    {
+      "code": "SEY",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SEY",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SLE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SLE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SOM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SOM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "RSA",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "za-premiership"
+      ],
+      "identitySources": [
+        {
+          "id": "za-premiership",
+          "sourceUrl": "https://www.psl.co.za/news/article/5615294-psl-confirms-the-202627-season-calend"
+        }
+      ]
+    },
+    {
+      "code": "RSA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "za-nedbank-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "za-nedbank-cup",
+          "sourceUrl": "https://www.psl.co.za/news/article/5615294-psl-confirms-the-202627-season-calend"
+        }
+      ]
+    },
+    {
+      "code": "SSD",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SSD",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SDN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SDN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TAN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TAN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TOG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TOG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TUN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "tn-ligue1"
+      ],
+      "identitySources": [
+        {
+          "id": "tn-ligue1",
+          "sourceUrl": "https://www.ftf.org.tn/fr/ligue-1-resultats-et-classement/"
+        }
+      ]
+    },
+    {
+      "code": "TUN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "tn-coupe"
+      ],
+      "identitySources": [
+        {
+          "id": "tn-coupe",
+          "sourceUrl": "https://www.ftf.org.tn/fr/coupe-de-tunisie-resultats-et-classement/"
+        }
+      ]
+    },
+    {
+      "code": "UGA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "UGA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ZAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ZAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ZIM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ZIM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AIA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AIA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ATG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ATG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ARU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ARU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BAH",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BAH",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BRB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BRB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BLZ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BLZ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BER",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BER",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VGB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VGB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ca-cpl"
+      ],
+      "identitySources": [
+        {
+          "id": "ca-cpl",
+          "sourceUrl": "https://news.canadasoccer.com/the-globe-and-mail-canada-soccer-and-canadian-soccer-media-entertainment-announce-multi-year-partnership"
+        }
+      ]
+    },
+    {
+      "code": "CAN",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ca-championship"
+      ],
+      "identitySources": [
+        {
+          "id": "ca-championship",
+          "sourceUrl": "https://canadasoccer.com/championship/canchamp/2026/"
+        }
+      ]
+    },
+    {
+      "code": "CAY",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAY",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CRC",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cr-primera"
+      ],
+      "identitySources": [
+        {
+          "id": "cr-primera",
+          "sourceUrl": "https://www.fcrf.cr/noticias/sanciones-tras-jornada-18-de-unafut"
+        }
+      ]
+    },
+    {
+      "code": "CRC",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": [],
+      "reviewNotes": [
+        {
+          "scope": "Independent local reports of UNAFUT assembly on 28 May 2026 agree that Torneo de Copa is suspended for 2026/27. Official assembly resolution not retrieved; keep MISSING (not NOT_APPLICABLE) until primary confirmation. Do not count supercup or recopa.",
+          "sourceUrl": "https://www.teletica.com/nacional/primera-division-volvera-a-tener-12-equipos-hasta-dentro-de-un-ano_409653",
+          "corroborationUrl": "https://www.nacion.com/puro-deporte/futbol/como-se-jugara-la-primera-division-con-10-o-12/YTJPN6WA7BGAXCQLORX5USBL6M/story/"
+        }
+      ]
+    },
+    {
+      "code": "CUB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CUB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CUW",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CUW",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DMA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DMA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DOM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DOM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SLV",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SLV",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GRN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GRN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUY",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUY",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HAI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HAI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HON",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "hn-liga-nacional"
+      ],
+      "identitySources": [
+        {
+          "id": "hn-liga-nacional",
+          "sourceUrl": "https://www.lnphn.com/2026/06/21/liga-nacional-de-futbol-presenta-nuevo-formato-de-competencia-para-la-temporada-2026-2027/"
+        }
+      ]
+    },
+    {
+      "code": "HON",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": [],
+      "reviewNotes": [
+        {
+          "scope": "Copa Presidente is historical; reports discuss revival but no official senior national cup edition for 2026 confirmed. Do not count Supercopa or an unrelated country’s cup. MISSING until authoritative evidence.",
+          "sourceUrl": "https://www.deportestvc.com/liga-nacional/copa-presidente-en-honduras-regresaria-en-2026-2025-05-01",
+          "corroborationUrl": "https://ffh.hn/"
+        }
+      ]
+    },
+    {
+      "code": "JAM",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jm-premier-league"
+      ],
+      "identitySources": [
+        {
+          "id": "jm-premier-league",
+          "sourceUrl": "https://www.concacaf.com/competitions/caribbean-cup/news/qualified-teams-confirmed-for-2026-caribbean-cup"
+        }
+      ]
+    },
+    {
+      "code": "JAM",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "jm-challenge-cup"
+      ],
+      "reviewNotes": [
+        {
+          "scope": "Popeyes Challenge Cup 2026 is a real cross-tier senior national knockout, supported by direct JFF president statements reported by the Gleaner and independently recorded results. Federation-hosted competition evidence not retrieved. Store identity with UNKNOWN evidence, not VERIFIED; do not treat as missing in reality.",
+          "sourceUrl": "https://jamaica-gleaner.com/article/20260514/challenge-cup-sets-stage-revival-community-football",
+          "corroborationUrl": "https://www.rsssf.org/tablesj/jam2026.html"
+        }
+      ]
+    },
+    {
+      "code": "MEX",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "mx-liga-mx"
+      ]
+    },
+    {
+      "code": "MEX",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "mx-expansion"
+      ]
+    },
+    {
+      "code": "MEX",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "mx-liga-premier"
+      ]
+    },
+    {
+      "code": "MEX",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MSR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MSR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NCA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NCA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PAN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "pa-lpf"
+      ],
+      "identitySources": [
+        {
+          "id": "pa-lpf",
+          "sourceUrl": "https://lpf.com.pa/conoce-el-calendario-completo-del-torneo-apertura-2026-de-la-lpf-tigo/?sp_month=11&sp_year=2026"
+        }
+      ]
+    },
+    {
+      "code": "PAN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": [],
+      "reviewNotes": [
+        {
+          "scope": "FEPAFUT documents the historical senior cross-tier Copa Cable Onda Satelital. No official active 2026 edition confirmed. Same-name youth/private tournaments and league finals do not qualify. MISSING pending evidence, not a certified exception.",
+          "sourceUrl": "https://www.fepafut.com/blog/2017/08/02/este-martes-arranca-la-primera-ronda-de-la-copa-cable-onda-satelital/",
+          "corroborationUrl": "https://www.fepafut.com/reglamentos/"
+        }
+      ]
+    },
+    {
+      "code": "PUR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PUR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SKN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SKN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LCA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LCA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SUR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SUR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TRI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TRI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TCA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TCA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "USA",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "us-mls"
+      ],
+      "identitySources": [
+        {
+          "id": "us-mls",
+          "sourceUrl": "https://www.mlssoccer.com/about/"
+        }
+      ]
+    },
+    {
+      "code": "USA",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "us-usl-championship"
+      ]
+    },
+    {
+      "code": "USA",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "us-usl-league-one"
+      ]
+    },
+    {
+      "code": "USA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "us-open-cup"
+      ]
+    },
+    {
+      "code": "ARG",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ar-primera"
+      ]
+    },
+    {
+      "code": "ARG",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ar-primera-nacional"
+      ]
+    },
+    {
+      "code": "ARG",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ar-primera-b",
+        "ar-federal-a"
+      ]
+    },
+    {
+      "code": "ARG",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ar-copa-argentina"
+      ]
+    },
+    {
+      "code": "BOL",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "bo-division-profesional"
+      ],
+      "identitySources": [
+        {
+          "id": "bo-division-profesional",
+          "sourceUrl": "https://fbf.com.bo/torneos/division-profesional/"
+        }
+      ]
+    },
+    {
+      "code": "BOL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": [],
+      "reviewNotes": [
+        {
+          "scope": "FBF confirms Copa Paceña 2026 for 16 División Profesional clubs only; classify as league-cup extra, not a national-cup slot under policy v1. Copa Simón Bolívar is a promotion competition, not a substitute. MISSING pending classification review, not permanent absence.",
+          "sourceUrl": "https://fbf.com.bo/copa-pacena-2026/",
+          "corroborationUrl": "https://fbf.com.bo/temporada-2026-de-la-division-profesional/"
+        }
+      ]
+    },
+    {
+      "code": "BRA",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "br-seriea"
+      ]
+    },
+    {
+      "code": "BRA",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "br-serieb"
+      ]
+    },
+    {
+      "code": "BRA",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "br-seriec"
+      ]
+    },
+    {
+      "code": "BRA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "br-copa-do-brasil"
+      ]
+    },
+    {
+      "code": "CHI",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cl-primera"
+      ],
+      "identitySources": [
+        {
+          "id": "cl-primera",
+          "sourceUrl": "https://www.anfp.cl/consejo-de-presidentes-aprueba-las-bases-de-la-liga-de-primera-liga-de-ascenso-y-el-formato-de-torneo-del-futbol-formativo/"
+        }
+      ]
+    },
+    {
+      "code": "CHI",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cl-copa"
+      ],
+      "identitySources": [
+        {
+          "id": "cl-copa",
+          "sourceUrl": "https://www.anfp.cl/bases-de-campeonatos/bases-copa-chile-2026/"
+        }
+      ]
+    },
+    {
+      "code": "COL",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "co-liga-betplay"
+      ]
+    },
+    {
+      "code": "COL",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "co-torneo-betplay"
+      ]
+    },
+    {
+      "code": "COL",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "co-primera-c"
+      ]
+    },
+    {
+      "code": "COL",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "co-copa-betplay"
+      ]
+    },
+    {
+      "code": "ECU",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ec-serie-a"
+      ],
+      "identitySources": [
+        {
+          "id": "ec-serie-a",
+          "sourceUrl": "https://ligapro.ec/tabla-de-posiciones/"
+        }
+      ]
+    },
+    {
+      "code": "ECU",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ec-serie-b"
+      ],
+      "identitySources": [
+        {
+          "id": "ec-serie-b",
+          "sourceUrl": "https://ligapro.ec/tabla-de-posiciones/"
+        }
+      ]
+    },
+    {
+      "code": "ECU",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ec-copa"
+      ],
+      "identitySources": [
+        {
+          "id": "ec-copa",
+          "sourceUrl": "https://www.fef.ec/se-viene-el-sorteo-de-la-copa-ecuador-2026/"
+        }
+      ]
+    },
+    {
+      "code": "PAR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "py-primera"
+      ],
+      "identitySources": [
+        {
+          "id": "py-primera",
+          "sourceUrl": "https://www.apf.org.py/torneo-clausura"
+        }
+      ]
+    },
+    {
+      "code": "PAR",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "py-intermedia"
+      ],
+      "identitySources": [
+        {
+          "id": "py-intermedia",
+          "sourceUrl": "https://www.apf.org.py/torneo-clausura"
+        }
+      ]
+    },
+    {
+      "code": "PAR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "py-copa"
+      ],
+      "identitySources": [
+        {
+          "id": "py-copa",
+          "sourceUrl": "https://www.apf.org.py/copa-paraguay"
+        }
+      ]
+    },
+    {
+      "code": "PER",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "pe-liga1"
+      ],
+      "identitySources": [
+        {
+          "id": "pe-liga1",
+          "sourceUrl": "https://fpf.org.pe/ano_documentos/2026/"
+        }
+      ]
+    },
+    {
+      "code": "PER",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": [],
+      "reviewNotes": [
+        {
+          "scope": "Copa Perú is part of the amateur promotion pathway, not a top-flight national cup. Official 2026 Copa Caliente de la Liga involves Liga1 and Liga2; it is a league cup, excluded by coverage policy v1. Its identity is recorded here, not as a national-cup seed. Copa Bicentenario is listed historically by FPF but no active 2026 edition confirmed. MISSING pending formal classification review; do not infer permanent absence.",
+          "sourceUrl": "https://lfpp.pe/copa-caliente-de-la-liga/",
+          "corroborationUrl": "https://fpf.org.pe/ligas/"
+        }
+      ]
+    },
+    {
+      "code": "URU",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "uy-primera"
+      ]
+    },
+    {
+      "code": "URU",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "uy-segunda"
+      ]
+    },
+    {
+      "code": "URU",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "uy-primera-c"
+      ]
+    },
+    {
+      "code": "URU",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "uy-copa-auf"
+      ]
+    },
+    {
+      "code": "VEN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ve-liga-futve"
+      ],
+      "identitySources": [
+        {
+          "id": "ve-liga-futve",
+          "sourceUrl": "https://ligafutve.org/league/liga-futve/"
+        }
+      ]
+    },
+    {
+      "code": "VEN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ve-copa"
+      ],
+      "identitySources": [
+        {
+          "id": "ve-copa",
+          "sourceUrl": "https://ligafutve.org/tachira-volvio-a-celebrar-en-el-templo-sagrado-alzando-la-copa-venezuela/"
+        }
+      ]
+    },
+    {
+      "code": "ASA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ASA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COK",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COK",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FIJ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FIJ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NCL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NCL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NZL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NZL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PNG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PNG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SOL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SOL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TAH",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TAH",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TGA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TGA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VAN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VAN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ALB",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "al-superiore"
+      ],
+      "identitySources": [
+        {
+          "id": "al-superiore",
+          "sourceUrl": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/"
+        }
+      ]
+    },
+    {
+      "code": "ALB",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "al-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "al-cup",
+          "sourceUrl": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/"
+        }
+      ]
+    },
+    {
+      "code": "AND",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AND",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ARM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ARM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AUT",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "at-bundesliga"
+      ],
+      "identitySources": [
+        {
+          "id": "at-bundesliga",
+          "sourceUrl": "https://www.bundesliga.at/de/news/artikel/rahmenterminplan-fuer-die-saison-2026-27"
+        }
+      ]
+    },
+    {
+      "code": "AUT",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "at-2-liga"
+      ],
+      "identitySources": [
+        {
+          "id": "at-2-liga",
+          "sourceUrl": "https://www.bundesliga.at/de/news/artikel/rahmenterminplan-fuer-die-saison-2026-27"
+        }
+      ]
+    },
+    {
+      "code": "AUT",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "at-oefb-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "at-oefb-cup",
+          "sourceUrl": "https://www.oefb.at/cup"
+        }
+      ]
+    },
+    {
+      "code": "AZE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AZE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BLR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BLR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BEL",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "be-pro"
+      ],
+      "identitySources": [
+        {
+          "id": "be-pro",
+          "sourceUrl": "https://www.proleague.be/fr/informations/place-importante-dans-le-calendrier-2026-2027-pour-la-croky-cup"
+        }
+      ]
+    },
+    {
+      "code": "BEL",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "be-challenger"
+      ],
+      "identitySources": [
+        {
+          "id": "be-challenger",
+          "sourceUrl": "https://www.proleague.be/cpl-clubs"
+        }
+      ]
+    },
+    {
+      "code": "BEL",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "be-national-vv",
+        "be-national-acff"
+      ],
+      "identitySources": [
+        {
+          "id": "be-national-vv",
+          "sourceUrl": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/docs/pdf/reglement/bondsreglement_reglement_federal/KBVB_bondsreglement_Boek_V_voetbalvlaanderen.pdf#page=57"
+        },
+        {
+          "id": "be-national-acff",
+          "sourceUrl": "https://belgianfootball.s3.eu-central-1.amazonaws.com/s3fs-public/rbfa/docs/pdf/reglement/bondsreglement_reglement_federal/URBSFA_Reglement_Livre_A_FFA.pdf?v=290726#page=61"
+        }
+      ]
+    },
+    {
+      "code": "BEL",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "be-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "be-cup",
+          "sourceUrl": "https://www.proleague.be/crokycup"
+        }
+      ]
+    },
+    {
+      "code": "BIH",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ba-premier-league"
+      ],
+      "identitySources": [
+        {
+          "id": "ba-premier-league",
+          "sourceUrl": "https://www.nfsbih.ba/en/news/public-announcement-s/12th-session-of-the-ffbih-executive-board-held/"
+        }
+      ]
+    },
+    {
+      "code": "BIH",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ba-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "ba-cup",
+          "sourceUrl": "https://www.nfsbih.ba/en/news/public-announcement-s/12th-session-of-the-ffbih-executive-board-held/"
+        }
+      ]
+    },
+    {
+      "code": "BUL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BUL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CRO",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "hr-hnl"
+      ]
+    },
+    {
+      "code": "CRO",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "hr-prva-nl"
+      ]
+    },
+    {
+      "code": "CRO",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "hr-druga-nl"
+      ]
+    },
+    {
+      "code": "CRO",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "hr-cup"
+      ]
+    },
+    {
+      "code": "CYP",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CYP",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CZE",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cz-first-league"
+      ],
+      "identitySources": [
+        {
+          "id": "cz-first-league",
+          "sourceUrl": "https://www.fotbal.cz/souteze/rozpis-celostatnich-soutezi-2026-27/p82"
+        }
+      ]
+    },
+    {
+      "code": "CZE",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "cz-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "cz-cup",
+          "sourceUrl": "https://www.fotbal.cz/souteze/rozpis-celostatnich-soutezi-2026-27/p82"
+        }
+      ]
+    },
+    {
+      "code": "DEN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "dk-superliga"
+      ],
+      "identitySources": [
+        {
+          "id": "dk-superliga",
+          "sourceUrl": "https://www.dbu.dk/turneringer-og-resultater/landsdaekkende-turneringer-herrer/3f-superliga/"
+        }
+      ]
+    },
+    {
+      "code": "DEN",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "dk-first-division"
+      ],
+      "identitySources": [
+        {
+          "id": "dk-first-division",
+          "sourceUrl": "https://www.dbu.dk/resultater/pulje/507530/"
+        }
+      ]
+    },
+    {
+      "code": "DEN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "dk-pokalen"
+      ],
+      "identitySources": [
+        {
+          "id": "dk-pokalen",
+          "sourceUrl": "https://www.dbu.dk/resultater/raekkesoeg/0"
+        }
+      ]
+    },
+    {
+      "code": "ENG",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "en-premier"
+      ]
+    },
+    {
+      "code": "ENG",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "en-championship"
+      ],
+      "identitySources": [
+        {
+          "id": "en-championship",
+          "sourceUrl": "https://www.efl.com/competitions/efl-championship/"
+        }
+      ]
+    },
+    {
+      "code": "ENG",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "en-league1"
+      ],
+      "identitySources": [
+        {
+          "id": "en-league1",
+          "sourceUrl": "https://www.efl.com/competitions/efl-league-one/"
+        }
+      ]
+    },
+    {
+      "code": "ENG",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "en-fa-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "en-fa-cup",
+          "sourceUrl": "https://www.thefa.com/news/2026/jun/26/clubs-accepted-exemptions-mens-fa-cup-fa-youth-trophy-fa-vase-2026-27"
+        }
+      ]
+    },
+    {
+      "code": "EST",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "EST",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FRO",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FRO",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FIN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "fi-veikkausliiga"
+      ],
+      "identitySources": [
+        {
+          "id": "fi-veikkausliiga",
+          "sourceUrl": "https://www.veikkausliiga.com/uutiset/2025/12/10/liigalisenssi-kaikille-veikkausliigaseuroille-kaudelle-2026"
+        }
+      ]
+    },
+    {
+      "code": "FIN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "fi-suomen-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "fi-suomen-cup",
+          "sourceUrl": "https://www-assets.palloliitto.fi/62562/1768387037-miesten-suomen-cup-ja-regions-cup-roots-saannot-2026.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "code": "FRA",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "fr-ligue1"
+      ],
+      "identitySources": [
+        {
+          "id": "fr-ligue1",
+          "sourceUrl": "https://ligue1.com/fr/articles/l1_article_5284-ligue-1-mcdonald-s-le-calendrier-de-la-saison-26-27"
+        }
+      ]
+    },
+    {
+      "code": "FRA",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "fr-ligue2"
+      ],
+      "identitySources": [
+        {
+          "id": "fr-ligue2",
+          "sourceUrl": "https://www.lfp.fr/article/publication-du-calendrier-general-de-la-ligue-2-bkt-pour-la-saison-2026-2027"
+        }
+      ]
+    },
+    {
+      "code": "FRA",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "fr-national"
+      ],
+      "identitySources": [
+        {
+          "id": "fr-national",
+          "sourceUrl": "https://www.fff.fr/article/17022-le-calendrier-2026-2027-est-servi.html"
+        }
+      ]
+    },
+    {
+      "code": "FRA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "fr-coupe-de-france"
+      ],
+      "identitySources": [
+        {
+          "id": "fr-coupe-de-france",
+          "sourceUrl": "https://laurafoot.fff.fr/simple/les-affiches-des-7e-et-8e-tours-de-coupe-de-france-2026/"
+        }
+      ]
+    },
+    {
+      "code": "GEO",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ge-erovnuli"
+      ],
+      "identitySources": [
+        {
+          "id": "ge-erovnuli",
+          "sourceUrl": "https://gff.ge/en"
+        }
+      ]
+    },
+    {
+      "code": "GEO",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ge-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "ge-cup",
+          "sourceUrl": "https://gff.ge/en"
+        }
+      ]
+    },
+    {
+      "code": "GER",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "de-bundesliga"
+      ],
+      "identitySources": [
+        {
+          "id": "de-bundesliga",
+          "sourceUrl": "https://www.bundesliga.com/en/bundesliga/table/"
+        }
+      ]
+    },
+    {
+      "code": "GER",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "de-bundesliga2"
+      ],
+      "identitySources": [
+        {
+          "id": "de-bundesliga2",
+          "sourceUrl": "https://www.bundesliga.com/en/2bundesliga/table/2026-2027"
+        }
+      ]
+    },
+    {
+      "code": "GER",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "de-liga3"
+      ],
+      "identitySources": [
+        {
+          "id": "de-liga3",
+          "sourceUrl": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/3"
+        }
+      ]
+    },
+    {
+      "code": "GER",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "de-dfb-pokal"
+      ],
+      "identitySources": [
+        {
+          "id": "de-dfb-pokal",
+          "sourceUrl": "https://www.dfb.de/en/men/mens-dfb-pokal"
+        }
+      ]
+    },
+    {
+      "code": "GIB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GIB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GRE",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "gr-super"
+      ],
+      "identitySources": [
+        {
+          "id": "gr-super",
+          "sourceUrl": "https://www.epo.gr/el/arthra/apofaseis-protobathmioy-organoy-adeiodotisis-30"
+        }
+      ]
+    },
+    {
+      "code": "GRE",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "gr-super2"
+      ],
+      "legacyRepresentationIds": [
+        "gr-super2-north",
+        "gr-super2-south"
+      ],
+      "identitySources": [
+        {
+          "id": "gr-super2",
+          "sourceUrl": "https://www.epo.gr/el/arthra/apofaseis-protobathmioy-organoy-adeiodotisis-pae-sl2"
+        }
+      ]
+    },
+    {
+      "code": "GRE",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "gr-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "gr-cup",
+          "sourceUrl": "https://www.epo.gr/el/arthra/h-prokiryxi-toy-superbet-kypelloy-elladas-2026-27"
+        }
+      ]
+    },
+    {
+      "code": "HUN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "hu-nb1"
+      ],
+      "identitySources": [
+        {
+          "id": "hu-nb1",
+          "sourceUrl": "https://www.mlsz.hu/hir/elkeszult-a-mol-magyar-kupa-3.-fordulojanak-parositasa"
+        }
+      ]
+    },
+    {
+      "code": "HUN",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "hu-nb2"
+      ],
+      "identitySources": [
+        {
+          "id": "hu-nb2",
+          "sourceUrl": "https://www.mlsz.hu/hir/elkeszult-a-mol-magyar-kupa-3.-fordulojanak-parositasa"
+        }
+      ]
+    },
+    {
+      "code": "HUN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "hu-magyar-kupa"
+      ],
+      "identitySources": [
+        {
+          "id": "hu-magyar-kupa",
+          "sourceUrl": "https://www.mlsz.hu/hir/elkeszult-a-mol-magyar-kupa-3.-fordulojanak-parositasa"
+        }
+      ]
+    },
+    {
+      "code": "ISL",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "is-besta-deild"
+      ],
+      "identitySources": [
+        {
+          "id": "is-besta-deild",
+          "sourceUrl": "https://www.ksi.is/oll-mot/mot?banner-tab=overview&id=7025510"
+        }
+      ]
+    },
+    {
+      "code": "ISL",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "is-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "is-cup",
+          "sourceUrl": "https://www.ksi.is/um-ksi/frettir/motamal/mjolkurbikarinn-2026-hefst-i-vikunni/"
+        }
+      ]
+    },
+    {
+      "code": "ISR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "il-premier-league"
+      ],
+      "identitySources": [
+        {
+          "id": "il-premier-league",
+          "sourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40"
+        }
+      ]
+    },
+    {
+      "code": "ISR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "il-state-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "il-state-cup",
+          "sourceUrl": "https://www.football.org.il/en/associationen/aboutassociation/about/"
+        }
+      ]
+    },
+    {
+      "code": "ITA",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "it-seriea"
+      ],
+      "identitySources": [
+        {
+          "id": "it-seriea",
+          "sourceUrl": "https://www.legaseriea.it/serie-a/news/le-date-della-stagione-2026-2027"
+        }
+      ]
+    },
+    {
+      "code": "ITA",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "it-serieb"
+      ],
+      "identitySources": [
+        {
+          "id": "it-serieb",
+          "sourceUrl": "https://www.legab.it/seriebkt/classifica"
+        }
+      ]
+    },
+    {
+      "code": "ITA",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "it-seriec-a",
+        "it-seriec-b",
+        "it-seriec-c"
+      ],
+      "identitySources": [
+        {
+          "id": "it-seriec-a",
+          "sourceUrl": "https://www.seriec.com/classifiche"
+        },
+        {
+          "id": "it-seriec-b",
+          "sourceUrl": "https://www.seriec.com/classifiche"
+        },
+        {
+          "id": "it-seriec-c",
+          "sourceUrl": "https://www.seriec.com/classifiche"
+        }
+      ]
+    },
+    {
+      "code": "ITA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "it-coppa-italia"
+      ],
+      "identitySources": [
+        {
+          "id": "it-coppa-italia",
+          "sourceUrl": "https://www.legaseriea.it/serie-a/news/le-date-della-stagione-2026-2027"
+        }
+      ]
+    },
+    {
+      "code": "KAZ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KAZ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KOS",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "xk-superliga"
+      ],
+      "identitySources": [
+        {
+          "id": "xk-superliga",
+          "sourceUrl": "https://ffk-kosova.com/garat/Albi-Mall-superliga"
+        }
+      ]
+    },
+    {
+      "code": "KOS",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "xk-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "xk-cup",
+          "sourceUrl": "https://pt.uefa.com/nationalassociations/kos/domestic/cup/5088/"
+        }
+      ]
+    },
+    {
+      "code": "LVA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LVA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LIE",
+      "slot": "league-1",
+      "status": "NOT_APPLICABLE",
+      "ids": []
+    },
+    {
+      "code": "LIE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LTU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LTU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LUX",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LUX",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MLT",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MLT",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MDA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MDA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MNE",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "me-first-league"
+      ],
+      "identitySources": [
+        {
+          "id": "me-first-league",
+          "sourceUrl": "https://fscg.me/index.php/"
+        }
+      ]
+    },
+    {
+      "code": "MNE",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "me-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "me-cup",
+          "sourceUrl": "https://fscg.me/index.php/"
+        }
+      ]
+    },
+    {
+      "code": "NED",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "nl-eredivisie"
+      ],
+      "identitySources": [
+        {
+          "id": "nl-eredivisie",
+          "sourceUrl": "https://www.knvb.nl/competities/competitiezaken"
+        }
+      ]
+    },
+    {
+      "code": "NED",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "nl-eerste"
+      ],
+      "identitySources": [
+        {
+          "id": "nl-eerste",
+          "sourceUrl": "https://www.knvb.nl/competities/competitiezaken"
+        }
+      ]
+    },
+    {
+      "code": "NED",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "nl-tweede"
+      ],
+      "identitySources": [
+        {
+          "id": "nl-tweede",
+          "sourceUrl": "https://www.knvb.nl/nieuws/betaald-voetbal/competitiezaken/71973/competitieschemas-topamateurvoetbal-mannen-20262027"
+        }
+      ]
+    },
+    {
+      "code": "NED",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "nl-knvb"
+      ],
+      "identitySources": [
+        {
+          "id": "nl-knvb",
+          "sourceUrl": "https://www.knvb.nl/competities/eurojackpot-knvb-beker"
+        }
+      ]
+    },
+    {
+      "code": "MKD",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "mk-first-league"
+      ],
+      "identitySources": [
+        {
+          "id": "mk-first-league",
+          "sourceUrl": "https://www.ffm.mk/en/vardar-se-vrati-na-tronot-vo-pmfl/"
+        }
+      ]
+    },
+    {
+      "code": "MKD",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "mk-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "mk-cup",
+          "sourceUrl": "https://www.ffm.mk/en/izvleceni-osminafinalnite-dvojki-vo-kupot-na-makedonija/"
+        }
+      ]
+    },
+    {
+      "code": "NIR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "nir-premiership"
+      ],
+      "identitySources": [
+        {
+          "id": "nir-premiership",
+          "sourceUrl": "https://www.nifootballleague.com/about-us/"
+        }
+      ]
+    },
+    {
+      "code": "NIR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "nir-irish-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "nir-irish-cup",
+          "sourceUrl": "https://www.irishfa.com/news/2026/july/clearer-water-irish-cup-competition-structure-confirmed-for-202627-season"
+        }
+      ]
+    },
+    {
+      "code": "NOR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "no-eliteserien"
+      ]
+    },
+    {
+      "code": "NOR",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "no-obos"
+      ]
+    },
+    {
+      "code": "NOR",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "no-postnord"
+      ]
+    },
+    {
+      "code": "NOR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "no-nm"
+      ]
+    },
+    {
+      "code": "POL",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "pl-ekstraklasa"
+      ],
+      "identitySources": [
+        {
+          "id": "pl-ekstraklasa",
+          "sourceUrl": "https://ekstraklasa.org/aktualnosci/terminarz-pko-bank-polski-ekstraklasy-w-sezonie-2026-27/"
+        }
+      ]
+    },
+    {
+      "code": "POL",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "pl-i-liga"
+      ],
+      "identitySources": [
+        {
+          "id": "pl-i-liga",
+          "sourceUrl": "https://pzpn.pl/federacja/aktualnosci/2026-04-23/betclic-1-ligi-betclic-2-ligi-i-betclic-3-ligi-w-sezonie-2026-2027"
+        }
+      ]
+    },
+    {
+      "code": "POL",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "pl-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "pl-cup",
+          "sourceUrl": "https://pzpn.pl/federacja/aktualnosci/2026-04-23/betclic-1-ligi-betclic-2-ligi-i-betclic-3-ligi-w-sezonie-2026-2027"
+        }
+      ]
+    },
+    {
+      "code": "POR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "pt-primeira"
+      ],
+      "identitySources": [
+        {
+          "id": "pt-primeira",
+          "sourceUrl": "https://www.ligaportugal.pt/competicao/915/liga-portugal-betclic/20262027"
+        }
+      ]
+    },
+    {
+      "code": "POR",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "pt-segunda"
+      ],
+      "identitySources": [
+        {
+          "id": "pt-segunda",
+          "sourceUrl": "https://www.ligaportugal.pt/noticias/28946/conhecido-o-sorteio-da-4.a-eliminatoria-da-taca-de-portugal"
+        }
+      ]
+    },
+    {
+      "code": "POR",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "pt-liga3-a",
+        "pt-liga3-b"
+      ],
+      "identitySources": [
+        {
+          "id": "pt-liga3-a",
+          "sourceUrl": "https://www.fpf.pt/DownloadDocument.ashx?id=32598#page=2"
+        },
+        {
+          "id": "pt-liga3-b",
+          "sourceUrl": "https://www.fpf.pt/DownloadDocument.ashx?id=32598#page=2"
+        }
+      ]
+    },
+    {
+      "code": "POR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "pt-taca"
+      ],
+      "identitySources": [
+        {
+          "id": "pt-taca",
+          "sourceUrl": "https://www.ligaportugal.pt/noticias/28946/conhecido-o-sorteio-da-4.a-eliminatoria-da-taca-de-portugal"
+        }
+      ]
+    },
+    {
+      "code": "IRL",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ie-premier-division"
+      ],
+      "identitySources": [
+        {
+          "id": "ie-premier-division",
+          "sourceUrl": "https://www.leagueofireland.ie/news/key-dates-schedule-confirmed-2026-loi-season/"
+        }
+      ]
+    },
+    {
+      "code": "IRL",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ie-fai-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "ie-fai-cup",
+          "sourceUrl": "https://www.leagueofireland.ie/news/key-dates-schedule-confirmed-2026-loi-season/"
+        }
+      ]
+    },
+    {
+      "code": "ROU",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ro-superliga"
+      ],
+      "identitySources": [
+        {
+          "id": "ro-superliga",
+          "sourceUrl": "https://lpf.ro/noutati/superliga-programul-turului-editiei-2026-2027/6593"
+        }
+      ]
+    },
+    {
+      "code": "ROU",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ro-cupa"
+      ],
+      "identitySources": [
+        {
+          "id": "ro-cupa",
+          "sourceUrl": "https://cuparomaniei.frf.ro/stiri/s-au-tras-la-sorti-grupele-cupei-romaniei-betano-editia-2026-2027/"
+        }
+      ]
+    },
+    {
+      "code": "RUS",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ru-premier-league"
+      ],
+      "identitySources": [
+        {
+          "id": "ru-premier-league",
+          "sourceUrl": "https://www.rfs.ru/subject/documents/index?cat_id=17&id=1"
+        }
+      ]
+    },
+    {
+      "code": "RUS",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ru-first-league"
+      ],
+      "identitySources": [
+        {
+          "id": "ru-first-league",
+          "sourceUrl": "https://www.rfs.ru/subject/documents/index?cat_id=17&id=1"
+        }
+      ]
+    },
+    {
+      "code": "RUS",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ru-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "ru-cup",
+          "sourceUrl": "https://www.rfs.ru/cup/news/224851"
+        }
+      ]
+    },
+    {
+      "code": "SMR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SMR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SCO",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "sco-premiership"
+      ],
+      "identitySources": [
+        {
+          "id": "sco-premiership",
+          "sourceUrl": "https://spfl.co.uk/league/premiership"
+        }
+      ]
+    },
+    {
+      "code": "SCO",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "sco-scottish-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "sco-scottish-cup",
+          "sourceUrl": "https://www.scottishfa.co.uk/en/news/scottish-gas-mens-scottish-cup-format-and-composition-finalised-ahead-of-2026-2027-season"
+        }
+      ]
+    },
+    {
+      "code": "SRB",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "rs-superliga"
+      ],
+      "identitySources": [
+        {
+          "id": "rs-superliga",
+          "sourceUrl": "https://fss.rs/takmicenje/mozzart-bet-super-liga-srbije-26-27/?script=lat"
+        }
+      ]
+    },
+    {
+      "code": "SRB",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "rs-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "rs-cup",
+          "sourceUrl": "https://fss.rs/parovi-pretkola-kupa-srbije/?script=lat"
+        }
+      ]
+    },
+    {
+      "code": "SVK",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "sk-first-league"
+      ],
+      "identitySources": [
+        {
+          "id": "sk-first-league",
+          "sourceUrl": "https://futbalsfz.sk/uradna-sprava-sfz-c-13-zo-dna-25-9-2026/"
+        }
+      ]
+    },
+    {
+      "code": "SVK",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "sk-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "sk-cup",
+          "sourceUrl": "https://futbalsfz.sk/uradna-sprava-sfz-c-13-zo-dna-25-9-2026/"
+        }
+      ]
+    },
+    {
+      "code": "SVN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "si-prvaliga"
+      ],
+      "identitySources": [
+        {
+          "id": "si-prvaliga",
+          "sourceUrl": "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793"
+        }
+      ]
+    },
+    {
+      "code": "SVN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "si-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "si-cup",
+          "sourceUrl": "https://www.nzs.si/podrocja/novinarji/novice/181-klubov-v-boj-za-pokal-pivovarna-union-412248"
+        }
+      ]
+    },
+    {
+      "code": "ESP",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "es-laliga"
+      ],
+      "identitySources": [
+        {
+          "id": "es-laliga",
+          "sourceUrl": "https://www.laliga.com/en-GB/laliga-easports/standing"
+        }
+      ]
+    },
+    {
+      "code": "ESP",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "es-segunda"
+      ],
+      "identitySources": [
+        {
+          "id": "es-segunda",
+          "sourceUrl": "https://www.laliga.com/en-US/laliga-hypermotion/standing"
+        }
+      ]
+    },
+    {
+      "code": "ESP",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "es-primera-a",
+        "es-primera-b"
+      ],
+      "identitySources": [
+        {
+          "id": "es-primera-a",
+          "sourceUrl": "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+        },
+        {
+          "id": "es-primera-b",
+          "sourceUrl": "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627"
+        }
+      ]
+    },
+    {
+      "code": "ESP",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "es-copa-del-rey"
+      ],
+      "identitySources": [
+        {
+          "id": "es-copa-del-rey",
+          "sourceUrl": "https://rfef.es/es/noticias/vuelve-la-copa-comienza-el-camino-hacia-la-cartuja"
+        }
+      ]
+    },
+    {
+      "code": "SWE",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "se-allsvenskan"
+      ],
+      "identitySources": [
+        {
+          "id": "se-allsvenskan",
+          "sourceUrl": "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-allsvenskan-2026/"
+        }
+      ]
+    },
+    {
+      "code": "SWE",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "se-superettan"
+      ],
+      "identitySources": [
+        {
+          "id": "se-superettan",
+          "sourceUrl": "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-for-superettan-2026/"
+        }
+      ]
+    },
+    {
+      "code": "SWE",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "se-svenska-cupen"
+      ],
+      "identitySources": [
+        {
+          "id": "se-svenska-cupen",
+          "sourceUrl": "https://www.svenskfotboll.se/nyheter/cuper/2026/02/svenska-cupen-herr/"
+        }
+      ]
+    },
+    {
+      "code": "SUI",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ch-super-league"
+      ]
+    },
+    {
+      "code": "SUI",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ch-challenge-league"
+      ]
+    },
+    {
+      "code": "SUI",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ch-promotion-league"
+      ]
+    },
+    {
+      "code": "SUI",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ch-schweizer-cup"
+      ]
+    },
+    {
+      "code": "TUR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "tr-super"
+      ],
+      "identitySources": [
+        {
+          "id": "tr-super",
+          "sourceUrl": "https://www.tff.org/Default.aspx?macId=156982&pageId=198"
+        }
+      ]
+    },
+    {
+      "code": "TUR",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "tr-first"
+      ],
+      "identitySources": [
+        {
+          "id": "tr-first",
+          "sourceUrl": "https://www.tff.org/default.aspx?pageID=142"
+        }
+      ]
+    },
+    {
+      "code": "TUR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "tr-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "tr-cup",
+          "sourceUrl": "https://www.tff.org/default.aspx?1181pg=19&pageID=88"
+        }
+      ]
+    },
+    {
+      "code": "UKR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ua-premier-league"
+      ],
+      "identitySources": [
+        {
+          "id": "ua-premier-league",
+          "sourceUrl": "https://uaf.ua/news/beton-kubok-ukrayiny-20262027-zerebkuvannia-116-finalu-na-youtube-kanali-uaf"
+        }
+      ]
+    },
+    {
+      "code": "UKR",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ua-first-league"
+      ],
+      "identitySources": [
+        {
+          "id": "ua-first-league",
+          "sourceUrl": "https://uaf.ua/news/beton-kubok-ukrayiny-20262027-zerebkuvannia-116-finalu-na-youtube-kanali-uaf"
+        }
+      ]
+    },
+    {
+      "code": "UKR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ua-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "ua-cup",
+          "sourceUrl": "https://uaf.ua/news/beton-kubok-ukrayiny-20262027-zerebkuvannia-116-finalu-na-youtube-kanali-uaf"
+        }
+      ]
+    },
+    {
+      "code": "WAL",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "wal-cymru-premier"
+      ],
+      "identitySources": [
+        {
+          "id": "wal-cymru-premier",
+          "sourceUrl": "https://faw.cymru/cymru-leagues/news/the-new-structure-how-the-novira-cymru-premier-will-work/"
+        }
+      ]
+    },
+    {
+      "code": "WAL",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "wal-welsh-cup"
+      ],
+      "identitySources": [
+        {
+          "id": "wal-welsh-cup",
+          "sourceUrl": "https://faw.cymru/news/faw-welsh-cup-round-two-draw/"
+        }
+      ]
+    }
+  ]
+}
