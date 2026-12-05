@@ -650,6 +650,258 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
     "Super League 2",
     2,
     "https://www.epo.gr/el/arthra/apofaseis-protobathmioy-organoy-adeiodotisis-pae-sl2"
+  ],
+  [
+    "wal-cymru-premier",
+    "WAL",
+    "Cymru Premier",
+    1,
+    "https://faw.cymru/cymru-leagues/news/the-new-structure-how-the-novira-cymru-premier-will-work/"
+  ],
+  [
+    "wal-welsh-cup",
+    "WAL",
+    "Welsh Cup",
+    null,
+    "https://faw.cymru/news/faw-welsh-cup-round-two-draw/"
+  ],
+  [
+    "cm-elite-one",
+    "CMR",
+    "MTN Elite One",
+    1,
+    "https://fecafoot-officiel.com/actualite/championnats-professionnels-mtn-elite-one-et-mtn-elite-two-edition-2026-2027-cest-parti/2026/11/04/"
+  ],
+  [
+    "cm-coupe",
+    "CMR",
+    "Coupe du Cameroun",
+    null,
+    "https://fecafoot-officiel.com/actualite/voici-les-decisions-relatives-a-la-commission-de-lhomme-du-match-de-la-finale-de-la-coupe-du-cameroun-2026/2026/11/27/"
+  ],
+  [
+    "ml-ligue1",
+    "MLI",
+    "Ligue 1 Orange",
+    1,
+    "https://femafoot.com/competitions/ligue-1-orange/"
+  ],
+  [
+    "ml-coupe",
+    "MLI",
+    "Coupe du Mali",
+    null,
+    "https://femafoot.com/competitions/coupe-du-mali/"
+  ],
+  [
+    "sco-premiership",
+    "SCO",
+    "Scottish Premiership",
+    1,
+    "https://spfl.co.uk/league/premiership"
+  ],
+  [
+    "sco-scottish-cup",
+    "SCO",
+    "Scottish Cup",
+    null,
+    "https://www.scottishfa.co.uk/en/news/scottish-gas-mens-scottish-cup-format-and-composition-finalised-ahead-of-2026-2027-season"
+  ],
+  [
+    "pa-lpf",
+    "PAN",
+    "Liga Panameña de Fútbol",
+    1,
+    "https://lpf.com.pa/conoce-el-calendario-completo-del-torneo-apertura-2026-de-la-lpf-tigo/?sp_month=11&sp_year=2026"
+  ],
+  [
+    "rs-superliga",
+    "SRB",
+    "SuperLiga Srbije",
+    1,
+    "https://fss.rs/takmicenje/mozzart-bet-super-liga-srbije-26-27/?script=lat"
+  ],
+  [
+    "rs-cup",
+    "SRB",
+    "Kup Srbije",
+    null,
+    "https://fss.rs/parovi-pretkola-kupa-srbije/?script=lat"
+  ],
+  [
+    "sk-first-league",
+    "SVK",
+    "Niké liga",
+    1,
+    "https://futbalsfz.sk/uradna-sprava-sfz-c-13-zo-dna-25-9-2026/"
+  ],
+  [
+    "sk-cup",
+    "SVK",
+    "Slovak Cup (Slovnaft Cup)",
+    null,
+    "https://futbalsfz.sk/uradna-sprava-sfz-c-13-zo-dna-25-9-2026/"
+  ],
+  [
+    "za-premiership",
+    "RSA",
+    "South African Premiership",
+    1,
+    "https://www.psl.co.za/news/article/5615294-psl-confirms-the-202627-season-calend"
+  ],
+  [
+    "za-nedbank-cup",
+    "RSA",
+    "Nedbank Cup",
+    null,
+    "https://www.psl.co.za/news/article/5615294-psl-confirms-the-202627-season-calend"
+  ],
+  [
+    "si-prvaliga",
+    "SVN",
+    "1. Slovenska nogometna liga (PrvaLiga)",
+    1,
+    "https://www.nzs.si/podrocja/novinarji/novice/io-nzs-potrdil-sestavo-clanskih-lig-za-sezono-202627-377793"
+  ],
+  [
+    "si-cup",
+    "SVN",
+    "Slovenian Cup (Pokal Pivovarna Union)",
+    null,
+    "https://www.nzs.si/podrocja/novinarji/novice/181-klubov-v-boj-za-pokal-pivovarna-union-412248"
+  ],
+  [
+    "ve-liga-futve",
+    "VEN",
+    "Liga FUTVE",
+    1,
+    "https://ligafutve.org/league/liga-futve/"
+  ],
+  [
+    "ve-copa",
+    "VEN",
+    "Copa Venezuela",
+    null,
+    "https://ligafutve.org/tachira-volvio-a-celebrar-en-el-templo-sagrado-alzando-la-copa-venezuela/"
+  ],
+  [
+    "cl-primera",
+    "CHI",
+    "Liga de Primera",
+    1,
+    "https://www.anfp.cl/consejo-de-presidentes-aprueba-las-bases-de-la-liga-de-primera-liga-de-ascenso-y-el-formato-de-torneo-del-futbol-formativo/"
+  ],
+  [
+    "cl-copa",
+    "CHI",
+    "Copa Chile",
+    null,
+    "https://www.anfp.cl/bases-de-campeonatos/bases-copa-chile-2026/"
+  ],
+  [
+    "pe-liga1",
+    "PER",
+    "Liga1",
+    1,
+    "https://fpf.org.pe/ano_documentos/2026/"
+  ],
+  [
+    "cz-first-league",
+    "CZE",
+    "Czech First League (Chance Liga)",
+    1,
+    "https://www.fotbal.cz/souteze/rozpis-celostatnich-soutezi-2026-27/p82"
+  ],
+  [
+    "cz-cup",
+    "CZE",
+    "Czech Cup (MOL Cup)",
+    null,
+    "https://www.fotbal.cz/souteze/rozpis-celostatnich-soutezi-2026-27/p82"
+  ],
+  [
+    "sa-king-cup",
+    "KSA",
+    "King Cup",
+    null,
+    "https://www.saff.com.sa/en/news.php?id=4287"
+  ],
+  [
+    "cr-primera",
+    "CRC",
+    "Primera División",
+    1,
+    "https://www.fcrf.cr/noticias/sanciones-tras-jornada-18-de-unafut"
+  ],
+  [
+    "ie-premier-division",
+    "IRL",
+    "League of Ireland Premier Division",
+    1,
+    "https://www.leagueofireland.ie/news/key-dates-schedule-confirmed-2026-loi-season/"
+  ],
+  [
+    "ie-fai-cup",
+    "IRL",
+    "FAI Cup",
+    null,
+    "https://www.leagueofireland.ie/news/key-dates-schedule-confirmed-2026-loi-season/"
+  ],
+  [
+    "ba-premier-league",
+    "BIH",
+    "Premier League of Bosnia and Herzegovina",
+    1,
+    "https://www.nfsbih.ba/en/news/public-announcement-s/12th-session-of-the-ffbih-executive-board-held/"
+  ],
+  [
+    "ba-cup",
+    "BIH",
+    "Bosnia and Herzegovina Cup",
+    null,
+    "https://www.nfsbih.ba/en/news/public-announcement-s/12th-session-of-the-ffbih-executive-board-held/"
+  ],
+  [
+    "ro-superliga",
+    "ROU",
+    "SuperLiga",
+    1,
+    "https://lpf.ro/noutati/superliga-programul-turului-editiei-2026-2027/6593"
+  ],
+  [
+    "ro-cupa",
+    "ROU",
+    "Cupa României",
+    null,
+    "https://cuparomaniei.frf.ro/stiri/s-au-tras-la-sorti-grupele-cupei-romaniei-betano-editia-2026-2027/"
+  ],
+  [
+    "bf-ligue1",
+    "BFA",
+    "Ligue 1",
+    1,
+    "https://fbf.bf/home-shop-copy/"
+  ],
+  [
+    "bf-coupe",
+    "BFA",
+    "Coupe du Faso",
+    null,
+    "https://fbf.bf/coupe-du-faso/"
+  ],
+  [
+    "uz-superliga",
+    "UZB",
+    "Uzbekistan Super League",
+    1,
+    "https://pfl.uz/news/superliga-qurasi-gotsport-kompaniyasi-bilan-hamkorlikda-otkaziladi"
+  ],
+  [
+    "uz-cup",
+    "UZB",
+    "Uzbekistan Cup",
+    null,
+    "https://pfl.uz/news/ozbekiston-kubogining-guruh-bosqichida-ishtirokchilar-savatlarga-ajratiladi"
   ]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({
@@ -702,7 +954,8 @@ export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.fr
   "tr-first": "https://www.tff.org/default.aspx?pageID=142",
   "tr-cup": "https://www.tff.org/default.aspx?1181pg=19&pageID=88",
   "gr-super": "https://www.epo.gr/el/arthra/apofaseis-protobathmioy-organoy-adeiodotisis-30",
-  "gr-cup": "https://www.epo.gr/el/arthra/h-prokiryxi-toy-superbet-kypelloy-elladas-2026-27"
+  "gr-cup": "https://www.epo.gr/el/arthra/h-prokiryxi-toy-superbet-kypelloy-elladas-2026-27",
+  "sa-roshn": "https://www.spl.com.sa/en/news/spl-announces-2026-27-rsl-fixture-schedule"
 });
 
 // Current reference display labels only; legacy playable names and IDs are untouched.

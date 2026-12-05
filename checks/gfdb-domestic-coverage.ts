@@ -72,5 +72,15 @@ assert.equal(getCompetition('gr-super2')?.legacyEngineId,null);
 const noGreekCanonical=auditDomesticCoverage(COMPETITION_REFERENCES.filter(c=>c.id!=='gr-super2'));
 assert.equal(noGreekCanonical.associations.find(a=>a.fifaCode==='GRE')?.rows.find(r=>r.slot==='league-2')?.status,'PRESENT_UNVERIFIED');
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=93);
+// Priority 3A: all top-flight identities and 17 national cups; unresolved cups have evidence notes.
+const batch3A=['WAL','CMR','MLI','SCO','PAN','SRB','SVK','RSA','SVN','VEN','CHI','PER','CZE','KSA','CRC','IRL','BIH','ROU','BFA','UZB'];
+const batch3ARows=report.associations.filter(a=>batch3A.includes(a.fifaCode)).flatMap(a=>a.rows);
+assert.equal(batch3ARows.length,40);
+assert.ok(batch3ARows.filter(r=>r.slot==='league-1').every(r=>r.status==='VERIFIED_IDENTITY'));
+assert.equal(batch3ARows.filter(r=>r.status==='VERIFIED_IDENTITY').length,37);
+assert.deepEqual(batch3ARows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode).sort(),['CRC','PAN','PER']);
+assert.ok(batch3ARows.filter(r=>r.status==='MISSING').every(r=>r.reviewNotes.length>0&&r.competitions.length===0));
+assert.equal(getCompetition('sa-roshn')?.legacyEngineId,'sa-roshn');
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=129);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
