@@ -45,3 +45,21 @@ Sources:
 - https://inside.fifa.com/news/inauguration-of-the-fifa-medical-centre-of-excellence-in-bangkok-thail-2770792
 - https://www.aspetar.com/en/about-us/press-room/news/medical-support-to-arab-fifa-world-cup-2026
 - https://inside.fifa.com/organisation/president/news/gianni-infantino-inaugurates-arena-pitches-renovated-facilities-anguilla
+
+## Batch 3 — 2026-12-05 (pending CI)
+Parent: 71b931bc79a98f1d1d76827338be2fcfcbdc49c9. Added nine physical records: two stadiums, six training sites, one on-site medical unit. Six VERIFIED and three HISTORICAL. The 54 total records comprise 45 VERIFIED and nine HISTORICAL. Thirteen academy programmes (one new SIFF programme; Paraguay's existing ID refreshed), 38 usage links, eight academy links, 22 sourced addresses and five coordinate pairs. Four coordinates are official navigation destinations; Mbombela is an official site location (not a surveyed pitch centre). Municipal GPS DMS converted to decimal: -25.461111111111112, 30.92888888888889. CARDIF and CARDE are separate centres; Albiroga is an alias of CARDE. CARDE medical unit belongs to the hotel and is not an independent hospital. Bolivia first completed pitch does not establish completion of the full complex. Comoros and Seychelles older sources are historical, not claims of current operation. SIFF campus and academy programme are separate identities with shared training usage. Mt Smart club tenancy is documented but no new club identity is fabricated. All four acceptance jobs retained, no manual retry. Inventory is expected until actual tests run.
+
+Sources:
+- https://www.mbombela.gov.za/mbombela-stadium/
+- https://www.mbombelastadium.com/contact-us/
+- https://www.aucklandstadiums.co.nz/our-venues/go-media-stadium-mt-smart
+- https://aucklandfc.co.nz/news/auckland-stadiums-celebrates-multi-year-deal-with-go-media-and-auckland-fc/
+- https://inside.fifa.com/advancing-football/fifa-forward/news/paraguay-football-development-robert-harrison-julio-enciso
+- https://www.apf.org.py/noticias/la-apf-inaugura-el-hotel-de-la-seleccion-mayor-y-presenta-una-transformacion-historica-del-carde
+- https://www.apf.org.py/noticias/con-futbol-la-albirroja-completo-su-microciclo-en-ypane
+- https://inside.fifa.com/organisation/president/news/fifa-president-receives-bolivia-football-associations-grand-gold-medal-merit
+- https://inside.fifa.com/advancing-football/fifa-forward/news/solomon-islands-donald-marahare-infantino-support-development
+- https://www.siff.com.sb/new-home-of-football-completes-and-handed-over-to-national-government.htm
+- https://www.siff.com.sb/vacancy-notice-for-member-association-administrative-officer.htm
+- https://inside.fifa.com/advancing-football/fifa-forward/news/comoros-technical-training-centre-fifa-forward-cyclone-kenneth
+- https://inside.fifa.com/advancing-football/fifa-forward/news/fifa-forward-helping-cosafa-countries-maintain-momentum
