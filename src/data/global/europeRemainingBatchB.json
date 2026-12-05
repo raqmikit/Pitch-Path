@@ -1,0 +1,652 @@
+{
+  "edition": "2026",
+  "checkedOn": "2026-12-05",
+  "baseCommit": "6a8c495039f196ddf1c24a1aa2fa8f679ff6452f",
+  "leagues": [
+    {
+      "competitionId": "no-eliteserien",
+      "associationId": "fa-nor",
+      "tier": 1,
+      "seasonName": "Eliteserien",
+      "sourceUrl": "https://www.fotball.no/fotballdata/turnering/hjem/?fiksId=206092",
+      "teams": [
+        {
+          "id": "no-viking",
+          "name": "Viking",
+          "parentClubId": null
+        },
+        {
+          "id": "no-bodo-glimt",
+          "name": "Bodø/Glimt",
+          "parentClubId": null
+        },
+        {
+          "id": "no-lillestrom",
+          "name": "Lillestrøm",
+          "parentClubId": null
+        },
+        {
+          "id": "no-rosenborg",
+          "name": "Rosenborg",
+          "parentClubId": null
+        },
+        {
+          "id": "no-molde",
+          "name": "Molde",
+          "parentClubId": null
+        },
+        {
+          "id": "no-tromso",
+          "name": "Tromsø",
+          "parentClubId": null
+        },
+        {
+          "id": "no-brann",
+          "name": "Brann",
+          "parentClubId": null
+        },
+        {
+          "id": "no-fredrikstad",
+          "name": "Fredrikstad",
+          "parentClubId": null
+        },
+        {
+          "id": "no-valerenga",
+          "name": "Vålerenga",
+          "parentClubId": null
+        },
+        {
+          "id": "no-sarpsborg-08",
+          "name": "Sarpsborg 08",
+          "parentClubId": null
+        },
+        {
+          "id": "no-hamkam",
+          "name": "HamKam",
+          "parentClubId": null
+        },
+        {
+          "id": "no-kfum",
+          "name": "KFUM",
+          "parentClubId": null
+        },
+        {
+          "id": "no-sandefjord",
+          "name": "Sandefjord Fotball",
+          "parentClubId": null
+        },
+        {
+          "id": "no-kristiansund",
+          "name": "Kristiansund",
+          "parentClubId": null
+        },
+        {
+          "id": "no-aalesund",
+          "name": "Aalesund",
+          "parentClubId": null
+        },
+        {
+          "id": "no-start",
+          "name": "Start",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "no-obos",
+      "associationId": "fa-nor",
+      "tier": 2,
+      "seasonName": "OBOS-ligaen",
+      "sourceUrl": "https://www.fotball.no/fotballdata/turnering/hjem/?fiksId=206093",
+      "teams": [
+        {
+          "id": "no-stromsgodset",
+          "name": "Strømsgodset",
+          "parentClubId": null
+        },
+        {
+          "id": "no-haugesund",
+          "name": "Haugesund",
+          "parentClubId": null
+        },
+        {
+          "id": "no-kongsvinger",
+          "name": "Kongsvinger",
+          "parentClubId": null
+        },
+        {
+          "id": "no-stabaek",
+          "name": "Stabæk",
+          "parentClubId": null
+        },
+        {
+          "id": "no-odd",
+          "name": "Odd",
+          "parentClubId": null
+        },
+        {
+          "id": "no-bryne",
+          "name": "Bryne",
+          "parentClubId": null
+        },
+        {
+          "id": "no-ranheim",
+          "name": "Ranheim TF",
+          "parentClubId": null
+        },
+        {
+          "id": "no-egersund",
+          "name": "Egersund",
+          "parentClubId": null
+        },
+        {
+          "id": "no-strommen",
+          "name": "Strømmen",
+          "parentClubId": null
+        },
+        {
+          "id": "no-hodd",
+          "name": "Hødd",
+          "parentClubId": null
+        },
+        {
+          "id": "no-lyn",
+          "name": "Lyn",
+          "parentClubId": null
+        },
+        {
+          "id": "no-sandnes-ulf",
+          "name": "Sandnes Ulf",
+          "parentClubId": null
+        },
+        {
+          "id": "no-moss",
+          "name": "Moss",
+          "parentClubId": null
+        },
+        {
+          "id": "no-sogndal",
+          "name": "Sogndal",
+          "parentClubId": null
+        },
+        {
+          "id": "no-asane",
+          "name": "Åsane",
+          "parentClubId": null
+        },
+        {
+          "id": "no-raufoss",
+          "name": "Raufoss",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "se-allsvenskan",
+      "associationId": "fa-swe",
+      "tier": 1,
+      "seasonName": "Allsvenskan",
+      "sourceUrl": "https://www.svenskfotboll.se/4afe1c/globalassets/svff/dokumentdokumentblock/tavling/arsplaner--seriesammansattningar/2026/faststalld-seriesammansattning-allsvenskan-och-superettan-2026.pdf",
+      "teams": [
+        {
+          "id": "se-mjallby",
+          "name": "Mjällby AIF",
+          "parentClubId": null
+        },
+        {
+          "id": "se-hacken",
+          "name": "BK Häcken",
+          "parentClubId": null
+        },
+        {
+          "id": "se-gais",
+          "name": "GAIS",
+          "parentClubId": null
+        },
+        {
+          "id": "se-ifk-goteborg",
+          "name": "IFK Göteborg",
+          "parentClubId": null
+        },
+        {
+          "id": "se-orgryte",
+          "name": "Örgryte IS",
+          "parentClubId": null
+        },
+        {
+          "id": "se-halmstad",
+          "name": "Halmstads BK",
+          "parentClubId": null
+        },
+        {
+          "id": "se-malmo",
+          "name": "Malmö FF",
+          "parentClubId": null
+        },
+        {
+          "id": "se-kalmar",
+          "name": "Kalmar FF",
+          "parentClubId": null
+        },
+        {
+          "id": "se-aik",
+          "name": "AIK",
+          "parentClubId": null
+        },
+        {
+          "id": "se-djurgarden",
+          "name": "Djurgården",
+          "parentClubId": null
+        },
+        {
+          "id": "se-hammarby",
+          "name": "Hammarby",
+          "parentClubId": null
+        },
+        {
+          "id": "se-brommapojkarna",
+          "name": "IF Brommapojkarna",
+          "parentClubId": null
+        },
+        {
+          "id": "se-sirius",
+          "name": "IK Sirius FK",
+          "parentClubId": null
+        },
+        {
+          "id": "se-elfsborg",
+          "name": "IF Elfsborg",
+          "parentClubId": null
+        },
+        {
+          "id": "se-vasteras",
+          "name": "Västerås SK FK",
+          "parentClubId": null
+        },
+        {
+          "id": "se-degerfors",
+          "name": "Degerfors IF",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "se-superettan",
+      "associationId": "fa-swe",
+      "tier": 2,
+      "seasonName": "Superettan",
+      "sourceUrl": "https://www.svenskfotboll.se/4afe1c/globalassets/svff/dokumentdokumentblock/tavling/arsplaner--seriesammansattningar/2026/faststalld-seriesammansattning-allsvenskan-och-superettan-2026.pdf",
+      "teams": [
+        {
+          "id": "se-oddevold",
+          "name": "IK Oddevold",
+          "parentClubId": null
+        },
+        {
+          "id": "se-ljungskile",
+          "name": "Ljungskile SK",
+          "parentClubId": null
+        },
+        {
+          "id": "se-brage",
+          "name": "IK Brage",
+          "parentClubId": null
+        },
+        {
+          "id": "se-sandviken",
+          "name": "Sandvikens IF",
+          "parentClubId": null
+        },
+        {
+          "id": "se-falkenberg",
+          "name": "Falkenbergs FF",
+          "parentClubId": null
+        },
+        {
+          "id": "se-varberg",
+          "name": "Varbergs BoIS FC",
+          "parentClubId": null
+        },
+        {
+          "id": "se-ostersund",
+          "name": "Östersund",
+          "parentClubId": null
+        },
+        {
+          "id": "se-sundsvall",
+          "name": "GIF Sundsvall",
+          "parentClubId": null
+        },
+        {
+          "id": "se-helsingborg",
+          "name": "Helsingborgs IF",
+          "parentClubId": null
+        },
+        {
+          "id": "se-landskrona",
+          "name": "Landskrona BoIS",
+          "parentClubId": null
+        },
+        {
+          "id": "se-varnamo",
+          "name": "IFK Värnamo",
+          "parentClubId": null
+        },
+        {
+          "id": "se-osters",
+          "name": "Östers IF",
+          "parentClubId": null
+        },
+        {
+          "id": "se-nordic-united",
+          "name": "Nordic United FC",
+          "parentClubId": null
+        },
+        {
+          "id": "se-norrby",
+          "name": "Norrby IF",
+          "parentClubId": null
+        },
+        {
+          "id": "se-orebro",
+          "name": "Örebro",
+          "parentClubId": null
+        },
+        {
+          "id": "se-ifk-norrkoping",
+          "name": "IFK Norrköping",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "fi-veikkausliiga",
+      "associationId": "fa-fin",
+      "tier": 1,
+      "seasonName": "Veikkausliiga",
+      "sourceUrl": "https://www-assets.palloliitto.fi/62562/1773917277-jalkapallokirja_2026.pdf#page=428",
+      "teams": [
+        {
+          "id": "fi-lahti",
+          "name": "FC Lahti",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-inter-turku",
+          "name": "FC Inter",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-jaro",
+          "name": "FF Jaro",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-hjk",
+          "name": "HJK",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-gnistan",
+          "name": "IF Gnistan",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-mariehamn",
+          "name": "IFK Mariehamn",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-ilves",
+          "name": "Ilves",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-kups",
+          "name": "KuPS",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-oulu",
+          "name": "AC Oulu",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-sjk",
+          "name": "SJK",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-tps",
+          "name": "TPS",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-vps",
+          "name": "VPS",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "fi-ykkosliiga",
+      "associationId": "fa-fin",
+      "tier": 2,
+      "seasonName": "Ykkösliiga",
+      "sourceUrl": "https://www-assets.palloliitto.fi/62562/1773917277-jalkapallokirja_2026.pdf#page=429",
+      "teams": [
+        {
+          "id": "fi-eif",
+          "name": "EIF",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-ktp",
+          "name": "FC KTP",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-haka",
+          "name": "FC Haka",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-klubi-04",
+          "name": "HJK Klubi 04",
+          "parentClubId": "fi-hjk"
+        },
+        {
+          "id": "fi-jippo",
+          "name": "JIPPO",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-japs",
+          "name": "JäPS",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-kapa",
+          "name": "KäPa",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-mp",
+          "name": "MP",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-pk-35",
+          "name": "PK-35",
+          "parentClubId": null
+        },
+        {
+          "id": "fi-sjk-akatemia",
+          "name": "SJK Akatemia",
+          "parentClubId": "fi-sjk"
+        }
+      ]
+    },
+    {
+      "competitionId": "is-besta-deild",
+      "associationId": "fa-isl",
+      "tier": 1,
+      "seasonName": "Besta deild karla",
+      "sourceUrl": "https://www.ksi.is/oll-mot/mot?banner-tab=overview&id=7025510&page=1",
+      "teams": [
+        {
+          "id": "is-vikingur-reykjavik",
+          "name": "Víkingur R.",
+          "parentClubId": null
+        },
+        {
+          "id": "is-fram",
+          "name": "Fram",
+          "parentClubId": null
+        },
+        {
+          "id": "is-kr",
+          "name": "KR",
+          "parentClubId": null
+        },
+        {
+          "id": "is-breidablik",
+          "name": "Breiðablik",
+          "parentClubId": null
+        },
+        {
+          "id": "is-ia",
+          "name": "ÍA",
+          "parentClubId": null
+        },
+        {
+          "id": "is-keflavik",
+          "name": "Keflavík",
+          "parentClubId": null
+        },
+        {
+          "id": "is-stjarnan",
+          "name": "Stjarnan",
+          "parentClubId": null
+        },
+        {
+          "id": "is-valur",
+          "name": "Valur",
+          "parentClubId": null
+        },
+        {
+          "id": "is-fh",
+          "name": "FH",
+          "parentClubId": null
+        },
+        {
+          "id": "is-thor",
+          "name": "Þór",
+          "parentClubId": null
+        },
+        {
+          "id": "is-ka",
+          "name": "KA",
+          "parentClubId": null
+        },
+        {
+          "id": "is-ibv",
+          "name": "ÍBV",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "is-lengjudeild",
+      "associationId": "fa-isl",
+      "tier": 2,
+      "seasonName": "Lengjudeild karla",
+      "sourceUrl": "https://www.ksi.is/oll-mot/mot?id=7025540",
+      "teams": [
+        {
+          "id": "is-afturelding",
+          "name": "Afturelding",
+          "parentClubId": null
+        },
+        {
+          "id": "is-throttur-reykjavik",
+          "name": "Þróttur R.",
+          "parentClubId": null
+        },
+        {
+          "id": "is-fylkir",
+          "name": "Fylkir",
+          "parentClubId": null
+        },
+        {
+          "id": "is-hk",
+          "name": "HK",
+          "parentClubId": null
+        },
+        {
+          "id": "is-njardvik",
+          "name": "Njarðvík",
+          "parentClubId": null
+        },
+        {
+          "id": "is-leiknir-reykjavik",
+          "name": "Leiknir R.",
+          "parentClubId": null
+        },
+        {
+          "id": "is-ir",
+          "name": "ÍR",
+          "parentClubId": null
+        },
+        {
+          "id": "is-grotta",
+          "name": "Grótta",
+          "parentClubId": null
+        },
+        {
+          "id": "is-vestri",
+          "name": "Vestri",
+          "parentClubId": null
+        },
+        {
+          "id": "is-volsungur",
+          "name": "Völsungur",
+          "parentClubId": null
+        },
+        {
+          "id": "is-grindavik",
+          "name": "Grindavík",
+          "parentClubId": null
+        },
+        {
+          "id": "is-aegir",
+          "name": "Ægir",
+          "parentClubId": null
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "NOR:Bodø/Glimt": "no-bodo-glimt",
+    "NOR:Brann": "no-brann",
+    "NOR:Lillestrøm": "no-lillestrom",
+    "NOR:Tromsø": "no-tromso",
+    "NOR:Viking": "no-viking",
+    "SWE:GAIS": "se-gais",
+    "SWE:Hammarby": "se-hammarby",
+    "SWE:IFK Göteborg": "se-ifk-goteborg",
+    "SWE:Mjällby": "se-mjallby",
+    "FIN:HJK": "fi-hjk",
+    "FIN:Ilves": "fi-ilves",
+    "FIN:Inter Turku": "fi-inter-turku",
+    "FIN:KuPS Kuopio": "fi-kups",
+    "ISL:Stjarnan": "is-stjarnan",
+    "ISL:Valur": "is-valur",
+    "ISL:Vestri": "is-vestri",
+    "ISL:Víkingur R.": "is-vikingur-reykjavik"
+  },
+  "notes": [
+    "Calendar-year season 2026, not 2026/27. Nordic domestic membership does not establish continental qualification in the same edition. Norwegian NFF standings, Swedish federation allocation PDF page 1, Finnish federation annual handbook printed pages 428–429, Icelandic KSÍ tables. Finnish first-tier table corroborated by FC Lahti official website; Finnish second-tier list corroborated by federation season guide. No standings or financial/player details imported.",
+    "Klubi 04 and SJK Akatemia linked to parent clubs. Vestri competes in Iceland tier 2 in 2026 despite UEFA participation. No inferred 2027 membership."
+  ]
+}

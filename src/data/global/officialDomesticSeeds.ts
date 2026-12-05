@@ -1,5 +1,7 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["fi-ykkosliiga","FIN","Ykkösliiga",2,"https://www-assets.palloliitto.fi/62562/1773917277-jalkapallokirja_2026.pdf#page=429"],
+  ["is-lengjudeild","ISL","Lengjudeild karla",2,"https://www.ksi.is/oll-mot/mot?id=7025540"],
   [
     "ma-national-amateur",
     "MAR",

@@ -3,11 +3,13 @@ import {UEFA_2026_INVENTORY as data,UEFA_2026_MISSING_PRIMARY,getUefa2026Partici
 import {CLUB_REFERENCES} from '../src/data/global/clubs';
 import {REFERENCE_MEMBERSHIPS} from '../src/data/global/clubMemberships';
 import {WORLD_CLUBS} from '../src/data/worldDatabase';
-assert.equal(CLUB_REFERENCES.length,1027);assert.equal(REFERENCE_MEMBERSHIPS.length,1540);assert.equal(WORLD_CLUBS.length,849);
+assert.equal(CLUB_REFERENCES.length,1137);assert.equal(REFERENCE_MEMBERSHIPS.length,1650);assert.equal(WORLD_CLUBS.length,849);
 assert.equal(data.clubs.length,237);
-assert.equal(UEFA_2026_MISSING_PRIMARY.length,155);
-assert.equal(data.counts.allUnique.primary,82);
-assert.equal(data.counts.leaguePhase.primary,73);
+assert.equal(UEFA_2026_MISSING_PRIMARY.length,138);
+assert.equal(data.counts.allUnique.primary,99);
+assert.equal(data.counts.leaguePhase.primary,79);
+assert.equal(getUefa2026Participant('NOR:Bodø/Glimt')?.referenceClubId,'no-bodo-glimt');
+assert.equal(getUefa2026Participant('ISL:Vestri')?.referenceClubId,'is-vestri');
 assert.equal(getUefa2026Participant('AUT:LASK')?.referenceClubId,'at-lask');
 assert.equal(getUefa2026Participant('DEN:Aarhus')?.referenceClubId,'dk-agf');
 assert.deepEqual(data.competitions.map(c=>c.groups.map(g=>g.participantKeys.length)),[[36,7,10,14,14],[36,12,13,9,6],[36,24,30,49,26]]);

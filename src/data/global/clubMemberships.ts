@@ -11,6 +11,7 @@ import {BATCH_D_TEAMS} from './europeClubBatchD';
 import {BATCH_E_TEAMS} from './europeClubBatchE';
 import {BATCH_F_TEAMS} from './europeClubBatchF';
 import {EUROPE_REMAINING_A_TEAMS} from './europeRemainingA';
+import {EUROPE_REMAINING_B_TEAMS} from './europeRemainingB';
 export interface ClubSeasonMembership {
  readonly clubId:string;readonly competitionId:string;readonly edition:string|null;
  readonly tier:number;readonly evidence:DataQuality;readonly source:string;readonly checkedOn:string|null;
@@ -68,7 +69,11 @@ export const EUROPE_REMAINING_A_MEMBERSHIPS:readonly ClubSeasonMembership[]=Obje
  const c=getClubReference(t.id);if(!c||c.associationId!==t.associationId)throw Error('Missing remaining Europe club '+t.id);
  return Object.freeze({clubId:t.id,competitionId:t.competitionId,edition:t.edition,tier:t.tier,evidence:'VERIFIED' as const,source:t.sourceUrl,checkedOn:t.checkedOn,organizerAssociationId:t.associationId,seasonCompetitionName:t.seasonName,participantName:t.name,parentClubId:t.parentClubId});
 }));
-export const REFERENCE_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze([...LEGACY_MEMBERSHIPS,...PREMIER_2026_MEMBERSHIPS,...EUROPE_2026_MEMBERSHIPS,...BATCH_C_2026_MEMBERSHIPS,...BATCH_D_2026_MEMBERSHIPS,...BATCH_E_2026_MEMBERSHIPS,...BATCH_F_2026_MEMBERSHIPS,...EUROPE_REMAINING_A_MEMBERSHIPS]);
+export const EUROPE_REMAINING_B_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze(EUROPE_REMAINING_B_TEAMS.map(t=>{
+ const c=getClubReference(t.id);if(!c||c.associationId!==t.associationId)throw Error('Missing Nordic club '+t.id);
+ return Object.freeze({clubId:t.id,competitionId:t.competitionId,edition:t.edition,tier:t.tier,evidence:'VERIFIED' as const,source:t.sourceUrl,checkedOn:t.checkedOn,organizerAssociationId:t.associationId,seasonCompetitionName:t.seasonName,participantName:t.name,parentClubId:t.parentClubId});
+}));
+export const REFERENCE_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze([...LEGACY_MEMBERSHIPS,...PREMIER_2026_MEMBERSHIPS,...EUROPE_2026_MEMBERSHIPS,...BATCH_C_2026_MEMBERSHIPS,...BATCH_D_2026_MEMBERSHIPS,...BATCH_E_2026_MEMBERSHIPS,...BATCH_F_2026_MEMBERSHIPS,...EUROPE_REMAINING_A_MEMBERSHIPS,...EUROPE_REMAINING_B_MEMBERSHIPS]);
 // A current verified team may participate in exactly one division/group in the same league edition.
 const verifiedSeasonKeys=new Set<string>();
 for(const row of REFERENCE_MEMBERSHIPS){
