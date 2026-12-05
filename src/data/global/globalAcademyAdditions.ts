@@ -639,6 +639,342 @@ const seeds:readonly Seed[]=[
     "code": "MEX",
     "operatorName": "CF Pachuca",
     "sourceUrl": "https://tuzos.com.mx/el-alto-rendimiento-tuzo-en-el-apertura-2026/"
+  },
+  {
+    "position": 48,
+    "id": "academy-ar-velez",
+    "name": "Vélez Sarsfield – La Fábrica",
+    "type": "club",
+    "operatorId": "ar-velez",
+    "code": "ARG",
+    "operatorName": "Vélez Sarsfield",
+    "sourceUrl": "https://www.velez.com.ar/amateur/notas/2026/11/28/120932_capitulo-xxxiv-jornada-ante-union"
+  },
+  {
+    "position": 49,
+    "id": "academy-ar-argentinos-juniors",
+    "name": "Argentinos Juniors Inferiores",
+    "type": "club",
+    "operatorId": "ref-club-ar-argentinos-juniors",
+    "code": "ARG",
+    "operatorName": "Argentinos Juniors",
+    "sourceUrl": "https://argentinosjuniors.com.ar/memoria-2025-2026/"
+  },
+  {
+    "position": 50,
+    "id": "academy-ar-newells-old-boys",
+    "name": "Newell's Old Boys Divisiones Inferiores",
+    "type": "club",
+    "operatorId": "ref-club-ar-newells-old-boys",
+    "code": "ARG",
+    "operatorName": "Newell's Old Boys",
+    "sourceUrl": "https://www.newellsoldboys.com.ar/noticias/vuelta-a-los-entrenamientos-4"
+  },
+  {
+    "position": 51,
+    "id": "academy-ar-rosario-central",
+    "name": "Rosario Central Juveniles",
+    "type": "club",
+    "operatorId": "ref-club-ar-rosario-central",
+    "code": "ARG",
+    "operatorName": "Rosario Central",
+    "sourceUrl": "https://rosariocentral.com/noticia/juveniles-lpf-triunfo-ante-platense/"
+  },
+  {
+    "position": 52,
+    "id": "academy-ar-racing",
+    "name": "Racing Club Juveniles",
+    "type": "club",
+    "operatorId": "ar-racing",
+    "code": "ARG",
+    "operatorName": "Racing Club",
+    "sourceUrl": "https://www.afa.com.ar/es/posts/resultados-de-la-fecha-24-del-torneo-de-divisiones-juveniles",
+    "note": "AFA confirms competitive youth teams, not the physical campus."
+  },
+  {
+    "position": 57,
+    "id": "academy-br-corinthians",
+    "name": "Corinthians Categorias de Base",
+    "type": "club",
+    "operatorId": "br-corinthians",
+    "code": "BRA",
+    "operatorName": "Corinthians",
+    "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/sub-20/2026/20001?tab=atletas",
+    "note": "CBF confirms 2026 U20 registration; no campus facts imported."
+  },
+  {
+    "position": 59,
+    "id": "academy-br-gremio",
+    "name": "Grêmio Categorias de Base",
+    "type": "club",
+    "operatorId": "ref-club-br-gremio",
+    "code": "BRA",
+    "operatorName": "Grêmio",
+    "sourceUrl": "https://gremio.net/categorias_base"
+  },
+  {
+    "position": 60,
+    "id": "academy-br-cruzeiro",
+    "name": "Cruzeiro Categorias de Base",
+    "type": "club",
+    "operatorId": "ref-club-br-cruzeiro",
+    "code": "BRA",
+    "operatorName": "Cruzeiro",
+    "sourceUrl": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/sub-20/2026/59849",
+    "note": "Competitive youth pathway, not the commercial schools network."
+  },
+  {
+    "position": 61,
+    "id": "academy-uy-nacional",
+    "name": "Nacional Formativas",
+    "type": "club",
+    "operatorId": "ref-club-uy-nacional",
+    "code": "URU",
+    "operatorName": "Club Nacional de Football",
+    "sourceUrl": "https://prod.nacional.uy/noticias/el-bolso-se-consagro-bicampeon-uruguayo-de-formativas"
+  },
+  {
+    "position": 62,
+    "id": "academy-uy-penarol",
+    "name": "Peñarol Formativas",
+    "type": "club",
+    "operatorId": "ref-club-uy-penarol",
+    "code": "URU",
+    "operatorName": "Club Atlético Peñarol",
+    "sourceUrl": "https://www.xn--pearol-xwa.org/Noticias/Penarol-arranco-el-Clausura-de-juveniles-a-puro-triunfo-uc8834",
+    "note": "Club source establishes male youth pathway; AUF corroborates historical U16 competition: https://www.auf.org.uy/finalizo-una-nueva-edicion-del-torneo-de-integracion-nacional-juvenil-auf-ofi/"
+  },
+  {
+    "position": 63,
+    "id": "academy-uy-defensor-sporting",
+    "name": "Defensor Sporting Formativas",
+    "type": "club",
+    "operatorId": "ref-club-uy-defensor-sporting",
+    "code": "URU",
+    "operatorName": "Defensor Sporting",
+    "sourceUrl": "https://defensorsporting.com.uy/futbol/obras-en-el-complejo-arsuaga/"
+  },
+  {
+    "position": 64,
+    "id": "academy-ec-independiente-del-valle",
+    "name": "Independiente del Valle Formativas",
+    "type": "club",
+    "operatorId": "ref-club-ec-independiente-del-valle",
+    "code": "ECU",
+    "operatorName": "Independiente del Valle",
+    "sourceUrl": "https://www.independientedelvalle.com/formativas/"
+  },
+  {
+    "position": 65,
+    "id": "academy-co-atletico-nacional",
+    "name": "Atlético Nacional Fútbol Formativo",
+    "type": "club",
+    "operatorId": "ref-club-co-atletico-nacional",
+    "code": "COL",
+    "operatorName": "Atlético Nacional",
+    "sourceUrl": "https://atlnacional.com.co/el-futbol-formativo-de-atletico-nacional-en-competencias/"
+  },
+  {
+    "position": 68,
+    "id": "academy-sn-generation-foot",
+    "name": "Académie Génération Foot",
+    "type": "club",
+    "operatorId": "ref-club-sn-generation-foot",
+    "code": "SEN",
+    "operatorName": "Académie Génération Foot",
+    "sourceUrl": "https://fsfoot.sn/decisions-de-la-premiere-reunion-du-comite-durgence-de-la-fsf-de-ce-mardi-2-decembre-2025/",
+    "note": "FSF explicitly identifies Académie Génération Foot as a club; FIFA confirms academy identity: https://inside.fifa.com/organisation/news/fatma-samoura-and-senegalese-football-look-to-the-future-in-dakar. FC Metz is a partner, not asserted owner."
+  },
+  {
+    "position": 71,
+    "id": "academy-academy-operator-kadji-group",
+    "name": "Kadji Sports Academy",
+    "type": "independent",
+    "operatorId": "academy-operator-kadji-group",
+    "code": "CMR",
+    "operatorName": "Kadji Group",
+    "sourceUrl": "https://www.kadjigroup.com/our-companies/ksa-sports-academy/",
+    "note": "Institutional operator identified by group website; no separate senior club ownership or competition membership inferred."
+  },
+  {
+    "position": 72,
+    "id": "academy-gh-wafa",
+    "name": "West African Football Academy",
+    "type": "club",
+    "operatorId": "ref-club-gh-wafa",
+    "code": "GHA",
+    "operatorName": "West African Football Academy Sporting Club",
+    "sourceUrl": "https://www.ghanafa.org/wafa-withdraws-from-division-one-league-club-to-focus-on-youth-development-in-volta-region",
+    "note": "GFA identifies club and youth-development focus after league withdrawal; November 2026 inspection https://www.ghanafa.org/gfa-begins-academy-licensing-inspections-at-right-to-dream-and-wafa?amp=1 is not proof of a new licence."
+  },
+  {
+    "position": 73,
+    "id": "academy-academy-operator-jmg-mali",
+    "name": "JMG Académie Bamako",
+    "type": "independent",
+    "operatorId": "academy-operator-jmg-mali",
+    "code": "MLI",
+    "operatorName": "JMG Football",
+    "sourceUrl": "https://www.jmgfootball.com/academies/bamako-mali/",
+    "note": "Operator lists Bamako academy as open at https://www.jmgfootball.com/; no current AS Réal affiliation inferred."
+  },
+  {
+    "position": 74,
+    "id": "academy-academy-operator-kwara-state",
+    "name": "Kwara Football Academy",
+    "type": "independent",
+    "operatorId": "academy-operator-kwara-state",
+    "code": "NGA",
+    "operatorName": "Kwara State Government",
+    "sourceUrl": "https://kwarastate.gov.ng/press_releases/kwara-dissolves-harmony-board-17-others/",
+    "note": "Public institutional operator, not Kwara United. State broadcaster reports repositioning of academy in 2026: https://von.gov.ng/kwaras-sports-revival-seven-years-of-a-new-beginning/; government reports renovation https://kwarastate.gov.ng/press_releases/inter-ministerial-press-briefing-kwara-govt-pledges-impactful-housing-policy-for-residents/. Current staffing and exact governance not asserted."
+  },
+  {
+    "position": 75,
+    "id": "academy-za-mamelodi-sundowns",
+    "name": "Mamelodi Sundowns Development Academy",
+    "type": "club",
+    "operatorId": "ref-club-za-mamelodi-sundowns",
+    "code": "RSA",
+    "operatorName": "Mamelodi Sundowns",
+    "sourceUrl": "https://sundownsfc.co.za/the-academies/"
+  },
+  {
+    "position": 77,
+    "id": "academy-eg-ahly",
+    "name": "Al Ahly Youth Sector",
+    "type": "club",
+    "operatorId": "eg-ahly",
+    "code": "EGY",
+    "operatorName": "Al Ahly SC",
+    "sourceUrl": "https://www.alahlyegypt.com/ar/football/youth_sector",
+    "note": "Competitive youth sector, distinct from commercial academy branches."
+  },
+  {
+    "position": 78,
+    "id": "academy-eg-zamalek",
+    "name": "Zamalek Youth Sector",
+    "type": "club",
+    "operatorId": "eg-zamalek",
+    "code": "EGY",
+    "operatorName": "Zamalek SC",
+    "sourceUrl": "https://www.efa.com.eg/ar/أندية/الزمالك/",
+    "note": "EFA explicitly identifies youth sector; Al Ahly official youth page corroborates December 2026 youth match https://www.alahlyegypt.com/ar/football/youth_sector."
+  },
+  {
+    "position": 79,
+    "id": "academy-dz-paradou",
+    "name": "Paradou AC Academy",
+    "type": "club",
+    "operatorId": "ref-club-dz-paradou",
+    "code": "ALG",
+    "operatorName": "Paradou AC",
+    "sourceUrl": "https://www.jmgfootball.com/academies/alger-algerie/",
+    "note": "JMG documents the club's original academy project. Contemporary Algerian research https://asjp.cerist.dz/en/article/296369 corroborates the youth-development model. No continuing JMG partnership or current legal ownership inferred."
+  },
+  {
+    "position": 83,
+    "id": "academy-jp-fc-imabari",
+    "name": "FC Imabari Academy",
+    "type": "club",
+    "operatorId": "ref-club-jp-fc-imabari",
+    "code": "JPN",
+    "operatorName": "FC Imabari",
+    "sourceUrl": "https://www.fcimabari.com/academy"
+  },
+  {
+    "position": 84,
+    "id": "academy-kr-pohang-steelers",
+    "name": "Pohang Steelers Youth Academy",
+    "type": "club",
+    "operatorId": "ref-club-kr-pohang-steelers",
+    "code": "KOR",
+    "operatorName": "Pohang Steelers",
+    "sourceUrl": "https://www.kleague.com/youth/result-pop.do?leagueId=60038&matchNum=36",
+    "note": "Official K League youth registration identifies Pohang Steelers U18 school team; no independent school ownership inferred."
+  },
+  {
+    "position": 85,
+    "id": "academy-kr-jeonbuk-hyundai",
+    "name": "Jeonbuk Hyundai Motors Youth Academy",
+    "type": "club",
+    "operatorId": "ref-club-kr-jeonbuk-hyundai",
+    "code": "KOR",
+    "operatorName": "Jeonbuk Hyundai Motors",
+    "sourceUrl": "https://www.kleague.com/news_view.do?category=club&orderBy=seq&page=1&seq=94312&viewOption=album"
+  },
+  {
+    "position": 87,
+    "id": "academy-sa-qadsiah",
+    "name": "Al Qadsiah Youth Academy",
+    "type": "club",
+    "operatorId": "sa-qadsiah",
+    "code": "KSA",
+    "operatorName": "Al Qadsiah",
+    "sourceUrl": "https://preprod.alqadsiah.com/en/youth-academy-2",
+    "note": "Club youth academy page; official public academy portal https://alqadsiah.com/en/qadsiah-football-academy corroborates pathway."
+  },
+  {
+    "position": 88,
+    "id": "academy-uz-pakhtakor",
+    "name": "Pakhtakor Academy",
+    "type": "club",
+    "operatorId": "ref-club-uz-pakhtakor",
+    "code": "UZB",
+    "operatorName": "Pakhtakor",
+    "sourceUrl": "https://www.pakhtakor.uz/academy"
+  },
+  {
+    "position": 89,
+    "id": "academy-cn-shandong-taishan",
+    "name": "Shandong Luneng Taishan Football School",
+    "type": "club",
+    "operatorId": "ref-club-cn-shandong-taishan",
+    "code": "CHN",
+    "operatorName": "Shandong Taishan FC",
+    "sourceUrl": "https://www.the-afc.com/en/about_afc/technical/youth_development.html/news/afc-elite-youth-scheme-adds-chinese-football-association-to-three-star-membership",
+    "note": "AFC classifies the school as a club academy; no legal ownership or accreditation expiry inferred."
+  },
+  {
+    "position": 90,
+    "id": "academy-cn-shanghai-shenhua",
+    "name": "Shanghai Shenhua FC Academy",
+    "type": "club",
+    "operatorId": "ref-club-cn-shanghai-shenhua",
+    "code": "CHN",
+    "operatorName": "Shanghai Shenhua FC",
+    "sourceUrl": "https://www.the-afc.com/en/about_afc/technical/youth_development.html/news/afc-elite-youth-scheme-adds-chinese-football-association-to-three-star-membership"
+  },
+  {
+    "position": 96,
+    "id": "academy-mx-guadalajara",
+    "name": "Chivas Fuerzas Básicas",
+    "type": "club",
+    "operatorId": "ref-club-mx-guadalajara",
+    "code": "MEX",
+    "operatorName": "Club Deportivo Guadalajara",
+    "sourceUrl": "https://www.chivasdecorazon.com.mx/en/noticias/tag/Fuerzas-Basicas"
+  },
+  {
+    "position": 97,
+    "id": "academy-cr-saprissa",
+    "name": "Deportivo Saprissa Divisiones Menores",
+    "type": "club",
+    "operatorId": "ref-club-cr-saprissa",
+    "code": "CRC",
+    "operatorName": "Deportivo Saprissa",
+    "sourceUrl": "https://www.saprissa.com/equipos/divisiones-menores"
+  },
+  {
+    "position": 100,
+    "id": "academy-fifa-fiji-labasa",
+    "name": "Fiji FA FIFA Academy – Labasa",
+    "type": "association",
+    "operatorId": "fa-fij",
+    "code": "FIJ",
+    "operatorName": "Fiji Football Association",
+    "sourceUrl": "https://www.fijifootball.com.fj/baltase-outlines-high-performance-pathway-academy-and-youth-competition-reforms/",
+    "note": "Explicit resolution of broad original candidate Fiji FA Academy to the existing federation-operated FIFA Academy programme in Labasa. Other centres in Suva/Ba and planned Lomolomo are not merged or included. FIFA corroborates TDS context: https://inside.fifa.com/advancing-football/fifa-forward/fifa-forward-report. Not a new physical facility record."
   }
 ];
 const checkedOn='2026-12-05';
