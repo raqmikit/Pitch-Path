@@ -1,3 +1,8 @@
+import { CONFEDERATIONS, FIFA_ASSOCIATIONS } from '../data/global/governance';
+import { CLUB_REFERENCES } from '../data/global/clubs';
+import { REFERENCE_MEMBERSHIPS } from '../data/global/clubMemberships';
+import { COMPETITION_REFERENCES } from '../data/global/competitions';
+import { UEFA_2026_INVENTORY } from '../data/global/uefa2026Participants';
 import {generatedMatchOfficial,generatedTransferRepresentation} from '../data/global/careerOfficials';
 import { hasVerifiedDuplicate } from '../data/global/playerIdentity';
 import { CAREER_STORAGE_KEY, unwrapCareerStorage } from '../lib/careerSync';
@@ -2829,8 +2834,41 @@ export function computeAnalyticsOverview(state: ManagerCareerState): AnalyticsOv
   };
 }
 
+/**
+ * UEFA-01: authoritative reference catalogue for the manager engine.
+ * This is the live identity/discovery path, not a second career simulation.
+ * The legacy simulation catalogue remains only for existing gameplay until its
+ * fixture, squad, financial and persistence consumers have been migrated.
+ * National team IDs are internal association-derived identities; they do not
+ * assert a verified squad, ranking, eligibility or competition entry.
+ */
+export function getEuropeEngineCatalogue() {
+  const confederation = CONFEDERATIONS.find(c => c.id === 'UEFA');
+  if (!confederation) throw Error('UEFA confederation missing');
+  const associations = FIFA_ASSOCIATIONS.filter(a => a.confederationId === 'UEFA');
+  const associationIds = new Set(associations.map(a => a.id));
+  const clubs = CLUB_REFERENCES.filter(c => associationIds.has(c.associationId));
+  const clubIds = new Set(clubs.map(c => c.id));
+  const competitions = COMPETITION_REFERENCES.filter(c => c.governingId === 'UEFA' ||
+    c.governingId !== null && associationIds.has(c.governingId));
+  const competitionIds = new Set(competitions.map(c => c.id));
+  const memberships = REFERENCE_MEMBERSHIPS.filter(m => clubIds.has(m.clubId) && competitionIds.has(m.competitionId));
+  const currentMemberships = memberships.filter(m => (m.edition === '2026' || m.edition === '2026/27') && m.evidence === 'VERIFIED');
+  const nationalTeams = associations.map(a => Object.freeze({
+    id: 'nt-' + a.id, associationId: a.id, fifaCode: a.fifaCode,
+    name: a.territoryLabelEn, nameAr: a.nameAr, category: 'senior' as const,
+    sex: 'male' as const, squadStatus: 'NOT_LOADED' as const,
+    participationStatus: 'NOT_ASSERTED' as const
+  }));
+  return {
+    confederation, associations, clubs, competitions, memberships, currentMemberships,
+    nationalTeams, continentalInventory: UEFA_2026_INVENTORY,
+    nationalTeamCompetitions: competitions.filter(c => c.governingId === 'UEFA' && c.kind === 'national-team')
+  };
+}
+
 export interface GlobalSearchResult {
-  type: 'squad' | 'transfer' | 'club' | 'league';
+  type: 'squad' | 'transfer' | 'club' | 'league' | 'association' | 'national-team' | 'competition';
   id: string;
   titleAr: string;
   subtitleAr: string;
@@ -2865,31 +2903,63 @@ export function searchWorldEntities(state: ManagerCareerState, query: string): G
     if (results.length >= 7) break;
   }
 
-  for (const c of WORLD_CLUBS) {
-    if (c.name.toLowerCase().includes(q) || c.city.toLowerCase().includes(q)) {
-      results.push({
-        type: 'club',
-        id: c.id,
-        titleAr: c.name,
-        subtitleAr: `نادي · ${c.city} · قوة ${c.strength}`,
-      });
-    }
-    if (results.length >= 10) break;
+  // Reference identities are authoritative for Europe. Do not silently use the
+  // legacy strength-based catalogue for clubs or competition names.
+  const europe = getEuropeEngineCatalogue();
+  const candidates: GlobalSearchResult[] = [];
+  const associationById = new Map(europe.associations.map(a => [a.id,a]));
+  const membershipByClub = new Map(europe.currentMemberships.map(m => [m.clubId,m]));
+  const competitionById = new Map(europe.competitions.map(c => [c.id,c]));
+  const match = (...values: (string|null|undefined)[]) => values.some(v => v?.toLowerCase().includes(q));
+  const label = (id: string) => {
+    const a=associationById.get(id);
+    return a?.nameAr ?? a?.territoryLabelEn ?? id;
+  };
+  if(match(europe.confederation.id,europe.confederation.nameAr,europe.confederation.nameEn)) {
+    candidates.push({type:'association',id:europe.confederation.id,titleAr:europe.confederation.nameAr,subtitleAr:'اتحاد قاري · UEFA'});
   }
-
-  for (const l of WORLD_LEAGUES) {
-    if (l.nameAr.toLowerCase().includes(q) || l.officialName.toLowerCase().includes(q)) {
-      results.push({
-        type: 'league',
-        id: l.id,
-        titleAr: l.nameAr,
-        subtitleAr: `دوري · ${l.tierLabelAr} · سمعة ${l.reputation}`,
-      });
-    }
-    if (results.length >= 12) break;
+  for(const a of europe.associations)if(match(a.id,a.fifaCode,a.territoryLabelEn,a.nameAr,a.officialName)){
+    candidates.push({type:'association',id:a.id,titleAr:a.nameAr??a.territoryLabelEn,subtitleAr:'اتحاد وطني · UEFA · '+a.fifaCode});
   }
+  for(const t of europe.nationalTeams)if(match(t.id,t.fifaCode,t.name,t.nameAr)){
+    candidates.push({type:'national-team',id:t.id,titleAr:'منتخب '+(t.nameAr??t.name),subtitleAr:'منتخب وطني · '+t.fifaCode+' · القوائم غير محملة'});
+  }
+  for(const c of europe.clubs)if(match(c.id,c.name,c.shortName)){
+    const m=membershipByClub.get(c.id), league=m&&competitionById.get(m.competitionId);
+    candidates.push({type:'club',id:c.id,titleAr:c.name,subtitleAr:
+      'نادي · '+label(c.associationId)+(league?' · '+(league.nameAr??league.nameEn)+' · '+m!.edition:' · لا توجد عضوية موسمية مؤكدة')+
+      (c.teamKind==='RESERVE'?' · فريق رديف':c.teamKind==='FEDERATION_DEVELOPMENT'?' · فريق تطوير':'')});
+  }
+  for(const c of europe.competitions)if(match(c.id,c.nameEn,c.nameAr)){
+    const kind=c.kind==='league'?'دوري':c.kind==='national-team'?'مسابقة منتخبات':c.kind==='continental-club'?'مسابقة أندية قارية':'مسابقة';
+    candidates.push({type:c.kind==='league'?'league':'competition',id:c.id,titleAr:c.nameAr??c.nameEn,
+      subtitleAr:kind+' · '+(c.governingId==='UEFA'?'UEFA':label(c.governingId??''))});
+  }
+  // Existing non-European gameplay remains available without admitting stale
+  // European entries or creating fake WorldClub objects for reference-only IDs.
+  for(const c of WORLD_CLUBS)if(c.continentId!=='europe'&&match(c.id,c.name,c.city)){
+    candidates.push({type:'club',id:c.id,titleAr:c.name,subtitleAr:`نادي · ${c.city} · قوة ${c.strength}`});
+  }
+  for(const l of WORLD_LEAGUES)if(l.continentId!=='europe'&&match(l.id,l.nameAr,l.officialName)){
+    candidates.push({type:'league',id:l.id,titleAr:l.nameAr,subtitleAr:`دوري · ${l.tierLabelAr} · سمعة ${l.reputation}`});
+  }
+  const score=(r:GlobalSearchResult)=>r.id.toLowerCase()===q||r.titleAr.toLowerCase()===q?0:r.titleAr.toLowerCase().startsWith(q)?1:2;
+  candidates.sort((a,b)=>score(a)-score(b)||a.titleAr.localeCompare(b.titleAr)||a.id.localeCompare(b.id));
+  return [...results,...candidates].slice(0,12);
+}
 
-  return results;
+/** Run after repository dependencies are installed; no writes to careers. */
+export function checkEuropeEngineCatalogue() {
+  const c=getEuropeEngineCatalogue();
+  if(c.associations.length!==55||c.nationalTeams.length!==55||CLUB_REFERENCES.length!==2192||REFERENCE_MEMBERSHIPS.length!==2840)throw Error('UEFA catalogue baseline mismatch');
+  if(new Set(c.nationalTeams.map(t=>t.id)).size!==55||c.currentMemberships.length!==1990)throw Error('UEFA identity or membership mismatch');
+  if(c.continentalInventory.clubs.length!==237||c.continentalInventory.counts.leaguePhase.primary!==108)throw Error('UEFA participant baseline mismatch');
+  if(!['uefa-euro','uefa-nations-league'].every(id=>c.nationalTeamCompetitions.some(x=>x.id===id)))throw Error('Missing senior national competitions');
+  const state={squad:[],transferMarket:[]} as unknown as ManagerCareerState;
+  for(const [query,id] of [['uefa-euro','uefa-euro'],['fa-lie','fa-lie'],['nt-fa-eng','nt-fa-eng'],['ref-club-hr-dinamo-zagreb','ref-club-hr-dinamo-zagreb'],['ucl','ucl']]){
+    if(!searchWorldEntities(state,query).some(r=>r.id===id))throw Error('Reference search failed: '+query);
+  }
+  return {associations:c.associations.length,nationalTeams:c.nationalTeams.length,clubs:c.clubs.length,competitions:c.competitions.length,currentMemberships:c.currentMemberships.length};
 }
 
 export const CUP_STAGE_LABELS_AR: readonly [string, string, string, string] = [
