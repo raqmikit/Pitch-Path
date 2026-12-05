@@ -1,0 +1,898 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "leagues": [
+    {
+      "competitionId": "es-laliga",
+      "tier": 1,
+      "associationId": "fa-esp",
+      "seasonName": "LaLiga EA Sports",
+      "sourceUrl": "https://www.laliga.com/laliga-easports/clubes",
+      "expectedTeams": 20,
+      "teams": [
+        {
+          "id": "es-athletic",
+          "name": "Athletic Club",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-atletico",
+          "name": "Atlético de Madrid",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-osasuna",
+          "name": "CA Osasuna",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-celta-vigo",
+          "name": "Celta",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-alaves",
+          "name": "Deportivo Alavés",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-elche",
+          "name": "Elche CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-barcelona",
+          "name": "FC Barcelona",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-getafe",
+          "name": "Getafe CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-levante",
+          "name": "Levante UD",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-malaga",
+          "name": "Málaga CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-racing-santander",
+          "name": "Real Racing Club",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-rayo-vallecano",
+          "name": "Rayo Vallecano",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-deportivo-la-coruna",
+          "name": "RC Deportivo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-espanyol",
+          "name": "RCD Espanyol",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-betis",
+          "name": "Real Betis",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-realmadrid",
+          "name": "Real Madrid",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-sociedad",
+          "name": "Real Sociedad",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-sevilla",
+          "name": "Sevilla FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-valencia",
+          "name": "Valencia CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-villarreal",
+          "name": "Villarreal CF",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "es-segunda",
+      "tier": 2,
+      "associationId": "fa-esp",
+      "seasonName": "LaLiga Hypermotion",
+      "sourceUrl": "https://www.laliga.com/laliga-hypermotion/clubes",
+      "expectedTeams": 22,
+      "teams": [
+        {
+          "id": "es-ceuta",
+          "name": "AD Ceuta FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-albacete",
+          "name": "Albacete BP",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-burgos",
+          "name": "Burgos CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-cadiz",
+          "name": "Cádiz CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-castellon",
+          "name": "CD Castellón",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-eldense",
+          "name": "CD Eldense",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-leganes",
+          "name": "CD Leganés",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-tenerife",
+          "name": "CD Tenerife",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-sabadell",
+          "name": "CE Sabadell",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-celta-fortuna",
+          "name": "Celta Fortuna",
+          "parentClubId": "es-celta-vigo",
+          "newReference": false
+        },
+        {
+          "id": "es-cordoba",
+          "name": "Córdoba CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-andorra",
+          "name": "FC Andorra",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-girona",
+          "name": "Girona FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-granada",
+          "name": "Granada CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-real-sociedad-b",
+          "name": "Real Sociedad B",
+          "parentClubId": "es-sociedad",
+          "newReference": false
+        },
+        {
+          "id": "es-mallorca",
+          "name": "RCD Mallorca",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-oviedo",
+          "name": "Real Oviedo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-sporting",
+          "name": "Real Sporting",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-real-valladolid",
+          "name": "Real Valladolid CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-eibar",
+          "name": "SD Eibar",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-almeria",
+          "name": "UD Almería",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-las-palmas",
+          "name": "UD Las Palmas",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "es-primera-a",
+      "tier": 3,
+      "associationId": "fa-esp",
+      "seasonName": "Primera Federación — Grupo 1",
+      "sourceUrl": "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627",
+      "expectedTeams": 20,
+      "teams": [
+        {
+          "id": "es-merida",
+          "name": "AD Mérida",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-arenas-club",
+          "name": "Arenas Club",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-bilbao-athletic",
+          "name": "Athletic Club B",
+          "parentClubId": "es-athletic",
+          "newReference": false
+        },
+        {
+          "id": "es-barakaldo",
+          "name": "Barakaldo CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-coria",
+          "name": "CD Coria",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "es-extremadura",
+          "name": "CD Extremadura",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "es-lugo",
+          "name": "CD Lugo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-mirandes",
+          "name": "CD Mirandés",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-cacereno",
+          "name": "CP Cacereño",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-cultural-leonesa",
+          "name": "Cultural y Deportiva Leonesa",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-pontevedra",
+          "name": "Pontevedra CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-racing-ferrol",
+          "name": "Racing Club Ferrol",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-deportivo-fabril",
+          "name": "RC Deportivo Fabril",
+          "parentClubId": "es-deportivo-la-coruna",
+          "newReference": true
+        },
+        {
+          "id": "es-real-aviles",
+          "name": "Real Avilés Industrial",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-real-union",
+          "name": "Real Unión Club",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-ponferradina",
+          "name": "SD Ponferradina",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-ud-logrones",
+          "name": "UD Logroñés",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "es-ud-ourense",
+          "name": "UD Ourense",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "es-salamanca-unionistas",
+          "name": "Unionistas de Salamanca CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-zamora",
+          "name": "Zamora CF",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "es-primera-b",
+      "tier": 3,
+      "associationId": "fa-esp",
+      "seasonName": "Primera Federación — Grupo 2",
+      "sourceUrl": "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627",
+      "expectedTeams": 20,
+      "teams": [
+        {
+          "id": "es-alcorcon",
+          "name": "AD Alcorcón",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-aguilas",
+          "name": "Águilas FC",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "es-algeciras",
+          "name": "Algeciras CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-antequera",
+          "name": "Antequera CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-atletico-madrid-b",
+          "name": "Atlético Madrileño",
+          "parentClubId": "es-atletico",
+          "newReference": false
+        },
+        {
+          "id": "es-teruel",
+          "name": "CD Teruel",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-europa",
+          "name": "CE Europa",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-rayo-majadahonda",
+          "name": "CF Rayo Majadahonda",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "es-cartagena",
+          "name": "FC Cartagena",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-gimnastic-tarragona",
+          "name": "Gimnàstic de Tarragona",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-hercules",
+          "name": "Hércules de Alicante CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-juventud-torremolinos",
+          "name": "Juventud de Torremolinos CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-real-jaen",
+          "name": "Real Jaén CF",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "es-real-madrid-castilla",
+          "name": "Real Madrid Castilla",
+          "parentClubId": "es-realmadrid",
+          "newReference": false
+        },
+        {
+          "id": "es-real-murcia",
+          "name": "Real Murcia CF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-zaragoza",
+          "name": "Real Zaragoza",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-huesca",
+          "name": "SD Huesca",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-ibiza",
+          "name": "UD Ibiza",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "es-sant-andreu",
+          "name": "UE Sant Andreu",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "es-villarreal-b",
+          "name": "Villarreal CF B",
+          "parentClubId": "es-villarreal",
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "fr-ligue1",
+      "tier": 1,
+      "associationId": "fa-fra",
+      "seasonName": "Ligue 1",
+      "sourceUrl": "https://ligue1.com/fr/articles/l1_article_5293-les-dates-de-reprise-des-clubs-de-l1-2627",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "fr-angers",
+          "name": "Angers SCO",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-auxerre",
+          "name": "AJ Auxerre",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-brest",
+          "name": "Stade Brestois 29",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-le-havre",
+          "name": "Havre AC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-le-mans",
+          "name": "Le Mans FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-lens",
+          "name": "RC Lens",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-lorient",
+          "name": "FC Lorient",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-lille",
+          "name": "LOSC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-lyon",
+          "name": "Olympique Lyonnais",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-marseille",
+          "name": "Olympique de Marseille",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-monaco",
+          "name": "AS Monaco",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-nice",
+          "name": "OGC Nice",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-parisfc",
+          "name": "Paris FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-psg",
+          "name": "Paris Saint-Germain",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-rennes",
+          "name": "Stade Rennais FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-strasbourg",
+          "name": "RC Strasbourg Alsace",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-toulouse",
+          "name": "Toulouse FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-troyes",
+          "name": "ESTAC Troyes",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "fr-ligue2",
+      "tier": 2,
+      "associationId": "fa-fra",
+      "seasonName": "Ligue 2",
+      "sourceUrl": "https://ligue1.com/fr/articles/l1_article_5343-les-dates-de-reprise-des-clubs-de-ligue-2-bkt-2627",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "fr-saint-etienne",
+          "name": "AS Saint-Étienne",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-boulogne",
+          "name": "US Boulogne CO",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-clermont",
+          "name": "Clermont Foot",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-dunkerque",
+          "name": "USL Dunkerque",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-guingamp",
+          "name": "EA Guingamp",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-annecy",
+          "name": "FC Annecy",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-grenoble",
+          "name": "Grenoble Foot 38",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-laval",
+          "name": "Stade Lavallois",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-montpellier",
+          "name": "Montpellier HSC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-nancy",
+          "name": "AS Nancy-Lorraine",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-pau",
+          "name": "Pau FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-red-star",
+          "name": "Red Star FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-reims",
+          "name": "Stade de Reims",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-rodez",
+          "name": "Rodez AF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-metz",
+          "name": "FC Metz",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-nantes",
+          "name": "FC Nantes",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-dijon",
+          "name": "Dijon FCO",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-sochaux",
+          "name": "FC Sochaux-Montbéliard",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "fr-national",
+      "tier": 3,
+      "associationId": "fa-fra",
+      "seasonName": "Ligue 3",
+      "sourceUrl": "https://www.fff.fr/article/17022-le-calendrier-2026-2027-est-servi.html",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "fr-amiens",
+          "name": "Amiens SC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-aubagne",
+          "name": "SC Aubagne Air Bel",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-bastia",
+          "name": "SC Bastia",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-bourg-en-bresse",
+          "name": "Football Bourg-en-Bresse Péronnas 01",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-caen",
+          "name": "SM Caen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-cannes",
+          "name": "AS Cannes",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "fr-concarneau",
+          "name": "US Concarneau",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-fleury",
+          "name": "FC Fleury 91",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-la-roche-sur-yon",
+          "name": "VFC La Roche-sur-Yon",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "fr-le-puy",
+          "name": "Le Puy-en-Velay FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-orleans",
+          "name": "US Orléans LF",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-paris-13-atletico",
+          "name": "Paris 13 Atletico",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-quevilly-rouen",
+          "name": "Quevilly Rouen Métropole",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-rouen",
+          "name": "FC Rouen 1899",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-thionville-lusitanos",
+          "name": "US Thionville Lusitanos",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "fr-valenciennes",
+          "name": "Valenciennes FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-versailles",
+          "name": "FC Versailles",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "fr-villefranche",
+          "name": "FC Villefranche-Beaujolais",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Official participant lists; independent legal identity and finances not verified.",
+    "FC Andorra and AS Monaco retain existing football-association mappings; no sovereign territory inference.",
+    "UD Ourense is distinct from Ourense CF: https://rfef.es/es/noticias/mas-de-150000-suenos-en-el-grupo-1",
+    "French third tier renamed Ligue 3 in this edition, retaining fr-national ID. Group 1/2 mapped to existing es-primera-a/b IDs."
+  ]
+}
