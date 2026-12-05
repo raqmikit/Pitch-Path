@@ -6,6 +6,7 @@ import type {DataQuality} from './governance';
 import {CLUB_REFERENCES,getClubReference,getClubLegacySeed} from './clubs';
 import {getAssociation,FIFA_ASSOCIATIONS} from './governance';
 import {getTerritory,territoryForAssociation} from './territories';
+import {GLOBAL_ACADEMY_ADDITIONS,getAcademyClubOperator,getIndependentAcademyOperator} from './globalAcademyAdditions';
 
 export type FacilityKind='stadium'|'training-centre'|'training-ground'|'academy-campus'|'medical-centre'|'first-aid-room'|'association-headquarters'|'multi-sport-centre';
 export type FacilityOwnerType='club'|'association'|'public'|'private'|'joint'|'unknown';
@@ -49,10 +50,10 @@ export interface FacilityUsage {
  readonly usageType:FacilityUsageType;readonly effectiveFrom:string|null;readonly effectiveTo:string|null;
  readonly evidence:DataQuality;readonly sourceUrl:string;readonly checkedOn:string;
 }
-export type AcademyProgramme='club-youth'|'fifa-talent-development-scheme'|'national-association'|'regional'|'unknown';
+export type AcademyProgramme='independent'|'club-youth'|'fifa-talent-development-scheme'|'national-association'|'regional'|'unknown';
 export interface AcademyReference {
  readonly id:string;readonly name:string;readonly programme:AcademyProgramme;
- readonly operatorType:FacilityUserType;readonly operatorId:string;
+ readonly operatorType:FacilityUserType|'independent';readonly operatorId:string;
  readonly clubId:string|null;readonly associationId:string|null;readonly territoryId:string;
  readonly sexScope:'boys'|'girls'|'mixed'|'unknown';readonly ageGroups:readonly string[]|null;
  readonly initialMaleIntake:number|null;readonly recognition:string|null;
@@ -3883,6 +3884,7 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
 FACILITY_USAGES.forEach(x=>Object.freeze(x));
 
 export const ACADEMY_REFERENCES:readonly AcademyReference[]=Object.freeze([
+ ...GLOBAL_ACADEMY_ADDITIONS,
 {
   "id": "academy-fifa-talent-kosovo",
   "name": "FIFA Talent Academy Kosovo",
@@ -4256,7 +4258,7 @@ function dateIsActive(from:string|null,to:string|null,asOfDate:string,checkedOn:
  return (from?from<=asOfDate:checkedOn<=asOfDate)&&(!to||to>=asOfDate);
 }
 export function projectClubFacilities(clubId:string,asOfDate:string):ClubFacilityProjection{
- if(!getClubReference(clubId)||!isIsoDate(asOfDate))throw Error('Invalid club facility projection scope');
+ if(!getAcademyClubOperator(clubId)||!isIsoDate(asOfDate))throw Error('Invalid club facility projection scope');
  const active=FACILITY_USAGES.filter(u=>u.evidence==='VERIFIED'&&u.userType==='club'&&u.userId===clubId&&dateIsActive(u.effectiveFrom,u.effectiveTo,asOfDate,u.checkedOn));
  const ids=(type:FacilityKind,usageTypes:readonly FacilityUsageType[])=>Object.freeze([...new Set(active.filter(u=>usageTypes.includes(u.usageType)&&getFacilityReference(u.facilityId)?.kind===type).map(u=>u.facilityId))]);
  const academyIds=Object.freeze(ACADEMY_REFERENCES.filter(a=>a.evidence==='VERIFIED'&&a.clubId===clubId&&dateIsActive(a.effectiveFrom,a.effectiveTo,asOfDate,a.checkedOn)).map(a=>a.id));
@@ -4357,8 +4359,9 @@ export function validateFacilityRegistry():true{
  }
  for(const a of ACADEMY_REFERENCES){
   if(!a.id.trim()||!a.name.trim()||!getTerritory(a.territoryId)||!a.sourceUrl.startsWith('https://')||!a.checkedOn)throw Error('Invalid academy: '+a.id);
-  if(a.operatorType==='club'&&(a.clubId!==a.operatorId||a.associationId!==null||!getClubReference(a.operatorId)))throw Error('Invalid club academy operator: '+a.id);
+  if(a.operatorType==='club'&&(a.clubId!==a.operatorId||a.associationId!==null||!getAcademyClubOperator(a.operatorId)||getAcademyClubOperator(a.operatorId)?.territoryId!==a.territoryId))throw Error('Invalid club academy operator: '+a.id);
   if(a.operatorType==='association'&&(a.associationId!==a.operatorId||a.clubId!==null||!getAssociation(a.operatorId)))throw Error('Invalid association academy operator: '+a.id);
+  if(a.operatorType==='independent'&&(a.clubId!==null||a.associationId!==null||getIndependentAcademyOperator(a.operatorId)?.territoryId!==a.territoryId))throw Error('Invalid independent academy operator: '+a.id);
   if(a.initialMaleIntake!==null&&(!Number.isSafeInteger(a.initialMaleIntake)||a.initialMaleIntake<0))throw Error('Invalid academy intake: '+a.id);
   if(a.ageGroups!==null&&new Set(a.ageGroups).size!==a.ageGroups.length)throw Error('Duplicate academy age group: '+a.id);
   if((a.effectiveFrom&&!isIsoDate(a.effectiveFrom))||(a.effectiveTo&&!isIsoDate(a.effectiveTo))||(a.effectiveFrom&&a.effectiveTo&&a.effectiveTo<a.effectiveFrom))throw Error('Invalid academy dates: '+a.id);

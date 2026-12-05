@@ -1,0 +1,710 @@
+{
+  "scope": "Partial first batch of user-selected 100; no ranking asserted",
+  "parent": "8f25caf9d82b768185e4ea91ec5ffe1d2c6e2cb5",
+  "checkedOn": "2026-12-05",
+  "priorAcademies": 15,
+  "added": 31,
+  "total": 46,
+  "listedExisting": 5,
+  "listedResolved": 36,
+  "pending": 64,
+  "linkedLegacyClubs": 21,
+  "referenceOnlyClubs": 6,
+  "associationAcademies": 2,
+  "independent": 2,
+  "physicalFacilities": 63,
+  "tests": "DEFERRED",
+  "rows": [
+    {
+      "position": 1,
+      "id": "academy-pt-benfica",
+      "name": "Benfica Campus",
+      "type": "club",
+      "operatorId": "pt-benfica",
+      "code": "POR",
+      "operatorName": "SL Benfica",
+      "sourceUrl": "https://www.slbenfica.pt/en-us/futebol-formacao/formacao/bem-vindo",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 2,
+      "id": "academy-es-barcelona",
+      "name": "La Masia – FC Barcelona",
+      "type": "club",
+      "operatorId": "es-barcelona",
+      "code": "ESP",
+      "operatorName": "FC Barcelona",
+      "sourceUrl": "https://www.fcbarcelona.com/en/club/identity/la-masia",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 3,
+      "id": "academy-nl-ajax",
+      "name": "Ajax – De Toekomst",
+      "type": "club",
+      "operatorId": "nl-ajax",
+      "code": "NED",
+      "operatorName": "Ajax",
+      "sourceUrl": "https://english.ajax.nl/club/youth-academy",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 4,
+      "id": "academy-es-realmadrid",
+      "name": "Real Madrid – La Fábrica",
+      "type": "club",
+      "operatorId": "es-realmadrid",
+      "code": "ESP",
+      "operatorName": "Real Madrid",
+      "sourceUrl": "https://www.realmadrid.com/en-US/football/academy/",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 5,
+      "id": "academy-pt-sporting-cp",
+      "name": "Sporting CP – Academia Cristiano Ronaldo",
+      "type": "club",
+      "operatorId": "pt-sporting-cp",
+      "code": "POR",
+      "operatorName": "Sporting CP",
+      "sourceUrl": "https://www.sporting.pt/pt/noticias/futebol/futebol-formacao/2024-03-15/academia-volta-a-receber-certificado-cinco-estrelas",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 6,
+      "name": "FC Porto",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 7,
+      "name": "SC Braga",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 8,
+      "name": "Athletic Bilbao",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 9,
+      "name": "Real Sociedad",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 10,
+      "name": "Atlético Madrid",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 11,
+      "name": "Valencia",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 12,
+      "name": "Villarreal",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 13,
+      "name": "Sevilla",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 14,
+      "id": "academy-en-mancity",
+      "name": "Manchester City Academy",
+      "type": "club",
+      "operatorId": "en-mancity",
+      "code": "ENG",
+      "operatorName": "Manchester City",
+      "sourceUrl": "https://www.mancity.com/news/eds-academy/citys-academy-the-month-ahead-september-2026-63923849",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 15,
+      "id": "academy-en-manutd",
+      "name": "Manchester United Academy",
+      "type": "club",
+      "operatorId": "en-manutd",
+      "code": "ENG",
+      "operatorName": "Manchester United",
+      "sourceUrl": "https://www.manutd.com/en/academy",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 16,
+      "id": "academy-en-chelsea",
+      "name": "Chelsea – Cobham Academy",
+      "type": "club",
+      "operatorId": "en-chelsea",
+      "code": "ENG",
+      "operatorName": "Chelsea",
+      "sourceUrl": "https://www.chelseafc.com/en/news/article/academy-continues-building-towards-the-new-season",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 17,
+      "id": "academy-en-arsenal",
+      "name": "Arsenal – Hale End",
+      "type": "club",
+      "operatorId": "en-arsenal",
+      "code": "ENG",
+      "operatorName": "Arsenal",
+      "sourceUrl": "https://www.arsenal.com/photos/arsenal-welcomes-new-first-year-scholars-aw1LP8n8XKIA",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 18,
+      "id": "academy-en-liverpool",
+      "name": "Liverpool FC Academy",
+      "type": "club",
+      "operatorId": "en-liverpool",
+      "code": "ENG",
+      "operatorName": "Liverpool",
+      "sourceUrl": "https://www.liverpoolfc.com/news/lfc-plans-undertake-major-redevelopment-academy-site",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 19,
+      "id": "academy-en-southampton",
+      "name": "Southampton Academy",
+      "type": "club",
+      "operatorId": "en-southampton",
+      "code": "ENG",
+      "operatorName": "Southampton",
+      "sourceUrl": "https://www.southamptonfc.com/en/academy",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 20,
+      "id": "academy-en-tottenham",
+      "name": "Tottenham Hotspur Academy",
+      "type": "club",
+      "operatorId": "en-tottenham",
+      "code": "ENG",
+      "operatorName": "Tottenham Hotspur",
+      "sourceUrl": "https://www.tottenhamhotspur.com/news/1090480/academy-new-deal-for-tingey",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 21,
+      "id": "academy-en-west-ham-united",
+      "name": "West Ham – Academy of Football",
+      "type": "club",
+      "operatorId": "en-west-ham-united",
+      "code": "ENG",
+      "operatorName": "West Ham United",
+      "sourceUrl": "https://www.whufc.com/en/news/academy-of-football-welcomes-14-new-scholars-for-2026-27",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 22,
+      "name": "PSG",
+      "id": "academy-psg-campus",
+      "status": "EXISTING_PRESERVED"
+    },
+    {
+      "position": 23,
+      "id": "academy-fr-lyon",
+      "name": "Olympique Lyonnais Centre de Formation",
+      "type": "club",
+      "operatorId": "fr-lyon",
+      "code": "FRA",
+      "operatorName": "Olympique Lyonnais",
+      "sourceUrl": "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 24,
+      "id": "academy-fr-rennes",
+      "name": "Stade Rennais Centre de Formation",
+      "type": "club",
+      "operatorId": "fr-rennes",
+      "code": "FRA",
+      "operatorName": "Stade Rennais",
+      "sourceUrl": "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 25,
+      "id": "academy-fr-monaco",
+      "name": "AS Monaco Centre de Formation",
+      "type": "club",
+      "operatorId": "fr-monaco",
+      "code": "FRA",
+      "operatorName": "AS Monaco",
+      "sourceUrl": "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 26,
+      "id": "academy-fr-nantes",
+      "name": "FC Nantes Centre de Formation",
+      "type": "club",
+      "operatorId": "fr-nantes",
+      "code": "FRA",
+      "operatorName": "FC Nantes",
+      "sourceUrl": "https://www.fff.fr/97-les-centres-de-formation-agrees.html",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 27,
+      "id": "academy-fa-fra",
+      "name": "INF Clairefontaine",
+      "type": "association",
+      "operatorId": "fa-fra",
+      "code": "FRA",
+      "operatorName": "FFF",
+      "sourceUrl": "https://www.fff.fr/article/16958-les-listes-des-laureats-du-concours-2026.html",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 28,
+      "name": "Bayern",
+      "id": "academy-fc-bayern",
+      "status": "EXISTING_PRESERVED"
+    },
+    {
+      "position": 29,
+      "name": "Dortmund",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 30,
+      "name": "Schalke",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 31,
+      "name": "Stuttgart",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 32,
+      "name": "Freiburg",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 33,
+      "name": "Atalanta",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 34,
+      "name": "Inter",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 35,
+      "name": "AC Milan",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 36,
+      "name": "Roma",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 37,
+      "name": "Juventus",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 38,
+      "name": "Anderlecht",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 39,
+      "name": "Genk",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 40,
+      "name": "PSV",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 41,
+      "name": "Feyenoord",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 42,
+      "name": "AZ",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 43,
+      "name": "Dinamo Zagreb",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 44,
+      "name": "Red Star Belgrade",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 45,
+      "name": "Partizan",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 46,
+      "name": "River Plate",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 47,
+      "id": "academy-ar-boca",
+      "name": "Boca Juniors Inferiores",
+      "type": "club",
+      "operatorId": "ar-boca",
+      "code": "ARG",
+      "operatorName": "Boca Juniors",
+      "sourceUrl": "https://www.bocajuniors.com.ar/noticias/con-el-sello-de-boca-predio",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 48,
+      "name": "Vélez",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 49,
+      "name": "Argentinos Juniors",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 50,
+      "name": "Newell's",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 51,
+      "name": "Rosario Central",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 52,
+      "name": "Racing",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 53,
+      "id": "academy-br-santos",
+      "name": "Santos – Categorias de Base",
+      "type": "club",
+      "operatorId": "ref-club-br-santos",
+      "code": "BRA",
+      "operatorName": "Santos FC",
+      "sourceUrl": "https://www.santosfc.com.br/consorcio-tradicao-e-o-novo-patrocinador-das-categorias-de-base-do-santos-fc/",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 54,
+      "id": "academy-br-saopaulo",
+      "name": "São Paulo – CFA Cotia",
+      "type": "club",
+      "operatorId": "br-saopaulo",
+      "code": "BRA",
+      "operatorName": "São Paulo FC",
+      "sourceUrl": "https://www.saopaulofc.net/estrutura/cfa-cotia/",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 55,
+      "id": "academy-br-flamengo",
+      "name": "Flamengo – Categorias de Base",
+      "type": "club",
+      "operatorId": "br-flamengo",
+      "code": "BRA",
+      "operatorName": "Flamengo",
+      "sourceUrl": "https://www.flamengo.com.br/noticias/futebol-de-base/evento-marca-inicio-do-trabalho-das-categorias-de-base-para-a-temporada-2026",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 56,
+      "id": "academy-br-palmeiras",
+      "name": "Palmeiras Categorias de Base",
+      "type": "club",
+      "operatorId": "br-palmeiras",
+      "code": "BRA",
+      "operatorName": "Palmeiras",
+      "sourceUrl": "https://www.palmeiras.com.br/noticias/categorias-de-base-do-palmeiras-iniciam-avaliacoes-nas-escolinhas-oficiais-do-clube/",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 57,
+      "name": "Corinthians",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 58,
+      "name": "Fluminense",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 59,
+      "name": "Grêmio",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 60,
+      "name": "Cruzeiro",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 61,
+      "name": "Nacional",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 62,
+      "name": "Peñarol",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 63,
+      "name": "Defensor Sporting",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 64,
+      "name": "Independiente del Valle",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 65,
+      "name": "Atlético Nacional",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 66,
+      "name": "Mohammed VI",
+      "id": "academy-mohammed-vi-football",
+      "status": "EXISTING_PRESERVED"
+    },
+    {
+      "position": 67,
+      "id": "academy-academy-operator-right-to-dream",
+      "name": "Right to Dream Ghana",
+      "type": "independent",
+      "operatorId": "academy-operator-right-to-dream",
+      "code": "GHA",
+      "operatorName": "Right to Dream",
+      "sourceUrl": "https://www.righttodream.com/ghana-academy",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 68,
+      "name": "Génération Foot",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 69,
+      "name": "Diambars",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 70,
+      "name": "ASEC Mimosas",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 71,
+      "name": "Kadji Sports Academy",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 72,
+      "name": "WAFA",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 73,
+      "name": "JMG Bamako",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 74,
+      "name": "Kwara",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 75,
+      "name": "Mamelodi Sundowns",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 76,
+      "name": "Kaizer Chiefs",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 77,
+      "name": "Al Ahly",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 78,
+      "name": "Zamalek",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 79,
+      "name": "Paradou",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 80,
+      "name": "FIFA Talent Academy Mauritania",
+      "id": "academy-fifa-talent-mauritania",
+      "status": "EXISTING_PRESERVED"
+    },
+    {
+      "position": 81,
+      "id": "academy-academy-operator-aspire",
+      "name": "Aspire Academy",
+      "type": "independent",
+      "operatorId": "academy-operator-aspire",
+      "code": "QAT",
+      "operatorName": "Aspire Academy",
+      "sourceUrl": "https://www.aspire.qa/Football",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 82,
+      "id": "academy-fa-jpn",
+      "name": "JFA Academy Fukushima",
+      "type": "association",
+      "operatorId": "fa-jpn",
+      "code": "JPN",
+      "operatorName": "Japan Football Association",
+      "sourceUrl": "https://www.jfa.jp/eng/youth_development/jfa_academy/fukushima/",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 83,
+      "name": "FC Imabari",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 84,
+      "name": "Pohang Steelers",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 85,
+      "name": "Jeonbuk",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 86,
+      "name": "Al Hilal",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 87,
+      "name": "Al Qadsiah",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 88,
+      "name": "Pakhtakor",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 89,
+      "name": "Shandong Luneng",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 90,
+      "name": "Shanghai Shenhua",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 91,
+      "id": "academy-us-fc-dallas",
+      "name": "FC Dallas Academy",
+      "type": "club",
+      "operatorId": "ref-club-us-fc-dallas",
+      "code": "USA",
+      "operatorName": "FC Dallas",
+      "sourceUrl": "https://www.mlssoccer.com/mlsnext/about/members",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 92,
+      "id": "academy-us-philadelphia-union",
+      "name": "Philadelphia Union Academy",
+      "type": "club",
+      "operatorId": "ref-club-us-philadelphia-union",
+      "code": "USA",
+      "operatorName": "Philadelphia Union",
+      "sourceUrl": "https://www.mlssoccer.com/mlsnext/about/members",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 93,
+      "id": "academy-us-new-york-red-bulls",
+      "name": "New York Red Bulls Academy",
+      "type": "club",
+      "operatorId": "ref-club-us-new-york-red-bulls",
+      "code": "USA",
+      "operatorName": "New York Red Bulls",
+      "sourceUrl": "https://www.mlssoccer.com/mlsnext/about/members",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 94,
+      "id": "academy-ca-vancouver-whitecaps",
+      "name": "Vancouver Whitecaps Academy",
+      "type": "club",
+      "operatorId": "ref-club-ca-vancouver-whitecaps",
+      "code": "CAN",
+      "operatorName": "Vancouver Whitecaps FC",
+      "sourceUrl": "https://www.mlssoccer.com/mlsnext/about/members",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 95,
+      "name": "Pachuca",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 96,
+      "name": "Chivas",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 97,
+      "name": "Saprissa",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    },
+    {
+      "position": 98,
+      "id": "academy-nz-wellington-phoenix",
+      "name": "Wellington Phoenix Academy",
+      "type": "club",
+      "operatorId": "ref-club-nz-wellington-phoenix",
+      "code": "NZL",
+      "operatorName": "Wellington Phoenix",
+      "sourceUrl": "https://wellingtonphoenix.com/about-wellington-phoenix-academy/",
+      "status": "ADDED_VERIFIED_IDENTITY"
+    },
+    {
+      "position": 99,
+      "name": "FIFA Talent Academy Tahiti",
+      "id": "academy-fifa-tahiti",
+      "status": "EXISTING_PRESERVED"
+    },
+    {
+      "position": 100,
+      "name": "Fiji FA Academy",
+      "status": "PENDING_INDIVIDUAL_EVIDENCE_OR_CLUB_MAPPING"
+    }
+  ]
+}

@@ -11,17 +11,18 @@ import {
  academiesForClub,projectClubFacilities,projectAssociationFacilities,facilityUsagesForFacility,RABAT_MOULAY_ABDELLAH_COMPLEX,auditAssociationFacilityCoverage
 } from '../src/data/global/facilities';
 
+import {GLOBAL_ACADEMY_ADDITIONS,ACADEMY_ONLY_CLUB_REFERENCES,INDEPENDENT_ACADEMY_OPERATORS,getAcademyClubOperator,createAcademySimulationProfile,academyTalentDevelopmentIndex} from '../src/data/global/globalAcademyAdditions';
 const legacyBefore=JSON.stringify([WORLD_CLUBS,CLUB_REFERENCES]);
 assert.equal(validateFacilityRegistry(),true);
 assert.equal(FACILITY_REFERENCES.length,63);
 assert.equal(FACILITY_PROFILES.length,63);
 assert.equal(FACILITY_USAGES.length,45);
-assert.equal(ACADEMY_REFERENCES.length,15);
+assert.equal(ACADEMY_REFERENCES.length,46);
 assert.equal(ACADEMY_FACILITY_LINKS.length,10);
 assert.equal(new Set(FACILITY_REFERENCES.map(x=>x.id)).size,63);
 assert.equal(new Set(FACILITY_PROFILES.map(x=>x.facilityId)).size,63);
 assert.equal(new Set(FACILITY_USAGES.map(x=>x.id)).size,45);
-assert.equal(new Set(ACADEMY_REFERENCES.map(x=>x.id)).size,15);
+assert.equal(new Set(ACADEMY_REFERENCES.map(x=>x.id)).size,46);
 assert.equal(new Set(ACADEMY_FACILITY_LINKS.map(x=>x.id)).size,10);
 
 for(const f of FACILITY_REFERENCES){
@@ -85,7 +86,7 @@ assert.equal(tahitiAcademy.sexScope,'unknown');
 assert.equal(tahitiAcademy.recognition,'FIFA Talent Academy');
 assert.ok(tahitiAcademy.sourceNote?.includes('not verified'));
 assert.equal(academiesForClub('de-bayern')[0],bayernAcademy);
-assert.equal(academiesForClub('es-barcelona').length,0);
+assert.deepEqual(academiesForClub('es-barcelona').map(a=>a.id),['academy-es-barcelona']);
 
 const tahitiUses=FACILITY_USAGES.filter(x=>x.facilityId===tahitiPitch.id);
 assert.deepEqual(tahitiUses.map(x=>x.usageType).sort(),['competition-use','national-team-training']);
@@ -102,7 +103,8 @@ const barcaProjection=projectClubFacilities('es-barcelona','2026-12-04');
 assert.deepEqual(barcaProjection.stadiumIds,['stadium-spotify-camp-nou']);
 assert.deepEqual(barcaProjection.trainingFacilityIds,['training-centre-ciutat-esportiva-joan-gamper']);
 assert.deepEqual(barcaProjection.medicalFacilityIds,['medical-centre-ciutat-esportiva-unit']);
-assert.deepEqual(barcaProjection.academyIds,[]);
+assert.deepEqual(barcaProjection.academyIds,[]); // New evidence checked on 2026-12-05, not backdated.
+assert.deepEqual(projectClubFacilities('es-barcelona','2026-12-05').academyIds,['academy-es-barcelona']);
 const juba=getFacilityReference('stadium-juba-national')!;
 const lusail=getFacilityReference('stadium-lusail')!;
 const centenario=getFacilityReference('stadium-estadio-centenario')!;
@@ -355,4 +357,16 @@ assert.ok(Object.isFrozen(coverage)&&coverage.every(r=>Object.isFrozen(r)));
 assert.throws(()=>auditAssociationFacilityCoverage('2026-02-31'));
 
 assert.equal(JSON.stringify([WORLD_CLUBS,CLUB_REFERENCES]),legacyBefore);
-console.log(JSON.stringify({phase:'GFDB-09.3',facilityRecords:FACILITY_REFERENCES.length,verifiedFacilityRecords:FACILITY_REFERENCES.filter(x=>x.evidence==='VERIFIED').length,historicalFacilityRecords:FACILITY_REFERENCES.filter(x=>x.evidence==='HISTORICAL').length,stadiums:FACILITY_REFERENCES.filter(x=>x.kind==='stadium').length,trainingSites:FACILITY_REFERENCES.filter(x=>x.kind==='training-centre'||x.kind==='training-ground'||x.kind==='multi-sport-centre').length,academies:ACADEMY_REFERENCES.length,facilityUsages:FACILITY_USAGES.length,academyFacilityLinks:ACADEMY_FACILITY_LINKS.length,legacyVenueCandidates:LEGACY_VENUE_CANDIDATES.length,verifiedLegacyVenueResolutions:resolved.length,unknownLegacyVenueCandidates:LEGACY_VENUE_CANDIDATES.length-resolved.length,certifiedSafeCapacities: FACILITY_PROFILES.filter(x=>x.certifiedSafeCapacity!==null).length,medicalFacilities:15,historicalMedicalDirectoryEntries:FACILITY_REFERENCES.filter(x=>x.kind==='medical-centre'&&x.evidence==='HISTORICAL').length,officialAddresses:FACILITY_REFERENCES.filter(x=>x.address!==null&&x.addressSourceUrl!==null).length,verifiedCoordinates:FACILITY_REFERENCES.filter(x=>x.latitude!==null&&x.longitude!==null).length,geographicRegions:[...new Set(FACILITY_REFERENCES.map(x=>getTerritory(x.territoryId)?.geographicRegion))].sort(),sharedTahitiFacility:true,sharedRabatFacility:true,sharedSanSiroFacility:true,associationCoverageRows:coverage.length,associationsWithVerifiedLinks:coverage.filter(r=>r.associationLinkEvidence==='VERIFIED').length,associationCoverage:coverage,capacityMinRule:true,referenceMutation:false,legacySaveMutation:false},null,2));
+assert.equal(GLOBAL_ACADEMY_ADDITIONS.length,31);
+assert.equal(ACADEMY_ONLY_CLUB_REFERENCES.length,6);
+assert.equal(INDEPENDENT_ACADEMY_OPERATORS.length,2);
+for(const a of GLOBAL_ACADEMY_ADDITIONS){
+ assert.equal(a.evidence,'VERIFIED');assert.ok(a.sourceUrl.startsWith('https://'));assert.equal(getAcademyReference(a.id),a);
+ if(a.operatorType==='club'){assert.equal(a.clubId,a.operatorId);assert.ok(getAcademyClubOperator(a.operatorId));assert.ok(academiesForClub(a.operatorId).includes(a));assert.ok(projectClubFacilities(a.operatorId,'2026-12-05').academyIds.includes(a.id));}
+ if(a.operatorType==='independent'){assert.equal(a.clubId,null);assert.equal(a.associationId,null);}
+}
+for(const c of ACADEMY_ONLY_CLUB_REFERENCES){assert.equal(c.playable,false);assert.equal(getClubReference(c.id),undefined);assert.ok(!WORLD_CLUBS.some(x=>x.id===c.id));}
+const estimate=createAcademySimulationProfile('academy-es-barcelona',{reputation:80,youthCoaching:70,youthRecruitment:60,youthFacilities:50});
+assert.equal(estimate.evidence,'ESTIMATED');assert.equal(academyTalentDevelopmentIndex(estimate),64);
+assert.throws(()=>createAcademySimulationProfile('academy-es-barcelona',{reputation:101,youthCoaching:70,youthRecruitment:60,youthFacilities:50}));
+console.log(JSON.stringify({phase:'GFDB-09.4',facilityRecords:FACILITY_REFERENCES.length,verifiedFacilityRecords:FACILITY_REFERENCES.filter(x=>x.evidence==='VERIFIED').length,historicalFacilityRecords:FACILITY_REFERENCES.filter(x=>x.evidence==='HISTORICAL').length,stadiums:FACILITY_REFERENCES.filter(x=>x.kind==='stadium').length,trainingSites:FACILITY_REFERENCES.filter(x=>x.kind==='training-centre'||x.kind==='training-ground'||x.kind==='multi-sport-centre').length,academies:ACADEMY_REFERENCES.length,facilityUsages:FACILITY_USAGES.length,academyFacilityLinks:ACADEMY_FACILITY_LINKS.length,legacyVenueCandidates:LEGACY_VENUE_CANDIDATES.length,verifiedLegacyVenueResolutions:resolved.length,unknownLegacyVenueCandidates:LEGACY_VENUE_CANDIDATES.length-resolved.length,certifiedSafeCapacities: FACILITY_PROFILES.filter(x=>x.certifiedSafeCapacity!==null).length,medicalFacilities:15,historicalMedicalDirectoryEntries:FACILITY_REFERENCES.filter(x=>x.kind==='medical-centre'&&x.evidence==='HISTORICAL').length,officialAddresses:FACILITY_REFERENCES.filter(x=>x.address!==null&&x.addressSourceUrl!==null).length,verifiedCoordinates:FACILITY_REFERENCES.filter(x=>x.latitude!==null&&x.longitude!==null).length,geographicRegions:[...new Set(FACILITY_REFERENCES.map(x=>getTerritory(x.territoryId)?.geographicRegion))].sort(),sharedTahitiFacility:true,sharedRabatFacility:true,sharedSanSiroFacility:true,associationCoverageRows:coverage.length,associationsWithVerifiedLinks:coverage.filter(r=>r.associationLinkEvidence==='VERIFIED').length,associationCoverage:coverage,capacityMinRule:true,referenceMutation:false,legacySaveMutation:false},null,2));
