@@ -137,3 +137,5 @@ node checks/opponentIntelligence.cjs "$out"
 node checks/disciplineRC20.cjs "$out"
 
 node_modules/.bin/tsx checks/gfdb09-facilities.ts
+
+node_modules/.bin/tsx checks/gfdb-domestic-coverage.ts

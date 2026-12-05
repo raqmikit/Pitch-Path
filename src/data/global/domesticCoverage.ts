@@ -1,0 +1,75 @@
+/** GFDB domestic coverage policy v1. Read-only; no competition creation or save writes. */
+import { FIFA_ASSOCIATIONS } from './governance';
+import { COMPETITION_REFERENCES, type CompetitionReference } from './competitions';
+import { COMPETITION_RULES } from './competitionRules';
+
+export const COVERAGE_POLICY_VERSION = 1;
+export const RANKING_SNAPSHOT = Object.freeze({
+  edition: '2026-11-25', checkedOn: '2026-12-05',
+  officialDateSource: 'https://inside.fifa.com/fifa-rankings/world-ranking/men',
+  orderingSource: 'https://betimate.com/en/fifa-ranking',
+  orderingEvidence: 'SECONDARY' as const,
+  scope: 'Top 40 boundary membership only; exact ranks 41–211 are not needed or inferred.'
+});
+const top20 = 'ESP ARG FRA ENG POR BRA MAR BEL NED COL GER SUI MEX ITA CRO USA JPN SEN NOR URU'.split(' ');
+const next20 = 'DEN AUT IRN ECU CAN EGY AUS CIV NGA KOR PAR ALG TUR SWE RUS UKR HUN POL COD GRE'.split(' ');
+export const PRIORITY_FIFA_CODES = Object.freeze([...top20, ...next20]);
+export type CoverageSlot = 'league-1'|'league-2'|'league-3'|'national-cup';
+export type CoverageStatus = 'VERIFIED_IDENTITY'|'PRESENT_UNVERIFIED'|'MISSING'|'NOT_APPLICABLE';
+export const COVERAGE_EXCEPTIONS = Object.freeze([Object.freeze({
+  associationId: 'fa-lie', slot: 'league-1' as CoverageSlot, checkedOn: '2026-12-05',
+  reason: 'No domestic senior league; member clubs compete in the Swiss pyramid.',
+  sourceUrl: 'https://www.lfv.li/breitenfussball/vereinsfussball/erwachsenenfussball',
+  corroborationUrl: 'https://www.uefa.com/news-media/news/0259-0f8e74945960-7edf4396fa26-1000--aleksander-ceferin-encouraged-by-liechtenstein-s-progress/'
+})]);
+export function requiredSlots(code:string):readonly CoverageSlot[] {
+  return top20.includes(code) ? ['league-1','league-2','league-3','national-cup'] :
+    next20.includes(code) ? ['league-1','league-2','national-cup'] : ['league-1','national-cup'];
+}
+function matchingSlot(c:CompetitionReference):CoverageSlot|null {
+  if(c.kind==='national-cup') return 'national-cup';
+  if(c.kind==='league' && (c.tier===1||c.tier===2||c.tier===3)) return ('league-'+c.tier) as CoverageSlot;
+  return null;
+}
+function identitySources(c:CompetitionReference):string[] {
+  const sources = c.evidence==='VERIFIED' && c.sourceUrl && c.checkedOn ? [c.sourceUrl] : [];
+  // A sourced current rules edition establishes identity, not full rules or playable readiness.
+  for(const r of COMPETITION_RULES) if(r.competitionId===c.id && r.evidence==='VERIFIED') sources.push(...r.sourceUrls);
+  return [...new Set(sources.filter(u=>u.startsWith('https://')))];
+}
+export function auditDomesticCoverage(competitions:readonly CompetitionReference[]=COMPETITION_REFERENCES) {
+  const memberCodes=new Set(FIFA_ASSOCIATIONS.map(a=>a.fifaCode));
+  if(FIFA_ASSOCIATIONS.length!==211||memberCodes.size!==211||new Set(PRIORITY_FIFA_CODES).size!==40||
+    PRIORITY_FIFA_CODES.some(code=>!memberCodes.has(code))) throw new Error('Invalid FIFA membership or ranking boundary snapshot');
+  const domestic=competitions.filter(c=>c.governingScope==='national'&&c.category==='senior'&&c.sex==='male');
+  const associations=FIFA_ASSOCIATIONS.map(a=>{
+    const candidates=domestic.filter(c=>c.governingId===a.id);
+    const required=requiredSlots(a.fifaCode);
+    const rows=required.map(slot=>{
+      const matches=candidates.filter(c=>matchingSlot(c)===slot);
+      const identities=matches.map(c=>({id:c.id,name:c.nameEn,evidence:c.evidence,identitySources:identitySources(c)}));
+      const exception=COVERAGE_EXCEPTIONS.find(e=>e.associationId===a.id&&e.slot===slot);
+      const status:CoverageStatus=matches.length ?
+        (identities.every(c=>c.identitySources.length>0)?'VERIFIED_IDENTITY':'PRESENT_UNVERIFIED') :
+        exception?'NOT_APPLICABLE':'MISSING';
+      return {id:a.id+':'+slot,associationId:a.id,fifaCode:a.fifaCode,slot,status,competitions:identities,exception:exception??null,
+        exceptionConflict:Boolean(exception&&matches.length)};
+    });
+    const extraCompetitionIds=candidates.filter(c=>{const s=matchingSlot(c);return s===null||!required.includes(s);}).map(c=>c.id);
+    return {associationId:a.id,fifaCode:a.fifaCode,name:a.territoryLabelEn,confederation:a.confederationId,
+      rankBand:top20.includes(a.fifaCode)?'1-20':next20.includes(a.fifaCode)?'21-40':'41-211',rows,extraCompetitionIds};
+  });
+  const rows=associations.flatMap(a=>a.rows);
+  const counts={requirements:rows.length,leagueSlots:rows.filter(r=>r.slot!=='national-cup').length,
+    cupSlots:rows.filter(r=>r.slot==='national-cup').length,
+    verified:rows.filter(r=>r.status==='VERIFIED_IDENTITY').length,
+    unverified:rows.filter(r=>r.status==='PRESENT_UNVERIFIED').length,
+    missing:rows.filter(r=>r.status==='MISSING').length,
+    notApplicable:rows.filter(r=>r.status==='NOT_APPLICABLE').length,
+    conflicts:rows.filter(r=>r.exceptionConflict).length};
+  const unmappedDomesticIds=domestic.filter(c=>!c.governingId||!FIFA_ASSOCIATIONS.some(a=>a.id===c.governingId)).map(c=>c.id);
+  const duplicateIds=competitions.filter((c,i)=>competitions.findIndex(x=>x.id===c.id)!==i).map(c=>c.id);
+  const complete=counts.missing===0&&counts.unverified===0&&counts.conflicts===0&&unmappedDomesticIds.length===0&&duplicateIds.length===0;
+  return {version:COVERAGE_POLICY_VERSION,ranking:RANKING_SNAPSHOT,counts,complete,associations,unmappedDomesticIds,duplicateIds,
+    caveat:'Identity coverage only: group completeness, official rules, memberships and playable readiness require independent verification.'};
+}

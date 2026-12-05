@@ -118,6 +118,15 @@ jobs:
           path: ${{ runner.temp }}/gfdb09-facilities.json
           if-no-files-found: error
           retention-days: 30
+      - name: Audit 482 domestic coverage requirements
+        run: node_modules/.bin/tsx checks/gfdb-domestic-coverage.ts > "$RUNNER_TEMP/gfdb-domestic-coverage.json"
+      - name: Preserve domestic coverage inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: gfdb-domestic-coverage
+          path: ${{ runner.temp }}/gfdb-domestic-coverage.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Complete cumulative regression suite
         run: npm run test:regression
       - name: Build unmodified source without deployment
@@ -141,6 +150,8 @@ jobs:
           path: ${{ runner.temp }}/rc174-evidence/
           if-no-files-found: error
           retention-days: 30
+      - name: Enforce official domestic identity coverage policy
+        run: node_modules/.bin/tsx checks/gfdb-domestic-coverage.ts --require-complete > "$RUNNER_TEMP/gfdb-domestic-coverage-final.json"
   browser-validation:
     name: browser-validation (${{ matrix.mode }})
     strategy:
