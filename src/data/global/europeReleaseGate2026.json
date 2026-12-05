@@ -1,0 +1,118 @@
+{
+  "baseCommit": "6317a9479c6f1ab9d3844a8111b893eb0c9807ff",
+  "checkedOn": "2026-12-05",
+  "gateStatus": "BLOCKED_RUNTIME_VALIDATION_PENDING",
+  "staticDataStatus": "PASS_EXECUTED_ON_CONNECTOR_RETRIEVED_JSON",
+  "fullTypeScript": "NOT_RUN",
+  "fullRegression": "NOT_RUN",
+  "build": "NOT_RUN",
+  "githubActions": "DEFERRED_BY_REQUEST",
+  "baseline": {
+    "clubReferences": 2192,
+    "memberships": 2840,
+    "verifiedMemberships": 1990,
+    "historicalMemberships": 41,
+    "unknownMemberships": 809,
+    "engineClubs": 849
+  },
+  "staticResults": {
+    "snapshots": 17,
+    "seasonEntries": 1991,
+    "uniqueSeasonalKeys": 1991,
+    "groups": 137,
+    "topTwoEntries": 1557,
+    "topTwoGroups": 109,
+    "tierOneEntries": 735,
+    "tierTwoEntries": 822,
+    "allReservePairs": 91,
+    "topTwoReservePairs": 68,
+    "legacyReservePairs": 29,
+    "newReferences": 1343,
+    "legacyCurrentMembers": 648,
+    "globalFingerprint": "fcb6747a",
+    "uefaUnique": 237,
+    "uefaLeaguePhase": 108,
+    "uefaCompetitionRows": 322,
+    "uefaOverlayKeys": 164,
+    "unresolvedUefaKeys": 0,
+    "duplicateUefaCanonicalIds": 0
+  },
+  "legacyRosterStaticCheck": [
+    {
+      "country": "Spain",
+      "legacyEntries": 82,
+      "pairs": 6
+    },
+    {
+      "country": "Portugal",
+      "legacyEntries": 56,
+      "pairs": 4
+    },
+    {
+      "country": "Belgium",
+      "legacyEntries": 61,
+      "pairs": 5
+    },
+    {
+      "country": "Netherlands",
+      "legacyEntries": 56,
+      "pairs": 6
+    },
+    {
+      "country": "Germany",
+      "legacyEntries": 56,
+      "pairs": 2
+    },
+    {
+      "country": "Italy",
+      "legacyEntries": 100,
+      "pairs": 3
+    },
+    {
+      "country": "Greece",
+      "legacyEntries": 106,
+      "pairs": 3
+    }
+  ],
+  "evidenceReview": [
+    {
+      "competitionId": "ad-segona-divisio",
+      "status": "DIRECT_TABLE_BLOCKED_LOGIN",
+      "source": "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=732800",
+      "decision": "Retain existing indexed official fixture and supporting season table; no membership change."
+    },
+    {
+      "competitionId": "xk-first-league",
+      "status": "DIRECT_TABLE_EMPTY_OR_INACCESSIBLE",
+      "sources": [
+        "https://www.ffk-ks.com/liga-e-pare/",
+        "https://ffk-kosova.com/garat/Liga-e-Par%C3%AB"
+      ],
+      "decision": "Retain existing official club fixture reconstruction and federation format evidence."
+    },
+    {
+      "competitionId": "be-national-vv / be-national-acff",
+      "status": "FEDERATION_FULL_ROSTER_NOT_RETRIEVED",
+      "sources": [
+        "https://www.rbfa.be/fr/nouvelles/acff-devient-ffa-football-francophone-amateur-0",
+        "https://static.rbfa.be/project/publiek/aanduidingenclub/fr/aanduiding_00016.htm",
+        "https://static.rbfa.be/project/publiek/aanduidingenclub/fr/aanduiding_00010.htm"
+      ],
+      "decision": "Official federation pages corroborate D1 FFA name and individual fixtures, not a complete roster. Existing club-published roster retained."
+    }
+  ],
+  "uefaSources": [
+    "https://www.uefa.com/uefachampionsleague/clubs/",
+    "https://www.uefa.com/uefaeuropaleague/clubs/",
+    "https://www.uefa.com/uefaconferenceleague/clubs/"
+  ],
+  "exclusions": "Armenian excluded teams remain observations only; no new references or memberships.",
+  "validationBoundary": "Executed static algorithm using all 17 fetched raw snapshots and existing manifest; independently checked 29 legacy pairs against roster ID normalization in seven roster files. No whole repository execution; local git ls-remote failed DNS github.com. Preflight script uses the same algorithm with filesystem adapter. Official pages compared with stored UEFA stage lists; no new entries. No runtime release approved.",
+  "localCommands": [
+    "node checks/gfdb-europe-release-preflight.cjs",
+    "npm ci",
+    "npm run lint",
+    "npm run test:regression",
+    "npm run build"
+  ]
+}
