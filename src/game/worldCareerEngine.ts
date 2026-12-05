@@ -9,7 +9,7 @@ import { getClubReference } from '../data/global/clubs';
 import { getCompetition } from '../data/global/competitions';
 import { getAssociation } from '../data/global/governance';
 import {europeLeaguePolicy,europeLeagueRoundDate,type LeagueEdition} from './europeLeaguePolicy';
-import { leagueFixtures, standings, Result } from './competitionEngine';
+import { leagueFixturesForLegs, standings, Result } from './competitionEngine';
 import { seasonPromotion, completedRanking } from './promotionEngine';
 import { CUP_NAMES } from './domesticCupEngine';
 import { worldDomesticCalendar } from './worldDomesticCalendar';
@@ -137,10 +137,25 @@ export function finishWorldSeason(world:WorldCareer, actual?:{leagueId:string;re
  }),actual?.europeanAccess);
  const next=seasonPromotion(clubs,divisions,rankings,world.season,id=>base.find(c=>c.id===id)?.strength??65,{...world.worldPromotionScores,...actual?.promotionScores});return {version:1,season:world.season+1,membership:Object.fromEntries(next.clubs.map(c=>[c.id,c.leagueId])),...(world.competitionBudgets?{competitionBudgets:{...world.competitionBudgets}}:{}),lastSeason:{champions,cups,rankings,cupFinalists:{...cupFinalists,...actual?.cupFinalists},moves:next.moves.length,promotionPlayoffs:next.playoffs,europeanQualified,...(actual?.europeanAccess?.titleHolders?{europeanChampions:actual.europeanAccess.titleHolders}:{})}};
 }
-export function normalizeCareerResults(ids: string[], fixtures: {homeClubId:string;awayClubId:string;played:boolean;homeGoals:number|null;awayGoals:number|null}[]):Result[]{
- const expected=leagueFixtures(ids);const byPair=new Map(fixtures.map(f=>[JSON.stringify([f.homeClubId,f.awayClubId]),f]));
+export function normalizeCareerResults(ids:string[],fixtures:readonly {round?:number;homeClubId:string;awayClubId:string;played:boolean;homeGoals:number|null;awayGoals:number|null}[],legs:1|2|3|4=2):Result[]{
+ const expected=leagueFixturesForLegs(ids,legs);
+ const keyed=(round:number|undefined,home:string,away:string)=>JSON.stringify(legs>2?[round,home,away]:[home,away]);
+ const byPair=new Map(fixtures.map(f=>[keyed(f.round,f.homeClubId,f.awayClubId),f]));
  if(fixtures.length!==expected.length||byPair.size!==expected.length)throw Error("Invalid career fixtures");
- return expected.map(f=>{const r=byPair.get(JSON.stringify([f.home,f.away]));if(!r||!r.played||r.homeGoals===null||r.awayGoals===null)throw Error("Incomplete career season");return {...f,homeGoals:r.homeGoals,awayGoals:r.awayGoals};});
+ return expected.map(f=>{const r=byPair.get(keyed(f.round,f.home,f.away));if(!r||!r.played||r.homeGoals===null||r.awayGoals===null||![r.homeGoals,r.awayGoals].every(n=>Number.isSafeInteger(n)&&n>=0))throw Error("Incomplete career season");return {...f,homeGoals:r.homeGoals,awayGoals:r.awayGoals};});
+}
+// Synchronize only completed managed fixtures using the existing override fields.
+export function syncCanonicalLeagueResults(world:WorldCareer|undefined,id:string,fixtures:readonly {round:number;homeClubId:string;awayClubId:string;played:boolean;playedDate?:string;homeGoals:number|null;awayGoals:number|null}[]){
+ if(!world||!hasCanonicalEuropeMembership(world))return world;
+ const locks={...world.simulationDates},scores={...world.leagueScoreOverrides};
+ let changed=false;
+ for(const f of fixtures){if(!f.played||!f.playedDate||f.homeGoals===null||f.awayGoals===null)continue;
+  if(world.membership[f.homeClubId]!==id||world.membership[f.awayClubId]!==id)throw Error('Invalid canonical result membership');
+  const key=JSON.stringify([world.season,id,f.round,f.homeClubId,f.awayClubId]),prior=scores[key];
+  if(prior&&(prior[0]!==f.homeGoals||prior[1]!==f.awayGoals||locks[key]!==f.playedDate))throw Error('Completed canonical league result changed');
+  if(!prior){locks[key]=f.playedDate;scores[key]=[f.homeGoals,f.awayGoals];changed=true;}
+ }
+ return changed?{...world,simulationDates:locks,leagueScoreOverrides:scores}:world;
 }
 export function clubsInWorldLeague(world:WorldCareer,id:string){
  if(hasCanonicalEuropeMembership(world)){

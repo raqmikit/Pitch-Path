@@ -8,10 +8,14 @@ import { SUPER_CUP_RULES } from "./superCupEngine";
 import { twoLegStage } from './domesticCupRules';
 import { championsCareer, knockoutFixtures, simulateEuropeanFixture } from "./championsCareerEngine";
 import type { ManagerCareerState } from '../types/career';
-import { addDays, seasonStart, leagueDate, isSeasonCalendarDate } from "./seasonDates";
+import { addDays, seasonStart, leagueDate, isSeasonCalendarDate, isCalendarDate, seasonCalendarHorizon } from "./seasonDates";
 export { addDays, seasonStart, leagueDate } from "./seasonDates";
 export function weekday(date:string):number { return (new Date(date+'T00:00:00Z').getUTCDay()+6)%7; }
-export function currentCalendarDate(state:ManagerCareerState):string { const stored=state.board.clock?.date; if(isSeasonCalendarDate(stored,state.season)) return stored; return addDays(leagueDate(state.season,state.currentRound),-Math.max(0,5-(state.board.clock?.dayIndex??0))); }
+function validCareerCalendarDate(value:unknown,state:ManagerCareerState):value is string {
+ const start=worldLeagueRoundDate(state.worldCareer,state.leagueId,1,state.totalRounds);
+ return start?isCalendarDate(value)&&value>=addDays(start,-6)&&value<=seasonCalendarHorizon(state.season):isSeasonCalendarDate(value,state.season);
+}
+export function currentCalendarDate(state:ManagerCareerState):string { const stored=state.board.clock?.date; if(validCareerCalendarDate(stored,state)) return stored; return addDays(worldLeagueRoundDate(state.worldCareer,state.leagueId,state.currentRound,state.totalRounds)??leagueDate(state.season,state.currentRound),-Math.max(0,5-(state.board.clock?.dayIndex??0))); }
 export function leagueCalendar(state:ManagerCareerState) { return state.fixtures.map(f=>({...f,date:f.playedDate??worldLeagueRoundDate(state.worldCareer,state.leagueId,f.round,state.totalRounds)??leagueDate(state.season,f.round),competitionId:state.leagueId,competitionType:'league' as const,kickoffHour:17})).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)); }
 export function advanceCalendar(state:ManagerCareerState,mode:'hour'|'day'|'matchday',target:string) { const previous=currentCalendarDate(state); const oldHour=state.board.clock?.hour??8; if(target<previous || (target===previous&&oldHour>=17))return {date:previous,hour:oldHour,dayIndex:weekday(previous),changed:false,ready:true}; let date=previous,hour=oldHour; if(mode==='matchday'){date=target;hour=17;} else if(mode==='day'){date=addDays(date,1);hour=8;} else {hour+=2;if(hour>=23){date=addDays(date,1);hour=8;}} if(date>target || (date===target&&hour>17)){date=target;hour=17;} return {date,hour,dayIndex:weekday(date),changed:date!==previous,ready:date===target&&hour>=17}; }
 
@@ -65,6 +69,7 @@ export function unifiedCalendar(state:ManagerCareerState, includePlayed=false) {
 }
 // World rounds run in the background, without inserting other clubs into the user's agenda.
 export function advanceEuropeanWorld(state:ManagerCareerState,date:string,hour=17):ManagerCareerState {
+ if(state.worldCareer?.membershipSource==='UEFA_2026_REFERENCE')return state;
  let next=state;
  for(let pass=0;pass<12;pass++){
   const schedule=combinedWorldCalendar(next).filter(f=>['ucl','europa','conference'].includes(f.competitionId)&&!('played' in f&&f.played));
@@ -96,7 +101,7 @@ export function worldSeasonCompletionDate(state:ManagerCareerState):string|undef
 export function seasonReady(state:ManagerCareerState):boolean {if(state.worldCareer?.membershipSource==='UEFA_2026_REFERENCE')return false;return Boolean(state.pendingSeasonRecap)&&state.fixtures.every(f=>f.played)&&!nextCalendarEvent(state)&&!worldSeasonCompletionDate(state);}
 
 export function promotionCalendar(state:ManagerCareerState,lastDate?:string){
- const w=state.worldCareer;if(!w||w.season!==state.season||w.membership[state.clubId]!==state.leagueId||!state.fixtures.every(f=>f.played))return [];
+ const w=state.worldCareer;if(!w||w.membershipSource==='UEFA_2026_REFERENCE'||w.season!==state.season||w.membership[state.clubId]!==state.leagueId||!state.fixtures.every(f=>f.played))return [];
  const scores=state.board.promotionScores??{};const results=normalizeCareerResults(clubsInWorldLeague(w,state.leagueId),state.fixtures);
  const plans=previewCareerPromotion(w,state.leagueId,results,scores,combinedWorldCalendar(state));const start=addDays(lastDate??leagueDate(state.season,state.totalRounds),4);
  return plans.flatMap(p=>{const semi=p.matches.slice(0,2);const pending=semi.some(m=>(m.home===state.clubId||m.away===state.clubId)&&!scores[m.id]);return p.matches.filter(m=>(m.home===state.clubId||m.away===state.clubId)&&(m.stage!=="final"||!pending)).map(m=>({...m,homeClubId:m.home,awayClubId:m.away,homeGoals:scores[m.id]?.homeGoals??null,awayGoals:scores[m.id]?.awayGoals??null,played:!!scores[m.id],round:m.stage==="final"?2:1,date:scores[m.id]?.playedDate??(m.stage==="final"?[addDays(start,7),...semi.map(x=>addDays(scores[x.id]?.playedDate??start,7))].sort().slice(-1)[0]:start),competitionId:"promotion",competitionType:"promotion" as const,competitionName:"ملحق الصعود",kickoffHour:17,cupId:undefined}));});
@@ -105,7 +110,7 @@ export function promotionCalendar(state:ManagerCareerState,lastDate?:string){
 // Persist only pending user fixtures, scoped to the current club and season.
 function persistedCalendarDate(state:ManagerCareerState,f:{id:string;date:string;played:boolean}):string {
  const saved=state.board.calendarSchedule;const date=saved?.dates?.[f.id];
- return !f.played&&saved?.season===state.season&&saved.clubId===state.clubId&&isSeasonCalendarDate(date,state.season)&&date>=f.date?date:f.date;
+ return !f.played&&saved?.season===state.season&&saved.clubId===state.clubId&&validCareerCalendarDate(date,state)&&date>=f.date?date:f.date;
 }
 export function persistCalendarSchedule(state:ManagerCareerState):ManagerCareerState {
  const dates=Object.fromEntries(unifiedCalendar(state).filter(f=>f.homeClubId===state.clubId||f.awayClubId===state.clubId).map(f=>[f.id,f.date]));

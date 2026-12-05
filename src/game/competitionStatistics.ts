@@ -40,7 +40,7 @@ export function worldCompetitionResults(s:ManagerCareerState,competitionId:strin
  if(competitionId===s.leagueId||(s.board.domesticCups??[]).some(c=>c.id===competitionId&&c.season===s.season)||['ucl','europa','conference','promotion'].includes(competitionId)||(s.board.superCup&&competitionId==='super-'+s.board.superCup.country))return local;
  const w=s.worldCareer;if(!w||w.season!==s.season)return [];
  const date=currentCalendarDate(s),hour=s.board.clock?.hour??8,calendar=combinedWorldCalendar(s);
- if(WORLD_LEAGUES.some(l=>l.id===competitionId)&&clubsInWorldLeague(w,competitionId).length){
+ if(clubsInWorldLeague(w,competitionId).length){
   const dates=new Map(calendar.map(f=>[f.id,f.date]));
   return worldLeagueResults(w,competitionId,date,hour,calendar).map(f=>{const id=JSON.stringify([s.season,competitionId,f.round,f.home,f.away]);return {...f,id,competitionId,season:s.season,phase:'league',source:'world',date:dates.get(id)};});
  }
@@ -66,10 +66,10 @@ export function competitionEntrants(s:ManagerCareerState,id:string):string[]{
  const cup=s.board.domesticCups?.find(c=>c.id===id&&c.season===s.season);if(cup)return [...new Set([...(cup.entrantIds??[]),...cup.ties.flatMap(f=>[f.homeClubId,f.awayClubId])])];
  if(s.continentId==='europe'&&(id==='ucl'||id==='europa'||id==='conference'))return championsCareer(s,id).entrants;
  if(s.board.superCup&&id==='super-'+s.board.superCup.country&&s.board.superCup.season===s.season)return s.board.superCup.entrants;
- if(s.worldCareer&&WORLD_LEAGUES.some(l=>l.id===id))return clubsInWorldLeague(s.worldCareer,id);
+ if(s.worldCareer&&(s.worldCareer.membershipSource==='UEFA_2026_REFERENCE'||WORLD_LEAGUES.some(l=>l.id===id))){const ids=clubsInWorldLeague(s.worldCareer,id);if(ids.length)return ids;}
  if(s.worldCareer&&(id==='en-efl-cup'||id.startsWith('super-')))return worldExtraCompetitions(s.worldCareer,currentCalendarDate(s),s.board.clock?.hour??8,[],s.countryId).find(c=>c.id===id)?.entrants??[];
  const def=DOMESTIC_CUPS_CATALOG.find(c=>c.id===id&&c.id!=='en-efl-cup'&&c.countryId!=='morocco');
- if(s.worldCareer&&def)return WORLD_CLUBS.filter(c=>c.countryId===def.countryId).map(c=>c.id);
+ if(s.worldCareer&&s.worldCareer.membershipSource!=='UEFA_2026_REFERENCE'&&def)return WORLD_CLUBS.filter(c=>c.countryId===def.countryId).map(c=>c.id);
  return [];
 }
 

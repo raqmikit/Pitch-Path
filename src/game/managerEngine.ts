@@ -24,7 +24,7 @@ import { persistCalendarSchedule, advanceCalendar, addDays, leagueDate, weekday,
 import { travelPlan, travelRecord } from "./travelCalendarEngine";
 import { afterMatchFitness, medicalStaffLevel, matchReadiness } from "./medicalEngine";
 import { trainingAbility, rollPlayerLifecycle, progressPlayer, individualAttributes } from './playerEngine';
-import { worldLeaguePolicy, worldLeagueRoundDate, initialEuropeWorldCareer, hasCanonicalEuropeMembership, canManageEuropeClub, isEuropeCareerLeaguePlayable, initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
+import { syncCanonicalLeagueResults, worldLeaguePolicy, worldLeagueRoundDate, initialEuropeWorldCareer, hasCanonicalEuropeMembership, canManageEuropeClub, isEuropeCareerLeaguePlayable, initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
 import { repairSavedTactics, ensureAdvancedTactics, getFormationMeta } from './tacticsAndDevEngine';
 import { professionalCareer, trackProfessionalCareer, isUnemployed, endEmployment, reviewEmployment } from './professionalCareer';
 import {
@@ -1151,7 +1151,7 @@ export function simulateDueLeagueOpponents(state:ManagerCareerState,date:string,
   table=applyResultToTable(table,f.homeClubId,f.awayClubId,hg,ag);for(const [id,g] of [[f.homeClubId,hg],[f.awayClubId,ag]] as const){const p=scorers.get(id+'-scorer');if(p&&g>0&&rand()<.65)p.goals+=Math.min(2,g);}changed=true;
   return {...f,played:true,playedDate:scheduled,homeGoals:hg,awayGoals:ag};
  });
- return changed?{...state,fixtures,table:sortLeagueTable(table,state.countryId,fixtures,worldLeaguePolicy(state.worldCareer,state.leagueId)?.rules),topScorers:[...scorers.values()].sort((a,b)=>b.goals-a.goals)}:state;
+ return changed?{...state,...(hasCanonicalEuropeMembership(state.worldCareer)?{worldCareer:syncCanonicalLeagueResults(state.worldCareer,state.leagueId,fixtures)}:{}),fixtures,table:sortLeagueTable(table,state.countryId,fixtures,worldLeaguePolicy(state.worldCareer,state.leagueId)?.rules),topScorers:[...scorers.values()].sort((a,b)=>b.goals-a.goals)}:state;
 }
 
 export function recordManagerMatchAndAdvance(
@@ -1221,7 +1221,7 @@ export function recordManagerMatchAndAdvance(
       const awayScorer = topScorersMap.get(`${f.awayClubId}-scorer`);
       if (awayScorer && ag > 0 && rand() < 0.65) awayScorer.goals += Math.min(2, ag);
 
-      return { ...f, played: true, homeGoals: hg, awayGoals: ag };
+      return { ...f, played: true, ...(hasCanonicalEuropeMembership(state.worldCareer)?{playedDate:matchDate}:{}), homeGoals: hg, awayGoals: ag };
     }
     return f;
   });
@@ -1294,7 +1294,8 @@ export function recordManagerMatchAndAdvance(
 
   const sortedTable = sortLeagueTable(nextTable,state.countryId,nextFixtures,worldLeaguePolicy(state.worldCareer,state.leagueId)?.rules);
   const nextUserRound=nextFixtures.find(f=>!f.played&&(f.homeClubId===state.clubId||f.awayClubId===state.clubId))?.round;
-  const seasonCompleted = input.calendarStrict ? nextUserRound===undefined : state.currentRound >= state.totalRounds;
+  const canonical=hasCanonicalEuropeMembership(state.worldCareer);
+  const seasonCompleted = input.calendarStrict||canonical ? nextUserRound===undefined : state.currentRound >= state.totalRounds;
   if(input.calendarStrict && seasonCompleted && nextFixtures.some(f=>!f.played))return state;
   const club = getWorldClubById(state.clubId);
   const league = getLeagueById(state.leagueId);
@@ -1319,7 +1320,7 @@ export function recordManagerMatchAndAdvance(
     careerGoalsAgainst: state.coach.careerGoalsAgainst + oppGoals,
   };
 
-  const nextRoundNum = seasonCompleted ? state.totalRounds : input.calendarStrict ? nextUserRound! : state.currentRound + 1;
+  const nextRoundNum = seasonCompleted ? state.totalRounds : input.calendarStrict||canonical ? nextUserRound! : state.currentRound + 1;
   const nextFixtureForInbox = nextFixtures.find(
     (f) => f.round === nextRoundNum && !f.played && (f.homeClubId === state.clubId || f.awayClubId === state.clubId)
   );
@@ -1416,7 +1417,7 @@ export function recordManagerMatchAndAdvance(
     outcome,
     managerRating,
     simulated: input.simulated,
-    seasonCompleted,
+    seasonCompleted:seasonCompleted&&!canonical,
     stats,
     events: input.events ?? [],
     scorersSummaryAr: input.scorersSummaryAr ?? [],
@@ -1439,7 +1440,7 @@ export function recordManagerMatchAndAdvance(
   let pendingSeasonRecap: SeasonRecap | null = null;
   let updatedTrophies = nextCoach.trophies;
 
-  if (seasonCompleted) {
+  if (seasonCompleted&&!canonical) {
     const finalRank = sortedTable.findIndex((r) => r.clubId === state.clubId) + 1;
     const myRow = sortedTable[finalRank - 1];
     const championClubId = sortedTable[0]?.clubId ?? state.clubId;
@@ -1499,6 +1500,7 @@ export function recordManagerMatchAndAdvance(
 
   const baseAdvanced: ManagerCareerState = {
     ...state,
+    ...(canonical?{worldCareer:syncCanonicalLeagueResults(state.worldCareer,state.leagueId,nextFixtures)}:{}),
     currentRound: nextRoundNum,
     trainedThisRound: false,
     coach: {

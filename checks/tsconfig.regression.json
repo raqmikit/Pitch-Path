@@ -5,7 +5,9 @@
     "moduleResolution": "node",
     "skipLibCheck": true,
     "rootDir": "../src",
-    "types": []
+    "types": [],
+    "resolveJsonModule": true,
+    "esModuleInterop": true
   },
   "files": [
     "../src/game/competitionEngine.ts",

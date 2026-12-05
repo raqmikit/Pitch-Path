@@ -13,21 +13,25 @@ export function leagueFixtures(ids:readonly string[], double=true):Fixture[] {
  }
  return double?[...first,...first.map(f=>({round:f.round+rounds,home:f.away,away:f.home}))]:first;
 }
-/** Same fixture engine for one, two or three encounters per pair. The third
- * cycle balances home totals deterministically (13/14 for ten clubs).
- * Allocation is synthetic; it does not assert an official annual home draw. */
-export function leagueFixturesForLegs(ids:readonly string[],legs:1|2|3|4=2):Fixture[]{
- const initial=leagueFixtures(ids,legs!==1);
- if(legs===4){const offset=ids.length+ids.length%2-1;return [...initial,...initial.map(f=>({...f,round:f.round+2*offset}))];}
- if(legs!==3)return initial;
- const rounds=ids.length+ids.length%2-1;
+/** Balance a single encounter per pair by cyclic orientation. For even
+ * club counts each side gets floor/ceil((n-1)/2) home games. */
+function balancedCycle(ids:readonly string[],fixtures:readonly Fixture[],offset=0):Fixture[]{
  const index=new Map(ids.map((id,i)=>[id,i]));
- const third=initial.filter(f=>f.round<=rounds).map(f=>{
+ return fixtures.map(f=>{
   const a=index.get(f.home)!,b=index.get(f.away)!,d=(b-a+ids.length)%ids.length;
   const keep=d<ids.length/2||(d===ids.length/2&&a<b);
-  return {round:f.round+2*rounds,home:keep?f.home:f.away,away:keep?f.away:f.home};
+  return {round:f.round+offset,home:keep?f.home:f.away,away:keep?f.away:f.home};
  });
- return [...initial,...third];
+}
+/** Shared 1–4 encounter generator. Keep existing two-leg fixture identities;
+ * balance odd cycles without claiming the official home allocation. */
+export function leagueFixturesForLegs(ids:readonly string[],legs:1|2|3|4=2):Fixture[]{
+ const initial=leagueFixtures(ids,legs!==1);
+ const rounds=ids.length+ids.length%2-1;
+ if(legs===1)return balancedCycle(ids,initial);
+ if(legs===4)return [...initial,...initial.map(f=>({...f,round:f.round+2*rounds}))];
+ if(legs!==3)return initial;
+ return [...initial,...balancedCycle(ids,initial.filter(f=>f.round<=rounds),2*rounds)];
 }
 export function standings(ids:readonly string[], results:readonly Result[]) {
  validate(ids); const rows=new Map(ids.map(id=>[id,{id,played:0,wins:0,draws:0,losses:0,gf:0,ga:0,points:0}])); const seen=new Set<string>();

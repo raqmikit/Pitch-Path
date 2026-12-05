@@ -7,7 +7,7 @@ import type {PromotionScores} from './promotionEngine';
 // The foreign playoff route becomes visible only after its participating divisions
 // have completed. Keep the managed route exclusively in the playable career engine.
 export function worldPromotionCalendar(s:ManagerCareerState,date:string,hour:number,schedule:readonly WorldCalendarFixture[]){
- const w=s.worldCareer;if(!w||w.season!==s.season)return [];
+ const w=s.worldCareer;if(!w||w.membershipSource==='UEFA_2026_REFERENCE'||w.season!==s.season)return [];
  schedule=schedule.filter(f=>!f.competitionId.startsWith("promotion:"));
  const latest=new Map<string,string>();for(const f of schedule){if(w.membership[f.home]!==f.competitionId||w.membership[f.away]!==f.competitionId)continue;if(f.date>(latest.get(f.competitionId)??''))latest.set(f.competitionId,f.date);}
  if(![...latest.values()].some(d=>addDays(d,4)<=date))return [];
