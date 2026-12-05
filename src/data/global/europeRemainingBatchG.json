@@ -624,6 +624,241 @@
           "parentClubId": null
         }
       ]
+    },
+    {
+      "competitionId": "xk-superliga",
+      "associationId": "fa-kvx",
+      "tier": 1,
+      "seasonName": "Albi Mall Superliga",
+      "sourceUrl": "https://ffk-kosova.com/garat/Albi-Mall-superliga",
+      "expectedTeams": 10,
+      "officialEvidenceType": "FEDERATION_INDEXED_TABLE",
+      "officialCheckedOn": "2026-12-05",
+      "supportingSourceUrls": [
+        "https://kosovapress.com/article/superliga-e-kosoves-nis-me-dy-superderbi-ne-xhiron-e-pare"
+      ],
+      "teams": [
+        {
+          "id": "xk-prishtina",
+          "name": "Prishtina",
+          "parentClubId": null,
+          "officialName": "Prishtina"
+        },
+        {
+          "id": "xk-malisheva",
+          "name": "Malisheva",
+          "parentClubId": null,
+          "officialName": "Malisheva"
+        },
+        {
+          "id": "xk-drita",
+          "name": "Drita",
+          "parentClubId": null,
+          "officialName": "Drita"
+        },
+        {
+          "id": "xk-gjilani",
+          "name": "Gjilani",
+          "parentClubId": null,
+          "officialName": "Gjilani"
+        },
+        {
+          "id": "xk-ballkani",
+          "name": "Ballkani",
+          "parentClubId": null,
+          "officialName": "Ballkani"
+        },
+        {
+          "id": "xk-dukagjini",
+          "name": "Dukagjini",
+          "parentClubId": null,
+          "officialName": "Dukagjini"
+        },
+        {
+          "id": "xk-feronikeli-74",
+          "name": "Feronikeli 74",
+          "parentClubId": null,
+          "officialName": "Feronikeli 74"
+        },
+        {
+          "id": "xk-drenica",
+          "name": "Drenica",
+          "parentClubId": null,
+          "officialName": "Drenica"
+        },
+        {
+          "id": "xk-llapi",
+          "name": "Llapi",
+          "parentClubId": null,
+          "officialName": "Llapi"
+        },
+        {
+          "id": "xk-vushtrria",
+          "name": "Vushtrria",
+          "parentClubId": null,
+          "officialName": "Vushtrria"
+        }
+      ]
+    },
+    {
+      "competitionId": "xk-first-league",
+      "associationId": "fa-kvx",
+      "tier": 2,
+      "seasonName": "Raiffeisen Liga e Parë",
+      "sourceUrl": "https://prishtinaere.com/",
+      "expectedTeams": 18,
+      "officialEvidenceType": "OFFICIAL_CLUB_SEASON_MATCHES",
+      "officialCheckedOn": "2026-12-05",
+      "supportingSourceUrls": [
+        "https://varkosova.com/ligat-e-kosoves?league=raiffeisen-liga-e-pare",
+        "https://kosovascore.com/public/tabelat?liga=liga-e-pare-kosoves-2026-2027&sporti=football"
+      ],
+      "teams": [
+        {
+          "id": "xk-liria",
+          "name": "Liria",
+          "parentClubId": null,
+          "officialName": "Liria",
+          "evidenceRound": 16,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-ferizaj",
+          "name": "Ferizaj",
+          "parentClubId": null,
+          "officialName": "Ferizaj",
+          "evidenceRound": 17,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-prishtina-e-re",
+          "name": "Prishtina e Re",
+          "parentClubId": null,
+          "officialName": "Prishtina e Re",
+          "evidenceRound": null,
+          "evidenceKind": "PUBLISHING_CLUB_SELF"
+        },
+        {
+          "id": "xk-dinamo-ferizaj",
+          "name": "Dinamo Ferizaj",
+          "parentClubId": null,
+          "officialName": "Dinamo",
+          "evidenceRound": 8,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-istogu",
+          "name": "Istogu",
+          "parentClubId": null,
+          "officialName": "Istogu",
+          "evidenceRound": 3,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-vellaznimi",
+          "name": "Vëllaznimi",
+          "parentClubId": null,
+          "officialName": "Vëllaznimi",
+          "evidenceRound": 4,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-rilindja-1974",
+          "name": "Rilindja 1974",
+          "parentClubId": null,
+          "officialName": "Rilindja 1974",
+          "evidenceRound": 15,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-trepca-89",
+          "name": "Trepça '89",
+          "parentClubId": null,
+          "officialName": "Trepça ’89",
+          "evidenceRound": 1,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-suhareka",
+          "name": "Suhareka",
+          "parentClubId": null,
+          "officialName": "Suhareka 23",
+          "evidenceRound": 13,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-2-korriku",
+          "name": "2 Korriku",
+          "parentClubId": null,
+          "officialName": "2 Korriku",
+          "evidenceRound": 5,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-vjosa",
+          "name": "Vjosa",
+          "parentClubId": null,
+          "officialName": "Vjosa",
+          "evidenceRound": 2,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-ramiz-sadiku",
+          "name": "Ramiz Sadiku",
+          "parentClubId": null,
+          "officialName": "Ramiz Sadiku",
+          "evidenceRound": 6,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-trepca",
+          "name": "Trepça",
+          "parentClubId": null,
+          "officialName": "Trepça",
+          "evidenceRound": 9,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-kika",
+          "name": "Kika",
+          "parentClubId": null,
+          "officialName": "Kika",
+          "evidenceRound": 10,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-besa-peja",
+          "name": "Besa Peja",
+          "parentClubId": null,
+          "officialName": "Besa Peja",
+          "evidenceRound": 14,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-lepenci",
+          "name": "Lepenci",
+          "parentClubId": null,
+          "officialName": "Lepenci",
+          "evidenceRound": 11,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-tefik-canga",
+          "name": "Tefik Çanga",
+          "parentClubId": null,
+          "officialName": "Tefik Çanga",
+          "evidenceRound": 12,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        },
+        {
+          "id": "xk-mitrovica",
+          "name": "Mitrovica",
+          "parentClubId": null,
+          "officialName": "Mitrovica",
+          "evidenceRound": 7,
+          "evidenceKind": "LEAGUE_OPPONENT"
+        }
+      ]
     }
   ],
   "uefaMappings": {
@@ -641,9 +876,19 @@
     "MNE:Sutjeska": "me-sutjeska",
     "MKD:Shkëndija": "mk-shkendija",
     "MKD:Sileks": "mk-sileks",
-    "MKD:Vardar": "mk-vardar"
+    "MKD:Vardar": "mk-vardar",
+    "KOS:Ballkani": "xk-ballkani",
+    "KOS:Drita": "xk-drita",
+    "KOS:Dukagjini": "xk-dukagjini",
+    "KOS:Malisheva": "xk-malisheva"
   },
-  "pendingLeagues": [
+  "pendingLeagues": [],
+  "notes": [
+    "Official federation lists for Bosnia, Montenegro, Albania and North Macedonia. Bosnia tier 2 has two parallel regional leagues, 16 FBiH and 14 RS. Regional organizer names documented; national governing association remains fa-bih for compatibility. Separate Velež Mostar and Velež Nevesinje, Radnik Bijeljina and Radnik Hadžići, Zvijezda and Zvijezda 09, and Shkendija and Shkendija Arachinovo. No unsupported reserve or legal identity claims.",
+    "Kosovo current official site rendered JavaScript shell on open; secondary lists staged without canonical IDs, domestic admission or UEFA mappings. Existing fa-kvx association (FIFA KOS) retained; no fa-kos duplicate. No inferred local memberships.",
+    "G.2 resolves prior Kosovo candidate lists without name changes; official source labels preserved, including Dinamo and Suhareka 23; no legal identity or historical succession claim. Distinct Trepça and Trepça '89; Prishtina and Prishtina e Re. Stable fa-kvx and FIFA KOS."
+  ],
+  "priorPendingLeagues": [
     {
       "competitionId": "xk-superliga",
       "tier": 1,
@@ -699,8 +944,14 @@
       ]
     }
   ],
-  "notes": [
-    "Official federation lists for Bosnia, Montenegro, Albania and North Macedonia. Bosnia tier 2 has two parallel regional leagues, 16 FBiH and 14 RS. Regional organizer names documented; national governing association remains fa-bih for compatibility. Separate Velež Mostar and Velež Nevesinje, Radnik Bijeljina and Radnik Hadžići, Zvijezda and Zvijezda 09, and Shkendija and Shkendija Arachinovo. No unsupported reserve or legal identity claims.",
-    "Kosovo current official site rendered JavaScript shell on open; secondary lists staged without canonical IDs, domestic admission or UEFA mappings. Existing fa-kvx association (FIFA KOS) retained; no fa-kos duplicate. No inferred local memberships."
-  ]
+  "g2": {
+    "parentCommit": "455d11ca50ed41ea22a31cf7992a3d769833d123",
+    "checkedOn": "2026-12-05",
+    "admittedTeams": 28,
+    "primaryEvidence": {
+      "tier1": "Official federation indexed table after 15 matches; direct open still returns JavaScript shell.",
+      "tier2": "Official Prishtina e Re website 2026/27 league results rounds 1–18, 17 distinct opponents plus self. Round 18 repeats Trepça ’89, and the cup match against Ulpiana is excluded. FFK API mirror is corroboration, not treated as direct federation response."
+    },
+    "priorCandidateListsPreserved": true
+  }
 }

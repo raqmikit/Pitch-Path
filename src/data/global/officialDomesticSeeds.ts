@@ -1,5 +1,6 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["xk-first-league","KOS","Raiffeisen Liga e Parë",2,"https://prishtinaere.com/"],
   ["ba-first-league-fbih","BIH","WWin Prva liga Federacije BiH",2,"https://nsfbih.ba/takmicenja/wwin-prva-liga-fbih"],
   ["ba-first-league-rs","BIH","m:tel Prva liga Republike Srpske",2,"https://fsrs.org/prva-liga?prikaz=tabela"],
   ["me-second-league","MNE","Meridianbet 2. CFL",2,"https://fscg.me/takmicenja/druga-liga/"],
