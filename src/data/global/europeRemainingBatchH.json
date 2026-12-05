@@ -1,0 +1,735 @@
+{
+  "checkedOn": "2026-12-05",
+  "baseCommit": "14ac8d034e7c7bc065e2aaf44c33a9af9097f350",
+  "leagues": [
+    {
+      "competitionId": "ua-premier-league",
+      "associationId": "fa-ukr",
+      "tier": 1,
+      "seasonName": "Ukrainian Premier League",
+      "edition": "2026/27",
+      "sourceUrl": "https://upl.ua/ua/tournaments/championship?id=432&tab=table",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "ua-polissya",
+          "name": "Polissya Zhytomyr",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-shakhtar-donetsk",
+          "name": "Shakhtar Donetsk",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-dynamo-kyiv",
+          "name": "Dynamo Kyiv",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-karpaty-lviv",
+          "name": "Karpaty Lviv",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-kharkiv",
+          "name": "Kharkiv",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-lnz-cherkasy",
+          "name": "LNZ Cherkasy",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-zorya-luhansk",
+          "name": "Zorya Luhansk",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-bukovyna",
+          "name": "Bukovyna Chernivtsi",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-kolos-kovalivka",
+          "name": "Kolos Kovalivka",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-livyi-bereh",
+          "name": "Livyi Bereh Kyiv",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-epicentr",
+          "name": "Epicentr Kamianets-Podilskyi",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-chornomorets",
+          "name": "Chornomorets Odesa",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-kryvbas",
+          "name": "Kryvbas Kryvyi Rih",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-obolon",
+          "name": "Obolon Kyiv",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-veres",
+          "name": "Veres Rivne",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-kudrivka",
+          "name": "Kudrivka",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "ua-first-league",
+      "associationId": "fa-ukr",
+      "tier": 2,
+      "seasonName": "Persha Liha",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.pfl.ua/news/1699",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "ua-ahrobiznes",
+          "name": "Ahrobiznes Volochysk",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-viktoriya-sumy",
+          "name": "Viktoriya Sumy",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-inhulets",
+          "name": "Inhulets Petrove",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-kolos-2",
+          "name": "Kolos-2 Kovalivka",
+          "parentClubId": "ua-kolos-kovalivka"
+        },
+        {
+          "id": "ua-kulykiv-bilka",
+          "name": "Kulykiv-Bilka",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-lokomotyv-kyiv",
+          "name": "Lokomotyv Kyiv",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-oleksandriya",
+          "name": "Oleksandriya",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-polissya-2",
+          "name": "Polissya-2 Zhytomyr",
+          "parentClubId": "ua-polissya"
+        },
+        {
+          "id": "ua-poltava",
+          "name": "Poltava",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-prykarpattya-blaho",
+          "name": "Prykarpattya-Blaho",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-probiy",
+          "name": "Probiy Horodenka",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-feniks-mariupol",
+          "name": "Feniks-Mariupol",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-metalist",
+          "name": "Metalist Kharkiv",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-nyva-ternopil",
+          "name": "Nyva Ternopil",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-chernihiv",
+          "name": "Chernihiv",
+          "parentClubId": null
+        },
+        {
+          "id": "ua-uksa",
+          "name": "UCSA Tarasivka",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "ru-premier-league",
+      "associationId": "fa-rus",
+      "tier": 1,
+      "seasonName": "Russian Premier League",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.rfs.ru/news/224558?mobile=no",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "ru-spartak-moscow",
+          "name": "Spartak Moscow",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-rubin-kazan",
+          "name": "Rubin Kazan",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-orenburg",
+          "name": "Orenburg",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-rodina-moscow",
+          "name": "Rodina Moscow",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-krasnodar",
+          "name": "Krasnodar",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-dynamo-moscow",
+          "name": "Dynamo Moscow",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-akhmat-grozny",
+          "name": "Akhmat Grozny",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-fakel-voronezh",
+          "name": "Fakel Voronezh",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-zenit",
+          "name": "Zenit Saint Petersburg",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-baltika",
+          "name": "Baltika Kaliningrad",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-krylya-sovetov",
+          "name": "Krylya Sovetov Samara",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-dynamo-makhachkala",
+          "name": "Dynamo Makhachkala",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-lokomotiv-moscow",
+          "name": "Lokomotiv Moscow",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-cska-moscow",
+          "name": "CSKA Moscow",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-rostov",
+          "name": "Rostov",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-akron",
+          "name": "Akron Tolyatti",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "ru-first-league",
+      "associationId": "fa-rus",
+      "tier": 2,
+      "seasonName": "Liga PARI",
+      "edition": "2026/27",
+      "sourceUrl": "https://tv.fnl.pro/clubs",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "ru-arsenal-tula",
+          "name": "Arsenal Tula",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-veles",
+          "name": "Veles Domodedovo",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-volga-ulyanovsk",
+          "name": "Volga Ulyanovsk",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-yenisey",
+          "name": "Yenisey Krasnoyarsk",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-kamaz",
+          "name": "KAMAZ Naberezhnye Chelny",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-leningradets",
+          "name": "Leningradets",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-neftekhimik",
+          "name": "Neftekhimik Nizhnekamsk",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-nizhny-novgorod",
+          "name": "Nizhny Novgorod",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-rotor",
+          "name": "Rotor Volgograd",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-ska-khabarovsk",
+          "name": "SKA Khabarovsk",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-sochi",
+          "name": "Sochi",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-spartak-kostroma",
+          "name": "Spartak Kostroma",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-tekstilshchik",
+          "name": "Tekstilshchik Ivanovo",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-torpedo-moscow",
+          "name": "Torpedo Moscow",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-ural",
+          "name": "Ural Yekaterinburg",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-ufa",
+          "name": "Ufa",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-chelyabinsk",
+          "name": "Chelyabinsk",
+          "parentClubId": null
+        },
+        {
+          "id": "ru-shinnik",
+          "name": "Shinnik Yaroslavl",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "by-premier-league",
+      "associationId": "fa-blr",
+      "tier": 1,
+      "seasonName": "BETERA Vysshaya Liga",
+      "edition": "2026",
+      "sourceUrl": "https://t.me/s/abffby?after=18667",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "by-ml-vitebsk",
+          "name": "ML Vitebsk",
+          "parentClubId": null
+        },
+        {
+          "id": "by-minsk",
+          "name": "FC Minsk",
+          "parentClubId": null
+        },
+        {
+          "id": "by-torpedo-belaz",
+          "name": "Torpedo-BELAZ Zhodino",
+          "parentClubId": null
+        },
+        {
+          "id": "by-slavia-mozyr",
+          "name": "Slavia Mozyr",
+          "parentClubId": null
+        },
+        {
+          "id": "by-dinamo-brest",
+          "name": "Dinamo Brest",
+          "parentClubId": null
+        },
+        {
+          "id": "by-dinamo-minsk",
+          "name": "Dinamo Minsk",
+          "parentClubId": null
+        },
+        {
+          "id": "by-dnepr-mogilev",
+          "name": "Dnepr Mogilev",
+          "parentClubId": null
+        },
+        {
+          "id": "by-neman",
+          "name": "Neman Grodno",
+          "parentClubId": null
+        },
+        {
+          "id": "by-naftan",
+          "name": "Naftan Novopolotsk",
+          "parentClubId": null
+        },
+        {
+          "id": "by-vitebsk",
+          "name": "FC Vitebsk",
+          "parentClubId": null
+        },
+        {
+          "id": "by-gomel",
+          "name": "FC Gomel",
+          "parentClubId": null
+        },
+        {
+          "id": "by-isloch",
+          "name": "Isloch",
+          "parentClubId": null
+        },
+        {
+          "id": "by-arsenal-dzyarzhynsk",
+          "name": "Arsenal Dzyarzhynsk",
+          "parentClubId": null
+        },
+        {
+          "id": "by-belshina",
+          "name": "Belshina Bobruisk",
+          "parentClubId": null
+        },
+        {
+          "id": "by-bate",
+          "name": "BATE Borisov",
+          "parentClubId": null
+        },
+        {
+          "id": "by-baranovichi",
+          "name": "Baranovichi",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "by-first-league",
+      "associationId": "fa-blr",
+      "tier": 2,
+      "seasonName": "MAXLINE Pershaya Liga",
+      "edition": "2026",
+      "sourceUrl": "https://t.me/s/abffby/19459",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "by-bate-2",
+          "name": "BATE-2",
+          "parentClubId": "by-bate"
+        },
+        {
+          "id": "by-bumprom",
+          "name": "Bumprom Gomel",
+          "parentClubId": null
+        },
+        {
+          "id": "by-volna-pinsk",
+          "name": "Volna Pinsk",
+          "parentClubId": null
+        },
+        {
+          "id": "by-gomel-2",
+          "name": "Gomel-2",
+          "parentClubId": "by-gomel"
+        },
+        {
+          "id": "by-dinamo-minsk-2",
+          "name": "Dinamo Minsk-2",
+          "parentClubId": "by-dinamo-minsk"
+        },
+        {
+          "id": "by-lida",
+          "name": "Lida",
+          "parentClubId": null
+        },
+        {
+          "id": "by-minsk-2",
+          "name": "Minsk-2",
+          "parentClubId": "by-minsk"
+        },
+        {
+          "id": "by-molodechno-2018",
+          "name": "Molodechno-2018",
+          "parentClubId": null
+        },
+        {
+          "id": "by-niva-dolbizno",
+          "name": "Niva Dolbizno",
+          "parentClubId": null
+        },
+        {
+          "id": "by-orsha",
+          "name": "Orsha",
+          "parentClubId": null
+        },
+        {
+          "id": "by-osipovichi",
+          "name": "Osipovichi",
+          "parentClubId": null
+        },
+        {
+          "id": "by-ostrovets",
+          "name": "Ostrovets",
+          "parentClubId": null
+        },
+        {
+          "id": "by-ska-1938",
+          "name": "SKA-1938 (RCOP Stayki)",
+          "parentClubId": null
+        },
+        {
+          "id": "by-slonim-2017",
+          "name": "Slonim 2017",
+          "parentClubId": null
+        },
+        {
+          "id": "by-slutsk-2024",
+          "name": "Slutsk-2024",
+          "parentClubId": null
+        },
+        {
+          "id": "by-smorgon",
+          "name": "Smorgon",
+          "parentClubId": null
+        },
+        {
+          "id": "by-soligorsk",
+          "name": "Soligorsk",
+          "parentClubId": null
+        },
+        {
+          "id": "by-uni-x-labs",
+          "name": "Uni X Labs",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "md-super-liga",
+      "associationId": "fa-mda",
+      "tier": 1,
+      "seasonName": "Liga 7777",
+      "edition": "2026/27",
+      "sourceUrl": "https://fmf.md/home/",
+      "expectedTeams": 8,
+      "teams": [
+        {
+          "id": "md-sheriff",
+          "name": "FC Sheriff",
+          "parentClubId": null
+        },
+        {
+          "id": "md-dacia-buiucani",
+          "name": "Dacia Buiucani",
+          "parentClubId": null
+        },
+        {
+          "id": "md-real-sireti",
+          "name": "Real Sireți",
+          "parentClubId": null
+        },
+        {
+          "id": "md-balti",
+          "name": "CSF Bălți",
+          "parentClubId": null
+        },
+        {
+          "id": "md-politehnica-utm",
+          "name": "FC Politehnica UTM",
+          "parentClubId": null
+        },
+        {
+          "id": "md-milsami",
+          "name": "FC Milsami",
+          "parentClubId": null
+        },
+        {
+          "id": "md-zimbru",
+          "name": "FC Zimbru",
+          "parentClubId": null
+        },
+        {
+          "id": "md-petrocub",
+          "name": "FC Petrocub",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "md-liga1-a",
+      "associationId": "fa-mda",
+      "tier": 2,
+      "seasonName": "Liga 1 — Group A",
+      "edition": "2026/27",
+      "sourceUrl": "https://fmf.md/noutate/17917/liga-1-sa-stabilit-programul-meciurilor-din-faza-i-editia-20262027",
+      "expectedTeams": 6,
+      "teams": [
+        {
+          "id": "md-univer",
+          "name": "CF Univer",
+          "parentClubId": null
+        },
+        {
+          "id": "md-zimbru-2",
+          "name": "Zimbru-2",
+          "parentClubId": "md-zimbru"
+        },
+        {
+          "id": "md-ungheni",
+          "name": "FCM Ungheni",
+          "parentClubId": null
+        },
+        {
+          "id": "md-vulturii-cutezatori",
+          "name": "Vulturii Cutezători",
+          "parentClubId": null
+        },
+        {
+          "id": "md-spartanii-sportul",
+          "name": "CSF Spartanii Sportul",
+          "parentClubId": null
+        },
+        {
+          "id": "md-iskra",
+          "name": "FC Iskra",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "md-liga1-b",
+      "associationId": "fa-mda",
+      "tier": 2,
+      "seasonName": "Liga 1 — Group B",
+      "edition": "2026/27",
+      "sourceUrl": "https://fmf.md/noutate/17917/liga-1-sa-stabilit-programul-meciurilor-din-faza-i-editia-20262027",
+      "expectedTeams": 6,
+      "teams": [
+        {
+          "id": "md-stauceni",
+          "name": "FC Stăuceni",
+          "parentClubId": null
+        },
+        {
+          "id": "md-floresti",
+          "name": "FC Florești",
+          "parentClubId": null
+        },
+        {
+          "id": "md-victoria",
+          "name": "FC Victoria",
+          "parentClubId": null
+        },
+        {
+          "id": "md-oguz",
+          "name": "CF Oguz",
+          "parentClubId": null
+        },
+        {
+          "id": "md-falesti",
+          "name": "FC Fălești",
+          "parentClubId": null
+        },
+        {
+          "id": "md-national-ialoveni",
+          "name": "FC Național Ialoveni",
+          "parentClubId": null
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "UKR:Dynamo Kyiv": "ua-dynamo-kyiv",
+    "UKR:LNZ Cherkasy": "ua-lnz-cherkasy",
+    "UKR:Polissya": "ua-polissya",
+    "UKR:Shakhtar": "ua-shakhtar-donetsk",
+    "BLR:BATE": "by-bate",
+    "BLR:Dinamo-Minsk": "by-dinamo-minsk",
+    "BLR:ML Vitebsk": "by-ml-vitebsk",
+    "MDA:Milsami": "md-milsami",
+    "MDA:Petrocub": "md-petrocub",
+    "MDA:Sheriff": "md-sheriff",
+    "MDA:Zimbru": "md-zimbru"
+  },
+  "continentalStatus": [
+    {
+      "associationId": "fa-rus",
+      "confederation": "UEFA",
+      "edition": "2026/27",
+      "status": "SUSPENDED_UNTIL_FURTHER_NOTICE",
+      "effectiveSince": "2022-02-28",
+      "checkedOn": "2026-12-05",
+      "sourceUrl": "https://www.uefa.com/news-media/news/0272-148df1faf082-6e50b5ea1f84-1000--fifa-uefa-suspend-russian-clubs-and-national-teams/",
+      "currentSourceUrl": "https://www.uefa.com/uefachampionsleague/clubs/comparison/77443/",
+      "domesticMembershipUnaffected": true
+    }
+  ],
+  "notes": [
+    "Ukraine UPL table and PFL approved participant list corroborated by current PFL homepage table. Russian top-tier participants evidenced by RFU official 16-team RPL cup path draw, corroborated by current league table https://www.sports.ru/football/tournament/rfpl/?type=table; tier 2 FNL official current club list. Belarus federation official Telegram licensing announcements corroborated by season tables https://www.kick-off.by/abff/2026d1.htm and https://www.kick-off.by/abff/2026d2.htm; SKA-1938 is registered as RCOP Stayki, club channel https://t.me/ska1938 and official Soligorsk https://t.me/s/fc_soligorsk_official/190. Moldova FMF round 21 fixtures prove all eight current top-tier teams; FMF approved tier-2 phase I groups A and B. No standings or players imported. Belarus edition 2026; no inferred 2027 membership.",
+    "Russian suspension applies to continental participation, not domestic registration. No engine eligibility change. Belarus reserve teams BATE-2, Gomel-2, Dinamo Minsk-2, Minsk-2; Ukrainian Kolos-2 and Polissya-2; Moldovan Zimbru-2. Distinguish Kharkiv from Metalist, ML Vitebsk from FC Vitebsk, Soligorsk from other historical clubs; no legal continuity inferred."
+  ]
+}

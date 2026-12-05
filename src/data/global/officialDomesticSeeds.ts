@@ -1,5 +1,8 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["by-first-league","BLR","MAXLINE Pershaya Liga",2,"https://t.me/s/abffby/19459"],
+  ["md-liga1-a","MDA","Liga 1 — Group A",2,"https://fmf.md/noutate/17917/liga-1-sa-stabilit-programul-meciurilor-din-faza-i-editia-20262027"],
+  ["md-liga1-b","MDA","Liga 1 — Group B",2,"https://fmf.md/noutate/17917/liga-1-sa-stabilit-programul-meciurilor-din-faza-i-editia-20262027"],
   ["xk-first-league","KOS","Raiffeisen Liga e Parë",2,"https://prishtinaere.com/"],
   ["ba-first-league-fbih","BIH","WWin Prva liga Federacije BiH",2,"https://nsfbih.ba/takmicenja/wwin-prva-liga-fbih"],
   ["ba-first-league-rs","BIH","m:tel Prva liga Republike Srpske",2,"https://fsrs.org/prva-liga?prikaz=tabela"],
