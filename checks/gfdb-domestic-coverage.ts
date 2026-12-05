@@ -41,5 +41,15 @@ assert.ok(mexico.rows.find(r=>r.slot==='national-cup')?.reviewNotes.length);
 assert.equal(getCompetition('no-postnord')?.tier,3);
 assert.equal(getCompetition('co-primera-c')?.tier,3);
 assert.ok(report.associations.find(a=>a.fifaCode==='COL')?.rows.find(r=>r.slot==='league-3')?.reviewNotes.length);
+// Batch C: all priority-one identities except the unresolved Mexico cup are sourced.
+const firstBand=report.associations.filter(a=>a.rankBand==='1-20').flatMap(a=>a.rows);
+assert.equal(firstBand.length,80);
+assert.equal(firstBand.filter(r=>r.status==='VERIFIED_IDENTITY').length,79);
+assert.equal(firstBand.filter(r=>r.status==='PRESENT_UNVERIFIED').length,0);
+assert.equal(getCompetition('fr-national')?.nameEn,'Ligue 3');
+assert.equal(getCompetition('fr-national')?.legacyEngineId,'fr-national');
+assert.equal(getCompetition('be-national-acff')?.nameEn,'Division 1 FFA');
+assert.equal(getCompetition('be-national-acff')?.legacyEngineId,'be-national-acff');
+assert.ok(firstBand.find(r=>r.fifaCode==='MEX'&&r.slot==='national-cup')?.status==='MISSING');
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;

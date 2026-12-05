@@ -7,7 +7,10 @@ import { PRIORITY_1B_NOTES } from './priority1bNotes';
 export const COVERAGE_POLICY_VERSION = 1;
 export const RANKING_SNAPSHOT = Object.freeze({
   edition: '2026-11-25', checkedOn: '2026-12-05',
-  officialDateSource: 'https://inside.fifa.com/fifa-rankings/world-ranking/men',
+  officialDateSource: 'https://inside.fifa.com/fifa-rankings/world-ranking/men?dateId=id18217',
+  corroboratingTableSource: 'https://scorely.tv/en-au/rankings/fifa/',
+  nextOfficialUpdate: '2027-03-31',
+  verificationNote: 'Official page confirms edition date; both secondary tables agree on all top 40 positions. Official row data not accessible; retain SECONDARY classification.',
   orderingSource: 'https://betimate.com/en/fifa-ranking',
   orderingEvidence: 'SECONDARY' as const,
   scope: 'Top 40 boundary membership only; exact ranks 41–211 are not needed or inferred.'

@@ -3,7 +3,7 @@ import {WORLD_COUNTRIES,WORLD_LEAGUES,DOMESTIC_CUPS_CATALOG} from '../worldDatab
 import {SUPER_CUP_RULES} from '../../game/superCupEngine';
 import {leagueRules} from '../../game/leagueRulesEngine';
 import {getAssociation,associationForLegacyCountry,type ConfederationId,type DataQuality} from './governance';
-import {OFFICIAL_DOMESTIC_SEEDS,LEGACY_IDENTITY_SOURCES} from './officialDomesticSeeds';
+import {OFFICIAL_DOMESTIC_SEEDS,LEGACY_IDENTITY_SOURCES,LEGACY_REFERENCE_NAMES} from './officialDomesticSeeds';
 export type CompetitionKind='league'|'national-cup'|'league-cup'|'super-cup'|'continental-club'|'international-club'|'national-team'|'qualification'|'friendly'|'regional'|'youth-club';
 export type AgeCategory='senior'|'olympic'|'u23'|'u21'|'u20'|'u19'|'u17'|'u16'|'u15';
 export interface CompetitionReference {
@@ -16,7 +16,7 @@ export interface CompetitionReference {
 const legacyCountries=new Map(WORLD_COUNTRIES.map(c=>[c.id,c]));
 const associationId=(countryId:string)=>{const c=legacyCountries.get(countryId);return c?associationForLegacyCountry(c)?.id??null:null;};
 function domestic(id:string,nameEn:string,nameAr:string|null,country:string,kind:CompetitionKind,tier:number|null=null):CompetitionReference{
- return Object.freeze({id,nameEn,nameAr,sex:'male',category:'senior',kind,governingScope:'national',governingId:associationId(country),territoryIdLegacy:country,tier,legacyEngineId:id,evidence:LEGACY_IDENTITY_SOURCES[id]?'VERIFIED':'UNKNOWN',sourceUrl:LEGACY_IDENTITY_SOURCES[id]??null,checkedOn:LEGACY_IDENTITY_SOURCES[id]?'2026-12-05':null,qualifiesFor:Object.freeze([])});
+ return Object.freeze({id,nameEn:LEGACY_REFERENCE_NAMES[id]??nameEn,nameAr,sex:'male',category:'senior',kind,governingScope:'national',governingId:associationId(country),territoryIdLegacy:country,tier,legacyEngineId:id,evidence:LEGACY_IDENTITY_SOURCES[id]?'VERIFIED':'UNKNOWN',sourceUrl:LEGACY_IDENTITY_SOURCES[id]??null,checkedOn:LEGACY_IDENTITY_SOURCES[id]?'2026-12-05':null,qualifiesFor:Object.freeze([])});
 }
 export const DOMESTIC_LEAGUE_REFERENCES=Object.freeze(WORLD_LEAGUES.map(l=>domestic(l.id,l.officialName,l.nameAr,l.countryId,'league',l.tier)));
 export const DOMESTIC_CUP_REFERENCES=Object.freeze(DOMESTIC_CUPS_CATALOG.map(c=>domestic(c.id,c.officialName,c.nameAr,c.countryId,c.id==='en-efl-cup'?'league-cup':'national-cup')));
