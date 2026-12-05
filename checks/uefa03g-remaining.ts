@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {UEFA03B_AUDIT,UEFA03C_AUDIT,UEFA03D_AUDIT,UEFA03E_AUDIT,UEFA03F_AUDIT,UEFA03G_AUDIT} from '../src/game/europeLeaguePolicy';
+import {initialEuropeWorldCareer,europeCareerGroups,worldLeaguePolicy,worldLeagueStageStatus,worldLeagueTable,worldCalendar} from '../src/game/worldCareerEngine';
+import {worldDivisionCalendar} from '../src/game/worldCalendarEngine';
+import {CLUB_REFERENCES} from '../src/data/global/clubs';
+import {REFERENCE_MEMBERSHIPS} from '../src/data/global/clubMemberships';
+const world=initialEuropeWorldCareer(),groups=europeCareerGroups();
+const all=[...UEFA03B_AUDIT,...UEFA03C_AUDIT,...UEFA03D_AUDIT,...UEFA03E_AUDIT,...UEFA03F_AUDIT,...UEFA03G_AUDIT];
+assert.equal(UEFA03G_AUDIT.length,44);assert.equal(UEFA03G_AUDIT.reduce((n,r)=>n+r.clubs,0),569);
+assert.equal(all.length,137);assert.equal(new Set(all.map(r=>r.id)).size,137);
+assert.deepEqual(all.map(r=>r.id).sort(),groups.map(g=>g.competitionId).sort());
+for(const row of UEFA03G_AUDIT){
+ const g=groups.find(g=>g.competitionId===row.id)!;assert.equal(g.clubIds.length,row.clubs);
+ const p=worldLeaguePolicy(world,row.id)!;assert.equal(p.edition,row.edition);
+ const fs=worldDivisionCalendar(1,row.id,g.clubIds,p);
+ assert.equal(fs.length,row.clubs*(row.clubs-1)*p.rules.legs/2);
+ assert.equal(Math.max(...fs.map(f=>f.round)),row.rounds);
+ assert.equal(new Set(fs.map(f=>f.id)).size,fs.length);
+ assert.ok(fs.every(f=>f.date>=p.start&&f.date<=p.end));
+ assert.equal(worldLeagueStageStatus(world,row.id,'9999-12-31',17,fs)!.complete,true);
+ assert.equal(worldLeagueStageStatus(world,row.id,'9999-12-31',17,fs)!.finalAdjudicationAllowed,false);
+ assert.ok(worldLeagueTable(world,row.id,'9999-12-31',17,fs).every(r=>r.played===p.rules.legs*(row.clubs-1)));
+}
+const p=(id:string)=>worldLeaguePolicy(world,id)!;
+assert.equal(p('wal-cymru-premier').phase!.middleGroup!.rounds,3);
+assert.equal(p('md-super-liga').expectedRounds,21);
+assert.equal(p('md-liga1-a').expectedRounds,15);
+assert.equal(p('md-liga1-b').expectedRounds,15);
+assert.equal(p('ee-premium-liiga').expectedRounds,36);
+assert.equal(p('lt-a-lyga').expectedClubs,9);
+assert.equal(p('lt-a-lyga').expectedRounds,36);
+assert.equal(world.membership['lt-riteriai'],undefined);
+assert.ok(groups.find(g=>g.competitionId==='lt-a-lyga')!.historicalClubIds.includes('lt-riteriai'));
+assert.ok(!worldCalendar(world).some(f=>f.home==='lt-riteriai'||f.away==='lt-riteriai'));
+assert.equal(p('gi-football-league').phase!.lowerStageLabel,'CHALLENGE');
+assert.equal(CLUB_REFERENCES.length,2192);assert.equal(REFERENCE_MEMBERSHIPS.length,2840);
+console.log('UEFA-03G checks PASS');
