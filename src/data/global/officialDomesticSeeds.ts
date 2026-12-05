@@ -1378,6 +1378,272 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
     "Tajikistan Cup",
     null,
     "https://fft.tj/final-parimatch-kubka-tadzhikistana-2026-sardor-hudzhand-komu-dostanetsya-trofej/"
+  ],
+  [
+    "sv-primera",
+    "SLV",
+    "Primera División",
+    1,
+    "https://laprimera.com.sv/"
+  ],
+  [
+    "sv-copa-presidente",
+    "SLV",
+    "Copa Presidente",
+    null,
+    "https://web.indes.gob.sv/?p=134064"
+  ],
+  [
+    "kg-premier-league",
+    "KGZ",
+    "Kyrgyz Premier League",
+    1,
+    "https://www.kfu.kg/news/1828"
+  ],
+  [
+    "kg-cup",
+    "KGZ",
+    "Kyrgyzstan Cup",
+    null,
+    "https://www.kfu.kg/index.php/news/1849"
+  ],
+  [
+    "lu-national-division",
+    "LUX",
+    "BGL Ligue",
+    1,
+    "https://www.flf.lu/tabellen-80253v4/leagues/10"
+  ],
+  [
+    "lu-cup",
+    "LUX",
+    "Coupe de Luxembourg",
+    null,
+    "https://www.flf.lu/coupe-de-luxembourg-91683v4"
+  ],
+  [
+    "tt-premier-league",
+    "TRI",
+    "TT Premier Football League",
+    1,
+    "https://thettfa.com/news/ttpfl-2026-27-season-launched/"
+  ],
+  [
+    "km-championnat",
+    "COM",
+    "Championnat des Comores",
+    1,
+    "https://www.cafonline.com/caf-champions-league/news/top-clubs-on-the-continent-set-to-represent-southern-africa-in-caf-interclub-competitions/"
+  ],
+  [
+    "km-coupe",
+    "COM",
+    "Coupe des Comores",
+    null,
+    "https://www.cafonline.com/caf-champions-league/news/top-clubs-on-the-continent-set-to-represent-southern-africa-in-caf-interclub-competitions/"
+  ],
+  [
+    "ly-premier-league",
+    "LBY",
+    "Libyan Premier League",
+    1,
+    "https://www.cafonline.com/news/zamalek-mc-alger-and-club-africain-lead-unaf-charge-into-caf-interclubs-season/"
+  ],
+  [
+    "ly-cup",
+    "LBY",
+    "Libyan Cup",
+    null,
+    "https://www.cafonline.com/news/zamalek-mc-alger-and-club-africain-lead-unaf-charge-into-caf-interclubs-season/"
+  ],
+  [
+    "gm-first-division",
+    "GAM",
+    "GFF First Division League",
+    1,
+    "https://gambiaff.org/male-league/"
+  ],
+  [
+    "gm-fa-cup",
+    "GAM",
+    "GFF FA Cup",
+    null,
+    "https://www.cafonline.com/caf-champions-league/news/djoliba-complete-double-horoya-nouadhibou-and-bo-rangers-among-champions-as-wafu-a-clubs-prepare-for-caf-competitions/"
+  ],
+  [
+    "gq-lifge",
+    "EQG",
+    "Liga de Fútbol de Guinea Ecuatorial (LIFGE)",
+    1,
+    "https://www.feguifut.org/noticia/la-lifge-2025-2026-atrae"
+  ],
+  [
+    "gq-copa-se",
+    "EQG",
+    "Copa de Su Excelencia",
+    null,
+    "https://www.feguifut.org/noticia/sorteo-de-la-copa-de-s-e-el-trofeo-de-la-primera-dama-y-emparejamientos-de-futsal-2025-2026"
+  ],
+  [
+    "mg-pro-league",
+    "MAD",
+    "Madagascar Pro League",
+    1,
+    "https://fmf.mg/"
+  ],
+  [
+    "mg-coupe",
+    "MAD",
+    "Coupe de Madagascar",
+    null,
+    "https://fmf.mg/2025/07/07/coupe-de-madagascar-elgeco-plus-et-as-fanalamanga-en-finale/"
+  ],
+  [
+    "am-premier-league",
+    "ARM",
+    "Armenian Premier League",
+    1,
+    "https://www.uefa.com/nationalassociations/ARM/domestic/league/1079/"
+  ],
+  [
+    "am-cup",
+    "ARM",
+    "Armenian Cup",
+    null,
+    "https://www.uefa.com/nationalassociations/arm/domestic/cup/5079/"
+  ],
+  [
+    "lb-premier-league",
+    "LBN",
+    "Lebanese First Division",
+    1,
+    "https://assets.the-afc.com/downloads/member-associations/Statutes__Electoral_Codes/Lebanon/LFA-Statutes-%28Arabic%29.pdf#page=85"
+  ],
+  [
+    "lb-fa-cup",
+    "LBN",
+    "Lebanese FA Cup",
+    null,
+    "https://assets.the-afc.com/downloads/member-associations/Statutes__Electoral_Codes/Lebanon/LFA-Statutes-%28Arabic%29.pdf#page=85"
+  ],
+  [
+    "tz-premier-league",
+    "TAN",
+    "Tanzanian Premier League",
+    1,
+    "https://tff.or.tz/fvs-sasa-rasmi-ligi-kuu-ya-nbc/"
+  ],
+  [
+    "tz-federation-cup",
+    "TAN",
+    "Federation Cup",
+    null,
+    "https://tff.or.tz/simba-yaongeza-taji-lingine/"
+  ],
+  [
+    "tg-d1",
+    "TOG",
+    "Championnat National D1 (D1 Lonato)",
+    1,
+    "https://www.ftftogo.com/d1-lonato-le-calendrier-actualise-de-la-saison-devoile/"
+  ],
+  [
+    "tg-coupe",
+    "TOG",
+    "Coupe du Togo",
+    null,
+    "https://www.ftftogo.com/la-ftf-annonce-les-details-de-la-coupe-du-togo/"
+  ],
+  [
+    "ne-super-ligue",
+    "NIG",
+    "Super Ligue du Niger",
+    1,
+    "https://fenifoot.football/pages/Match-Center/Matchcenter.php"
+  ],
+  [
+    "ne-coupe",
+    "NIG",
+    "Coupe Nationale du Niger",
+    null,
+    "https://www.fenifoot.football/pages/Competitions/coupe-nationale.html"
+  ],
+  [
+    "ke-premier-league",
+    "KEN",
+    "FKF Premier League",
+    1,
+    "https://footballkenya.org/resources/view/57988d95-8c2b-49b0-8996-70fe5f4a7abc"
+  ],
+  [
+    "ke-fkf-cup",
+    "KEN",
+    "FKF Cup (Mozzart Bet Cup)",
+    null,
+    "https://footballkenya.org/resources/view/57988d95-8c2b-49b0-8996-70fe5f4a7abc"
+  ],
+  [
+    "id-super-league",
+    "IDN",
+    "BRI Super League",
+    1,
+    "https://www.ileague.id/press/detail/i-league-sesuaikan-jadwal-bri-super-league-2026-27-dan-i-league-cup-2026-27"
+  ],
+  [
+    "ee-premium-liiga",
+    "EST",
+    "Premium liiga",
+    1,
+    "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+  ],
+  [
+    "ee-cup",
+    "EST",
+    "Estonian Cup",
+    null,
+    "https://www.uefa.com/nationalassociations/est/domestic/cup/5034/"
+  ],
+  [
+    "mr-super-d1",
+    "MTN",
+    "Super D1",
+    1,
+    "https://www.ffrim.org/super-d1/classement"
+  ],
+  [
+    "mr-coupe-president",
+    "MTN",
+    "Coupe du Président",
+    null,
+    "https://ffrim.org/p/departement-des-competitions-nationales"
+  ],
+  [
+    "kz-premier-league",
+    "KAZ",
+    "Kazakhstan Premier League",
+    1,
+    "https://kff.kz/en/news/28174"
+  ],
+  [
+    "kz-cup",
+    "KAZ",
+    "Kazakhstan Cup",
+    null,
+    "https://kff.kz/en/news/28280"
+  ],
+  [
+    "gw-campeonato",
+    "GNB",
+    "Campeonato Nacional da Guiné-Bissau",
+    1,
+    "https://www.ffgbissau.gw/ffgb"
+  ],
+  [
+    "gw-taca",
+    "GNB",
+    "Taça Nacional da Guiné-Bissau",
+    null,
+    "https://www.ffgbissau.gw/ffgb"
   ]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({

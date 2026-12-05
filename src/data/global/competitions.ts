@@ -106,7 +106,11 @@ export const PRIORITY_3C_ADDITIONAL_REFERENCES:readonly CompetitionReference[]=O
  Object.freeze({id:'bj-coupe',nameEn:'Coupe du Bénin',nameAr:null,sex:'male',category:'senior',kind:'national-cup',governingScope:'national',governingId:FIFA_ASSOCIATIONS.find(a=>a.fifaCode==='BEN')?.id??null,territoryIdLegacy:null,tier:null,legacyEngineId:null,evidence:'UNKNOWN',sourceUrl:"https://www.benin-sports.com/football-fbf-voici-les-dates-de-reprise-des-competitions-pour-la-saison-2026-2027/",checkedOn:'2026-12-05',qualifiesFor:Object.freeze([])} as const),
  Object.freeze({id:'ps-thousand-martyrs-cup',nameEn:'Thousand Martyrs Cup',nameAr:'كأس الألف شهيد',sex:'male',category:'senior',kind:'regional',governingScope:'national',governingId:FIFA_ASSOCIATIONS.find(a=>a.fifaCode==='PLE')?.id??null,territoryIdLegacy:null,tier:null,legacyEngineId:null,evidence:'VERIFIED',sourceUrl:"https://www.pfa.ps/news/7114.html",checkedOn:'2026-12-05',qualifiesFor:Object.freeze([])} as const)
 ]);
-export const COMPETITION_REFERENCES:readonly CompetitionReference[]=Object.freeze([...DOMESTIC_LEAGUE_REFERENCES,...DOMESTIC_CUP_REFERENCES,...DOMESTIC_SUPER_CUP_REFERENCES,...OFFICIAL_DOMESTIC_REFERENCES,...PRIORITY_3B_ADDITIONAL_REFERENCES,...PRIORITY_3C_ADDITIONAL_REFERENCES,...GLOBAL_COMPETITION_REFERENCES]);
+// A real league cup is retained as an extra and not counted as a national cup.
+export const PRIORITY_3D_ADDITIONAL_REFERENCES:readonly CompetitionReference[]=Object.freeze([
+ Object.freeze({id:'id-ileague-cup',nameEn:'I.League Cup',nameAr:null,sex:'male',category:'senior',kind:'league-cup',governingScope:'national',governingId:FIFA_ASSOCIATIONS.find(a=>a.fifaCode==='IDN')?.id??null,territoryIdLegacy:null,tier:null,legacyEngineId:null,evidence:'VERIFIED',sourceUrl:"https://www.ileague.id/press/detail/i-league-cup-2026-27-bergulir-semangat-baru-sepak-bola-indonesia",checkedOn:'2026-12-05',qualifiesFor:Object.freeze([])} as const)
+]);
+export const COMPETITION_REFERENCES:readonly CompetitionReference[]=Object.freeze([...DOMESTIC_LEAGUE_REFERENCES,...DOMESTIC_CUP_REFERENCES,...DOMESTIC_SUPER_CUP_REFERENCES,...OFFICIAL_DOMESTIC_REFERENCES,...PRIORITY_3B_ADDITIONAL_REFERENCES,...PRIORITY_3C_ADDITIONAL_REFERENCES,...PRIORITY_3D_ADDITIONAL_REFERENCES,...GLOBAL_COMPETITION_REFERENCES]);
 const byId=new Map(COMPETITION_REFERENCES.map(c=>[c.id,c]));
 export const getCompetition=(id:string)=>byId.get(id);
 export const competitionsForAssociation=(id:string)=>getAssociation(id)?COMPETITION_REFERENCES.filter(c=>c.governingScope==='national'&&c.governingId===id):[];

@@ -111,5 +111,16 @@ assert.equal(getCompetition('bj-coupe')?.evidence,'UNKNOWN');
 assert.equal(getCompetition('ps-thousand-martyrs-cup')?.kind,'regional');
 assert.ok(report.associations.find(a=>a.fifaCode==='PLE')?.extraCompetitionIds.includes('ps-thousand-martyrs-cup'));
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=197);
+// Priority 3D: sourced top flights, cup identities and explicit unresolved national cups.
+const batch3D=["SLV","KGZ","LUX","TRI","COM","LBY","GAM","EQG","MAD","ARM","LBN","TAN","TOG","NIG","KEN","IDN","EST","MTN","KAZ","GNB"];
+const batch3DRows=report.associations.filter(a=>batch3D.includes(a.fifaCode)).flatMap(a=>a.rows);
+assert.equal(batch3DRows.length,40);
+assert.ok(batch3DRows.filter(r=>r.slot==='league-1').every(r=>r.status==='VERIFIED_IDENTITY'));
+assert.equal(batch3DRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,38);
+assert.deepEqual(batch3DRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),['IDN:national-cup','TRI:national-cup']);
+assert.ok(batch3DRows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.reviewNotes.length>0&&r.competitions.length===0));
+assert.equal(getCompetition('id-ileague-cup')?.kind,'league-cup');
+assert.ok(report.associations.find(a=>a.fifaCode==='IDN')?.extraCompetitionIds.includes('id-ileague-cup'));
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=235);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
