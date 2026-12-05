@@ -63,3 +63,23 @@ Sources:
 - https://www.siff.com.sb/vacancy-notice-for-member-association-administrative-officer.htm
 - https://inside.fifa.com/advancing-football/fifa-forward/news/comoros-technical-training-centre-fifa-forward-cyclone-kenneth
 - https://inside.fifa.com/advancing-football/fifa-forward/news/fifa-forward-helping-cosafa-countries-maintain-momentum
+
+## Batch 4 — 2026-12-05 (pending CI)
+Parent: 403f17e4ac9a8534b764e90778772f8761539819. Nine new physical records, all source-backed: three stadiums, three training sites, one academy campus and two medical centres. Two academy programmes and two campus links. 63 total facilities (54 VERIFIED, 9 HISTORICAL), 15 academies, 45 usage records, 10 academy links, 25 sourced addresses, 6 coordinate pairs. San Siro is one canonical stadium for both existing club IDs, with separate home-use relationships and two verified legacy resolutions; future Generali Stadium not treated as operating. Burundi match use is date-bounded. FIFA's Fiji mini-pitch is not counted as a full-size field. Kosovo keeps fa-kvx/territory-kvx stable identifiers. Mauritania campus, programme and medical unit are separate records; proposed stadium expansion capacity is not imported. KNVB medical centre address from operator. Education City navigation point from Qatar Tourism directions; QFA seating figure retained separately from safe capacity. No manual Actions retry; all acceptance jobs remain required.
+
+Sources:
+- https://sansirostadium.com/the-stadium/?lang=en
+- https://www.inter.it/en/club/stadium
+- https://www.acmilan.com/en/club/stadium/san-siro
+- https://www.inter.it/en/news/inter-milan-generali-stadium-new-milano-stadium
+- https://inside.fifa.com/advancing-football/fifa-forward/news/burundi-intwari-stadium-forward-funded-refurbishment
+- https://inside.fifa.com/advancing-football/fifa-forward/news/chile-football-investment-pablo-milad-interview-infantino
+- https://inside.fifa.com/advancing-football/fifa-forward/news/jorge-suluntay-elite-performance-centre-chile-u20-world-cup
+- https://inside.fifa.com/talent-development/news/talent-academy-kosovo-pristina-ademi-gashani-vidarsson
+- https://inside.fifa.com/advancing-football/news/arena-mini-pitch-fiji-ba-province-aliki-bia-infantino-balasingam
+- https://inside.fifa.com/advancing-football/fifa-forward/news/forward-programme-mauritania-impact-ahmed-yahya
+- https://inside.fifa.com/advancing-football/news/talent-pushes-mauritania-forward
+- https://www.knvb.nl/campus/sportmedisch-centrum/route-en-contact
+- https://www.knvb.nl/campus/trainingskampen/trainingskamp-upgrade
+- https://www.qfa.qa/en/stadium-venue/education-city-stadium
+- https://visitqatar.com/intl-en/things-to-do/adventure-sports/stadiums/education-city
