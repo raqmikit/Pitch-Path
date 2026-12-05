@@ -1,0 +1,743 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "baseCommit": "a41a2b8165dd3e6df0642aeefba226027d1b75ac",
+  "leagues": [
+    {
+      "competitionId": "rs-superliga",
+      "associationId": "fa-srb",
+      "tier": 1,
+      "seasonName": "SuperLiga Srbije",
+      "sourceUrl": "https://fss.rs/takmicenje/mozzart-bet-super-liga-srbije-26-27/?script=lat",
+      "expectedTeams": 14,
+      "teams": [
+        {
+          "id": "ref-club-rs-crvena-zvezda",
+          "name": "FK Crvena zvezda",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-vojvodina",
+          "name": "FK Vojvodina",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-zeleznicar-pancevo",
+          "name": "FK Železničar Pančevo",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-imt",
+          "name": "FK IMT",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-cukaricki",
+          "name": "FK Čukarički",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-radnicki-1923",
+          "name": "FK Radnički 1923",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-radnik-surdulica",
+          "name": "FK Radnik Surdulica",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-novi-pazar",
+          "name": "FK Novi Pazar",
+          "parentClubId": null
+        },
+        {
+          "id": "ref-club-rs-partizan",
+          "name": "FK Partizan",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-mladost-lucani",
+          "name": "FK Mladost Lučani",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-macva-sabac",
+          "name": "FK Mačva Šabac",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-ofk-beograd",
+          "name": "OFK Beograd",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-radnicki-nis",
+          "name": "FK Radnički Niš",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-zemun",
+          "name": "FK Zemun",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "rs-prva-liga",
+      "associationId": "fa-srb",
+      "tier": 2,
+      "seasonName": "Prva liga Srbije",
+      "sourceUrl": "https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27/?script=lat",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "rs-tsc",
+          "name": "FK TSC",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-borac-1926",
+          "name": "FK Borac 1926",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-javor",
+          "name": "FK Javor Matis",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-ofk-vrsac",
+          "name": "OFK Vršac",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-smederevo-1924",
+          "name": "FK Smederevo 1924",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-napredak",
+          "name": "FK Napredak",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-dubocica",
+          "name": "GFK Dubočica 1923",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-proleter-023",
+          "name": "Proleter 023",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-vozdovac",
+          "name": "FK Voždovac",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-loznica",
+          "name": "FK Loznica",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-metalac",
+          "name": "FK Metalac",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-spartak-subotica",
+          "name": "FK Spartak ŽK",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-jedinstvo-ub",
+          "name": "FK Jedinstvo Ub",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-graficar",
+          "name": "RFK Grafičar",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-teleoptik",
+          "name": "FK Teleoptik",
+          "parentClubId": null
+        },
+        {
+          "id": "rs-bor-1919",
+          "name": "FK Bor 1919",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "ro-superliga",
+      "associationId": "fa-rou",
+      "tier": 1,
+      "seasonName": "SuperLiga",
+      "sourceUrl": "https://lpf.ro/liga-1",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "ro-universitatea-craiova",
+          "name": "Universitatea Craiova",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-rapid-bucuresti",
+          "name": "FC Rapid",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-dinamo-bucuresti",
+          "name": "Dinamo București",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-petrolul",
+          "name": "FC Petrolul",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-universitatea-cluj",
+          "name": "FC Universitatea Cluj",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-corvinul-hunedoara",
+          "name": "Corvinul Hunedoara",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-fcsb",
+          "name": "FCSB",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-farul-constanta",
+          "name": "FC Farul Constanța",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-cfr-cluj",
+          "name": "FC CFR 1907 Cluj",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-sepsi",
+          "name": "Sepsi OSK",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-arges",
+          "name": "FC Argeș",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-uta-arad",
+          "name": "UTA Arad",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-botosani",
+          "name": "FC Botoșani",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-otelul-galati",
+          "name": "SC Oțelul Galați",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-voluntari",
+          "name": "FC Voluntari",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-csikszereda",
+          "name": "FK Csikszereda Miercurea Ciuc",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "ro-liga2",
+      "associationId": "fa-rou",
+      "tier": 2,
+      "seasonName": "Liga 2 Casa Pariurilor",
+      "sourceUrl": "https://www.frf.ro/recomandate/cronica-etapa-2-liga-2-casa-pariurilor-patru-echipe-cu-punctaj-maxim-dupa-primele-doua-runde/",
+      "expectedTeams": 22,
+      "teams": [
+        {
+          "id": "ro-unirea-slobozia",
+          "name": "Unirea Slobozia",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-gloria-bistrita",
+          "name": "Gloria Bistrița",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-concordia-chiajna",
+          "name": "Concordia Chiajna",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-bihor-oradea",
+          "name": "FC Bihor Oradea",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-selimbar",
+          "name": "CSC 1599 Șelimbăr",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-politehnica-timisoara",
+          "name": "Politehnica Timișoara",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-stefanesti",
+          "name": "CSL Ștefănești",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-dumbravita",
+          "name": "CSC Dumbrăvița",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-olimpia-satu-mare",
+          "name": "CSM Olimpia Satu Mare",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-resita",
+          "name": "CSM Reșița",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-steaua-bucuresti",
+          "name": "Steaua București",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-ramnicu-valcea",
+          "name": "SCM Râmnicu Vâlcea",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-slatina",
+          "name": "CSM Slatina",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-cs-dinamo",
+          "name": "CS Dinamo București",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-metalul-buzau",
+          "name": "Metalul Buzău",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-afumati",
+          "name": "CS Afumați",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-popesti-leordeni",
+          "name": "SC Popești-Leordeni",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-bacau",
+          "name": "FC Bacău",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-asa-targu-mures",
+          "name": "ASA Tg. Mureș",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-cetatea-suceava",
+          "name": "Cetatea Suceava",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-chindia",
+          "name": "Chindia Târgoviște",
+          "parentClubId": null
+        },
+        {
+          "id": "ro-metaloglobus",
+          "name": "Metaloglobus",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "bg-first-league",
+      "associationId": "fa-bul",
+      "tier": 1,
+      "seasonName": "First Professional Football League (efbet Liga)",
+      "sourceUrl": "https://bpfl.bg/teams/efbet-liga",
+      "expectedTeams": 14,
+      "teams": [
+        {
+          "id": "bg-arda",
+          "name": "Arda Kardzhali",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-botev-vratsa",
+          "name": "Botev Vratsa",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-botev-plovdiv",
+          "name": "Botev Plovdiv",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-dunav-ruse",
+          "name": "Dunav Ruse",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-levski-sofia",
+          "name": "Levski Sofia",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-lokomotiv-plovdiv",
+          "name": "Lokomotiv Plovdiv",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-lokomotiv-sofia",
+          "name": "Lokomotiv Sofia",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-ludogorets",
+          "name": "Ludogorets Razgrad",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-septemvri-sofia",
+          "name": "Septemvri Sofia",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-slavia-sofia",
+          "name": "Slavia Sofia",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-spartak-varna",
+          "name": "Spartak Varna",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-cska-1948",
+          "name": "CSKA 1948 Sofia",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-cska-sofia",
+          "name": "CSKA Sofia",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-cherno-more",
+          "name": "Cherno More Varna",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "bg-second-league",
+      "associationId": "fa-bul",
+      "tier": 2,
+      "seasonName": "Second Professional Football League (MrBit)",
+      "sourceUrl": "https://bpfl.bg/teams/vtora-liga",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "bg-beroe",
+          "name": "Beroe Stara Zagora",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-dobrudzha",
+          "name": "Dobrudzha Dobrich",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-etar",
+          "name": "Etar Veliko Tarnovo",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-lokomotiv-gorna-oryahovitsa",
+          "name": "Lokomotiv Gorna Oryahovitsa",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-ludogorets-ii",
+          "name": "Ludogorets Razgrad II",
+          "parentClubId": "bg-ludogorets"
+        },
+        {
+          "id": "bg-montana",
+          "name": "Montana",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-vihren",
+          "name": "OFK Vihren",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-nesebar",
+          "name": "OFK Nesebar",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-pirin-blagoevgrad",
+          "name": "Pirin Blagoevgrad",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-cska-sofia-ii",
+          "name": "CSKA Sofia II",
+          "parentClubId": "bg-cska-sofia"
+        },
+        {
+          "id": "bg-rilski-sportist",
+          "name": "Rilski Sportist 2011",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-spartak-pleven",
+          "name": "Spartak Pleven",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-sportist-svoge",
+          "name": "Sportist Svoge",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-marek",
+          "name": "Marek 1915",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-fratria",
+          "name": "Fratria",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-chernomorets-1919",
+          "name": "Chernomorets 1919",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-hebar",
+          "name": "Hebar Pazardzhik",
+          "parentClubId": null
+        },
+        {
+          "id": "bg-yantra-gabrovo",
+          "name": "Yantra Gabrovo",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "si-prvaliga",
+      "associationId": "fa-svn",
+      "tier": 1,
+      "seasonName": "1. Slovenska nogometna liga",
+      "sourceUrl": "https://www.nzs.si/sites/default/files/media/document/17-26_Sestava%20%C4%8Dlanskih%20lig%20v%20TL2627.pdf#page=1",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "si-celje",
+          "name": "NK Celje",
+          "parentClubId": null
+        },
+        {
+          "id": "si-koper",
+          "name": "FC Koper",
+          "parentClubId": null
+        },
+        {
+          "id": "si-bravo",
+          "name": "NK Bravo",
+          "parentClubId": null
+        },
+        {
+          "id": "si-olimpija-ljubljana",
+          "name": "NK Olimpija Ljubljana",
+          "parentClubId": null
+        },
+        {
+          "id": "si-maribor",
+          "name": "NK Maribor Branik",
+          "parentClubId": null
+        },
+        {
+          "id": "si-radomlje",
+          "name": "NK Radomlje",
+          "parentClubId": null
+        },
+        {
+          "id": "si-aluminij",
+          "name": "NK Aluminij Kidričevo",
+          "parentClubId": null
+        },
+        {
+          "id": "si-mura",
+          "name": "DNŠ Mura",
+          "parentClubId": null
+        },
+        {
+          "id": "si-brinje-grosuplje",
+          "name": "NK Brinje-Grosuplje",
+          "parentClubId": null
+        },
+        {
+          "id": "si-nafta-lendava",
+          "name": "ND Lendava 1903",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "si-second-league",
+      "associationId": "fa-svn",
+      "tier": 2,
+      "seasonName": "2. Slovenska nogometna liga",
+      "sourceUrl": "https://www.nzs.si/sites/default/files/media/document/17-26_Sestava%20%C4%8Dlanskih%20lig%20v%20TL2627.pdf#page=2",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "si-primorje",
+          "name": "ND Primorje",
+          "parentClubId": null
+        },
+        {
+          "id": "si-triglav-kranj",
+          "name": "NK Triglav Kranj",
+          "parentClubId": null
+        },
+        {
+          "id": "si-beltinci",
+          "name": "ND Beltinci",
+          "parentClubId": null
+        },
+        {
+          "id": "si-tabor-sezana",
+          "name": "NK Tabor Sežana",
+          "parentClubId": null
+        },
+        {
+          "id": "si-bistrica",
+          "name": "NK Bistrica",
+          "parentClubId": null
+        },
+        {
+          "id": "si-dravinja",
+          "name": "ND Dravinja",
+          "parentClubId": null
+        },
+        {
+          "id": "si-rudar-velenje",
+          "name": "NK Rudar Velenje",
+          "parentClubId": null
+        },
+        {
+          "id": "si-bilje",
+          "name": "ND Bilje",
+          "parentClubId": null
+        },
+        {
+          "id": "si-jadran-dekani",
+          "name": "NK Jadran Dekani",
+          "parentClubId": null
+        },
+        {
+          "id": "si-slovan",
+          "name": "ND Slovan",
+          "parentClubId": null
+        },
+        {
+          "id": "si-krka",
+          "name": "NK Krka",
+          "parentClubId": null
+        },
+        {
+          "id": "si-ilirija-1911",
+          "name": "ND Ilirija 1911",
+          "parentClubId": null
+        },
+        {
+          "id": "si-krsko",
+          "name": "NK Krško",
+          "parentClubId": null
+        },
+        {
+          "id": "si-jesenice",
+          "name": "ŠD Jesenice",
+          "parentClubId": null
+        },
+        {
+          "id": "si-brezice-1919",
+          "name": "NK Brežice 1919",
+          "parentClubId": null
+        },
+        {
+          "id": "si-vrhnika",
+          "name": "NK Vrhnika",
+          "parentClubId": null
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "SRB:Crvena Zvezda": "ref-club-rs-crvena-zvezda",
+    "SRB:Partizan": "ref-club-rs-partizan",
+    "SRB:Vojvodina": "rs-vojvodina",
+    "SRB:Ž. Pančevo": "rs-zeleznicar-pancevo",
+    "ROU:CFR Cluj": "ro-cfr-cluj",
+    "ROU:FCSB": "ro-fcsb",
+    "ROU:U. Cluj": "ro-universitatea-cluj",
+    "ROU:Univ. Craiova": "ro-universitatea-craiova",
+    "BUL:CSKA 1948": "bg-cska-1948",
+    "BUL:CSKA Sofia": "bg-cska-sofia",
+    "BUL:Levski Sofia": "bg-levski-sofia",
+    "BUL:Ludogorets": "bg-ludogorets",
+    "SVN:Aluminij": "si-aluminij",
+    "SVN:Bravo": "si-bravo",
+    "SVN:Celje": "si-celje",
+    "SVN:Koper": "si-koper"
+  },
+  "promotedAcademyOperatorIds": [
+    "ref-club-rs-crvena-zvezda",
+    "ref-club-rs-partizan"
+  ],
+  "notes": [
+    "Serbia FSS and official league indexed tables, Romania LPF table and FRF round 2 (all 22 participants), Bulgaria BPFL current club lists, Slovenia NZS circular 17/26 pages 1–2 visually inspected. Slovenian second tier corroborated by NZS match page table.",
+    "Grafičar and Teleoptik kept as independently registered clubs, not automatically classified as reserve teams. Bulgarian Ludogorets II and CSKA Sofia II linked to parent teams. CSKA 1948 distinct from CSKA Sofia; Romanian FCSB and Steaua București distinct, CS Dinamo separate from Dinamo București. No legal succession assertions. Two Serbian academy IDs reused exactly."
+  ]
+}

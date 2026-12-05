@@ -1,5 +1,9 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["rs-prva-liga","SRB","Prva liga Srbije",2,"https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27/?script=lat"],
+  ["ro-liga2","ROU","Liga 2 Casa Pariurilor",2,"https://www.frf.ro/recomandate/cronica-etapa-2-liga-2-casa-pariurilor-patru-echipe-cu-punctaj-maxim-dupa-primele-doua-runde/"],
+  ["bg-second-league","BUL","Second Professional Football League (MrBit)",2,"https://bpfl.bg/teams/vtora-liga"],
+  ["si-second-league","SVN","2. Slovenska nogometna liga",2,"https://www.nzs.si/sites/default/files/media/document/17-26_Sestava%20%C4%8Dlanskih%20lig%20v%20TL2627.pdf#page=2"],
   ["gr-gamma-7","GRE","Gamma Ethniki — Group 7",3,"https://www.epo.gr/el/competition/3/stage/1407/group/2072/matches"],
   ["gr-gamma-8","GRE","Gamma Ethniki — Group 8",3,"https://www.epo.gr/el/competition/3/stage/1407/group/2073/matches"],
   ["gr-gamma-9","GRE","Gamma Ethniki — Group 9",3,"https://www.epo.gr/el/competition/3/stage/1407/group/2074/matches"],

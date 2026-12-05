@@ -358,7 +358,8 @@ assert.throws(()=>auditAssociationFacilityCoverage('2026-02-31'));
 
 assert.equal(JSON.stringify([WORLD_CLUBS,CLUB_REFERENCES]),legacyBefore);
 assert.equal(GLOBAL_ACADEMY_ADDITIONS.length,95);
-assert.equal(ACADEMY_ONLY_CLUB_REFERENCES.length,33);
+assert.equal(ACADEMY_ONLY_CLUB_REFERENCES.length,31);
+for(const [aid,cid] of [['academy-rs-crvena-zvezda','ref-club-rs-crvena-zvezda'],['academy-rs-partizan','ref-club-rs-partizan']] as const){assert.equal(getAcademyReference(aid)?.clubId,cid);assert.equal(getClubReference(cid)?.associationId,'fa-srb');assert.ok(!ACADEMY_ONLY_CLUB_REFERENCES.some(c=>c.id===cid));}
 assert.equal(getClubReference('ref-club-hr-dinamo-zagreb')?.associationId,'fa-cro');
 assert.equal(INDEPENDENT_ACADEMY_OPERATORS.length,6);
 for(const a of GLOBAL_ACADEMY_ADDITIONS){

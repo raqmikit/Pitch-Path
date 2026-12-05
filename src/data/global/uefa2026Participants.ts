@@ -8,12 +8,13 @@ import {EUROPE_REMAINING_A_UEFA_MAP} from './europeRemainingA';
 import {EUROPE_REMAINING_B_UEFA_MAP} from './europeRemainingB';
 import {EUROPE_REMAINING_C_UEFA_MAP} from './europeRemainingC';
 import {EUROPE_REMAINING_D_UEFA_MAP} from './europeRemainingD';
+import {EUROPE_REMAINING_F_UEFA_MAP} from './europeRemainingF';
 export const UEFA_2026_ORIGINAL_INVENTORY=raw;
 const reconciled=raw.clubs.map(c=>{
- const id=EUROPE_REMAINING_A_UEFA_MAP[c.key]??EUROPE_REMAINING_B_UEFA_MAP[c.key]??EUROPE_REMAINING_C_UEFA_MAP[c.key]??EUROPE_REMAINING_D_UEFA_MAP[c.key];
+ const id=EUROPE_REMAINING_A_UEFA_MAP[c.key]??EUROPE_REMAINING_B_UEFA_MAP[c.key]??EUROPE_REMAINING_C_UEFA_MAP[c.key]??EUROPE_REMAINING_D_UEFA_MAP[c.key]??EUROPE_REMAINING_F_UEFA_MAP[c.key];
  if(!id)return Object.freeze({...c});
- if(c.matchStatus!=='MISSING_PRIMARY_REFERENCE')throw Error('UEFA reconciliation conflicts '+c.key);
- return Object.freeze({...c,referenceClubId:id,matchStatus:'PRIMARY_REFERENCE'});
+ if(c.matchStatus!=='MISSING_PRIMARY_REFERENCE'&&!(c.matchStatus==='ACADEMY_ONLY'&&c.academyOperatorId===id))throw Error('UEFA reconciliation conflicts '+c.key);
+ return Object.freeze({...c,referenceClubId:id,academyOperatorId:null,matchStatus:'PRIMARY_REFERENCE'});
 });
 const byKey=new Map(reconciled.map(c=>[c.key,c]));
 const count=(keys:readonly string[])=>{const rows=keys.map(k=>byKey.get(k)!);return {rows:rows.length,primary:rows.filter(c=>c.matchStatus==='PRIMARY_REFERENCE').length,academyOnly:rows.filter(c=>c.matchStatus==='ACADEMY_ONLY').length,missing:rows.filter(c=>c.matchStatus==='MISSING_PRIMARY_REFERENCE').length};};
