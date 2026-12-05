@@ -4,7 +4,7 @@
  */
 import type {DataQuality} from './governance';
 import {CLUB_REFERENCES,getClubReference,getClubLegacySeed} from './clubs';
-import {getAssociation} from './governance';
+import {getAssociation,FIFA_ASSOCIATIONS} from './governance';
 import {getTerritory,territoryForAssociation} from './territories';
 
 export type FacilityKind='stadium'|'training-centre'|'training-ground'|'academy-campus'|'medical-centre'|'first-aid-room'|'association-headquarters'|'multi-sport-centre';
@@ -18,6 +18,7 @@ export interface FacilityReference {
  readonly territoryId:string;readonly locality:string|null;
  readonly address:string|null;readonly latitude:number|null;readonly longitude:number|null;
  readonly addressSourceUrl:string|null;readonly coordinatesSourceUrl:string|null;
+ readonly coordinatesScope?:'venue-centre'|'official-navigation-destination';
  readonly openedOn:string|null;readonly openedYear:number|null;
  readonly ownerType:FacilityOwnerType;readonly ownerName:string|null;
  readonly evidence:DataQuality;readonly sourceUrl:string;readonly checkedOn:string;
@@ -88,6 +89,66 @@ const TAHITI_ACADEMY_SOURCE='https://inside.fifa.com/talent-development/news/tah
 
 const facilities:FacilityReference[]=[
  {
+  "kind": "training-centre",
+  "address": "190 Wan Po Road, Tseung Kwan O, Hong Kong, China",
+  "latitude": null,
+  "longitude": null,
+  "addressSourceUrl": "https://www.hkfa.com/en/football-training-centre",
+  "coordinatesSourceUrl": null,
+  "openedOn": null,
+  "openedYear": null,
+  "ownerType": "unknown",
+  "ownerName": null,
+  "evidence": "VERIFIED",
+  "checkedOn": "2026-12-05",
+  "id": "training-centre-hkfa-jockey-club",
+  "name": "Jockey Club HKFA Football Training Centre",
+  "territoryId": "territory-hkg",
+  "locality": "Tseung Kwan O",
+  "sourceUrl": "https://www.hkfa.com/en/football-training-centre",
+  "sourceNote": "HKFA operates the centre and identifies it as the representative-team base. Six full-size outdoor football pitches (three grass and three artificial); a separate futsal pitch; approximately 12 hectares, not stored as an exact area. Operation does not prove ownership."
+},
+ {
+  "kind": "training-centre",
+  "address": "Newborough Road, Needwood, Burton upon Trent, Staffordshire DE13 9PD, United Kingdom",
+  "latitude": null,
+  "longitude": null,
+  "addressSourceUrl": "https://careers.thefa.com/jobs/vacancy/learning-delivery-coordinator-nfcsgp0595-national-football-centre-st-georges-park/3306/description/",
+  "coordinatesSourceUrl": null,
+  "openedOn": null,
+  "openedYear": null,
+  "ownerType": "unknown",
+  "ownerName": null,
+  "evidence": "VERIFIED",
+  "checkedOn": "2026-12-05",
+  "id": "training-centre-st-georges-park",
+  "name": "St George's Park National Football Centre",
+  "territoryId": "territory-eng",
+  "locality": "Needwood, Staffordshire",
+  "sourceUrl": "https://www.thefa.com/about-football-association/careers/experience-the-scale",
+  "sourceNote": "The FA identifies its national centre as the home of its national teams, with 13 outdoor pitches. Ownership is not inferred."
+},
+ {
+  "kind": "training-centre",
+  "address": null,
+  "latitude": null,
+  "longitude": null,
+  "addressSourceUrl": null,
+  "coordinatesSourceUrl": null,
+  "openedOn": null,
+  "openedYear": null,
+  "ownerType": "unknown",
+  "ownerName": null,
+  "evidence": "VERIFIED",
+  "checkedOn": "2026-12-05",
+  "id": "training-centre-carion-madagascar",
+  "name": "Carion National Technical Centre",
+  "territoryId": "territory-mad",
+  "locality": "Carion",
+  "sourceUrl": "https://inside.fifa.com/advancing-football/fifa-forward/news/madagascar-arena-carion-forward-development-talent-tds-ampangabe",
+  "sourceNote": "FIFA records the renovated centre inaugurated 17 October 2026; this is a renovation date, not original opening. A new 600-seat covered stand and certified artificial pitch are reported; total venue capacity and total pitch count are not established. The planned 25-player academy intake is not asserted as completed."
+},
+ {
    "kind": "stadium",
    "territoryId": "territory-mar",
    "locality": "Rabat",
@@ -127,8 +188,8 @@ const facilities:FacilityReference[]=[
    "sourceUrl": "https://www.cafonline.com/afcon2025/stadiums/olympic-stadium-of-rabat/",
    "sourceNote": "CAF identifies this as a separate 21,000-seat stadium within the Moulay-Abdellah Sports Complex in Rabat; not the Mohammed VI Football Complex in Salé."
  },
- {id:'stadium-allianz-arena',name:'Allianz Arena',kind:'stadium',territoryId:BAYER_CLUB.territoryId,locality:'Munich',address:null,latitude:null,longitude:null,addressSourceUrl:null,coordinatesSourceUrl:null,openedOn:null,openedYear:null,ownerType:'unknown',ownerName:null,evidence:'VERIFIED',sourceUrl:ALLIANZ_SOURCE,checkedOn:CHECKED_ON,sourceNote:'FC Bayern official home-venue page; ownership and safety certificate not inferred.'},
- {id:'stadium-spotify-camp-nou',name:'Spotify Camp Nou',kind:'stadium',territoryId:BARCA_CLUB.territoryId,locality:'Barcelona',address:null,latitude:null,longitude:null,addressSourceUrl:null,coordinatesSourceUrl:null,openedOn:null,openedYear:null,ownerType:'unknown',ownerName:null,evidence:'VERIFIED',sourceUrl:BARCA_CAPACITY_SOURCE,checkedOn:CHECKED_ON,sourceNote:'FC Barcelona official occupancy-license statement for Phase 1C; phase-specific capacity is not permanent design capacity.'},
+ {id:'stadium-allianz-arena',name:'Allianz Arena',kind:'stadium',territoryId:BAYER_CLUB.territoryId,locality:'Munich',address:"Franz-Beckenbauer-Platz 5, 80939 München, Germany",latitude:null,longitude:null,addressSourceUrl:"https://allianz-arena.com/en/news/2025/05/allianz-arena-at-franz-beckenbauer-platz-5-as-of-1-may",coordinatesSourceUrl:null,openedOn:null,openedYear:null,ownerType:'unknown',ownerName:null,evidence:'VERIFIED',sourceUrl:ALLIANZ_SOURCE,checkedOn:'2026-12-05',sourceNote:'FC Bayern official home-venue page; ownership and safety certificate not inferred.'},
+ {id:'stadium-spotify-camp-nou',name:'Spotify Camp Nou',kind:'stadium',territoryId:BARCA_CLUB.territoryId,locality:'Barcelona',address:"C/Arístides Maillol 12 (Access 15), 08028 Barcelona, Spain",latitude:null,longitude:null,addressSourceUrl:"https://www.fcbarcelona.com/en/club/stadium/getting-to-camp-nou",coordinatesSourceUrl:null,openedOn:null,openedYear:null,ownerType:'unknown',ownerName:null,evidence:'VERIFIED',sourceUrl:BARCA_CAPACITY_SOURCE,checkedOn:'2026-12-05',sourceNote:'FC Barcelona official occupancy-license statement for Phase 1C; phase-specific capacity is not permanent design capacity.'},
  {id:'training-centre-fc-bayern-campus',name:'FC Bayern Campus',kind:'training-centre',territoryId:BAYER_CLUB.territoryId,locality:'Munich',address:null,latitude:null,longitude:null,addressSourceUrl:null,coordinatesSourceUrl:null,openedOn:'2017-08-01',openedYear:2017,ownerType:'unknown',ownerName:null,evidence:'VERIFIED',sourceUrl:BAYERN_CAMPUS_SOURCE,checkedOn:CHECKED_ON,sourceNote:'Official club page identifies the campus as the home of youth development; ownership is not inferred.'},
  {id:'training-ground-ftf-pirae-artificial-pitch',name:'Tahitian FA artificial pitch (Pirae)',kind:'training-ground',territoryId:TAHITI_TERRITORY.id,locality:'Pirae',address:null,latitude:null,longitude:null,addressSourceUrl:null,coordinatesSourceUrl:null,openedOn:null,openedYear:2023,ownerType:'unknown',ownerName:null,evidence:'VERIFIED',sourceUrl:TAHITI_PITCH_SOURCE,checkedOn:CHECKED_ON,sourceNote:'FIFA reports a new artificial pitch opened in Pirae in 2023 and used by national teams, youth/senior competitions and FIFA Talent Academy training.'},
   {
@@ -157,19 +218,20 @@ const facilities:FacilityReference[]=[
     "kind": "stadium",
     "territoryId": "territory-qat",
     "locality": "Lusail City",
-    "address": null,
-    "latitude": null,
-    "longitude": null,
-    "addressSourceUrl": null,
-    "coordinatesSourceUrl": null,
+    "address": "Lusail Stadium, Lusail, Qatar",
+    "latitude": 25.4208169,
+    "longitude": 51.4901321,
+    "addressSourceUrl": "https://visitqatar.com/intl-en/things-to-do/adventure-sports/stadiums/lusail",
+    "coordinatesSourceUrl": "https://visitqatar.com/intl-en/things-to-do/adventure-sports/stadiums/lusail",
+    "coordinatesScope": "official-navigation-destination",
     "openedOn": null,
     "openedYear": null,
     "ownerType": "unknown",
     "ownerName": null,
     "evidence": "VERIFIED",
     "sourceUrl": "https://www.qfa.qa/en/stadium-venue/lusail-stadium",
-    "checkedOn": "2026-12-04",
-    "sourceNote": "Qatar Football Association venue page reports total seating capacity of 88,966; owner and certified safe capacity are not inferred."
+    "checkedOn": "2026-12-05",
+    "sourceNote": "Qatar Football Association venue page reports total seating capacity of 88,966; owner and certified safe capacity are not inferred. Qatar Tourism publishes the destination=25.4208169,51.4901321 in its Get directions link; this is a navigation point, not a surveyed pitch centre."
   },
   {
     "id": "stadium-estadio-centenario",
@@ -217,10 +279,10 @@ const facilities:FacilityReference[]=[
     "kind": "stadium",
     "territoryId": "territory-nzl",
     "locality": "Kingsland / Mount Eden, Auckland",
-    "address": null,
+    "address": "42 Reimers Ave, Kingsland, Auckland 1024, New Zealand",
     "latitude": null,
     "longitude": null,
-    "addressSourceUrl": null,
+    "addressSourceUrl": "https://edenpark.co.nz/contact/",
     "coordinatesSourceUrl": null,
     "openedOn": null,
     "openedYear": null,
@@ -228,7 +290,7 @@ const facilities:FacilityReference[]=[
     "ownerName": null,
     "evidence": "VERIFIED",
     "sourceUrl": "https://edenpark.co.nz/wp-content/uploads/2026/01/Annual-report-2025.pdf#page=32",
-    "checkedOn": "2026-12-04",
+    "checkedOn": "2026-12-05",
     "sourceNote": "Eden Park Trust annual report describes New Zealand's national multipurpose stadium as a 50,000-seat venue; current football-specific configuration is not asserted."
   },
   {
@@ -557,10 +619,10 @@ const facilities:FacilityReference[]=[
     "kind": "medical-centre",
     "territoryId": "territory-qat",
     "locality": "Doha",
-    "address": null,
+    "address": "Sport City Street, near Khalifa Stadium, Doha, Qatar",
     "latitude": null,
     "longitude": null,
-    "addressSourceUrl": null,
+    "addressSourceUrl": "https://www.aspetar.com/en/about-us/contact-us",
     "coordinatesSourceUrl": null,
     "openedOn": null,
     "openedYear": null,
@@ -568,8 +630,8 @@ const facilities:FacilityReference[]=[
     "ownerName": null,
     "evidence": "HISTORICAL",
     "sourceUrl": "https://inside.fifa.com/health-and-medical/centers-of-excellence",
-    "checkedOn": "2026-12-04",
-    "sourceNote": "Listed in FIFA's Medical Centre of Excellence directory; the page references a 2017 reaccreditation round. Current accreditation and operational status are not confirmed."
+    "checkedOn": "2026-12-05",
+    "sourceNote": "Listed in FIFA's Medical Centre of Excellence directory; the page references a 2017 reaccreditation round. The current hospital site confirms its location; the historical FIFA accreditation entry is not upgraded into a claim of current accreditation."
   },
   {
     "id": "medical-centre-centre-orthopedique-santy",
@@ -679,6 +741,113 @@ export const facilitiesForTerritory=(territoryId:string):readonly FacilityRefere
 
 const emptyFactors=():SafeCapacityFactors=>Object.freeze({holdingCapacity:null,entryCapacity:null,exitCapacity:null,emergencyEvacuationCapacity:null});
 const profiles:FacilityProfile[]=[
+ {
+  "publishedSpectatorCapacity": null,
+  "allSeaterCapacity": null,
+  "certifiedSafeCapacity": null,
+  "safeCapacityFactors": {
+    "holdingCapacity": null,
+    "entryCapacity": null,
+    "exitCapacity": null,
+    "emergencyEvacuationCapacity": null
+  },
+  "capacityBasis": null,
+  "capacityAsOf": null,
+  "pitchCount": 6,
+  "pitchLengthM": null,
+  "pitchWidthM": null,
+  "pitchSurface": null,
+  "pitchSurfaceCounts": {
+    "naturalGrass": 3,
+    "artificial": 3,
+    "hybrid": 0,
+    "beach": 0
+  },
+  "indoorPitchCount": null,
+  "medicalServices": null,
+  "siteAreaHectares": null,
+  "rehabilitationAreaSqM": null,
+  "residentialApartments": null,
+  "wheelchairSpaces": null,
+  "firstAidRoomCount": null,
+  "venueOperationsCentre": null,
+  "emergencyVehicleAccess": null,
+  "safetyCertificateStatus": "unknown",
+  "evidence": "VERIFIED",
+  "checkedOn": "2026-12-05",
+  "pitchSourceUrl": "https://www.hkfa.com/en/football-training-centre",
+  "infrastructureSourceUrl": "https://www.hkfa.com/en/football-training-centre",
+  "facilityId": "training-centre-hkfa-jockey-club",
+  "sourceUrl": "https://www.hkfa.com/en/football-training-centre"
+},
+ {
+  "publishedSpectatorCapacity": null,
+  "allSeaterCapacity": null,
+  "certifiedSafeCapacity": null,
+  "safeCapacityFactors": {
+    "holdingCapacity": null,
+    "entryCapacity": null,
+    "exitCapacity": null,
+    "emergencyEvacuationCapacity": null
+  },
+  "capacityBasis": null,
+  "capacityAsOf": null,
+  "pitchCount": 13,
+  "pitchLengthM": null,
+  "pitchWidthM": null,
+  "pitchSurface": null,
+  "pitchSurfaceCounts": null,
+  "indoorPitchCount": null,
+  "medicalServices": null,
+  "siteAreaHectares": null,
+  "rehabilitationAreaSqM": null,
+  "residentialApartments": null,
+  "wheelchairSpaces": null,
+  "firstAidRoomCount": null,
+  "venueOperationsCentre": null,
+  "emergencyVehicleAccess": null,
+  "safetyCertificateStatus": "unknown",
+  "evidence": "VERIFIED",
+  "checkedOn": "2026-12-05",
+  "pitchSourceUrl": "https://www.thefa.com/about-football-association/careers/experience-the-scale",
+  "infrastructureSourceUrl": "https://www.thefa.com/about-football-association/careers/experience-the-scale",
+  "facilityId": "training-centre-st-georges-park",
+  "sourceUrl": "https://www.thefa.com/about-football-association/careers/experience-the-scale"
+},
+ {
+  "publishedSpectatorCapacity": null,
+  "allSeaterCapacity": null,
+  "certifiedSafeCapacity": null,
+  "safeCapacityFactors": {
+    "holdingCapacity": null,
+    "entryCapacity": null,
+    "exitCapacity": null,
+    "emergencyEvacuationCapacity": null
+  },
+  "capacityBasis": null,
+  "capacityAsOf": null,
+  "pitchCount": null,
+  "pitchLengthM": null,
+  "pitchWidthM": null,
+  "pitchSurface": null,
+  "pitchSurfaceCounts": null,
+  "indoorPitchCount": null,
+  "medicalServices": null,
+  "siteAreaHectares": null,
+  "rehabilitationAreaSqM": null,
+  "residentialApartments": null,
+  "wheelchairSpaces": null,
+  "firstAidRoomCount": null,
+  "venueOperationsCentre": null,
+  "emergencyVehicleAccess": null,
+  "safetyCertificateStatus": "unknown",
+  "evidence": "VERIFIED",
+  "checkedOn": "2026-12-05",
+  "pitchSourceUrl": "https://inside.fifa.com/advancing-football/fifa-forward/news/madagascar-arena-carion-forward-development-talent-tds-ampangabe",
+  "infrastructureSourceUrl": "https://inside.fifa.com/advancing-football/fifa-forward/news/madagascar-arena-carion-forward-development-talent-tds-ampangabe",
+  "facilityId": "training-centre-carion-madagascar",
+  "sourceUrl": "https://inside.fifa.com/advancing-football/fifa-forward/news/madagascar-arena-carion-forward-development-talent-tds-ampangabe"
+},
  {
    "certifiedSafeCapacity": null,
    "safeCapacityFactors": {
@@ -1727,6 +1896,42 @@ export const getFacilityProfile=(facilityId:string)=>profileByFacility.get(facil
 // Match-specific records: the end date equals the match date; no ongoing tenancy is inferred.
 export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
  {
+  "id": "usage-training-centre-hkfa-jockey-club-national-teams",
+  "facilityId": "training-centre-hkfa-jockey-club",
+  "userType": "association",
+  "userId": "fa-hkg",
+  "usageType": "national-team-training",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "evidence": "VERIFIED",
+  "sourceUrl": "https://www.hkfa.com/en/football-training-centre",
+  "checkedOn": "2026-12-05"
+},
+ {
+  "id": "usage-training-centre-st-georges-park-national-teams",
+  "facilityId": "training-centre-st-georges-park",
+  "userType": "association",
+  "userId": "fa-eng",
+  "usageType": "national-team-training",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "evidence": "VERIFIED",
+  "sourceUrl": "https://www.thefa.com/about-football-association/careers/experience-the-scale",
+  "checkedOn": "2026-12-05"
+},
+ {
+  "id": "usage-training-centre-carion-madagascar-national-teams",
+  "facilityId": "training-centre-carion-madagascar",
+  "userType": "association",
+  "userId": "fa-mad",
+  "usageType": "national-team-training",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "evidence": "VERIFIED",
+  "sourceUrl": "https://inside.fifa.com/advancing-football/fifa-forward/news/madagascar-arena-carion-forward-development-talent-tds-ampangabe",
+  "checkedOn": "2026-12-05"
+},
+ {
    "id": "usage-rabat-main-mar-comoros-2025-12-21",
    "facilityId": "stadium-prince-moulay-abdellah-rabat",
    "userType": "association",
@@ -1977,6 +2182,26 @@ export const FACILITY_USAGES:readonly FacilityUsage[]=Object.freeze([
 FACILITY_USAGES.forEach(x=>Object.freeze(x));
 
 export const ACADEMY_REFERENCES:readonly AcademyReference[]=Object.freeze([
+ {
+  "id": "academy-fifa-talent-dominica",
+  "name": "Dominica National Youth Academy",
+  "programme": "fifa-talent-development-scheme",
+  "operatorType": "association",
+  "operatorId": "fa-dma",
+  "clubId": null,
+  "associationId": "fa-dma",
+  "territoryId": "territory-dma",
+  "sexScope": "mixed",
+  "ageGroups": null,
+  "initialMaleIntake": null,
+  "recognition": "FIFA Talent Academy milestone event",
+  "effectiveFrom": null,
+  "effectiveTo": null,
+  "evidence": "VERIFIED",
+  "sourceUrl": "https://inside.fifa.com/talent-development/news/dominica-talent-development-scheme-glen-etienne-ian-greenwood",
+  "checkedOn": "2026-12-05",
+  "sourceNote": "FIFA reported on 30 November 2026 that boys and girls train and compete in the unified national youth academy. Milestone event on 28 November does not establish original opening date; exact campus and age-group inventory remain unknown."
+},
  Object.freeze({id:'academy-fc-bayern',name:'Allianz FC Bayern Academy',programme:'club-youth',operatorType:'club',operatorId:'de-bayern',clubId:'de-bayern',associationId:null,territoryId:BAYER_CLUB.territoryId,sexScope:'mixed',ageGroups:Object.freeze(['U9','U10','U11','U12','U13','U14','U15','U16','U17','U18','U19']),initialMaleIntake:null,recognition:null,effectiveFrom:'2017-08-01',effectiveTo:null,evidence:'VERIFIED',sourceUrl:BAYERN_CAMPUS_SOURCE,checkedOn:CHECKED_ON,sourceNote:"Official club source reports youth teams from U9 to U19 and women/girls teams using the campus; the age-group list is the men's/youth pathway scope used here."}),
  Object.freeze({id:'academy-fifa-tahiti',name:'FIFA Talent Academy Tahiti',programme:'fifa-talent-development-scheme',operatorType:'association',operatorId:'fa-tah',clubId:null,associationId:'fa-tah',territoryId:TAHITI_TERRITORY.id,sexScope:'unknown',ageGroups:null,initialMaleIntake:20,recognition:'FIFA Talent Academy',effectiveFrom:'2025-11-27',effectiveTo:null,evidence:'VERIFIED',sourceUrl:TAHITI_ACADEMY_SOURCE,checkedOn:CHECKED_ON,sourceNote:'FIFA reported an initial intake of 20 boys; a girls section was announced as forthcoming in the September 2026 source, but its current intake is not verified.'}),
 
@@ -2213,6 +2438,21 @@ export function projectAssociationFacilities(associationId:string,asOfDate:strin
  const academyIds=Object.freeze(ACADEMY_REFERENCES.filter(a=>a.evidence==='VERIFIED'&&a.associationId===associationId&&dateIsActive(a.effectiveFrom,a.effectiveTo,asOfDate,a.checkedOn)).map(a=>a.id));
  return Object.freeze({associationId,asOfDate,stadiumIds,trainingFacilityIds,academyIds,medicalFacilityIds,evidence:active.length||academyIds.length?'VERIFIED':'UNKNOWN'});
 }
+/** Coverage is presence in this register, not a claim that unlisted associations lack facilities. */
+export function auditAssociationFacilityCoverage(asOfDate:string){
+ if(!isIsoDate(asOfDate))throw Error('Invalid facility coverage date');
+ return Object.freeze(FIFA_ASSOCIATIONS.map(a=>{
+  const p=projectAssociationFacilities(a.id,asOfDate);
+  const territory=territoryForAssociation(a.id);
+  const local=territory?facilitiesForTerritory(territory.id).filter(f=>f.checkedOn<=asOfDate):[];
+  return Object.freeze({associationId:a.id,confederationId:a.confederationId,territoryId:territory?.id??null,
+   verifiedLocalFacilityCount:local.filter(f=>f.evidence==='VERIFIED').length,
+   historicalLocalFacilityCount:local.filter(f=>f.evidence==='HISTORICAL').length,
+   linkedStadiumCount:p.stadiumIds.length,linkedTrainingCount:p.trainingFacilityIds.length,
+   linkedMedicalCount:p.medicalFacilityIds.length,linkedAcademyCount:p.academyIds.length,
+   associationLinkEvidence:p.evidence});
+ }));
+}
 export const FACILITY_GUIDELINE_SOURCES=Object.freeze({
  stadiumGuidelines:'https://football-technology.fifa.com/innovation/stadium-guidelines',
  pitchDimensions:'https://publications.fifa.com/fr/football-stadiums-guidelines/technical-guideline/stadium-guidelines/pitch-dimensions-and-surrounding-areas/',
@@ -2246,7 +2486,8 @@ export function validateFacilityRegistry():true{
   if(f.address!==null&&(!f.address.trim()||!f.addressSourceUrl?.startsWith('https://')))throw Error('Facility address requires its own source: '+f.id);
   if((f.latitude===null)!==(f.longitude===null))throw Error('Facility coordinates must be supplied as a pair: '+f.id);
   if(f.latitude!==null&&(!Number.isFinite(f.latitude)||f.latitude < -90||f.latitude > 90||!Number.isFinite(f.longitude)||f.longitude! < -180||f.longitude! > 180||!f.coordinatesSourceUrl?.startsWith('https://')))throw Error('Facility coordinates require a valid coordinate source: '+f.id);
-  if(f.latitude===null&&f.coordinatesSourceUrl!==null)throw Error('Coordinate source without verified coordinates: '+f.id);
+  if(f.latitude===null&&(f.coordinatesSourceUrl!==null||f.coordinatesScope!==undefined))throw Error('Coordinate source without verified coordinates: '+f.id);
+  if(f.latitude!==null&&!['venue-centre','official-navigation-destination'].includes(f.coordinatesScope??''))throw Error('Missing coordinate scope: '+f.id);
   if(!isIsoDate(f.checkedOn))throw Error('Invalid facility checkedOn date: '+f.id);
   if(f.ownerType==='club'&&!f.ownerName)throw Error('Club owner identity requires evidence: '+f.id);
   if(f.ownerType==='association'&&!f.ownerName)throw Error('Association owner identity requires evidence: '+f.id);
