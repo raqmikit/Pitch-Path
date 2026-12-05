@@ -1644,6 +1644,251 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
     "Taça Nacional da Guiné-Bissau",
     null,
     "https://www.ffgbissau.gw/ffgb"
+  ],
+  [
+    "sd-premier-league",
+    "SDN",
+    "Sudan Premier League",
+    1,
+    "https://sfa.sd/en/about"
+  ],
+  [
+    "fo-premier-league",
+    "FRO",
+    "Meistaradeildin (Faroe Islands Premier League)",
+    1,
+    "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/"
+  ],
+  [
+    "fo-cup",
+    "FRO",
+    "Løgmanssteypið",
+    null,
+    "https://www.fsf.fo/kappingar-og-urslit/menn/logmanssteypid-2/"
+  ],
+  [
+    "az-premier-league",
+    "AZE",
+    "Azerbaijani Premier League",
+    1,
+    "https://www.uefa.com/nationalassociations/aze/domestic/league/1059/"
+  ],
+  [
+    "az-cup",
+    "AZE",
+    "Azərbaycan Kuboku",
+    null,
+    "https://pfl.az/x%C9%99b%C9%99rl%C9%99r/15908"
+  ],
+  [
+    "rw-premier-league",
+    "RWA",
+    "Rwanda Premier League",
+    1,
+    "https://www.ferwafa.rw/document"
+  ],
+  [
+    "rw-peace-cup",
+    "RWA",
+    "Peace Cup",
+    null,
+    "https://www.ferwafa.rw/single-news/83"
+  ],
+  [
+    "zw-premier-soccer-league",
+    "ZIM",
+    "Premier Soccer League",
+    1,
+    "https://psl.axiom.co.zw/articles/hardrock-thrash-highlanders-clinch-2026-chibuku-super-cup-trophy"
+  ],
+  [
+    "zw-munhumutapa-cup",
+    "ZIM",
+    "Munhumutapa Challenge Cup",
+    null,
+    "https://www.zifa.org.zw/"
+  ],
+  [
+    "cy-first-division",
+    "CYP",
+    "Cypriot First Division",
+    1,
+    "https://www.uefa.com/nationalassociations/cyp/domestic/league/1076/"
+  ],
+  [
+    "cy-cup",
+    "CYP",
+    "Cypriot Cup",
+    null,
+    "https://www.uefa.com/nationalassociations/cyp/domestic/cup/5076/"
+  ],
+  [
+    "sr-major-league",
+    "SUR",
+    "Suriname Major League",
+    1,
+    "https://www.concacaf.com/news/qualified-teams-confirmed-for-2026-caribbean-cup"
+  ],
+  [
+    "sr-beker",
+    "SUR",
+    "Beker van Suriname",
+    null,
+    "https://svb.sr/over-ons/"
+  ],
+  [
+    "na-premier-league",
+    "NAM",
+    "Namibia Premier Football League",
+    1,
+    "https://nfa.org.na/namibia-football-premier-league/"
+  ],
+  [
+    "na-nfa-cup",
+    "NAM",
+    "NFA Cup",
+    null,
+    "https://nfa.org.na/press-releases/"
+  ],
+  [
+    "mw-premiership",
+    "MWI",
+    "FDH Bank Premiership",
+    1,
+    "https://fam.mw/fam-sets-18-april-kick-off-for-2026-27-season/?e-page-f9b4381=3"
+  ],
+  [
+    "mw-presidential-fa-cup",
+    "MWI",
+    "Presidential FA Cup",
+    null,
+    "https://fam.mw/fam-unveils-k1-billion-presidential-fa-cup/?e-page-f9b4381=2"
+  ],
+  [
+    "sl-premier-league",
+    "SLE",
+    "Leone Rock Premier League",
+    1,
+    "https://slfa.sl/competitions"
+  ],
+  [
+    "sl-fa-cup",
+    "SLE",
+    "Sierra Leone FA Cup",
+    null,
+    "https://slfa.sl/competitions"
+  ],
+  [
+    "ni-liga-primera",
+    "NCA",
+    "Liga Primera",
+    1,
+    "https://www.ligaprimera.com/"
+  ],
+  [
+    "ni-copa-primera",
+    "NCA",
+    "Copa Primera",
+    null,
+    "https://www.ligaprimera.com/competicion/5e39d891e4b00ae43204c08d/temporada/6994ea0ccad5767b72b00a89/equipo/6994e8a4e4b0ea10d45ad9e7"
+  ],
+  [
+    "my-super-league",
+    "MAS",
+    "Liga Super Malaysia",
+    1,
+    "https://www.malaysianfootballleague.com/Content/Post/Watch/5994"
+  ],
+  [
+    "my-fa-cup",
+    "MAS",
+    "Piala FA",
+    null,
+    "https://www.malaysianfootballleague.com/Content/Post/Watch/6383"
+  ],
+  [
+    "kw-premier-league",
+    "KUW",
+    "Kuwait Premier League",
+    1,
+    "https://www.the-afc.com/en/livescores/asian_leagues/association/MA31"
+  ],
+  [
+    "kw-emir-cup",
+    "KUW",
+    "Emir Cup",
+    null,
+    "https://assets.the-afc.com/downloads/member-associations/Statutes__Electoral_Codes/Kuwait/KFA-Statutes---Arabic.pdf#page=27"
+  ],
+  [
+    "ph-football-league",
+    "PHI",
+    "Philippines Football League",
+    1,
+    "https://pff.org.ph/table/philppines-football-league-team-standings/"
+  ],
+  [
+    "do-ldf",
+    "DOM",
+    "Liga Dominicana de Fútbol",
+    1,
+    "https://www.concacaf.com/inside-concacaf/member-associations/dominican-republic"
+  ],
+  [
+    "cg-ligue1",
+    "CGO",
+    "Ligue 1 Agrima",
+    1,
+    "https://fecofoot.cg/2026/10/29/11461/"
+  ],
+  [
+    "cg-coupe",
+    "CGO",
+    "Coupe du Congo",
+    null,
+    "https://fecofoot.cg/2026/07/17/organisation-de-la-coupe-du-congo/"
+  ],
+  [
+    "bi-primus-league",
+    "BDI",
+    "Primus Ligue",
+    1,
+    "https://ffb.bi/category/football-masculin/league-a/"
+  ],
+  [
+    "bi-president-cup",
+    "BDI",
+    "Coupe du Président",
+    null,
+    "https://ffb.bi/reglement-de-la-coupe-du-president/"
+  ],
+  [
+    "bw-premiership",
+    "BOT",
+    "Botswana Premiership",
+    1,
+    "https://www.bfa.co.bw/"
+  ],
+  [
+    "bw-fa-cup",
+    "BOT",
+    "Orange FA Cup",
+    null,
+    "https://www.bfa.co.bw/2942/orange-fa-cup-returns/"
+  ],
+  [
+    "gy-elite-league",
+    "GUY",
+    "GFF Elite League",
+    1,
+    "https://www.guyanafootball.org/gff-elite-league-season-8-successfully-kicks-off-den-amstel-fc-and-gdf-fc-secure-opening-night-victories/"
+  ],
+  [
+    "gy-federation-cup",
+    "GUY",
+    "Federation Cup",
+    null,
+    "https://www.guyanafootball.org/event/1687/"
   ]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({

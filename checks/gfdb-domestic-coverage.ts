@@ -122,5 +122,21 @@ assert.ok(batch3DRows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.revie
 assert.equal(getCompetition('id-ileague-cup')?.kind,'league-cup');
 assert.ok(report.associations.find(a=>a.fifaCode==='IDN')?.extraCompetitionIds.includes('id-ileague-cup'));
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=235);
+// Priority 3E: sourced identities, explicit gaps, future scheduled cup and extra league cups.
+const batch3E=["PRK","SDN","FRO","AZE","RWA","ZIM","CYP","SUR","NAM","MWI","SLE","NCA","MAS","KUW","PHI","DOM","CGO","BDI","BOT","GUY"];
+const batch3ERows=report.associations.filter(a=>batch3E.includes(a.fifaCode)).flatMap(a=>a.rows);
+assert.equal(batch3ERows.length,40);
+assert.equal(batch3ERows.filter(r=>r.status==='VERIFIED_IDENTITY').length,35);
+assert.deepEqual(batch3ERows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),['DOM:national-cup','PHI:national-cup','PRK:national-cup','SDN:national-cup']);
+assert.deepEqual(batch3ERows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode+':'+r.slot),['PRK:league-1']);
+assert.ok(batch3ERows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.reviewNotes.length>0));
+assert.equal(getCompetition('kp-premier-league')?.evidence,'UNKNOWN');
+assert.equal(getCompetition('mw-premiership')?.tier,1);
+assert.equal(getCompetition('mw-presidential-fa-cup')?.kind,'national-cup');
+for(const [code,id] of [['PRK','kp-fa-cup-top-four'],['ZIM','zw-chibuku-super-cup'],['DOM','do-copa-ldf'],['GUY','gy-elite-league-cup']]) {
+ assert.equal(getCompetition(id)?.kind,'league-cup');
+ assert.ok(report.associations.find(a=>a.fifaCode===code)?.extraCompetitionIds.includes(id));
+}
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=270);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
