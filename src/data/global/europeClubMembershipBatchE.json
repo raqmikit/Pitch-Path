@@ -1,0 +1,793 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "leagues": [
+    {
+      "competitionId": "be-pro",
+      "tier": 1,
+      "associationId": "fa-bel",
+      "seasonName": "Jupiler Pro League",
+      "sourceUrl": "https://www.proleague.be/jpl-clubs",
+      "status": "VERIFIED",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "be-cercle-brugge",
+          "name": "Cercle Brugge",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-club-brugge",
+          "name": "Club Brugge",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-gent",
+          "name": "KAA Gent",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-genk",
+          "name": "KRC Genk",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-kortrijk",
+          "name": "KV Kortrijk",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-mechelen",
+          "name": "KV Mechelen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-westerlo",
+          "name": "KVC Westerlo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-lommel",
+          "name": "Lommel SK",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-oh-leuven",
+          "name": "OH Leuven",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-raal-la-louviere",
+          "name": "RAAL La Louvière",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-antwerp",
+          "name": "Royal Antwerp FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-union-saint-gilloise",
+          "name": "Royale Union Saint-Gilloise",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-anderlecht",
+          "name": "RSC Anderlecht",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-beveren",
+          "name": "SK Beveren",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-charleroi",
+          "name": "Sporting Charleroi",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-standard-liege",
+          "name": "Standard de Liège",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-sint-truiden",
+          "name": "STVV",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-zulte-waregem",
+          "name": "SV Zulte Waregem",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "be-challenger",
+      "tier": 2,
+      "associationId": "fa-bel",
+      "seasonName": "Challenger Pro League",
+      "sourceUrl": "https://www.proleague.be/cpl-clubs",
+      "status": "VERIFIED",
+      "expectedTeams": 15,
+      "teams": [
+        {
+          "id": "be-club-nxt",
+          "name": "Club NXT",
+          "parentClubId": "be-club-brugge",
+          "newReference": false
+        },
+        {
+          "id": "be-dender",
+          "name": "FCV Dender EH",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-jong-genk",
+          "name": "Jong Genk",
+          "parentClubId": "be-genk",
+          "newReference": false
+        },
+        {
+          "id": "be-jong-gent",
+          "name": "Jong KAA Gent",
+          "parentClubId": "be-gent",
+          "newReference": false
+        },
+        {
+          "id": "be-beerschot",
+          "name": "K. Beerschot VA",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-lierse",
+          "name": "K. Lierse S.K.",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-eupen",
+          "name": "KAS Eupen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-lokeren",
+          "name": "KSC Lokeren",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-patro-eisden",
+          "name": "Patro Eisden Maasmechelen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-rfc-liege",
+          "name": "RFC Liège",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-seraing",
+          "name": "RFC Seraing",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-virton",
+          "name": "Royal Excelsior Virton",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-francs-borains",
+          "name": "Royal Francs Borains",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-rsca-futures",
+          "name": "RSCA Futures",
+          "parentClubId": "be-anderlecht",
+          "newReference": false
+        },
+        {
+          "id": "be-sporting-hasselt",
+          "name": "Sporting Hasselt",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "be-national-vv",
+      "tier": 3,
+      "associationId": "fa-bel",
+      "seasonName": "Nationale 1 VV",
+      "sourceUrl": "https://www.voetbalexpress.be/seizoen2026-2027/reeksindelingen.html",
+      "status": "SECONDARY_PENDING",
+      "expectedTeams": 16,
+      "officialUrl": "https://www.voetbalvlaanderen.be/competitie/CHP_134760/overzicht",
+      "corroboratingSourceUrl": "https://newikis.com/fr/Championnat_de_Belgique_de_football_de_troisi%C3%A8me_division_2026-2027",
+      "teams": [
+        {
+          "id": "be-heist",
+          "name": "KSK Heist",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-mandel-united",
+          "name": "FC Mandel United",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "be-harelbeke",
+          "name": "RC Harelbeke",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "be-oh-leuven-b",
+          "name": "OH Leuven B",
+          "parentClubId": "be-oh-leuven",
+          "newReference": true
+        },
+        {
+          "id": "be-lyra-lierse",
+          "name": "K Lyra-Lierse",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-knokke",
+          "name": "R Knokke FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-tienen",
+          "name": "KVK Tienen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-dessel-sport",
+          "name": "KFC Dessel Sport",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-cercle-brugge-b",
+          "name": "Cercle Brugge B",
+          "parentClubId": "be-cercle-brugge",
+          "newReference": true
+        },
+        {
+          "id": "be-hoogstraten",
+          "name": "Hoogstraten VV",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-merelbeke",
+          "name": "KFC Merelbeke",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-thes-sport",
+          "name": "Thes Sport",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-houtvenne",
+          "name": "KFC Houtvenne",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-belisia-bilzen",
+          "name": "Belisia Bilzen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-roeselare",
+          "name": "SK Roeselare",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "be-zelzate",
+          "name": "KVV Zelzate",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "be-national-acff",
+      "tier": 3,
+      "associationId": "fa-bel",
+      "seasonName": "Nationale 1 FFA",
+      "sourceUrl": "https://www.voetbalexpress.be/seizoen2026-2027/ffapagina.html",
+      "status": "SECONDARY_PENDING",
+      "expectedTeams": 12,
+      "officialUrl": "https://www.ffa.be/competition/CHP_130625/apercu",
+      "corroboratingSourceUrl": "https://newikis.com/fr/Championnat_de_Belgique_de_football_de_troisi%C3%A8me_division_2026-2027",
+      "teams": [
+        {
+          "id": "be-onhaye",
+          "name": "RCS Onhaye",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "be-rwdm-brussels",
+          "name": "RWDM Brussels",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-rochefort",
+          "name": "Union Rochefortoise",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-standard-liege-b",
+          "name": "SL16 FC",
+          "parentClubId": "be-standard-liege",
+          "newReference": true
+        },
+        {
+          "id": "be-mons",
+          "name": "RAEC Mons",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-union-saint-gilloise-b",
+          "name": "Union SG U23",
+          "parentClubId": "be-union-saint-gilloise",
+          "newReference": false
+        },
+        {
+          "id": "be-habay-la-neuve",
+          "name": "RSC Habay-la-Neuve",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "be-olympic-charleroi",
+          "name": "Olympic Charleroi",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-tubize-braine",
+          "name": "Royale Union Tubize-Braine",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "be-flenu",
+          "name": "FC Flénu",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "be-charleroi-b",
+          "name": "Zébra Élites",
+          "parentClubId": "be-charleroi",
+          "newReference": true
+        },
+        {
+          "id": "be-meux",
+          "name": "RFC Meux",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "nl-eredivisie",
+      "tier": 1,
+      "associationId": "fa-ned",
+      "seasonName": "Eredivisie",
+      "sourceUrl": "https://eredivisie.nl/competitie/stand/",
+      "status": "VERIFIED",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "nl-ado-den-haag",
+          "name": "ADO Den Haag",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-ajax",
+          "name": "Ajax",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-az",
+          "name": "AZ",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-excelsior",
+          "name": "Excelsior Rotterdam",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-fc-groningen",
+          "name": "FC Groningen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-fc-twente",
+          "name": "FC Twente",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-fc-utrecht",
+          "name": "FC Utrecht",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-feyenoord",
+          "name": "Feyenoord",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-fortuna-sittard",
+          "name": "Fortuna Sittard",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-go-ahead-eagles",
+          "name": "Go Ahead Eagles",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-nec-nijmegen",
+          "name": "NEC Nijmegen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-pec-zwolle",
+          "name": "PEC Zwolle",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-psv",
+          "name": "PSV",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-cambuur",
+          "name": "SC Cambuur",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-sc-heerenveen",
+          "name": "SC Heerenveen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-sparta-rotterdam",
+          "name": "Sparta Rotterdam",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-telstar",
+          "name": "Telstar",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-willem-ii",
+          "name": "Willem II",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "nl-eerste",
+      "tier": 2,
+      "associationId": "fa-ned",
+      "seasonName": "Eerste Divisie",
+      "sourceUrl": "https://www.knvb.nl/competities/keuken-kampioen-divisie/stand",
+      "status": "VERIFIED",
+      "expectedTeams": 20,
+      "teams": [
+        {
+          "id": "nl-almere-city",
+          "name": "Almere City FC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-de-graafschap",
+          "name": "De Graafschap",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-fc-den-bosch",
+          "name": "FC Den Bosch",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-fc-dordrecht",
+          "name": "FC Dordrecht",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-fc-eindhoven",
+          "name": "FC Eindhoven",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-fc-emmen",
+          "name": "FC Emmen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-fc-volendam",
+          "name": "FC Volendam",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-helmond-sport",
+          "name": "Helmond Sport",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-heracles-almelo",
+          "name": "Heracles Almelo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-jong-ajax",
+          "name": "Jong Ajax",
+          "parentClubId": "nl-ajax",
+          "newReference": false
+        },
+        {
+          "id": "nl-jong-az",
+          "name": "Jong AZ",
+          "parentClubId": "nl-az",
+          "newReference": false
+        },
+        {
+          "id": "nl-jong-psv",
+          "name": "Jong PSV",
+          "parentClubId": "nl-psv",
+          "newReference": false
+        },
+        {
+          "id": "nl-jong-utrecht",
+          "name": "Jong FC Utrecht",
+          "parentClubId": "nl-fc-utrecht",
+          "newReference": false
+        },
+        {
+          "id": "nl-mvv-maastricht",
+          "name": "MVV Maastricht",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-nac-breda",
+          "name": "NAC Breda",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-rkc-waalwijk",
+          "name": "RKC Waalwijk",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-roda-jc",
+          "name": "Roda JC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-top-oss",
+          "name": "TOP Oss",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-vvv-venlo",
+          "name": "VVV-Venlo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-vitesse",
+          "name": "Vitesse",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "nl-tweede",
+      "tier": 3,
+      "associationId": "fa-ned",
+      "seasonName": "Tweede Divisie",
+      "sourceUrl": "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+      "status": "VERIFIED",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "nl-afc",
+          "name": "AFC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-barendrecht",
+          "name": "Barendrecht",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-de-treffers",
+          "name": "De Treffers",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-gvvv",
+          "name": "GVVV",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-hhc-hardenberg",
+          "name": "HHC Hardenberg",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-hsv-hoek",
+          "name": "Hoek",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-ijsselmeervogels",
+          "name": "IJsselmeervogels",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-jong-almere-city",
+          "name": "Jong Almere City",
+          "parentClubId": "nl-almere-city",
+          "newReference": false
+        },
+        {
+          "id": "nl-jong-sparta-rotterdam",
+          "name": "Jong Sparta Rotterdam",
+          "parentClubId": "nl-sparta-rotterdam",
+          "newReference": false
+        },
+        {
+          "id": "nl-katwijk",
+          "name": "Katwijk",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-kloetinge",
+          "name": "Kloetinge",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "nl-koninklijke-hfc",
+          "name": "Koninklijke HFC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-kozakken-boys",
+          "name": "Kozakken Boys",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-quick-boys",
+          "name": "Quick Boys",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-rijnsburgse-boys",
+          "name": "Rijnsburgse Boys",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-rohda-raalte",
+          "name": "Rohda Raalte",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "nl-spakenburg",
+          "name": "Spakenburg",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "nl-rkav-volendam",
+          "name": "RKAV Volendam",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Official Pro League current club lists, Eredivisie standings, KNVB Eerste Divisie standings and KNVB Tweede Divisie season allocation PDF (page 1) reviewed. Belgian tier 3 official pages inaccessible or empty, so 28 candidates remain secondary pending and are not admitted.",
+    "RKAV Volendam and FC Volendam are separate clubs. Existing IDs retained; reserve parents are explicit."
+  ]
+}
