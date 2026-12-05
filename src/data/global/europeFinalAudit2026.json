@@ -1,0 +1,1284 @@
+{
+  "baseCommit": "16de8564decf23e57d300155a24c054760425495",
+  "checkedOn": "2026-12-05",
+  "status": "STRUCTURAL_COVERAGE_COMPLETE_DIRECT_SOURCE_LIMITATIONS_REMAIN",
+  "scope": "Cumulative roster and membership audit, not a fresh independent retrieval of every federation source or a declaration of full club universe coverage.",
+  "baseline": {
+    "clubReferences": 2192,
+    "memberships": 2840,
+    "verified": 1990,
+    "historical": 41,
+    "unknown": 809,
+    "engineClubs": 849,
+    "currentSeasonEntriesAllTiers": 1991,
+    "currentSeasonGroupsAllTiers": 137
+  },
+  "totals": {
+    "associations": 55,
+    "domesticTier1Associations": 54,
+    "domesticTier2Associations": 52,
+    "groups": 109,
+    "tier1Entries": 735,
+    "tier2Entries": 822,
+    "historicalEntries": 1,
+    "calendar2026Entries": 304,
+    "season2026_27Entries": 1253
+  },
+  "associations": [
+    {
+      "associationId": "fa-alb",
+      "fifaCode": "ALB",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchG.json",
+      "groups": [
+        {
+          "competitionId": "al-superiore",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "al-first-division",
+          "tier": 2,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-and",
+      "fifaCode": "AND",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchL.json",
+      "groups": [
+        {
+          "competitionId": "ad-primera-divisio",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "ad-segona-divisio",
+          "tier": 2,
+          "expectedEntries": 7,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "FAF indexed fixture for both previously pending clubs; direct open still blocked."
+    },
+    {
+      "associationId": "fa-arm",
+      "fifaCode": "ARM",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchI.json",
+      "groups": [
+        {
+          "competitionId": "am-premier-league",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "am-first-league",
+          "tier": 2,
+          "expectedEntries": 14,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-aut",
+      "fifaCode": "AUT",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchA.json",
+      "groups": [
+        {
+          "competitionId": "at-bundesliga",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "at-2-liga",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-aze",
+      "fifaCode": "AZE",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchI.json",
+      "groups": [
+        {
+          "competitionId": "az-premier-league",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "az-first-league",
+          "tier": 2,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-bel",
+      "fifaCode": "BEL",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchE.json",
+      "groups": [
+        {
+          "competitionId": "be-pro",
+          "tier": 1,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "be-challenger",
+          "tier": 2,
+          "expectedEntries": 15,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-bih",
+      "fifaCode": "BIH",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchG.json",
+      "groups": [
+        {
+          "competitionId": "ba-premier-league",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "ba-first-league-fbih",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "ba-first-league-rs",
+          "tier": 2,
+          "expectedEntries": 14,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "Tier 2 regional leagues FBiH and RS."
+    },
+    {
+      "associationId": "fa-blr",
+      "fifaCode": "BLR",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchH.json",
+      "groups": [
+        {
+          "competitionId": "by-premier-league",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "by-first-league",
+          "tier": 2,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-bul",
+      "fifaCode": "BUL",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchF.json",
+      "groups": [
+        {
+          "competitionId": "bg-first-league",
+          "tier": 1,
+          "expectedEntries": 14,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "bg-second-league",
+          "tier": 2,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-cro",
+      "fifaCode": "CRO",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchA.json",
+      "groups": [
+        {
+          "competitionId": "hr-hnl",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "hr-prva-nl",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-cyp",
+      "fifaCode": "CYP",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchK.json",
+      "groups": [
+        {
+          "competitionId": "cy-first-division",
+          "tier": 1,
+          "expectedEntries": 14,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "cy-second-division",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "Later stage groups not inferred; APEA Akrotiri geography retained."
+    },
+    {
+      "associationId": "fa-cze",
+      "fifaCode": "CZE",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchD.json",
+      "groups": [
+        {
+          "competitionId": "cz-first-league",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "cz-second-league",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-den",
+      "fifaCode": "DEN",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchA.json",
+      "groups": [
+        {
+          "competitionId": "dk-superliga",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "dk-first-division",
+          "tier": 2,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-eng",
+      "fifaCode": "ENG",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchD.json",
+      "groups": [
+        {
+          "competitionId": "en-premier",
+          "tier": 1,
+          "expectedEntries": 20,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "en-championship",
+          "tier": 2,
+          "expectedEntries": 24,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-esp",
+      "fifaCode": "ESP",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchC.json",
+      "groups": [
+        {
+          "competitionId": "es-laliga",
+          "tier": 1,
+          "expectedEntries": 20,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "es-segunda",
+          "tier": 2,
+          "expectedEntries": 22,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-est",
+      "fifaCode": "EST",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchJ.json",
+      "groups": [
+        {
+          "competitionId": "ee-premium-liiga",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "ee-esiliiga",
+          "tier": 2,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-fin",
+      "fifaCode": "FIN",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchB.json",
+      "groups": [
+        {
+          "competitionId": "fi-veikkausliiga",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "fi-ykkosliiga",
+          "tier": 2,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-fra",
+      "fifaCode": "FRA",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchC.json",
+      "groups": [
+        {
+          "competitionId": "fr-ligue1",
+          "tier": 1,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "fr-ligue2",
+          "tier": 2,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-fro",
+      "fifaCode": "FRO",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchL.json",
+      "groups": [
+        {
+          "competitionId": "fo-premier-league",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "fo-first-division",
+          "tier": 2,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-geo",
+      "fifaCode": "GEO",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchI.json",
+      "groups": [
+        {
+          "competitionId": "ge-erovnuli",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "ge-erovnuli2",
+          "tier": 2,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-ger",
+      "fifaCode": "GER",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchF.json",
+      "groups": [
+        {
+          "competitionId": "de-bundesliga",
+          "tier": 1,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "de-bundesliga2",
+          "tier": 2,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-gib",
+      "fifaCode": "GIB",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchL.json",
+      "groups": [
+        {
+          "competitionId": "gi-football-league",
+          "tier": 1,
+          "expectedEntries": 11,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": {
+        "status": "NO_SECOND_SENIOR_TIER",
+        "reason": "Reserve League is not second senior tier; later split groups do not create duplicate seasonal memberships.",
+        "sourceUrl": "https://gibraltarfa.com/competitions"
+      },
+      "note": null
+    },
+    {
+      "associationId": "fa-gre",
+      "fifaCode": "GRE",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchE.json",
+      "groups": [
+        {
+          "competitionId": "gr-super",
+          "tier": 1,
+          "expectedEntries": 14,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "gr-super2",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-hun",
+      "fifaCode": "HUN",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchD.json",
+      "groups": [
+        {
+          "competitionId": "hu-nb1",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "hu-nb2",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-irl",
+      "fifaCode": "IRL",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchC.json",
+      "groups": [
+        {
+          "competitionId": "ie-premier-division",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "ie-first-division",
+          "tier": 2,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-isl",
+      "fifaCode": "ISL",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchB.json",
+      "groups": [
+        {
+          "competitionId": "is-besta-deild",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "is-lengjudeild",
+          "tier": 2,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-isr",
+      "fifaCode": "ISR",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchK.json",
+      "groups": [
+        {
+          "competitionId": "il-premier-league",
+          "tier": 1,
+          "expectedEntries": 14,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "il-liga-leumit",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "Sporting association distinct from geography; playoff groups not inferred."
+    },
+    {
+      "associationId": "fa-ita",
+      "fifaCode": "ITA",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchF.json",
+      "groups": [
+        {
+          "competitionId": "it-seriea",
+          "tier": 1,
+          "expectedEntries": 20,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "it-serieb",
+          "tier": 2,
+          "expectedEntries": 20,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-kaz",
+      "fifaCode": "KAZ",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchI.json",
+      "groups": [
+        {
+          "competitionId": "kz-premier-league",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "kz-first-league",
+          "tier": 2,
+          "expectedEntries": 14,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "Calendar year, sporting UEFA distinct from geography."
+    },
+    {
+      "associationId": "fa-kvx",
+      "fifaCode": "KOS",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchG.json",
+      "groups": [
+        {
+          "competitionId": "xk-superliga",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "xk-first-league",
+          "tier": 2,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "Canonical fa-kvx, FIFA KOS; no duplicate association."
+    },
+    {
+      "associationId": "fa-lie",
+      "fifaCode": "LIE",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchA.json",
+      "groups": [],
+      "exception": {
+        "status": "NO_DOMESTIC_LEAGUE",
+        "reason": "Liechtenstein clubs compete in the Swiss pyramid; FC Vaduz in Swiss competition, not a fictional domestic league. Other Liechtenstein teams in lower Swiss tiers are outside this scope.",
+        "sourceUrl": "https://www.uefa.com/nationalassociations/lie/"
+      },
+      "note": null
+    },
+    {
+      "associationId": "fa-ltu",
+      "fifaCode": "LTU",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchJ.json",
+      "groups": [
+        {
+          "competitionId": "lt-a-lyga",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 1
+        },
+        {
+          "competitionId": "lt-first-league",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "10 original entrants, 9 completing; Riteriai HISTORICAL after expulsion and annulment."
+    },
+    {
+      "associationId": "fa-lux",
+      "fifaCode": "LUX",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchL.json",
+      "groups": [
+        {
+          "competitionId": "lu-national-division",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "lu-promotion-honneur",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-lva",
+      "fifaCode": "LVA",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchJ.json",
+      "groups": [
+        {
+          "competitionId": "lv-virsliga",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "lv-first-league",
+          "tier": 2,
+          "expectedEntries": 14,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-mda",
+      "fifaCode": "MDA",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchH.json",
+      "groups": [
+        {
+          "competitionId": "md-super-liga",
+          "tier": 1,
+          "expectedEntries": 8,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "md-liga1-a",
+          "tier": 2,
+          "expectedEntries": 6,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "md-liga1-b",
+          "tier": 2,
+          "expectedEntries": 6,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "Tier 2 phase I groups A/B; later stage allocations require separate evidence."
+    },
+    {
+      "associationId": "fa-mkd",
+      "fifaCode": "MKD",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchG.json",
+      "groups": [
+        {
+          "competitionId": "mk-first-league",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "mk-second-league",
+          "tier": 2,
+          "expectedEntries": 14,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-mlt",
+      "fifaCode": "MLT",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchK.json",
+      "groups": [
+        {
+          "competitionId": "mt-premier-league",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "mt-challenge-league",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "Opening Round top/bottom groups are stage metadata."
+    },
+    {
+      "associationId": "fa-mne",
+      "fifaCode": "MNE",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchG.json",
+      "groups": [
+        {
+          "competitionId": "me-first-league",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "me-second-league",
+          "tier": 2,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-ned",
+      "fifaCode": "NED",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchE.json",
+      "groups": [
+        {
+          "competitionId": "nl-eredivisie",
+          "tier": 1,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "nl-eerste",
+          "tier": 2,
+          "expectedEntries": 20,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-nir",
+      "fifaCode": "NIR",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchC.json",
+      "groups": [
+        {
+          "competitionId": "nir-premiership",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "nir-championship",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-nor",
+      "fifaCode": "NOR",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchB.json",
+      "groups": [
+        {
+          "competitionId": "no-eliteserien",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "no-obos",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-pol",
+      "fifaCode": "POL",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchD.json",
+      "groups": [
+        {
+          "competitionId": "pl-ekstraklasa",
+          "tier": 1,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "pl-i-liga",
+          "tier": 2,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-por",
+      "fifaCode": "POR",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchD.json",
+      "groups": [
+        {
+          "competitionId": "pt-primeira",
+          "tier": 1,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "pt-segunda",
+          "tier": 2,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-rou",
+      "fifaCode": "ROU",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchF.json",
+      "groups": [
+        {
+          "competitionId": "ro-superliga",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "ro-liga2",
+          "tier": 2,
+          "expectedEntries": 22,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-rus",
+      "fifaCode": "RUS",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchH.json",
+      "groups": [
+        {
+          "competitionId": "ru-premier-league",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "ru-first-league",
+          "tier": 2,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "Domestic registration separate from UEFA suspension."
+    },
+    {
+      "associationId": "fa-sco",
+      "fifaCode": "SCO",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchC.json",
+      "groups": [
+        {
+          "competitionId": "sco-premiership",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "sco-championship",
+          "tier": 2,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-smr",
+      "fifaCode": "SMR",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchL.json",
+      "groups": [
+        {
+          "competitionId": "sm-campionato",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": {
+        "status": "NO_SECOND_SENIOR_TIER",
+        "reason": "Single senior championship; federation-operated Academy U22 is a development participant.",
+        "sourceUrl": "https://www.fsgc.sm/en/league/national-activity/1"
+      },
+      "note": "Academy U22 federation operator."
+    },
+    {
+      "associationId": "fa-srb",
+      "fifaCode": "SRB",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchF.json",
+      "groups": [
+        {
+          "competitionId": "rs-superliga",
+          "tier": 1,
+          "expectedEntries": 14,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "rs-prva-liga",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-sui",
+      "fifaCode": "SUI",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeClubMembershipBatchA.json",
+      "groups": [
+        {
+          "competitionId": "ch-super-league",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "ch-challenge-league",
+          "tier": 2,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "FC Vaduz association fa-lie, organizer fa-sui."
+    },
+    {
+      "associationId": "fa-svk",
+      "fifaCode": "SVK",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchD.json",
+      "groups": [
+        {
+          "competitionId": "sk-first-league",
+          "tier": 1,
+          "expectedEntries": 12,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "sk-second-league",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-svn",
+      "fifaCode": "SVN",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchF.json",
+      "groups": [
+        {
+          "competitionId": "si-prvaliga",
+          "tier": 1,
+          "expectedEntries": 10,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "si-second-league",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-swe",
+      "fifaCode": "SWE",
+      "edition": "2026",
+      "sourceSnapshot": "europeRemainingBatchB.json",
+      "groups": [
+        {
+          "competitionId": "se-allsvenskan",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "se-superettan",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-tur",
+      "fifaCode": "TUR",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchE.json",
+      "groups": [
+        {
+          "competitionId": "tr-super",
+          "tier": 1,
+          "expectedEntries": 18,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "tr-first",
+          "tier": 2,
+          "expectedEntries": 20,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-ukr",
+      "fifaCode": "UKR",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchH.json",
+      "groups": [
+        {
+          "competitionId": "ua-premier-league",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "ua-first-league",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": null
+    },
+    {
+      "associationId": "fa-wal",
+      "fifaCode": "WAL",
+      "edition": "2026/27",
+      "sourceSnapshot": "europeRemainingBatchC.json",
+      "groups": [
+        {
+          "competitionId": "wal-cymru-premier",
+          "tier": 1,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "wal-cymru-north",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        },
+        {
+          "competitionId": "wal-cymru-south",
+          "tier": 2,
+          "expectedEntries": 16,
+          "historicalEntries": 0
+        }
+      ],
+      "exception": null,
+      "note": "Tier 2 Cymru North and South; cross-border identity retained."
+    }
+  ],
+  "uefa": {
+    "uniqueParticipantKeys": 237,
+    "leaguePhaseKeys": 108,
+    "competitionRows": 322,
+    "byCompetition": {
+      "ucl": 81,
+      "europa": 76,
+      "conference": 165
+    },
+    "officialCurrentPages": [
+      "https://www.uefa.com/uefachampionsleague/clubs/",
+      "https://www.uefa.com/uefaeuropaleague/clubs/",
+      "https://www.uefa.com/uefaconferenceleague/clubs/"
+    ],
+    "scope": "Reconciliation of existing immutable inventory; current official pages reviewed for league-phase groups, no new qualification or results imported."
+  },
+  "evidenceReviews": [
+    {
+      "clubIds": [
+        "ad-city-escaldes",
+        "ad-atletic-america"
+      ],
+      "competitionId": "ad-segona-divisio",
+      "edition": "2026/27",
+      "status": "OFFICIAL_INDEXED_FIXTURE_CORROBORATED_DIRECT_OPEN_BLOCKED",
+      "dateOfFixture": "2026-11-22",
+      "officialIndexedFixtureUrl": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&codgrupo=732800&fecha_filtrada=2026-11-22+12%3A00%3A00&id_evento=732799&jornada=9&tipo=3&ver_evento=1",
+      "officialCalendarUrl": "https://www.faf.ad/pnfg/",
+      "officialCupIdentityUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768",
+      "secondaryFixtureUrl": "https://www.lapreferente.com/index.php?IDpartido=4965258",
+      "secondaryFullLeagueUrl": "https://orcascore.com/en/league/segona-divisio?tab=standings",
+      "note": "Indexed FAF fixture names both clubs, round 9 and date. FAF November calendar identifies round 9 of Lliga Grup Pirineu on that date; independent senior second-tier match sheet confirms pair and date. Direct navigation redirects to login. No full direct federation league table read. Prior basis retained."
+    }
+  ],
+  "remainingReview": [
+    "Fresh federation-direct retrieval for Andorra tier 2 full table; official indexed match evidence now supports both previously pending clubs.",
+    "Prior club-published/official indexed evidence limitations in Armenia tier 2, Kosovo and other cumulative sources remain as described in source snapshots; no claim that all 55 federation sites were freshly accessed.",
+    "Later split-stage allocations and post-season promotions are not guessed; stage metadata remains separate from season membership.",
+    "TypeScript and regression execution deferred; no network access to clone repo in local execution environment."
+  ]
+}

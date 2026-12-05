@@ -165,12 +165,20 @@
           "name": "City Escaldes FC",
           "parentClubId": null,
           "developmentOperatorAssociationId": null,
-          "evidenceSourceUrl": "https://orcascore.com/en/league/segona-divisio?tab=standings",
-          "sourceBasis": "OFFICIAL_CUP_IDENTITY_AND_FULL_SECONDARY_TABLE",
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&codgrupo=732800&fecha_filtrada=2026-11-22+12%3A00%3A00&id_evento=732799&jornada=9&tipo=3&ver_evento=1",
+          "sourceBasis": "OFFICIAL_INDEXED_FIXTURE_AND_FULL_SECONDARY_TABLE",
           "supportingSourceUrls": [
             "https://orcascore.com/en/league/segona-divisio?tab=standings",
-            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768"
-          ]
+            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768",
+            "https://www.faf.ad/pnfg/",
+            "https://www.lapreferente.com/index.php?IDpartido=4965258"
+          ],
+          "evidenceReview": {
+            "checkedOn": "2026-12-05",
+            "previousSourceBasis": "OFFICIAL_CUP_IDENTITY_AND_FULL_SECONDARY_TABLE",
+            "previousEvidenceSourceUrl": "https://orcascore.com/en/league/segona-divisio?tab=standings",
+            "status": "OFFICIAL_INDEXED_FIXTURE_CORROBORATED_DIRECT_OPEN_BLOCKED"
+          }
         },
         {
           "id": "ad-fc-santa-coloma-b",
@@ -189,12 +197,20 @@
           "name": "CF Atlètic Amèrica",
           "parentClubId": null,
           "developmentOperatorAssociationId": null,
-          "evidenceSourceUrl": "https://orcascore.com/en/league/segona-divisio?tab=standings",
-          "sourceBasis": "OFFICIAL_CUP_IDENTITY_AND_FULL_SECONDARY_TABLE",
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&codgrupo=732800&fecha_filtrada=2026-11-22+12%3A00%3A00&id_evento=732799&jornada=9&tipo=3&ver_evento=1",
+          "sourceBasis": "OFFICIAL_INDEXED_FIXTURE_AND_FULL_SECONDARY_TABLE",
           "supportingSourceUrls": [
             "https://orcascore.com/en/league/segona-divisio?tab=standings",
-            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768"
-          ]
+            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768",
+            "https://www.faf.ad/pnfg/",
+            "https://www.lapreferente.com/index.php?IDpartido=4965258"
+          ],
+          "evidenceReview": {
+            "checkedOn": "2026-12-05",
+            "previousSourceBasis": "OFFICIAL_CUP_IDENTITY_AND_FULL_SECONDARY_TABLE",
+            "previousEvidenceSourceUrl": "https://orcascore.com/en/league/segona-divisio?tab=standings",
+            "status": "OFFICIAL_INDEXED_FIXTURE_CORROBORATED_DIRECT_OPEN_BLOCKED"
+          }
         }
       ]
     },
@@ -1154,6 +1170,7 @@
     "As of 2026-12-05, all five remaining association rosters located. 7 of 8 leagues backed by complete official tables/fixture lists. Andorra second tier full seven-team table is from OrcaScore; five participants directly confirmed by FAF senior second-tier match sheets, City Escaldes and Atlètic Amèrica corroborated as official 2026/27 cup entries plus full secondary league standings; federation league table redirects to login in this retrieval. No claim of complete official-only second-tier verification. All seven identities and reserve relationship documented; mark two remaining direct league confirmations explicitly for audit.",
     "Faroe Islands uses calendar season 2026 (not 2026/27). FSF opening fixtures list both divisions in full; second-tier reserve suffixes and completed-season table corroborated by RSSSF. Five reserves in Faroese second tier, one in Andorra second tier.",
     "Gibraltar post-split championship six/challenge five only assigned after twenty regular-season matches; no guessed group membership. San Marino single league includes federation development side; no second senior tier invented. Liechtenstein has no domestic league. All five associations geographically Europe, sporting UEFA.",
-    "UEFA mappings reconcile the existing immutable 237-club inventory, including 17 previously missing keys; 108 league-phase identities fully linked. No claim of re-verifying all historic UEFA stage allocations. Identity reference coverage is distinct from playable teams and from full world football club coverage."
+    "UEFA mappings reconcile the existing immutable 237-club inventory, including 17 previously missing keys; 108 league-phase identities fully linked. No claim of re-verifying all historic UEFA stage allocations. Identity reference coverage is distinct from playable teams and from full world football club coverage.",
+    "Europe Final Audit 2026-12-05: supersedes earlier evidence gap for City Escaldes and Atlètic Amèrica only. Indexed FAF November 22 round-9 match shows both teams; official calendar identifies Lliga Grup Pirineu round 9 on that date, independently corroborated by senior league match record. Direct open redirects to login; complete direct federation table not retrieved. Original source and basis retained per team. No IDs, editions or membership counts altered."
   ]
 }
