@@ -1,0 +1,1039 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "leagues": [
+    {
+      "competitionId": "de-bundesliga",
+      "tier": 1,
+      "associationId": "fa-ger",
+      "seasonName": "Bundesliga",
+      "sourceUrl": "https://www.bundesliga.com/en/bundesliga/clubs",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "de-bayern",
+          "name": "FC Bayern München",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-dortmund",
+          "name": "Borussia Dortmund",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-leipzig",
+          "name": "RB Leipzig",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-stuttgart",
+          "name": "VfB Stuttgart",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-tsg-hoffenheim",
+          "name": "TSG Hoffenheim",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-leverkusen",
+          "name": "Bayer 04 Leverkusen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-freiburg",
+          "name": "SC Freiburg",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-frankfurt",
+          "name": "Eintracht Frankfurt",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-fc-augsburg",
+          "name": "FC Augsburg",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-mainz-05",
+          "name": "1. FSV Mainz 05",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-union-berlin",
+          "name": "1. FC Union Berlin",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-borussia-monchengladbach",
+          "name": "Borussia Mönchengladbach",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-hsv",
+          "name": "Hamburger SV",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-koln",
+          "name": "1. FC Köln",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-werder-bremen",
+          "name": "SV Werder Bremen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-schalke",
+          "name": "FC Schalke 04",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-sv-elversberg",
+          "name": "SV Elversberg",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-sc-paderborn",
+          "name": "SC Paderborn 07",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "de-bundesliga2",
+      "tier": 2,
+      "associationId": "fa-ger",
+      "seasonName": "2. Bundesliga",
+      "sourceUrl": "https://www.bundesliga.com/en/2bundesliga/clubs",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "de-wolfsburg",
+          "name": "VfL Wolfsburg",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-fc-heidenheim",
+          "name": "1. FC Heidenheim 1846",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-fc-st-pauli",
+          "name": "FC St. Pauli",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-hannover",
+          "name": "Hannover 96",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-darmstadt-98",
+          "name": "SV Darmstadt 98",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-1-fc-kaiserslautern",
+          "name": "1. FC Kaiserslautern",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-hertha",
+          "name": "Hertha BSC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-nurnberg",
+          "name": "1. FC Nürnberg",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-vfl-bochum",
+          "name": "VfL Bochum",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-karlsruhe",
+          "name": "Karlsruher SC",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-dynamo-dresden",
+          "name": "SG Dynamo Dresden",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-holstein-kiel",
+          "name": "Holstein Kiel",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-arminia-bielefeld",
+          "name": "DSC Arminia Bielefeld",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-1-fc-magdeburg",
+          "name": "1. FC Magdeburg",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-eintracht-braunschweig",
+          "name": "Eintracht Braunschweig",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-spvgg-greuther-furth",
+          "name": "SpVgg Greuther Fürth",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-energie-cottbus",
+          "name": "FC Energie Cottbus",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-vfl-osnabruck",
+          "name": "VfL Osnabrück",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "de-liga3",
+      "tier": 3,
+      "associationId": "fa-ger",
+      "seasonName": "3. Liga",
+      "sourceUrl": "https://www.dfb.de/news/teilnehmerfeld-der-3-liga-steht-fest-havelse-rueckt-fuer-1860-nach/",
+      "expectedTeams": 20,
+      "teams": [
+        {
+          "id": "de-dusseldorf",
+          "name": "Fortuna Düsseldorf",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-preu-en-munster",
+          "name": "SC Preußen Münster",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-rot-weiss-essen",
+          "name": "Rot-Weiss Essen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-msv-duisburg",
+          "name": "MSV Duisburg",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-hansa-rostock",
+          "name": "Hansa Rostock",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-sc-verl",
+          "name": "SC Verl",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-alemannia-aachen",
+          "name": "Alemannia Aachen",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-wehen-wiesbaden",
+          "name": "SV Wehen Wiesbaden",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-sv-waldhof-mannheim",
+          "name": "SV Waldhof Mannheim",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-viktoria-koln",
+          "name": "FC Viktoria Köln",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-fc-ingolstadt",
+          "name": "FC Ingolstadt",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-jahn-regensburg",
+          "name": "SSV Jahn Regensburg",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-vfb-stuttgart-ii",
+          "name": "VfB Stuttgart II",
+          "parentClubId": "de-stuttgart",
+          "newReference": false
+        },
+        {
+          "id": "de-1-fc-saarbrucken",
+          "name": "1. FC Saarbrücken",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-tsg-hoffenheim-ii",
+          "name": "TSG Hoffenheim II",
+          "parentClubId": "de-tsg-hoffenheim",
+          "newReference": false
+        },
+        {
+          "id": "de-tsv-havelse",
+          "name": "TSV Havelse",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "de-sv-meppen",
+          "name": "SV Meppen",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "de-fortuna-koln",
+          "name": "SC Fortuna Köln",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "de-sonnenhof-grossaspach",
+          "name": "SG Sonnenhof Großaspach",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "de-wurzburger-kickers",
+          "name": "FC Würzburger Kickers",
+          "parentClubId": null,
+          "newReference": true
+        }
+      ]
+    },
+    {
+      "competitionId": "it-seriea",
+      "tier": 1,
+      "associationId": "fa-ita",
+      "seasonName": "Serie A Enilive",
+      "sourceUrl": "https://www.legaseriea.it/serie-a?lang=en",
+      "expectedTeams": 20,
+      "teams": [
+        {
+          "id": "it-atalanta",
+          "name": "Atalanta",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-bologna",
+          "name": "Bologna",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-cagliari",
+          "name": "Cagliari",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-como",
+          "name": "Como",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-fiorentina",
+          "name": "Fiorentina",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-frosinone",
+          "name": "Frosinone",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-genoa",
+          "name": "Genoa",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-inter",
+          "name": "Inter",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-juventus",
+          "name": "Juventus",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-lazio",
+          "name": "Lazio",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-lecce",
+          "name": "Lecce",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-milan",
+          "name": "Milan",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-monza",
+          "name": "Monza",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-napoli",
+          "name": "Napoli",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-parma",
+          "name": "Parma",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-roma",
+          "name": "Roma",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-sassuolo",
+          "name": "Sassuolo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-torino",
+          "name": "Torino",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-udinese",
+          "name": "Udinese",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-venezia",
+          "name": "Venezia",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "it-serieb",
+      "tier": 2,
+      "associationId": "fa-ita",
+      "seasonName": "Serie BKT",
+      "sourceUrl": "https://www.legab.it/news/serie-bkt-2026-2027-curiosita-e-statistiche-delle-20-squadre",
+      "expectedTeams": 20,
+      "teams": [
+        {
+          "id": "it-arezzo",
+          "name": "Arezzo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-ascoli",
+          "name": "Ascoli",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-avellino",
+          "name": "Avellino",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-benevento",
+          "name": "Benevento",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-carrarese",
+          "name": "Carrarese",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-catanzaro",
+          "name": "Catanzaro",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-cesena",
+          "name": "Cesena",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-cremonese",
+          "name": "Cremonese",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-empoli",
+          "name": "Empoli",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-hellas-verona",
+          "name": "Hellas Verona",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-juve-stabia",
+          "name": "Juve Stabia",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-vicenza",
+          "name": "L.R. Vicenza",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-mantova",
+          "name": "Mantova",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-modena",
+          "name": "Modena",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-padova",
+          "name": "Padova",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-palermo",
+          "name": "Palermo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-pisa",
+          "name": "Pisa",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-sampdoria",
+          "name": "Sampdoria",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-sudtirol",
+          "name": "Südtirol",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-virtus-entella",
+          "name": "Virtus Entella",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "it-seriec-a",
+      "tier": 3,
+      "associationId": "fa-ita",
+      "seasonName": "Serie C Sky Wifi — Girone A",
+      "sourceUrl": "https://www.seriec.com/clubs",
+      "expectedTeams": 20,
+      "supportingSourceUrls": [
+        "https://www.juventus.com/it/news/articoli/serie-c-2026-2027-juventus-next-gen-inserita-nel-girone-a",
+        "https://www.seriec.com/storage/app/media/comunicati/2026-2027/Lega/2627-30L.pdf"
+      ],
+      "teams": [
+        {
+          "id": "it-albinoleffe",
+          "name": "AlbinoLeffe",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-alcione-milano",
+          "name": "Alcione Milano",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-arzignano-valchiampo",
+          "name": "Arzignano Valchiampo",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-carpi",
+          "name": "Carpi",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-cittadella",
+          "name": "Cittadella",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-desenzano",
+          "name": "Desenzano",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "it-dolomiti-bellunesi",
+          "name": "Dolomiti Bellunesi",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-folgore-caratese",
+          "name": "Folgore Caratese",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "it-giana-erminio",
+          "name": "Giana Erminio",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-juventus-next-gen",
+          "name": "Juventus Next Gen",
+          "parentClubId": "it-juventus",
+          "newReference": false
+        },
+        {
+          "id": "it-lecco",
+          "name": "Lecco",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-lumezzane",
+          "name": "Lumezzane",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-novara",
+          "name": "Novara",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-ospitaletto",
+          "name": "Ospitaletto Franciacorta",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-pergolettese",
+          "name": "Pergolettese",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-pro-vercelli",
+          "name": "Pro Vercelli",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-renate",
+          "name": "Renate",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-trento",
+          "name": "Trento",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-treviso",
+          "name": "Treviso",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "it-brescia",
+          "name": "Union Brescia",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "it-seriec-b",
+      "tier": 3,
+      "associationId": "fa-ita",
+      "seasonName": "Serie C Sky Wifi — Girone B",
+      "sourceUrl": "https://www.seriec.com/clubs",
+      "expectedTeams": 20,
+      "supportingSourceUrls": [
+        "https://www.juventus.com/it/news/articoli/serie-c-2026-2027-juventus-next-gen-inserita-nel-girone-a",
+        "https://www.seriec.com/storage/app/media/comunicati/2026-2027/Lega/2627-30L.pdf"
+      ],
+      "teams": [
+        {
+          "id": "it-atalanta-u23",
+          "name": "Atalanta Under 23",
+          "parentClubId": "it-atalanta",
+          "newReference": false
+        },
+        {
+          "id": "it-campobasso",
+          "name": "Campobasso",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-forli",
+          "name": "Forlì",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-grosseto",
+          "name": "Grosseto",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "it-gubbio",
+          "name": "Gubbio",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-guidonia-montecelio",
+          "name": "Guidonia Montecelio",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-latina",
+          "name": "Latina",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-livorno",
+          "name": "Livorno",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-ostiamare",
+          "name": "Ostiamare",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "it-perugia",
+          "name": "Perugia",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-pescara",
+          "name": "Pescara",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-pianese",
+          "name": "Pianese",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-pineto",
+          "name": "Pineto",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-ravenna",
+          "name": "Ravenna",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-reggiana",
+          "name": "Reggiana",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-sambenedettese",
+          "name": "Sambenedettese",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-spezia",
+          "name": "Spezia",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-torres",
+          "name": "Torres",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-vado",
+          "name": "Vado",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "it-vis-pesaro",
+          "name": "Vis Pesaro",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    },
+    {
+      "competitionId": "it-seriec-c",
+      "tier": 3,
+      "associationId": "fa-ita",
+      "seasonName": "Serie C Sky Wifi — Girone C",
+      "sourceUrl": "https://www.seriec.com/clubs",
+      "expectedTeams": 20,
+      "supportingSourceUrls": [
+        "https://www.juventus.com/it/news/articoli/serie-c-2026-2027-juventus-next-gen-inserita-nel-girone-a",
+        "https://www.seriec.com/storage/app/media/comunicati/2026-2027/Lega/2627-30L.pdf"
+      ],
+      "teams": [
+        {
+          "id": "it-team-altamura",
+          "name": "Altamura",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-audace-cerignola",
+          "name": "Audace Cerignola",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-bari",
+          "name": "Bari",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-barletta",
+          "name": "Barletta",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "it-casarano",
+          "name": "Casarano",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-casertana",
+          "name": "Casertana",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-catania",
+          "name": "Catania",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-cavese",
+          "name": "Cavese",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-cosenza",
+          "name": "Cosenza",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-crotone",
+          "name": "Crotone",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-foggia",
+          "name": "Foggia",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-giugliano",
+          "name": "Giugliano",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-inter-u23",
+          "name": "Inter Under 23",
+          "parentClubId": "it-inter",
+          "newReference": false
+        },
+        {
+          "id": "it-monopoli",
+          "name": "Monopoli",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-picerno",
+          "name": "Picerno",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-potenza",
+          "name": "Potenza",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-salernitana",
+          "name": "Salernitana",
+          "parentClubId": null,
+          "newReference": false
+        },
+        {
+          "id": "it-savoia",
+          "name": "Savoia",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "it-scafatese",
+          "name": "Scafatese",
+          "parentClubId": null,
+          "newReference": true
+        },
+        {
+          "id": "it-sorrento",
+          "name": "Sorrento",
+          "parentClubId": null,
+          "newReference": false
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Official DFL Bundesliga club lists, DFB final third-tier admission list, Lega Serie A club list, Lega B season announcement and Lega Pro current club list directly inspected. Serie C group assignments corroborated by Juventus official publication and Lega Pro official notice 30/L (membership roster, visually checked PDF page 1).",
+    "Legacy it-brescia refers to the 2025/26 Serie C candidate entry; reuse as season participant mapping for Union Brescia, not a legal succession claim about Brescia Calcio. Union Brescia was established from Feralpisalò; see https://unionbrescia.com/articolo/nasce-lunion-brescia. Old display name and legacy ID remain untouched.",
+    "TSV Havelse retains third-tier membership after 1860 München failed licensing; no invented current participation for excluded legacy IDs. Five reserve teams linked to parents. No legal identity, finance, player or career data imported."
+  ]
+}

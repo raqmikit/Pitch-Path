@@ -9,6 +9,7 @@ import {IMPORTED_EUROPEAN_TEAMS} from './europeClubImport';
 import {BATCH_C_TEAMS} from './europeClubBatchC';
 import {BATCH_D_TEAMS} from './europeClubBatchD';
 import {BATCH_E_TEAMS} from './europeClubBatchE';
+import {BATCH_F_TEAMS} from './europeClubBatchF';
 export interface ClubSeasonMembership {
  readonly clubId:string;readonly competitionId:string;readonly edition:string|null;
  readonly tier:number;readonly evidence:DataQuality;readonly source:string;readonly checkedOn:string|null;
@@ -57,7 +58,12 @@ export const BATCH_E_2026_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.fre
  if(!c||c.associationId!==t.associationId)throw Error('Missing Batch E club: '+t.id);
  return Object.freeze({clubId:t.id,competitionId:t.competitionId,edition:t.edition,tier:t.tier,evidence:'VERIFIED' as const,source:t.sourceUrl,checkedOn:t.checkedOn,organizerAssociationId:t.associationId,seasonCompetitionName:t.seasonName,participantName:t.name,parentClubId:t.parentClubId});
 }));
-export const REFERENCE_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze([...LEGACY_MEMBERSHIPS,...PREMIER_2026_MEMBERSHIPS,...EUROPE_2026_MEMBERSHIPS,...BATCH_C_2026_MEMBERSHIPS,...BATCH_D_2026_MEMBERSHIPS,...BATCH_E_2026_MEMBERSHIPS]);
+export const BATCH_F_2026_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze(BATCH_F_TEAMS.map(t=>{
+ const c=getClubReference(t.id);
+ if(!c||c.associationId!==t.associationId)throw Error('Missing Batch F club: '+t.id);
+ return Object.freeze({clubId:t.id,competitionId:t.competitionId,edition:t.edition,tier:t.tier,evidence:'VERIFIED' as const,source:t.sourceUrl,checkedOn:t.checkedOn,organizerAssociationId:t.associationId,seasonCompetitionName:t.seasonName,participantName:t.name,parentClubId:t.parentClubId});
+}));
+export const REFERENCE_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze([...LEGACY_MEMBERSHIPS,...PREMIER_2026_MEMBERSHIPS,...EUROPE_2026_MEMBERSHIPS,...BATCH_C_2026_MEMBERSHIPS,...BATCH_D_2026_MEMBERSHIPS,...BATCH_E_2026_MEMBERSHIPS,...BATCH_F_2026_MEMBERSHIPS]);
 const editionKey=(competitionId:string,edition:string|null)=>JSON.stringify([competitionId,edition]);
 const editionIndex=new Map<string,ClubSeasonMembership[]>();
 const historyIndex=new Map<string,ClubSeasonMembership[]>();
