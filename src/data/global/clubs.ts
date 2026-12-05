@@ -3,12 +3,15 @@ import {WORLD_CLUBS,WORLD_COUNTRIES} from '../worldDatabase';
 import {associationForLegacyCountry,type DataQuality} from './governance';
 import {territoryForLegacyCountry} from './territories';
 import {cityForLegacyClub} from './legacyCities';
+import {IMPORTED_EUROPEAN_TEAMS} from './europeClubImport';
 export interface ClubReference {
- readonly id:string;readonly legacyClubId:string;readonly name:string;readonly shortName:string;
+ readonly id:string;readonly legacyClubId:string|null;readonly name:string;readonly shortName:string;
  readonly sex:'male';readonly associationId:string;readonly territoryId:string;
  readonly cityId:string|null;readonly foundedOn:string|null;readonly legalName:string|null;
  readonly historicalNames:readonly string[];readonly licensedCrestUrl:string|null;
  readonly identityQuality:DataQuality;readonly source:string;
+ /** Optional on pre-existing legacy records; explicit on imported participants. */
+ readonly teamKind?:'FIRST_TEAM'|'RESERVE';readonly parentClubId?:string|null;
 }
 export interface ClubLegacySeed {
  readonly clubId:string;readonly stadiumLabel:string|null;readonly stadiumQuality:'UNKNOWN';
@@ -18,12 +21,19 @@ export interface ClubLegacySeed {
  readonly sportingQuality:'ESTIMATED';readonly currencyCode:null;
 }
 const countryById=new Map(WORLD_COUNTRIES.map(c=>[c.id,c]));
-export const CLUB_REFERENCES:readonly ClubReference[]=Object.freeze(WORLD_CLUBS.map(c=>{
+export const LEGACY_CLUB_REFERENCES:readonly ClubReference[]=Object.freeze(WORLD_CLUBS.map(c=>{
  const country=countryById.get(c.countryId);const association=country&&associationForLegacyCountry(country);const territory=country&&territoryForLegacyCountry(country);
  if(!association||!territory)throw Error('Missing club geography: '+c.id);
  return Object.freeze({id:c.id,legacyClubId:c.id,name:c.name,shortName:c.shortName,sex:'male' as const,associationId:association.id,territoryId:territory.id,cityId:cityForLegacyClub(c.id)?.id??null,foundedOn:null,legalName:null,historicalNames:Object.freeze([]),licensedCrestUrl:null,identityQuality:'UNKNOWN' as const,source:'legacy:src/data/worldDatabase.ts'});
 }));
+const legacyIds=new Set(LEGACY_CLUB_REFERENCES.map(c=>c.id));
+export const IMPORTED_CLUB_REFERENCES:readonly ClubReference[]=Object.freeze(IMPORTED_EUROPEAN_TEAMS.map(t=>{
+ if(legacyIds.has(t.id))throw Error('Imported ID conflicts with legacy club: '+t.id);
+ return Object.freeze({id:t.id,legacyClubId:null,name:t.name,shortName:t.name,sex:'male' as const,associationId:t.associationId,territoryId:t.territoryId,cityId:null,foundedOn:null,legalName:null,historicalNames:Object.freeze([]),licensedCrestUrl:null,identityQuality:'UNKNOWN' as const,source:t.sourceUrl,teamKind:t.teamKind,parentClubId:t.parentClubId});
+}));
+export const CLUB_REFERENCES:readonly ClubReference[]=Object.freeze([...LEGACY_CLUB_REFERENCES,...IMPORTED_CLUB_REFERENCES]);
 const ids=new Map(CLUB_REFERENCES.map(c=>[c.id,c]));
+if(ids.size!==CLUB_REFERENCES.length)throw Error('Duplicate club reference ID');
 const seeds=new Map(WORLD_CLUBS.map(c=>[c.id,Object.freeze({clubId:c.id,stadiumLabel:!c.stadium.trim()||['—','-','–'].includes(c.stadium.trim())||c.stadium.includes('افتراضي')?null:c.stadium,stadiumQuality:'UNKNOWN' as const,colours:Object.freeze([c.primaryColor,c.secondaryColor,c.accentColor]),colourQuality:'UNKNOWN' as const,strength:c.strength,transferBudget:c.transferBudget,wageBudgetWeekly:c.wageBudgetWeekly,objectiveAr:c.boardObjectiveAr,targetRank:c.targetMinRank,economicQuality:'ESTIMATED' as const,sportingQuality:'ESTIMATED' as const,currencyCode:null})]));
 export const getClubReference=(id:string)=>ids.get(id);
 export const getClubLegacySeed=(id:string):ClubLegacySeed|undefined=>seeds.get(id);

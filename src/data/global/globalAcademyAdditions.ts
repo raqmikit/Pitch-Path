@@ -981,7 +981,7 @@ const checkedOn='2026-12-05';
 function association(code:string){const a=getAssociationByFifaCode(code);if(!a)throw Error('Missing academy association: '+code);return a;}
 function territory(code:string){const t=territoryForAssociation(association(code).id);if(!t)throw Error('Missing academy territory: '+code);return t;}
 /** Non-playable club identities verified by academy evidence, deliberately outside WORLD_CLUBS. */
-export const ACADEMY_ONLY_CLUB_REFERENCES=Object.freeze(seeds.filter(s=>s.type==='club'&&s.operatorId.startsWith('ref-club-')).map(s=>Object.freeze({id:s.operatorId,name:s.operatorName,associationId:association(s.code).id,territoryId:territory(s.code).id,legacyClubId:null,evidence:'VERIFIED' as const,sourceUrl:s.sourceUrl,checkedOn,playable:false as const})));
+export const ACADEMY_ONLY_CLUB_REFERENCES=Object.freeze(seeds.filter(s=>s.type==='club'&&s.operatorId.startsWith('ref-club-')&&!getClubReference(s.operatorId)).map(s=>Object.freeze({id:s.operatorId,name:s.operatorName,associationId:association(s.code).id,territoryId:territory(s.code).id,legacyClubId:null,evidence:'VERIFIED' as const,sourceUrl:s.sourceUrl,checkedOn,playable:false as const})));
 export const INDEPENDENT_ACADEMY_OPERATORS=Object.freeze(seeds.filter(s=>s.type==='independent').map(s=>Object.freeze({id:s.operatorId,name:s.operatorName,territoryId:territory(s.code).id,evidence:'VERIFIED' as const,sourceUrl:s.sourceUrl,checkedOn})));
 export function getAcademyClubOperator(id:string){return getClubReference(id)??ACADEMY_ONLY_CLUB_REFERENCES.find(c=>c.id===id);}
 export const getIndependentAcademyOperator=(id:string)=>INDEPENDENT_ACADEMY_OPERATORS.find(x=>x.id===id);

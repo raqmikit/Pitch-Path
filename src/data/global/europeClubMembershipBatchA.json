@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "edition": "2026/27",
   "checkedOn": "2026-12-05",
-  "stage": "REFERENCE_IMPORT_PENDING",
+  "stage": "REFERENCE_IMPORTED",
   "scope": "UEFA top ten: batch A, Swiss and Croatian league participants; verified seasonal membership only",
   "baseCommit": "1e09258746eecbf075f3feefb846592a8784ac95",
   "notes": [
-    "Reference staging only; no WORLD_CLUBS or save changes. Not yet included in CLUB_REFERENCES or playable careers.",
-    "IDs proposed for integration; keep existing IDs and reconcile identity before import. Club legal identity, finances, stadiums, squads and licensing not verified by this dataset.",
-    "Reserve teams are separate competition participants linked to parent clubs; FC Vaduz is a Liechtenstein club in the Swiss pyramid."
+    "Reserve teams are separate competition participants linked to parent clubs; FC Vaduz is a Liechtenstein club in the Swiss pyramid.",
+    "Imported into CLUB_REFERENCES and REFERENCE_MEMBERSHIPS only; not included in WORLD_CLUBS or playable careers.",
+    "Canonical ID ref-club-hr-dinamo-zagreb reuses the academy operator ID; staged hr-dinamo-zagreb is mapped during import. All 82 memberships preserved."
   ],
   "counts": {
     "participants": 82,

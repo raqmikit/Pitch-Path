@@ -197,7 +197,7 @@ assert.throws(()=>projectClubFacilities('missing-club','2026-12-04'));
 assert.throws(()=>projectClubFacilities('de-bayern','2026-02-31'));
 assert.throws(()=>projectClubFacilities('de-bayern','2026-13-04'));
 
-const candidateCount=CLUB_REFERENCES.filter(c=>getClubLegacySeed(c.id)?.stadiumLabel!==null).length;
+const candidateCount=CLUB_REFERENCES.filter(c=>Boolean(getClubLegacySeed(c.id)?.stadiumLabel)).length;
 assert.equal(LEGACY_VENUE_CANDIDATES.length,candidateCount);
 assert.equal(new Set(LEGACY_VENUE_CANDIDATES.map(x=>x.clubId)).size,LEGACY_VENUE_CANDIDATES.length);
 const resolved=LEGACY_VENUE_CANDIDATES.filter(x=>x.resolvedFacilityId!==null);
@@ -358,7 +358,8 @@ assert.throws(()=>auditAssociationFacilityCoverage('2026-02-31'));
 
 assert.equal(JSON.stringify([WORLD_CLUBS,CLUB_REFERENCES]),legacyBefore);
 assert.equal(GLOBAL_ACADEMY_ADDITIONS.length,95);
-assert.equal(ACADEMY_ONLY_CLUB_REFERENCES.length,34);
+assert.equal(ACADEMY_ONLY_CLUB_REFERENCES.length,33);
+assert.equal(getClubReference('ref-club-hr-dinamo-zagreb')?.associationId,'fa-cro');
 assert.equal(INDEPENDENT_ACADEMY_OPERATORS.length,6);
 for(const a of GLOBAL_ACADEMY_ADDITIONS){
  assert.equal(a.evidence,'VERIFIED');assert.ok(a.sourceUrl.startsWith('https://'));assert.equal(getAcademyReference(a.id),a);
