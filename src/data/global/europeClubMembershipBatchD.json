@@ -841,8 +841,8 @@
       "tier": 3,
       "associationId": "fa-por",
       "seasonName": "Liga 3 Placard — Série A",
-      "sourceUrl": "https://progressodeparedes.com.pt/ja-e-conhecido-o-calendario-da-primeira-fase-da-liga-3-placard-2026-27/",
-      "status": "SECONDARY_PENDING",
+      "sourceUrl": "https://centroderesultados-as-prd.azurewebsites.net/Competition/Details?competitionId=29442&seasonId=106",
+      "status": "VERIFIED",
       "expectedTeams": 10,
       "corroboratingSourceUrl": "https://maisbeiras.sapo.pt/primeira-fase-da-liga-3-placard-2026-2027-ja-e-conhecida",
       "officialDrawUrl": "https://www.youtube.com/watch?v=HoKgRiGB568",
@@ -907,15 +907,29 @@
           "parentClubId": null,
           "newReference": false
         }
-      ]
+      ],
+      "priorSecondarySourceUrl": "https://progressodeparedes.com.pt/ja-e-conhecido-o-calendario-da-primeira-fase-da-liga-3-placard-2026-27/",
+      "officialNamesById": {
+        "pt-paredes": "Usc Paredes",
+        "pt-leca-fc": "Leça Fc Sad",
+        "pt-marco-09": "Ad Marco 09 Sad",
+        "pt-fafe": "Ad Fafe Sad",
+        "pt-vianense": "Sc Vianense Sad",
+        "pt-pacos-de-ferreira": "Fc Paços Ferreira Sduq",
+        "pt-vitoria-sc-b": "Vitória Sc Sad \"B\"",
+        "pt-varzim": "Varzim Sc Sduq",
+        "pt-sao-joao-de-ver": "Sc São João De Vêr Sad",
+        "pt-trofense": "Cd Trofense Sad"
+      },
+      "officialCheckedOn": "2026-12-05"
     },
     {
       "competitionId": "pt-liga3-b",
       "tier": 3,
       "associationId": "fa-por",
       "seasonName": "Liga 3 Placard — Série B",
-      "sourceUrl": "https://progressodeparedes.com.pt/ja-e-conhecido-o-calendario-da-primeira-fase-da-liga-3-placard-2026-27/",
-      "status": "SECONDARY_PENDING",
+      "sourceUrl": "https://centroderesultados-as-prd.azurewebsites.net/Competition/Details?competitionId=29442&seasonId=106",
+      "status": "VERIFIED",
       "expectedTeams": 10,
       "corroboratingSourceUrl": "https://maisbeiras.sapo.pt/primeira-fase-da-liga-3-placard-2026-2027-ja-e-conhecida",
       "officialDrawUrl": "https://www.youtube.com/watch?v=HoKgRiGB568",
@@ -980,12 +994,26 @@
           "parentClubId": null,
           "newReference": false
         }
-      ]
+      ],
+      "priorSecondarySourceUrl": "https://progressodeparedes.com.pt/ja-e-conhecido-o-calendario-da-primeira-fase-da-liga-3-placard-2026-27/",
+      "officialNamesById": {
+        "pt-belenenses": "Belenenses Sduq",
+        "pt-atletico-cp": "Atlético Cp Sad",
+        "pt-oliveirense": "Ud Oliveirense Sad",
+        "pt-santarem": "Ud Santarém Sad",
+        "pt-lusitano-evora": "Lgc Sad",
+        "pt-mafra": "Cd Mafra Sad",
+        "pt-louletano": "Louletano Dc",
+        "pt-caldas": "Caldas Sc",
+        "pt-vitoria-de-sernache": "Gd Vitória Sernache",
+        "pt-covilha": "Sc Covilhã Sduq"
+      },
+      "officialCheckedOn": "2026-12-05"
     }
   ],
   "notes": [
     "Official sources support the 128 participants in six divisions. Premier League existing 20 rows rechecked; no duplicate insertion.",
-    "Liga 3 group lists agree across two secondary sources; official draw video located but participant names not extracted directly. Keep all 20 in research staging, not VERIFIED memberships or new club references.",
-    "Welsh clubs retain legacy football association mappings; no sovereign territory inference. AFS and Académica are distinct from Académico de Viseu; reserve teams linked on season records."
+    "Welsh clubs retain legacy football association mappings; no sovereign territory inference. AFS and Académica are distinct from Académico de Viseu; reserve teams linked on season records.",
+    "Batch D.2: FPF Centro de Resultados directly inspected on 2026-12-05, first phase Série A and B; all 20 official table labels matched to staged IDs. Lgc Sad corresponds to Lusitano GC, corroborated by the earlier season-specific draw reports. Earlier secondary and draw URLs retained. Verification is seasonal participation only, not legal identity, scores or financial details."
   ]
 }
