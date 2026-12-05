@@ -24,7 +24,7 @@ import { persistCalendarSchedule, advanceCalendar, addDays, leagueDate, weekday,
 import { travelPlan, travelRecord } from "./travelCalendarEngine";
 import { afterMatchFitness, medicalStaffLevel, matchReadiness } from "./medicalEngine";
 import { trainingAbility, rollPlayerLifecycle, progressPlayer, individualAttributes } from './playerEngine';
-import { initialEuropeWorldCareer, hasCanonicalEuropeMembership, canManageEuropeClub, isEuropeCareerLeaguePlayable, initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
+import { worldLeagueRoundDate, initialEuropeWorldCareer, hasCanonicalEuropeMembership, canManageEuropeClub, isEuropeCareerLeaguePlayable, initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
 import { repairSavedTactics, ensureAdvancedTactics, getFormationMeta } from './tacticsAndDevEngine';
 import { professionalCareer, trackProfessionalCareer, isUnemployed, endEmployment, reviewEmployment } from './professionalCareer';
 import {
@@ -1144,7 +1144,7 @@ export function simulateDueLeagueOpponents(state:ManagerCareerState,date:string,
  const schedule=new Map(combinedWorldCalendar(state).filter(f=>f.competitionId===state.leagueId).map(f=>[JSON.stringify([f.round,f.home,f.away]),f]));
  let table=state.table;const scorers=new Map(state.topScorers.map(t=>[t.id,{...t}]));let changed=false;
  const fixtures=state.fixtures.map(f=>{if(f.played||f.homeClubId===state.clubId||f.awayClubId===state.clubId)return f;
-  const event=schedule.get(JSON.stringify([f.round,f.homeClubId,f.awayClubId]));const scheduled=event?.date??leagueDate(state.season,f.round);if(scheduled>date||scheduled===date&&hour<(event?.kickoffHour??17))return f;
+  const event=schedule.get(JSON.stringify([f.round,f.homeClubId,f.awayClubId]));const scheduled=event?.date??worldLeagueRoundDate(state.worldCareer,state.leagueId,f.round,state.totalRounds)??leagueDate(state.season,f.round);if(scheduled>date||scheduled===date&&hour<(event?.kickoffHour??17))return f;
   let seed=2166136261;for(const c of f.id)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;const rand=seededRandom(seed);
   const diff=(getWorldClubById(f.homeClubId).strength+2-getWorldClubById(f.awayClubId).strength)*.045;
   const hg=clamp(Math.round(1.3+diff+(rand()-.5)*2.2),0,5),ag=clamp(Math.round(1.1-diff+(rand()-.5)*2.2),0,5);
@@ -1173,7 +1173,7 @@ export function recordManagerMatchAndAdvance(
   const fixture = state.fixtures.find((f) => f.id === input.fixtureId);
   if (!fixture || fixture.played || fixture.round !== state.currentRound || (fixture.homeClubId !== state.clubId && fixture.awayClubId !== state.clubId) || !Number.isSafeInteger(input.homeGoals) || !Number.isSafeInteger(input.awayGoals) || input.homeGoals < 0 || input.awayGoals < 0) return state;
 
-  const matchDate = [leagueDate(state.season,fixture.round),currentCalendarDate(state),nextCalendarEvent(state)?.id===fixture.id?nextCalendarEvent(state)!.date: ""].sort().pop()!;
+  const matchDate = [worldLeagueRoundDate(state.worldCareer,state.leagueId,fixture.round,state.totalRounds)??leagueDate(state.season,fixture.round),currentCalendarDate(state),nextCalendarEvent(state)?.id===fixture.id?nextCalendarEvent(state)!.date: ""].sort().pop()!;
   const userIsHome = fixture.homeClubId === state.clubId;
   const myGoals = userIsHome ? input.homeGoals : input.awayGoals;
   const oppGoals = userIsHome ? input.awayGoals : input.homeGoals;

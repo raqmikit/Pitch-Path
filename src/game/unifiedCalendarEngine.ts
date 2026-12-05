@@ -2,7 +2,7 @@ import {domesticCupBaseDate,domesticTwoLeg,domesticWorldId} from './unifiedDomes
 import {pendingWorldPromotionDate} from "./worldPromotionCalendar";
 import { combinedWorldCalendar } from "./combinedWorldCalendar";
 import { europeanRoundDates, worldEuropeanCalendar } from "./worldEuropeanCalendar";
-import { previewCareerPromotion, normalizeCareerResults, clubsInWorldLeague } from "./worldCareerEngine";
+import { worldLeagueRoundDate, previewCareerPromotion, normalizeCareerResults, clubsInWorldLeague } from "./worldCareerEngine";
 import {superCupDate} from "./superCupCareer";
 import { SUPER_CUP_RULES } from "./superCupEngine";
 import { twoLegStage } from './domesticCupRules';
@@ -12,7 +12,7 @@ import { addDays, seasonStart, leagueDate, isSeasonCalendarDate } from "./season
 export { addDays, seasonStart, leagueDate } from "./seasonDates";
 export function weekday(date:string):number { return (new Date(date+'T00:00:00Z').getUTCDay()+6)%7; }
 export function currentCalendarDate(state:ManagerCareerState):string { const stored=state.board.clock?.date; if(isSeasonCalendarDate(stored,state.season)) return stored; return addDays(leagueDate(state.season,state.currentRound),-Math.max(0,5-(state.board.clock?.dayIndex??0))); }
-export function leagueCalendar(state:ManagerCareerState) { return state.fixtures.map(f=>({...f,date:f.playedDate??leagueDate(state.season,f.round),competitionId:state.leagueId,competitionType:'league' as const,kickoffHour:17})).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)); }
+export function leagueCalendar(state:ManagerCareerState) { return state.fixtures.map(f=>({...f,date:f.playedDate??worldLeagueRoundDate(state.worldCareer,state.leagueId,f.round,state.totalRounds)??leagueDate(state.season,f.round),competitionId:state.leagueId,competitionType:'league' as const,kickoffHour:17})).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)); }
 export function advanceCalendar(state:ManagerCareerState,mode:'hour'|'day'|'matchday',target:string) { const previous=currentCalendarDate(state); const oldHour=state.board.clock?.hour??8; if(target<previous || (target===previous&&oldHour>=17))return {date:previous,hour:oldHour,dayIndex:weekday(previous),changed:false,ready:true}; let date=previous,hour=oldHour; if(mode==='matchday'){date=target;hour=17;} else if(mode==='day'){date=addDays(date,1);hour=8;} else {hour+=2;if(hour>=23){date=addDays(date,1);hour=8;}} if(date>target || (date===target&&hour>17)){date=target;hour=17;} return {date,hour,dayIndex:weekday(date),changed:date!==previous,ready:date===target&&hour>=17}; }
 
 // Reserve complete competition windows, independent of results or current stage.

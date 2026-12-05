@@ -8,6 +8,7 @@ import { REFERENCE_MEMBERSHIPS } from '../data/global/clubMemberships';
 import { getClubReference } from '../data/global/clubs';
 import { getCompetition } from '../data/global/competitions';
 import { getAssociation } from '../data/global/governance';
+import {europeLeaguePolicy,europeLeagueRoundDate,type LeagueEdition} from './europeLeaguePolicy';
 import { leagueFixtures, standings, Result } from './competitionEngine';
 import { seasonPromotion, completedRanking } from './promotionEngine';
 import { CUP_NAMES } from './domesticCupEngine';
@@ -20,7 +21,7 @@ export type WorldCareer={version:1;season:number;membershipSource?:typeof UEFA_M
 // Reference rows retain their own season, evidence and group identity. A group
 // is playable only when the old match engine already has EVERY club profile
 // and a compatible league definition. No replacement clubs or new players.
-type ReferenceGroup = {competitionId:string;edition:string;tier:number;associationId:string;clubIds:string[];historicalClubIds:string[];missingProfileIds:string[];playable:boolean};
+type ReferenceGroup = {competitionId:string;edition:LeagueEdition;tier:number;associationId:string;clubIds:string[];historicalClubIds:string[];missingProfileIds:string[];playable:boolean};
 let referenceGroupsCache:ReferenceGroup[]|undefined;
 export function europeCareerGroups():ReferenceGroup[]{
  if(!referenceGroupsCache){
@@ -60,7 +61,17 @@ export function canManageEuropeClub(world:WorldCareer,id:string){
  const league=world.membership[id],club=getClubReference(id);
  return !!league&&isEuropeCareerLeaguePlayable(league)&&base.some(c=>c.id===id)&&!!club&&!club.parentClubId&&club.teamKind!=='RESERVE'&&club.teamKind!=='FEDERATION_DEVELOPMENT';
 }
-function activeDivisions(world:WorldCareer){return hasCanonicalEuropeMembership(world)?divisions.filter(d=>isEuropeCareerLeaguePlayable(d.id)):divisions;}
+function activeDivisions(world:WorldCareer){return hasCanonicalEuropeMembership(world)?europeCareerGroups().map(g=>({id:g.competitionId})):divisions;}
+export function worldLeaguePolicy(world:WorldCareer|undefined,id:string){
+ if(!hasCanonicalEuropeMembership(world))return undefined;
+ const group=europeCareerGroups().find(g=>g.competitionId===id);
+ if(!group)return undefined;
+ return europeLeaguePolicy(id,group.edition,group.associationId,divisions.find(d=>d.id===id)?.countryId);
+}
+export function worldLeagueRoundDate(world:WorldCareer|undefined,id:string,round:number,totalRounds:number){
+ const policy=worldLeaguePolicy(world,id);
+ return policy?europeLeagueRoundDate(policy,round,totalRounds):undefined;
+}
 // Competition-adjusted transfer funds. Old saves fall back to catalogue budgets.
 export function worldClubBudget(world:WorldCareer|undefined,clubId:string):number {
  const value=world?.competitionBudgets?.[clubId];
@@ -77,12 +88,14 @@ export function worldLeagueResults(world:WorldCareer, leagueId:string, throughDa
  if(override)return {...f,homeGoals:override[0],awayGoals:override[1]};
  let seed=2166136261; for(const ch of `${world.season}:${leagueId}:${f.round}:${f.home}:${f.away}`)seed=Math.imul(seed^ch.charCodeAt(0),16777619)>>>0;
  const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
- const delta=((strength.get(f.home)??65)-(strength.get(f.away)??65))/22;
+ // Unknown operational ratings use a symmetric match model, not an invented club rating.
+ const h=strength.get(f.home),a=strength.get(f.away);
+ const delta=hasCanonicalEuropeMembership(world)&&(h===undefined||a===undefined)?0:((h??65)-(a??65))/22;
  const goals=(adv:number)=>Math.max(0,Math.min(7,Math.floor(random()*4+adv)));
  return {...f,homeGoals:goals(delta+0.35),awayGoals:goals(-delta)};
  });
 }
-export function worldLeagueTable(world:WorldCareer,leagueId:string,date:string,hour=17,calendar?:readonly WorldCalendarFixture[]){const ids=clubsInWorldLeague(world,leagueId);if(ids.length<2)return [];const results=worldLeagueResults(world,leagueId,date,hour,calendar);return rankLeague(standings(ids,results),results,leagueRules(divisions.find(d=>d.id===leagueId)?.countryId??""));}
+export function worldLeagueTable(world:WorldCareer,leagueId:string,date:string,hour=17,calendar?:readonly WorldCalendarFixture[]){const ids=clubsInWorldLeague(world,leagueId);if(ids.length<2)return [];const results=worldLeagueResults(world,leagueId,date,hour,calendar);return rankLeague(standings(ids,results),results,worldLeaguePolicy(world,leagueId)?.rules??leagueRules(divisions.find(d=>d.id===leagueId)?.countryId??""));}
 export function finishWorldSeason(world:WorldCareer, actual?:{leagueId:string;results:Result[];cupWinners?:Record<string,string>;cupFinalists?:Record<string,string[]>; europeanAccess?:QualificationOptions; promotionScores?:import("./promotionEngine").PromotionScores; calendar?:readonly WorldCalendarFixture[]}):WorldCareer{
  if(hasCanonicalEuropeMembership(world))throw Error('UEFA season rollover requires canonical promotion and qualification rules');
  const clubs=validateWorldCareer(world);
@@ -107,7 +120,15 @@ export function normalizeCareerResults(ids: string[], fixtures: {homeClubId:stri
  if(fixtures.length!==expected.length||byPair.size!==expected.length)throw Error("Invalid career fixtures");
  return expected.map(f=>{const r=byPair.get(JSON.stringify([f.home,f.away]));if(!r||!r.played||r.homeGoals===null||r.awayGoals===null)throw Error("Incomplete career season");return {...f,homeGoals:r.homeGoals,awayGoals:r.awayGoals};});
 }
-export function clubsInWorldLeague(world:WorldCareer,id:string){if(hasCanonicalEuropeMembership(world)&&!isEuropeCareerLeaguePlayable(id))return [];return base.filter(c=>world.membership[c.id]===id).map(c=>c.id);}
+export function clubsInWorldLeague(world:WorldCareer,id:string){
+ if(hasCanonicalEuropeMembership(world)){
+  const g=europeCareerGroups().find(g=>g.competitionId===id);if(!g)return [];
+  // Preserve the managed fixture ordering for groups already supported by the match engine.
+  const existing=base.filter(c=>world.membership[c.id]===id).map(c=>c.id),seen=new Set(existing);
+  return [...existing,...g.clubIds.filter(id=>!seen.has(id)&&world.membership[id]===g.competitionId)];
+ }
+ return base.filter(c=>world.membership[c.id]===id).map(c=>c.id);
+}
 
 // Resolve live membership for covered divisions; retain catalogue for other countries.
 export function careerLeagueClubs(world:WorldCareer|undefined,id:string){
@@ -145,7 +166,8 @@ export function validateWorldCareer(world:WorldCareer){
 
 export function previewCareerPromotion(world:WorldCareer,leagueId:string,results:Result[],scores:import("./promotionEngine").PromotionScores={},calendar?:readonly WorldCalendarFixture[]) {if(hasCanonicalEuropeMembership(world))return [];const clubs=validateWorldCareer(world);const rankings=Object.fromEntries(divisions.map(d=>{const ids=clubsInWorldLeague(world,d.id);const rs=d.id===leagueId?results:worldLeagueResults(world,d.id,"9999-12-31",17,calendar);completedRanking(ids,rs);return [d.id,rankLeague(standings(ids,rs),rs,leagueRules(d.countryId)).map(r=>r.id)];}));return seasonPromotion(clubs,divisions,rankings,world.season,id=>base.find(c=>c.id===id)?.strength??65,{...world.worldPromotionScores,...scores}).playoffs;}
 
+let canonicalCalendarCache:{signature:string;events:ReturnType<typeof worldDivisionCalendar>}|undefined;
 const calendarCache=new WeakMap<WorldCareer,{signature:string;events:ReturnType<typeof worldDivisionCalendar>}>();
-export function worldCalendar(world:WorldCareer){const signature=JSON.stringify([world.season,world.membershipSource,world.membership]);const cached=calendarCache.get(world);if(cached?.signature===signature)return cached.events.map(f=>({...f}));validateWorldCareer(world);const cups=worldDomesticCalendar(world.season,"9999-12-31",17,undefined,world).flatMap(c=>c.events);const events=resolveGlobalConflicts(activeDivisions(world).flatMap(d=>worldDivisionCalendar(world.season,d.id,clubsInWorldLeague(world,d.id))),cups).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));calendarCache.set(world,{signature,events});return events.map(f=>({...f}));}
+export function worldCalendar(world:WorldCareer){const signature=JSON.stringify([world.season,world.membershipSource,world.membership]);const cached=hasCanonicalEuropeMembership(world)?canonicalCalendarCache:calendarCache.get(world);if(cached?.signature===signature)return cached.events.map(f=>({...f}));validateWorldCareer(world);const cups=worldDomesticCalendar(world.season,"9999-12-31",17,undefined,world).flatMap(c=>c.events);const events=resolveGlobalConflicts(activeDivisions(world).flatMap(d=>worldDivisionCalendar(world.season,d.id,clubsInWorldLeague(world,d.id),worldLeaguePolicy(world,d.id))),cups).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));if(hasCanonicalEuropeMembership(world))canonicalCalendarCache={signature,events};else calendarCache.set(world,{signature,events});return events.map(f=>({...f}));}
 
 export function worldCompetitionCalendar(world:WorldCareer,date:string,hour=17,calendar?:readonly WorldCalendarFixture[]){const leagues=worldCalendar(world);const ids=new Set(leagues.map(f=>f.id));return [...(calendar?calendar.filter(f=>ids.has(f.id)):leagues),...worldDomesticCalendar(world.season,date,hour,calendar,world).flatMap(c=>c.events)].sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));}

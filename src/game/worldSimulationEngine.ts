@@ -23,7 +23,7 @@ export function advanceWorldSimulation(state:ManagerCareerState,date=currentCale
  const schedule=combinedWorldCalendar(next);const dates={...world.simulationDates};let changed=false;
  const due=(f:{date:string;kickoffHour:number})=>f.date<date||f.date===date&&f.kickoffHour<=hour;
  const add=(f:{id:string;date:string})=>{if(!dates[f.id]){dates[f.id]=f.date;changed=true;}};
- for(const f of schedule)if(f.competitionId!==next.leagueId&&world.membership[f.home]===f.competitionId&&world.membership[f.away]===f.competitionId&&due(f))add(f);
+ for(const f of schedule)if(world.membershipSource!=='UEFA_2026_REFERENCE'&&f.competitionId!==next.leagueId&&world.membership[f.home]===f.competitionId&&world.membership[f.away]===f.competitionId&&due(f))add(f);
  for(const cup of worldDomesticCalendar(next.season,date,hour,schedule,world))if(cup.country!==next.countryId)for(const f of cup.events)if(f.result)add(f);
  for(const cup of worldExtraCompetitions(world,date,hour,schedule,next.countryId))for(const f of cup.events)if(f.result)add(f);
  let domesticCupOverrides=world.domesticCupOverrides;

@@ -147,3 +147,5 @@ node checks/gfdb-europe-release-preflight.cjs
 node_modules/.bin/tsx checks/gfdb-europe-final-audit.ts
 
 node_modules/.bin/tsx checks/uefa02-membership.ts
+
+node_modules/.bin/tsx checks/uefa03-leagues.ts

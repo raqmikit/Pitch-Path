@@ -1,6 +1,6 @@
 import { combinedWorldCalendar } from '../../game/combinedWorldCalendar';
 import { currentCalendarDate } from "../../game/unifiedCalendarEngine";
-import { worldLeagueTable, careerLeagueClubs } from '../../game/worldCareerEngine';
+import { worldLeagueTable, careerLeagueClubs, europeCareerGroups, worldLeaguePolicy, hasCanonicalEuropeMembership } from '../../game/worldCareerEngine';
 import React, { useMemo, useState } from 'react';
 import { ContinentId, ManagerCareerState } from '../../types/career';
 import {
@@ -52,6 +52,18 @@ export const WorldDatabaseTab: React.FC<WorldDatabaseTabProps> = ({
   const currentMembershipByClub = new Map(europe.currentMemberships.map(m=>[m.clubId,m]));
   const europeanCompetitionById = new Map(europe.competitions.map(c=>[c.id,c]));
   const nationalTeam = europe.nationalTeams.find(t=>t.associationId===association.id);
+  const groups = useMemo(()=>europeCareerGroups(),[]);
+  const associationGroups=groups.filter(g=>g.associationId===association.id);
+  const [selectedEuropeGroup,setSelectedEuropeGroup]=useState('');
+  const activeEuropeGroup=associationGroups.find(g=>g.competitionId===selectedEuropeGroup)??associationGroups[0];
+  const canonical=hasCanonicalEuropeMembership(career.worldCareer);
+  const groupPolicy=activeEuropeGroup&&worldLeaguePolicy(career.worldCareer,activeEuropeGroup.competitionId);
+  const liveEuropeTable=useMemo(()=>{
+    if(!canonical||!career.worldCareer||!activeEuropeGroup)return [];
+    if(activeEuropeGroup.competitionId===career.leagueId)return career.table.map(r=>({id:r.clubId,played:r.played,points:r.points,gf:r.goalsFor,ga:r.goalsAgainst}));
+    return worldLeagueTable(career.worldCareer,activeEuropeGroup.competitionId,currentCalendarDate(career),career.board.clock?.hour??8,combinedWorldCalendar(career));
+  },[canonical,career,activeEuropeGroup?.competitionId]);
+  const referenceClubNames=useMemo(()=>new Map(europe.clubs.map(c=>[c.id,c.name])),[europe]);
 
 
   const handleExportSnapshot = () => {
@@ -138,6 +150,18 @@ export const WorldDatabaseTab: React.FC<WorldDatabaseTabProps> = ({
             <div className="text-[var(--fcl-muted)]">{c.kind}{c.tier!==null?' · الدرجة '+c.tier:''} · {c.evidence}</div>
           </article>)}
         </div>
+        <h3 className="font-bold">الدوريات والمجموعات — نتائج المسيرة</h3>
+        {associationGroups.length===0?<p className="text-sm text-[var(--fcl-muted)]">لا توجد مجموعة دوري محلية في النطاق المرجعي.</p>:<>
+          <select aria-label="المجموعة المحلية" value={activeEuropeGroup?.competitionId??''} onChange={e=>setSelectedEuropeGroup(e.target.value)} className="w-full rounded-lg border border-[var(--fcl-border)] bg-[var(--fcl-surface)] p-2 text-sm">
+            {associationGroups.map(g=><option key={g.competitionId} value={g.competitionId}>{europeanCompetitionById.get(g.competitionId)?.nameEn??g.competitionId} · {g.edition} · {g.clubIds.length}</option>)}
+          </select>
+          {activeEuropeGroup&&<p className="text-xs text-[var(--fcl-muted)]">{activeEuropeGroup.playable?'متاحة للتدريب المباشر':'محاكاة نتائج الأندية دون قوائم لاعبين'} · الدرجة {activeEuropeGroup.tier} · {groupPolicy?groupPolicy.start+' — '+groupPolicy.end:''}</p>}
+          {canonical?<div className="overflow-x-auto"><p className="text-xs text-amber-300">نتائج اللعبة لا نتائج حقيقية. نظام ذهاب وإياب وترتيب محاكاة؛ {groupPolicy?.calendarStatus==='SOURCED_WINDOW'?'حدود موسم موثقة، مواعيد مولدة':'تقويم مولد، اللوائح الرسمية الخاصة بالمجموعة قيد التدقيق'}.</p>
+            <table className="w-full text-xs text-right"><thead><tr><th>م</th><th>النادي</th><th>لعب</th><th>فارق</th><th>نقاط</th></tr></thead><tbody>
+              {liveEuropeTable.map((r,i)=><tr key={r.id} className="border-t border-[var(--fcl-border)]"><td>{i+1}</td><td>{referenceClubNames.get(r.id)??r.id}</td><td>{r.played}</td><td>{r.gf-r.ga}</td><td>{r.points}</td></tr>)}
+            </tbody></table>
+          </div>:<p className="text-xs text-[var(--fcl-muted)]">المسيرة القديمة لا تعرض نتائج النظام الموسمي الجديد.</p>}
+        </>}
         <h3 className="font-bold">الأندية ({associationClubs.length})</h3>
         <div className="max-h-96 overflow-auto rounded-lg border border-[var(--fcl-border)] divide-y divide-[var(--fcl-border)]">
           {associationClubs.map(c=>{
