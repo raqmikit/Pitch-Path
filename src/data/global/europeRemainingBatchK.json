@@ -1,0 +1,693 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "baseCommit": "61739e7d7184fbabe06a671f09d67ecf5e98a8f4",
+  "leagues": [
+    {
+      "competitionId": "cy-first-division",
+      "associationId": "fa-cyp",
+      "tier": 1,
+      "seasonName": "Cyprus League by Stoiximan",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.cfa.com.cy/En/competitions/68124755",
+      "expectedTeams": 14,
+      "teams": [
+        {
+          "id": "cy-aek-larnaca",
+          "name": "AEK Larnaca",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-apoel-nicosia",
+          "name": "APOEL Nicosia",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-aris-limassol",
+          "name": "Aris Limassol",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-omonia-nicosia",
+          "name": "Omonia Nicosia",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-ael-limassol",
+          "name": "AEL Limassol",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-apollon-limassol",
+          "name": "Apollon Limassol",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-pafos",
+          "name": "Pafos FC",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-anorthosis-famagusta",
+          "name": "Anorthosis Famagusta",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-omonia-29m",
+          "name": "ALS Omonia 29M",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-nea-salamina",
+          "name": "Nea Salamina Famagusta",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-olympiakos-nicosia",
+          "name": "Olympiakos Nicosia",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-omonia-aradippou",
+          "name": "Omonia Aradippou",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-karmiotissa",
+          "name": "Karmiotissa Polemidion",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        },
+        {
+          "id": "cy-krasava-eny",
+          "name": "Krasava ENY",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68124755"
+        }
+      ]
+    },
+    {
+      "competitionId": "cy-second-division",
+      "associationId": "fa-cyp",
+      "tier": 2,
+      "seasonName": "Cypriot Second Division",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.cfa.com.cy/En/competitions/68156043",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "cy-paeek",
+          "name": "PAEEK Kyrenia",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-ethnikos-achna",
+          "name": "Ethnikos Achna",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-en-paralimni",
+          "name": "Enosis Neon Paralimni",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-doxa-katokopias",
+          "name": "Doxa Katokopias",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-ermis-aradippou",
+          "name": "Ermis Aradippou",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-akritas-chlorakas",
+          "name": "Akritas Chlorakas",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-aep-polemidion",
+          "name": "AEP Polemidion",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-apea-akrotiri",
+          "name": "APEA Akrotiri",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-chalkanoras-idaliou",
+          "name": "Chalkanoras Idaliou",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-iraklis-gerolakkou",
+          "name": "Iraklis Gerolakkou",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-spartakos-kitiou",
+          "name": "Spartakos Kitiou",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-asil-lysi",
+          "name": "ASIL Lysi",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-digenis-akritas-morphou",
+          "name": "Digenis Akritas Morphou",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-meap",
+          "name": "MEAP Pera Choriou Nisou",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-anagennisi-deryneia",
+          "name": "Anagennisi Deryneia",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        },
+        {
+          "id": "cy-ayia-napa",
+          "name": "AOAN Ayia Napa",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.cfa.com.cy/En/competitions/68156043"
+        }
+      ]
+    },
+    {
+      "competitionId": "il-premier-league",
+      "associationId": "fa-isr",
+      "tier": 1,
+      "seasonName": "Israeli Premier League",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28",
+      "expectedTeams": 14,
+      "teams": [
+        {
+          "id": "il-beitar-jerusalem",
+          "name": "Beitar Jerusalem",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-hapoel-beer-sheva",
+          "name": "Hapoel Beer Sheva",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-maccabi-netanya",
+          "name": "Maccabi Netanya",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-maccabi-petah-tikva",
+          "name": "Maccabi Ironi Petah Tikva",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-bnei-sakhnin",
+          "name": "Bnei Sakhnin",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-hapoel-tel-aviv",
+          "name": "Hapoel Tel Aviv",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-hapoel-petah-tikva",
+          "name": "Hapoel Petah Tikva",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-ironi-tiberias",
+          "name": "Ironi Tiberias",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-hapoel-ramat-gan",
+          "name": "Hapoel Ramat Gan",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-maccabi-haifa",
+          "name": "Maccabi Haifa",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-ironi-kiryat-shmona",
+          "name": "Hapoel Kiryat Shmona",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-maccabi-tel-aviv",
+          "name": "Maccabi Tel Aviv",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-hapoel-jerusalem",
+          "name": "Hapoel Jerusalem",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        },
+        {
+          "id": "il-hapoel-haifa",
+          "name": "Hapoel Haifa",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=40&season_id=28"
+        }
+      ]
+    },
+    {
+      "competitionId": "il-liga-leumit",
+      "associationId": "fa-isr",
+      "tier": 2,
+      "seasonName": "Liga Leumit",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "il-maccabi-herzliya",
+          "name": "Maccabi Herzliya",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-hapoel-rishon-lezion",
+          "name": "Hapoel Rishon LeZion",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-maccabi-kiryat-gat",
+          "name": "Maccabi Kiryat Gat",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-hapoel-kfar-shalem",
+          "name": "Hapoel Kfar Shalem",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-sc-kafr-qasim",
+          "name": "SC Kfar Kasem",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-maccabi-bnei-reineh",
+          "name": "Maccabi Bnei Reine",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-bnei-yehuda",
+          "name": "Bnei Yehuda Tel Aviv",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-maccabi-jaffa",
+          "name": "Maccabi Yafo",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-fc-ashdod",
+          "name": "FC Ashdod",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-hapoel-afula",
+          "name": "Hapoel Ironi Afula",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-fc-kiryat-yam",
+          "name": "FC Kiryat Yam",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-hapoel-acre",
+          "name": "Hapoel Akko",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-hapoel-kfar-saba",
+          "name": "Hapoel Kfar Saba",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-maccabi-ahi-nazareth",
+          "name": "Maccabi Ahi Nazareth",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-hapoel-raanana",
+          "name": "Hapoel Raanana",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        },
+        {
+          "id": "il-ironi-modiin",
+          "name": "Ironi Modiin",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"
+        }
+      ]
+    },
+    {
+      "competitionId": "mt-premier-league",
+      "associationId": "fa-mlt",
+      "tier": 1,
+      "seasonName": "vbet Malta Premier",
+      "edition": "2026/27",
+      "sourceUrl": "https://matchcentre.mfa.com.mt/",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "mt-valletta",
+          "name": "Valletta",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-marsaxlokk",
+          "name": "Marsaxlokk",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-sliema-wanderers",
+          "name": "Sliema Wanderers",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-hamrun-spartans",
+          "name": "Hamrun Spartans",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-floriana",
+          "name": "Floriana",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-hibernians",
+          "name": "Hibernians",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-birkirkara",
+          "name": "Birkirkara",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-zabbar-st-patrick",
+          "name": "Zabbar St Patrick",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-mosta",
+          "name": "Mosta",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-balzan",
+          "name": "Balzan",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-birzebbuga-st-peters",
+          "name": "Birzebbuga St Peter's",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        },
+        {
+          "id": "mt-gzira-united",
+          "name": "Gzira United",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/"
+        }
+      ]
+    },
+    {
+      "competitionId": "mt-challenge-league",
+      "associationId": "fa-mlt",
+      "tier": 2,
+      "seasonName": "BOV Challenge League",
+      "edition": "2026/27",
+      "sourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "mt-santa-lucia",
+          "name": "Santa Lucia",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-zebbug-rangers",
+          "name": "Żebbuġ Rangers",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-swieqi-united",
+          "name": "Swieqi United",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-naxxar-lions",
+          "name": "Naxxar Lions",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-fgura-united",
+          "name": "Fgura United",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-tarxien-rainbows",
+          "name": "Tarxien Rainbows",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-zurrieq",
+          "name": "Żurrieq",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-melita",
+          "name": "Melita",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-pieta-hotspurs",
+          "name": "Pietà Hotspurs",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-gudja-united",
+          "name": "Gudja United",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-sirens",
+          "name": "Sirens",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-victoria-hotspurs",
+          "name": "Victoria Hotspurs",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-attard",
+          "name": "Attard",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-mgarr-united",
+          "name": "Mġarr United",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-st-andrews",
+          "name": "St Andrews",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        },
+        {
+          "id": "mt-vittoriosa-stars",
+          "name": "Vittoriosa Stars",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "CYP:AEK Larnaca": "cy-aek-larnaca",
+    "CYP:Apollon": "cy-apollon-limassol",
+    "CYP:Omonia": "cy-omonia-nicosia",
+    "CYP:Pafos": "cy-pafos",
+    "ISR:Beitar": "il-beitar-jerusalem",
+    "ISR:H. Beer-Sheva": "il-hapoel-beer-sheva",
+    "ISR:H. Tel-Aviv": "il-hapoel-tel-aviv",
+    "ISR:M. Tel-Aviv": "il-maccabi-tel-aviv",
+    "MLT:Floriana": "mt-floriana",
+    "MLT:Hamrun Spartans": "mt-hamrun-spartans",
+    "MLT:Marsaxlokk": "mt-marsaxlokk",
+    "MLT:Valletta": "mt-valletta"
+  },
+  "stageGroups": [
+    {
+      "competitionId": "mt-premier-league",
+      "stage": "Opening Round - P2",
+      "sourceUrl": "https://matchcentre.mfa.com.mt/",
+      "groups": [
+        {
+          "name": "Top 6",
+          "clubIds": [
+            "mt-valletta",
+            "mt-marsaxlokk",
+            "mt-sliema-wanderers",
+            "mt-hamrun-spartans",
+            "mt-floriana",
+            "mt-hibernians"
+          ]
+        },
+        {
+          "name": "Bottom 6",
+          "clubIds": [
+            "mt-birkirkara",
+            "mt-zabbar-st-patrick",
+            "mt-mosta",
+            "mt-balzan",
+            "mt-birzebbuga-st-peters",
+            "mt-gzira-united"
+          ]
+        }
+      ]
+    }
+  ],
+  "specialCases": [
+    {
+      "clubId": "cy-apea-akrotiri",
+      "note": "Club and ground in Western Sovereign Base Area on Cyprus; UK sovereignty does not change CFA affiliation. territory-cyp is the existing island/association reference; no separate FIFA association or new territory invented.",
+      "sourceUrls": [
+        "https://akrotirifc.com/",
+        "https://www.cfa.com.cy/En/game_details/68156046/68156340",
+        "https://www.gov.uk/government/publications/permanent-joint-operating-bases-pjobs/fd",
+        "https://www.forcesnews.com/sport/football/raf-akrotiris-favourite-team-how-base-boosting-local-football-cyprus"
+      ]
+    },
+    {
+      "clubId": "mt-victoria-hotspurs",
+      "note": "Gozo club directly admitted to Malta FA national leagues from 2024/25. Not a reserve or a separate federation.",
+      "sourceUrls": [
+        "https://www.mfa.com.mt/news/general/victoria-hotspurs-fc-approved-as-the-malta-fa-s-54th-member-club/"
+      ]
+    },
+    {
+      "clubId": "cy-paeek",
+      "note": "Retain Kyrenia identity and CFA registration; ground is Keryneia Epistrofi, not inferred from historical name.",
+      "sourceUrls": [
+        "https://www.cfa.com.cy/En/clubprofile/156/222"
+      ]
+    },
+    {
+      "clubId": "cy-nea-salamina",
+      "note": "Retain Famagusta identity; current ground recorded as Ammochostos Epistrofi by CFA, do not infer home city from name.",
+      "sourceUrls": [
+        "https://www.cfa.com.cy/En/clubprofile/68536100/41056"
+      ]
+    },
+    {
+      "clubId": "cy-krasava-eny",
+      "note": "Use current official Krasava ENY entry; do not generate a second ENY team or assume legal succession.",
+      "sourceUrls": [
+        "https://www.cfa.com.cy/Gr/news/53532"
+      ]
+    }
+  ],
+  "notes": [
+    "All six senior league participant lists checked as of 2026-12-05 against CFA tables, IFA fixtures and league counts, and MFA standings and complete MD9 fixtures. No reserve or U19 teams in the six lists.",
+    "Stage groups are metadata, not extra league memberships. Malta Premier Opening Round P2 top/bottom six assigned; future Closing Round groups not guessed. Malta Challenge League later top/bottom eight not yet assigned (https://www.mfa.com.mt/news/competitions/draws-held-ahead-of-202627-domestic-league-season/). Cyprus top tier later 6/8 and second tier 8/8 not assigned (https://cfa.com.cy/Gr/news/53560; https://www.cfa.com.cy/Gr/news/53530). Israeli later playoff groups not assigned.",
+    "CYP and ISR are geographically Asia, MLT Europe; all three sporting associations UEFA. No inference of club home city, sovereignty, legal succession, ethnicity, or stadium from club name; no extra federation created.",
+    "Omonia Nicosia, ALS Omonia 29M and Omonia Aradippou distinct; AEP Polemidion and Karmiotissa Polemidion distinct; Hapoel and Maccabi teams in same city distinct; FC Kiryat Yam and Maccabi Kiryat Gat distinct; Victoria Hotspurs and Pieta Hotspurs distinct.",
+    "UEFA mappings reconcile existing immutable inventory keys, not independent revisions to provisional stage lists. Malta entry confirmation https://www.mfa.com.mt/news/competitions/maltese-clubs-discover-their-european-paths-for-202627/."
+  ]
+}

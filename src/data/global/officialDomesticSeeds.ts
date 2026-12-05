@@ -1,5 +1,8 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["cy-second-division","CYP","Cypriot Second Division",2,"https://www.cfa.com.cy/En/competitions/68156043"],
+  ["il-liga-leumit","ISR","Liga Leumit",2,"https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"],
+  ["mt-challenge-league","MLT","BOV Challenge League",2,"https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"],
   ["ee-esiliiga","EST","Esiliiga",2,"https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"],
   ["lv-first-league","LVA","LVBET līga",2,"https://lff.lv/sacensibas/viriesi/lvbet-liga/"],
   ["lt-first-league","LTU","I lyga, kurią remia TOPsport",2,"https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"],

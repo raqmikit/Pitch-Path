@@ -3,13 +3,13 @@ import {UEFA_2026_INVENTORY as data,UEFA_2026_MISSING_PRIMARY,UEFA_2026_ASSOCIAT
 import {CLUB_REFERENCES} from '../src/data/global/clubs';
 import {REFERENCE_MEMBERSHIPS} from '../src/data/global/clubMemberships';
 import {WORLD_CLUBS} from '../src/data/worldDatabase';
-assert.equal(CLUB_REFERENCES.length,2008);assert.equal(REFERENCE_MEMBERSHIPS.length,2656);assert.equal(WORLD_CLUBS.length,849);
+assert.equal(CLUB_REFERENCES.length,2096);assert.equal(REFERENCE_MEMBERSHIPS.length,2744);assert.equal(WORLD_CLUBS.length,849);
 assert.equal(data.clubs.length,237);
 assert.equal(UEFA_2026_ASSOCIATION_STATUS[0]?.associationId,'fa-rus');
 assert.equal(UEFA_2026_ASSOCIATION_STATUS[0]?.status,'SUSPENDED_UNTIL_FURTHER_NOTICE');
-assert.equal(UEFA_2026_MISSING_PRIMARY.length,29);
-assert.equal(data.counts.allUnique.primary,208);assert.equal(data.counts.allUnique.academyOnly,0);
-assert.equal(data.counts.leaguePhase.primary,103);
+assert.equal(UEFA_2026_MISSING_PRIMARY.length,17);
+assert.equal(data.counts.allUnique.primary,220);assert.equal(data.counts.allUnique.academyOnly,0);
+assert.equal(data.counts.leaguePhase.primary,106);
 assert.equal(getUefa2026Participant("EST:Flora Tallinn")?.referenceClubId,"ee-flora-tallinn");
 assert.equal(getUefa2026Participant("EST:Kalju")?.referenceClubId,"ee-nomme-kalju");
 assert.equal(getUefa2026Participant("EST:Levadia Tallinn")?.referenceClubId,"ee-levadia-tallinn");
@@ -75,3 +75,5 @@ assert.equal(getUefa2026Participant('SRB:Crvena Zvezda')?.academyOperatorId,null
 assert.equal(getUefa2026Participant('LIE:Vaduz')?.referenceClubId,'li-vaduz');
 assert.notEqual(getUefa2026Participant('FRO:Víkingur')?.key,getUefa2026Participant('ISL:Víkingur R.')?.key);
 console.log('UEFA-01 reference inventory PASS');
+
+for(const [key,id] of [["CYP:AEK Larnaca","cy-aek-larnaca"],["CYP:Apollon","cy-apollon-limassol"],["CYP:Omonia","cy-omonia-nicosia"],["CYP:Pafos","cy-pafos"],["ISR:Beitar","il-beitar-jerusalem"],["ISR:H. Beer-Sheva","il-hapoel-beer-sheva"],["ISR:H. Tel-Aviv","il-hapoel-tel-aviv"],["ISR:M. Tel-Aviv","il-maccabi-tel-aviv"],["MLT:Floriana","mt-floriana"],["MLT:Hamrun Spartans","mt-hamrun-spartans"],["MLT:Marsaxlokk","mt-marsaxlokk"],["MLT:Valletta","mt-valletta"]] as const)assert.equal(getUefa2026Participant(key)?.referenceClubId,id);
