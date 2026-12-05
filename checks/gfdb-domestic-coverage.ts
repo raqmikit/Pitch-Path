@@ -178,5 +178,17 @@ assert.equal(getCompetition('ck-knockout-cup')?.kind,'national-cup');
 assert.equal(getCompetition('er-club-championship')?.tier,1);
 assert.equal(getCompetition('pk-challenge-cup')?.kind,'national-cup');
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=363);
+// Priority 3I: final research partition, 18 verified identities, 3 provisional cups, one documented exception.
+const batch3I=["CAY","TLS","GUM","TCA","SEY","VIR","LIE","BAH","VGB","AIA","SMR"];
+const batch3IRows=report.associations.filter(a=>batch3I.includes(a.fifaCode)).flatMap(a=>a.rows);
+assert.equal(batch3IRows.length,22);
+assert.equal(batch3IRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,18);
+assert.equal(batch3IRows.filter(r=>r.status==='MISSING').length,0);
+assert.deepEqual(batch3IRows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode+':'+r.slot).sort(),['AIA:national-cup','TCA:national-cup','VIR:national-cup']);
+assert.equal(batch3IRows.filter(r=>r.status==='NOT_APPLICABLE').length,1);
+assert.ok(batch3IRows.every(r=>r.reviewNotes.length>0));
+assert.equal(getCompetition('li-cup')?.kind,'national-cup');
+assert.equal(getCompetition('vg-fa-cup')?.kind,'national-cup');
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=381);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;

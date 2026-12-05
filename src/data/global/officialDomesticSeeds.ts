@@ -2540,7 +2540,25 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
     "Rock Cup",
     null,
     "https://www.gibraltarfa.com/news/men-s-domestic-football-fixtures-confirmed-for-the-2026-27-season-866"
-  ]
+  ],
+  ["ky-premier-league","CAY","CIFA Premier League",1,"https://www.caymanislandsfa.com/"],
+  ["ky-fa-cup","CAY","CIFA FA Cup",null,"https://caymanislandsfa.wordpress.com/cifa-premier-league/"],
+  ["tl-primeira-divisao","TLS","Liga Futebol Timor-Leste Primeira Divisão",1,"https://www.fftl.tl/"],
+  ["tl-taca-12-novembro","TLS","Taça 12 de Novembro",null,"https://www.fftl.tl/"],
+  ["gu-g-league","GUM","Budweiser G League",1,"https://guamfa.com/gfa-programs/all-leagues/mens/regular/rules-regulations-and-guidelines/"],
+  ["gu-gfa-cup","GUM","GFA Cup",null,"https://guamfa.com/gfa-programs/all-leagues/mens/gfa-cup/"],
+  ["tc-provo-premier-league","TCA","Provo Premier League",1,"https://www.tcifootballassociation.com/"],
+  ["sc-premier-league","SEY","SFF Premier League",1,"https://seyfoot.com/"],
+  ["sc-sff-cup","SEY","SFF Cup",null,"https://seyfoot.com/"],
+  ["vi-premier-league","VIR","USVISF Premier League",1,"https://www.usvisf.com/copy-of-men-s-league"],
+  ["li-cup","LIE","Liechtensteiner Cup",null,"https://www.lfv.li/breitenfussball/vereinsfussball/erwachsenenfussball/"],
+  ["bs-senior-league","BAH","BFA Senior League",1,"https://bahamasfa.net/bahamas-fa/bahamas-football-association-celebrates-excellence-service-at-2024-2025-league-awards/"],
+  ["bs-knockout-cup","BAH","BFA Men's Knockout Cup",null,"https://bahamasfa.net/bahamas-fa/bahamas-football-association-celebrates-excellence-service-at-2024-2025-league-awards/"],
+  ["vg-national-league","VGB","BVIFA National Football League",1,"https://bvifootball.com/about/"],
+  ["vg-fa-cup","VGB","BVIFA FA Cup (President's Cup)",null,"https://bvifootball.com/vg-utd-completed-sweep-of-cups-with-a-2-0-win-over-wolues-fc-to-add-the-presidents-cup-to-the-fa-cup-and-emmett-caines-knockout-trophy-already-secured-this-season/"],
+  ["ai-senior-league","AIA","AFA Senior Male League",1,"https://anguillafa.com/matches/standings"],
+  ["sm-campionato","SMR","Campionato Sammarinese",1,"https://www.fsgc.sm/en/single-news/calendari-con-i-sorteggi-di-questa-sera-parte-la-stagione-2026-27/2283"],
+  ["sm-coppa-titano","SMR","Coppa Titano",null,"https://www.fsgc.sm/en/single-news/coppa-titano-2026-2027-ci-siamo-/2318"]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({
   "ma-botola1": "https://prod-media.frmf.ma/media/reglement-des-competitions-de-la-frmf-2025-692c20e648d7b004323130.pdf#page=12",
