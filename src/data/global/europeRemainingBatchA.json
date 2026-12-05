@@ -1,0 +1,319 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "baseCommit": "81d057b5cd6c7a3bb4ad334cedbe51f5230d7d7f",
+  "leagues": [
+    {
+      "competitionId": "at-bundesliga",
+      "associationId": "fa-aut",
+      "tier": 1,
+      "seasonName": "Bundesliga",
+      "sourceUrl": "https://www.bundesliga.at/de/tabelle",
+      "teams": [
+        {
+          "id": "at-lask",
+          "name": "LASK",
+          "parentClubId": null
+        },
+        {
+          "id": "at-sturm-graz",
+          "name": "SK Sturm Graz",
+          "parentClubId": null
+        },
+        {
+          "id": "at-red-bull-salzburg",
+          "name": "FC Red Bull Salzburg",
+          "parentClubId": null
+        },
+        {
+          "id": "at-austria-wien",
+          "name": "FK Austria Wien",
+          "parentClubId": null
+        },
+        {
+          "id": "at-rapid-wien",
+          "name": "SK Rapid Wien",
+          "parentClubId": null
+        },
+        {
+          "id": "at-hartberg",
+          "name": "TSV Hartberg",
+          "parentClubId": null
+        },
+        {
+          "id": "at-ried",
+          "name": "SV Ried",
+          "parentClubId": null
+        },
+        {
+          "id": "at-wolfsberger-ac",
+          "name": "Wolfsberger AC",
+          "parentClubId": null
+        },
+        {
+          "id": "at-altach",
+          "name": "SCR Altach",
+          "parentClubId": null
+        },
+        {
+          "id": "at-grazer-ak",
+          "name": "Grazer AK",
+          "parentClubId": null
+        },
+        {
+          "id": "at-wsg-tirol",
+          "name": "WSG Tirol",
+          "parentClubId": null
+        },
+        {
+          "id": "at-austria-lustenau",
+          "name": "SC Austria Lustenau",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "at-2-liga",
+      "associationId": "fa-aut",
+      "tier": 2,
+      "seasonName": "2. Liga",
+      "sourceUrl": "https://www.2liga.at/de/tabelle",
+      "teams": [
+        {
+          "id": "at-blau-weiss-linz",
+          "name": "FC Blau-Weiß Linz",
+          "parentClubId": null
+        },
+        {
+          "id": "at-st-polten",
+          "name": "SKN St. Pölten",
+          "parentClubId": null
+        },
+        {
+          "id": "at-admira-wacker",
+          "name": "FC Admira Wacker",
+          "parentClubId": null
+        },
+        {
+          "id": "at-floridsdorfer-ac",
+          "name": "Floridsdorfer AC",
+          "parentClubId": null
+        },
+        {
+          "id": "at-liefering",
+          "name": "FC Liefering",
+          "parentClubId": null
+        },
+        {
+          "id": "at-amstetten",
+          "name": "SKU Amstetten",
+          "parentClubId": null
+        },
+        {
+          "id": "at-first-vienna",
+          "name": "First Vienna FC",
+          "parentClubId": null
+        },
+        {
+          "id": "at-young-violets",
+          "name": "Young Violets Austria Wien",
+          "parentClubId": "at-austria-wien"
+        },
+        {
+          "id": "at-austria-salzburg",
+          "name": "SV Austria Salzburg",
+          "parentClubId": null
+        },
+        {
+          "id": "at-hertha-wels",
+          "name": "FC Hertha Wels",
+          "parentClubId": null
+        },
+        {
+          "id": "at-rapid-wien-ii",
+          "name": "SK Rapid II",
+          "parentClubId": "at-rapid-wien"
+        },
+        {
+          "id": "at-kapfenberg",
+          "name": "Kapfenberger SV",
+          "parentClubId": null
+        },
+        {
+          "id": "at-sturm-graz-ii",
+          "name": "SK Sturm Graz II",
+          "parentClubId": "at-sturm-graz"
+        },
+        {
+          "id": "at-bregenz",
+          "name": "Schwarz-Weiß Bregenz",
+          "parentClubId": null
+        },
+        {
+          "id": "at-voitsberg",
+          "name": "ASK Voitsberg",
+          "parentClubId": null
+        },
+        {
+          "id": "at-wacker-innsbruck",
+          "name": "FC Wacker Innsbruck",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "dk-superliga",
+      "associationId": "fa-den",
+      "tier": 1,
+      "seasonName": "Superliga",
+      "sourceUrl": "https://superliga.dk/nyheder/kamptidspunkter/2026-2027/kampprogrammet-for-grundspillet-2026-27-er-fastlagt",
+      "teams": [
+        {
+          "id": "dk-horsens",
+          "name": "AC Horsens",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-agf",
+          "name": "AGF",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-brondby",
+          "name": "Brøndby IF",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-copenhagen",
+          "name": "FC København",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-midtjylland",
+          "name": "FC Midtjylland",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-nordsjaelland",
+          "name": "FC Nordsjælland",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-lyngby",
+          "name": "Lyngby BK",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-odense",
+          "name": "Odense BK",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-randers",
+          "name": "Randers FC",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-silkeborg",
+          "name": "Silkeborg IF",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-sonderjyske",
+          "name": "Sønderjyske Fodbold",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-viborg",
+          "name": "Viborg FF",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "dk-first-division",
+      "associationId": "fa-den",
+      "tier": 2,
+      "seasonName": "1. division (Betinia LIGA)",
+      "sourceUrl": "https://www.dbu.dk/resultater/pulje/507530/",
+      "teams": [
+        {
+          "id": "dk-hvidovre",
+          "name": "Hvidovre IF",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-vejle",
+          "name": "Vejle Boldklub",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-fredericia",
+          "name": "FC Fredericia",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-ab",
+          "name": "AB",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-kolding",
+          "name": "Kolding IF",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-aarhus-fremad",
+          "name": "Aarhus Fremad",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-aab",
+          "name": "AaB",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-esbjerg",
+          "name": "Esbjerg fB",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-hobro",
+          "name": "Hobro IK",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-hillerod",
+          "name": "Hillerød Fodbold",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-hb-koge",
+          "name": "HB Køge",
+          "parentClubId": null
+        },
+        {
+          "id": "dk-vendsyssel",
+          "name": "Vendsyssel FF",
+          "parentClubId": null
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "AUT:Austria Wien": "at-austria-wien",
+    "AUT:LASK": "at-lask",
+    "AUT:Salzburg": "at-red-bull-salzburg",
+    "AUT:SK Rapid": "at-rapid-wien",
+    "AUT:Sturm Graz": "at-sturm-graz",
+    "DEN:Aarhus": "dk-agf",
+    "DEN:Copenhagen": "dk-copenhagen",
+    "DEN:Midtjylland": "dk-midtjylland",
+    "DEN:Nordsjælland": "dk-nordsjaelland"
+  },
+  "notes": [
+    "Official Austrian league tables and Danish league fixture round 1 plus DBU standings; club/team identity only and seasonal membership, no financial or sporting estimates.",
+    "Three explicit Austrian reserve relationships. FC Liefering is separately registered; cooperation with Salzburg is not asserted as a reserve identity. Austria Salzburg distinct from Red Bull Salzburg. AGF distinct from Aarhus Fremad.",
+    "Scotland official pages failed to open; no Scottish rows admitted. Original UEFA-01 evidence snapshot unchanged; live reconciliation overlay resolves nine keys."
+  ]
+}

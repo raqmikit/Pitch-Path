@@ -4,10 +4,19 @@ import {getClubReference} from './clubs';
 import {getAssociationByLegacyCode} from './governance';
 import {getCompetition} from './competitions';
 import {getAcademyClubOperator} from './globalAcademyAdditions';
-export const UEFA_2026_INVENTORY=raw;
-const byKey=new Map(raw.clubs.map(c=>[c.key,c]));
+import {EUROPE_REMAINING_A_UEFA_MAP} from './europeRemainingA';
+export const UEFA_2026_ORIGINAL_INVENTORY=raw;
+const reconciled=raw.clubs.map(c=>{
+ const id=EUROPE_REMAINING_A_UEFA_MAP[c.key];
+ if(!id)return Object.freeze({...c});
+ if(c.matchStatus!=='MISSING_PRIMARY_REFERENCE')throw Error('UEFA reconciliation conflicts '+c.key);
+ return Object.freeze({...c,referenceClubId:id,matchStatus:'PRIMARY_REFERENCE'});
+});
+const byKey=new Map(reconciled.map(c=>[c.key,c]));
+const count=(keys:readonly string[])=>{const rows=keys.map(k=>byKey.get(k)!);return {rows:rows.length,primary:rows.filter(c=>c.matchStatus==='PRIMARY_REFERENCE').length,academyOnly:rows.filter(c=>c.matchStatus==='ACADEMY_ONLY').length,missing:rows.filter(c=>c.matchStatus==='MISSING_PRIMARY_REFERENCE').length};};
+export const UEFA_2026_INVENTORY=Object.freeze({...raw,clubs:Object.freeze(reconciled),counts:{...raw.counts,allUnique:count(reconciled.map(c=>c.key)),leaguePhase:count(raw.competitions.flatMap(c=>c.groups[0].participantKeys)),byCompetition:raw.competitions.map(c=>({id:c.competitionId,...count(c.groups.flatMap(g=>g.participantKeys)),leaguePhase:count(c.groups[0].participantKeys)}))}});
 if(byKey.size!==raw.clubs.length)throw Error('Duplicate UEFA inventory key');
-for(const c of raw.clubs){
+for(const c of reconciled){
  const a=getAssociationByLegacyCode(c.associationCode);
  if(!a||a.confederationId!=='UEFA')throw Error('Unresolved UEFA association: '+c.key);
  if(c.matchStatus==='PRIMARY_REFERENCE'){
@@ -35,4 +44,4 @@ for(const c of raw.competitions){
 }
 if(leaguePhase.size!==108||seenAll.size!==byKey.size)throw Error('Incomplete UEFA inventory');
 export const getUefa2026Participant=(key:string)=>byKey.get(key);
-export const UEFA_2026_MISSING_PRIMARY=Object.freeze(raw.clubs.filter(c=>c.matchStatus!=='PRIMARY_REFERENCE').map(c=>Object.freeze({...c})));
+export const UEFA_2026_MISSING_PRIMARY=Object.freeze(reconciled.filter(c=>c.matchStatus!=='PRIMARY_REFERENCE').map(c=>Object.freeze({...c})));

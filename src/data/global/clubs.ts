@@ -8,6 +8,7 @@ import {BATCH_C_TEAMS} from './europeClubBatchC';
 import {BATCH_D_TEAMS} from './europeClubBatchD';
 import {BATCH_E_TEAMS} from './europeClubBatchE';
 import {BATCH_F_TEAMS} from './europeClubBatchF';
+import {EUROPE_REMAINING_A_TEAMS} from './europeRemainingA';
 export {clubHomeGeographyReview,clubIdentityReview,CLUB_HOME_GEOGRAPHY_REVIEWS,CLUB_IDENTITY_REVIEWS} from './europeClubIdentityReviews';
 export interface ClubReference {
  readonly id:string;readonly legacyClubId:string|null;readonly name:string;readonly shortName:string;
@@ -64,7 +65,8 @@ export const BATCH_F_CLUB_REFERENCES:readonly ClubReference[]=Object.freeze(BATC
  if(!t.newReference)throw Error('Unresolved Batch F existing mapping: '+t.id);
  return [Object.freeze({id:t.id,legacyClubId:null,name:t.name,shortName:t.name,sex:'male' as const,associationId:t.associationId,territoryId:t.territoryId,cityId:null,foundedOn:null,legalName:null,historicalNames:Object.freeze([]),licensedCrestUrl:null,identityQuality:'UNKNOWN' as const,source:t.sourceUrl,teamKind:t.parentClubId?'RESERVE' as const:'FIRST_TEAM' as const,parentClubId:t.parentClubId})];
 }));
-export const CLUB_REFERENCES:readonly ClubReference[]=Object.freeze([...LEGACY_CLUB_REFERENCES,...IMPORTED_CLUB_REFERENCES,...BATCH_C_CLUB_REFERENCES,...BATCH_D_CLUB_REFERENCES,...BATCH_E_CLUB_REFERENCES,...BATCH_F_CLUB_REFERENCES]);
+export const EUROPE_REMAINING_A_CLUB_REFERENCES:readonly ClubReference[]=Object.freeze(EUROPE_REMAINING_A_TEAMS.map(t=>Object.freeze({id:t.id,legacyClubId:null,name:t.name,shortName:t.name,sex:'male' as const,associationId:t.associationId,territoryId:t.territoryId,cityId:null,foundedOn:null,legalName:null,historicalNames:Object.freeze([]),licensedCrestUrl:null,identityQuality:'UNKNOWN' as const,source:t.sourceUrl,teamKind:t.parentClubId?'RESERVE' as const:'FIRST_TEAM' as const,parentClubId:t.parentClubId})));
+export const CLUB_REFERENCES:readonly ClubReference[]=Object.freeze([...LEGACY_CLUB_REFERENCES,...IMPORTED_CLUB_REFERENCES,...BATCH_C_CLUB_REFERENCES,...BATCH_D_CLUB_REFERENCES,...BATCH_E_CLUB_REFERENCES,...BATCH_F_CLUB_REFERENCES,...EUROPE_REMAINING_A_CLUB_REFERENCES]);
 const ids=new Map(CLUB_REFERENCES.map(c=>[c.id,c]));
 if(ids.size!==CLUB_REFERENCES.length)throw Error('Duplicate club reference ID');
 const seeds=new Map(WORLD_CLUBS.map(c=>[c.id,Object.freeze({clubId:c.id,stadiumLabel:!c.stadium.trim()||['—','-','–'].includes(c.stadium.trim())||c.stadium.includes('افتراضي')?null:c.stadium,stadiumQuality:'UNKNOWN' as const,colours:Object.freeze([c.primaryColor,c.secondaryColor,c.accentColor]),colourQuality:'UNKNOWN' as const,strength:c.strength,transferBudget:c.transferBudget,wageBudgetWeekly:c.wageBudgetWeekly,objectiveAr:c.boardObjectiveAr,targetRank:c.targetMinRank,economicQuality:'ESTIMATED' as const,sportingQuality:'ESTIMATED' as const,currencyCode:null})]));
