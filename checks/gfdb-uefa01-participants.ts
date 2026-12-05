@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {UEFA_2026_INVENTORY as data,UEFA_2026_MISSING_PRIMARY,getUefa2026Participant} from '../src/data/global/uefa2026Participants';
+import {CLUB_REFERENCES} from '../src/data/global/clubs';
+import {REFERENCE_MEMBERSHIPS} from '../src/data/global/clubMemberships';
+import {WORLD_CLUBS} from '../src/data/worldDatabase';
+assert.equal(CLUB_REFERENCES.length,975);assert.equal(REFERENCE_MEMBERSHIPS.length,1488);assert.equal(WORLD_CLUBS.length,849);
+assert.equal(data.clubs.length,237);
+assert.equal(UEFA_2026_MISSING_PRIMARY.length,164);
+assert.deepEqual(data.competitions.map(c=>c.groups.map(g=>g.participantKeys.length)),[[36,7,10,14,14],[36,12,13,9,6],[36,24,30,49,26]]);
+assert.equal(new Set(data.competitions.flatMap(c=>c.groups[0].participantKeys)).size,108);
+assert.equal(getUefa2026Participant('CRO:GNK Dinamo')?.referenceClubId,'ref-club-hr-dinamo-zagreb');
+assert.equal(getUefa2026Participant('SRB:Crvena Zvezda')?.academyOperatorId,'ref-club-rs-crvena-zvezda');
+assert.equal(getUefa2026Participant('LIE:Vaduz')?.referenceClubId,'li-vaduz');
+assert.notEqual(getUefa2026Participant('FRO:Víkingur')?.key,getUefa2026Participant('ISL:Víkingur R.')?.key);
+console.log('UEFA-01 reference inventory PASS');

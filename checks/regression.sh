@@ -141,3 +141,5 @@ node_modules/.bin/tsx checks/gfdb05-clubs.ts
 node_modules/.bin/tsx checks/gfdb09-facilities.ts
 
 node_modules/.bin/tsx checks/gfdb-domestic-coverage.ts
+
+node_modules/.bin/tsx checks/gfdb-uefa01-participants.ts

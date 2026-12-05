@@ -1,0 +1,2386 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "baseCommit": "d5d9fe5dc855f6c25320b40d4f5dfaf11027d72d",
+  "scope": "UEFA official public team-list snapshot, grouped by last stage displayed, not complete round-by-round participation or final licensing decisions",
+  "notes": [
+    "UEFA pages explicitly describe lists as provisional. Qualifying results summaries linked separately; stage labels are page grouping, not entry rounds. A club can be listed in multiple competitions. 108 league-phase keys are distinct. Missing means no primary reference in the current inventory; academy-only matches kept separate. UEFA labels and country codes preserved, no invented domestic memberships or canonical IDs for missing clubs.",
+    "Kosovo UEFA code KOS is resolved using existing association code mapping. Derry is listed by UEFA under IRL; no geography override."
+  ],
+  "clubs": [
+    {
+      "key": "ALB:Dinamo City",
+      "associationCode": "ALB",
+      "uefaName": "Dinamo City",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ALB:Egnatia",
+      "associationCode": "ALB",
+      "uefaName": "Egnatia",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ALB:ElbasanI",
+      "associationCode": "ALB",
+      "uefaName": "ElbasanI",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ALB:Vllaznia",
+      "associationCode": "ALB",
+      "uefaName": "Vllaznia",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AND:At. Escaldes",
+      "associationCode": "AND",
+      "uefaName": "At. Escaldes",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AND:FC Santa Coloma",
+      "associationCode": "AND",
+      "uefaName": "FC Santa Coloma",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AND:Inter Escaldes",
+      "associationCode": "AND",
+      "uefaName": "Inter Escaldes",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ARM:Alashkert",
+      "associationCode": "ARM",
+      "uefaName": "Alashkert",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ARM:Ararat-Armenia",
+      "associationCode": "ARM",
+      "uefaName": "Ararat-Armenia",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ARM:Noah",
+      "associationCode": "ARM",
+      "uefaName": "Noah",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ARM:Pyunik",
+      "associationCode": "ARM",
+      "uefaName": "Pyunik",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AUT:Austria Wien",
+      "associationCode": "AUT",
+      "uefaName": "Austria Wien",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AUT:LASK",
+      "associationCode": "AUT",
+      "uefaName": "LASK",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AUT:Salzburg",
+      "associationCode": "AUT",
+      "uefaName": "Salzburg",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AUT:SK Rapid",
+      "associationCode": "AUT",
+      "uefaName": "SK Rapid",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AUT:Sturm Graz",
+      "associationCode": "AUT",
+      "uefaName": "Sturm Graz",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AZE:Neftchi",
+      "associationCode": "AZE",
+      "uefaName": "Neftchi",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AZE:Qarabağ",
+      "associationCode": "AZE",
+      "uefaName": "Qarabağ",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AZE:Sabah",
+      "associationCode": "AZE",
+      "uefaName": "Sabah",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "AZE:Zire",
+      "associationCode": "AZE",
+      "uefaName": "Zire",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BEL:Anderlecht",
+      "associationCode": "BEL",
+      "uefaName": "Anderlecht",
+      "referenceClubId": "be-anderlecht",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BEL:Club Brugge",
+      "associationCode": "BEL",
+      "uefaName": "Club Brugge",
+      "referenceClubId": "be-club-brugge",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BEL:Gent",
+      "associationCode": "BEL",
+      "uefaName": "Gent",
+      "referenceClubId": "be-gent",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BEL:Sint-Truidense",
+      "associationCode": "BEL",
+      "uefaName": "Sint-Truidense",
+      "referenceClubId": "be-sint-truiden",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BEL:Union SG",
+      "associationCode": "BEL",
+      "uefaName": "Union SG",
+      "referenceClubId": "be-union-saint-gilloise",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BIH:Borac",
+      "associationCode": "BIH",
+      "uefaName": "Borac",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BIH:Sarajevo",
+      "associationCode": "BIH",
+      "uefaName": "Sarajevo",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BIH:Velež",
+      "associationCode": "BIH",
+      "uefaName": "Velež",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BIH:Zrinjski",
+      "associationCode": "BIH",
+      "uefaName": "Zrinjski",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BLR:BATE",
+      "associationCode": "BLR",
+      "uefaName": "BATE",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BLR:Dinamo-Minsk",
+      "associationCode": "BLR",
+      "uefaName": "Dinamo-Minsk",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BLR:ML Vitebsk",
+      "associationCode": "BLR",
+      "uefaName": "ML Vitebsk",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BUL:CSKA 1948",
+      "associationCode": "BUL",
+      "uefaName": "CSKA 1948",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BUL:CSKA Sofia",
+      "associationCode": "BUL",
+      "uefaName": "CSKA Sofia",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BUL:Levski Sofia",
+      "associationCode": "BUL",
+      "uefaName": "Levski Sofia",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "BUL:Ludogorets",
+      "associationCode": "BUL",
+      "uefaName": "Ludogorets",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CRO:GNK Dinamo",
+      "associationCode": "CRO",
+      "uefaName": "GNK Dinamo",
+      "referenceClubId": "ref-club-hr-dinamo-zagreb",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CRO:Hajduk Split",
+      "associationCode": "CRO",
+      "uefaName": "Hajduk Split",
+      "referenceClubId": "hr-hajduk-split",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CRO:Rijeka",
+      "associationCode": "CRO",
+      "uefaName": "Rijeka",
+      "referenceClubId": "hr-rijeka",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CRO:Varaždin",
+      "associationCode": "CRO",
+      "uefaName": "Varaždin",
+      "referenceClubId": "hr-varazdin",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CYP:AEK Larnaca",
+      "associationCode": "CYP",
+      "uefaName": "AEK Larnaca",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CYP:Apollon",
+      "associationCode": "CYP",
+      "uefaName": "Apollon",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CYP:Omonia",
+      "associationCode": "CYP",
+      "uefaName": "Omonia",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CYP:Pafos",
+      "associationCode": "CYP",
+      "uefaName": "Pafos",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CZE:Hradec Králové",
+      "associationCode": "CZE",
+      "uefaName": "Hradec Králové",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CZE:Jablonec",
+      "associationCode": "CZE",
+      "uefaName": "Jablonec",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CZE:Slavia Praha",
+      "associationCode": "CZE",
+      "uefaName": "Slavia Praha",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CZE:Sparta Praha",
+      "associationCode": "CZE",
+      "uefaName": "Sparta Praha",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "CZE:Viktoria Plzeň",
+      "associationCode": "CZE",
+      "uefaName": "Viktoria Plzeň",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "DEN:Aarhus",
+      "associationCode": "DEN",
+      "uefaName": "Aarhus",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "DEN:Copenhagen",
+      "associationCode": "DEN",
+      "uefaName": "Copenhagen",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "DEN:Midtjylland",
+      "associationCode": "DEN",
+      "uefaName": "Midtjylland",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "DEN:Nordsjælland",
+      "associationCode": "DEN",
+      "uefaName": "Nordsjælland",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ENG:Arsenal",
+      "associationCode": "ENG",
+      "uefaName": "Arsenal",
+      "referenceClubId": "en-arsenal",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ENG:Aston Villa",
+      "associationCode": "ENG",
+      "uefaName": "Aston Villa",
+      "referenceClubId": "en-astonvilla",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ENG:Bournemouth",
+      "associationCode": "ENG",
+      "uefaName": "Bournemouth",
+      "referenceClubId": "en-bournemouth",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ENG:Brighton",
+      "associationCode": "ENG",
+      "uefaName": "Brighton",
+      "referenceClubId": "en-brighton-hove-albion",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ENG:Crystal Palace",
+      "associationCode": "ENG",
+      "uefaName": "Crystal Palace",
+      "referenceClubId": "en-crystal-palace",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ENG:Liverpool",
+      "associationCode": "ENG",
+      "uefaName": "Liverpool",
+      "referenceClubId": "en-liverpool",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ENG:Man City",
+      "associationCode": "ENG",
+      "uefaName": "Man City",
+      "referenceClubId": "en-mancity",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ENG:Man Utd",
+      "associationCode": "ENG",
+      "uefaName": "Man Utd",
+      "referenceClubId": "en-manutd",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ENG:Sunderland",
+      "associationCode": "ENG",
+      "uefaName": "Sunderland",
+      "referenceClubId": "en-sunderland",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ESP:Atleti",
+      "associationCode": "ESP",
+      "uefaName": "Atleti",
+      "referenceClubId": "es-atletico",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ESP:Barcelona",
+      "associationCode": "ESP",
+      "uefaName": "Barcelona",
+      "referenceClubId": "es-barcelona",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ESP:Celta",
+      "associationCode": "ESP",
+      "uefaName": "Celta",
+      "referenceClubId": "es-celta-vigo",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ESP:Getafe",
+      "associationCode": "ESP",
+      "uefaName": "Getafe",
+      "referenceClubId": "es-getafe",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ESP:Real Betis",
+      "associationCode": "ESP",
+      "uefaName": "Real Betis",
+      "referenceClubId": "es-betis",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ESP:Real Madrid",
+      "associationCode": "ESP",
+      "uefaName": "Real Madrid",
+      "referenceClubId": "es-realmadrid",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ESP:Real Sociedad",
+      "associationCode": "ESP",
+      "uefaName": "Real Sociedad",
+      "referenceClubId": "es-sociedad",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ESP:Villarreal",
+      "associationCode": "ESP",
+      "uefaName": "Villarreal",
+      "referenceClubId": "es-villarreal",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "EST:Flora Tallinn",
+      "associationCode": "EST",
+      "uefaName": "Flora Tallinn",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "EST:Kalju",
+      "associationCode": "EST",
+      "uefaName": "Kalju",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "EST:Levadia Tallinn",
+      "associationCode": "EST",
+      "uefaName": "Levadia Tallinn",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "EST:Paide",
+      "associationCode": "EST",
+      "uefaName": "Paide",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FIN:HJK",
+      "associationCode": "FIN",
+      "uefaName": "HJK",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FIN:Ilves",
+      "associationCode": "FIN",
+      "uefaName": "Ilves",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FIN:Inter Turku",
+      "associationCode": "FIN",
+      "uefaName": "Inter Turku",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FIN:KuPS Kuopio",
+      "associationCode": "FIN",
+      "uefaName": "KuPS Kuopio",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRA:Lens",
+      "associationCode": "FRA",
+      "uefaName": "Lens",
+      "referenceClubId": "fr-lens",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRA:Lille",
+      "associationCode": "FRA",
+      "uefaName": "Lille",
+      "referenceClubId": "fr-lille",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRA:Lyon",
+      "associationCode": "FRA",
+      "uefaName": "Lyon",
+      "referenceClubId": "fr-lyon",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRA:Marseille",
+      "associationCode": "FRA",
+      "uefaName": "Marseille",
+      "referenceClubId": "fr-marseille",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRA:Monaco",
+      "associationCode": "FRA",
+      "uefaName": "Monaco",
+      "referenceClubId": "fr-monaco",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRA:Paris",
+      "associationCode": "FRA",
+      "uefaName": "Paris",
+      "referenceClubId": "fr-psg",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRA:Rennes",
+      "associationCode": "FRA",
+      "uefaName": "Rennes",
+      "referenceClubId": "fr-rennes",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRO:H. Bóltfelag",
+      "associationCode": "FRO",
+      "uefaName": "H. Bóltfelag",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRO:Klaksvík",
+      "associationCode": "FRO",
+      "uefaName": "Klaksvík",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRO:Runavík",
+      "associationCode": "FRO",
+      "uefaName": "Runavík",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "FRO:Víkingur",
+      "associationCode": "FRO",
+      "uefaName": "Víkingur",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GEO:Dila",
+      "associationCode": "GEO",
+      "uefaName": "Dila",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GEO:Dinamo Tbilisi",
+      "associationCode": "GEO",
+      "uefaName": "Dinamo Tbilisi",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GEO:Iberia Tbilisi",
+      "associationCode": "GEO",
+      "uefaName": "Iberia Tbilisi",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GEO:Torpedo Kutaisi",
+      "associationCode": "GEO",
+      "uefaName": "Torpedo Kutaisi",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GER:B. Dortmund",
+      "associationCode": "GER",
+      "uefaName": "B. Dortmund",
+      "referenceClubId": "de-dortmund",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GER:Bayern München",
+      "associationCode": "GER",
+      "uefaName": "Bayern München",
+      "referenceClubId": "de-bayern",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GER:Freiburg",
+      "associationCode": "GER",
+      "uefaName": "Freiburg",
+      "referenceClubId": "de-freiburg",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GER:Hoffenheim",
+      "associationCode": "GER",
+      "uefaName": "Hoffenheim",
+      "referenceClubId": "de-tsg-hoffenheim",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GER:Leipzig",
+      "associationCode": "GER",
+      "uefaName": "Leipzig",
+      "referenceClubId": "de-leipzig",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GER:Leverkusen",
+      "associationCode": "GER",
+      "uefaName": "Leverkusen",
+      "referenceClubId": "de-leverkusen",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GER:Stuttgart",
+      "associationCode": "GER",
+      "uefaName": "Stuttgart",
+      "referenceClubId": "de-stuttgart",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GIB:Europa",
+      "associationCode": "GIB",
+      "uefaName": "Europa",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GIB:L. Red Imps",
+      "associationCode": "GIB",
+      "uefaName": "L. Red Imps",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GIB:St Joseph's",
+      "associationCode": "GIB",
+      "uefaName": "St Joseph's",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GRE:AEK Athens",
+      "associationCode": "GRE",
+      "uefaName": "AEK Athens",
+      "referenceClubId": "gr-aek-athens",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GRE:OFI Crete",
+      "associationCode": "GRE",
+      "uefaName": "OFI Crete",
+      "referenceClubId": "gr-ofi-crete",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GRE:Olympiacos",
+      "associationCode": "GRE",
+      "uefaName": "Olympiacos",
+      "referenceClubId": "gr-olympiacos",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GRE:Panathinaikos",
+      "associationCode": "GRE",
+      "uefaName": "Panathinaikos",
+      "referenceClubId": "gr-panathinaikos",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "GRE:PAOK",
+      "associationCode": "GRE",
+      "uefaName": "PAOK",
+      "referenceClubId": "gr-paok",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "HUN:Debrecen",
+      "associationCode": "HUN",
+      "uefaName": "Debrecen",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "HUN:Ferencváros",
+      "associationCode": "HUN",
+      "uefaName": "Ferencváros",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "HUN:Győri ETO",
+      "associationCode": "HUN",
+      "uefaName": "Győri ETO",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "HUN:Paksi",
+      "associationCode": "HUN",
+      "uefaName": "Paksi",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "IRL:Bohemians",
+      "associationCode": "IRL",
+      "uefaName": "Bohemians",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "IRL:Derry",
+      "associationCode": "IRL",
+      "uefaName": "Derry",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "IRL:Shamrock Rovers",
+      "associationCode": "IRL",
+      "uefaName": "Shamrock Rovers",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "IRL:Shelbourne",
+      "associationCode": "IRL",
+      "uefaName": "Shelbourne",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ISL:Stjarnan",
+      "associationCode": "ISL",
+      "uefaName": "Stjarnan",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ISL:Valur",
+      "associationCode": "ISL",
+      "uefaName": "Valur",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ISL:Vestri",
+      "associationCode": "ISL",
+      "uefaName": "Vestri",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ISL:Víkingur R.",
+      "associationCode": "ISL",
+      "uefaName": "Víkingur R.",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ISR:Beitar",
+      "associationCode": "ISR",
+      "uefaName": "Beitar",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ISR:H. Beer-Sheva",
+      "associationCode": "ISR",
+      "uefaName": "H. Beer-Sheva",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ISR:H. Tel-Aviv",
+      "associationCode": "ISR",
+      "uefaName": "H. Tel-Aviv",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ISR:M. Tel-Aviv",
+      "associationCode": "ISR",
+      "uefaName": "M. Tel-Aviv",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ITA:Atalanta",
+      "associationCode": "ITA",
+      "uefaName": "Atalanta",
+      "referenceClubId": "it-atalanta",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ITA:Como",
+      "associationCode": "ITA",
+      "uefaName": "Como",
+      "referenceClubId": "it-como",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ITA:Inter",
+      "associationCode": "ITA",
+      "uefaName": "Inter",
+      "referenceClubId": "it-inter",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ITA:Juventus",
+      "associationCode": "ITA",
+      "uefaName": "Juventus",
+      "referenceClubId": "it-juventus",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ITA:Milan",
+      "associationCode": "ITA",
+      "uefaName": "Milan",
+      "referenceClubId": "it-milan",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ITA:Napoli",
+      "associationCode": "ITA",
+      "uefaName": "Napoli",
+      "referenceClubId": "it-napoli",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ITA:Roma",
+      "associationCode": "ITA",
+      "uefaName": "Roma",
+      "referenceClubId": "it-roma",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "KAZ:Astana",
+      "associationCode": "KAZ",
+      "uefaName": "Astana",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "KAZ:Elimai",
+      "associationCode": "KAZ",
+      "uefaName": "Elimai",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "KAZ:Kairat Almaty",
+      "associationCode": "KAZ",
+      "uefaName": "Kairat Almaty",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "KAZ:Tobol",
+      "associationCode": "KAZ",
+      "uefaName": "Tobol",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "KOS:Ballkani",
+      "associationCode": "KOS",
+      "uefaName": "Ballkani",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "KOS:Drita",
+      "associationCode": "KOS",
+      "uefaName": "Drita",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "KOS:Dukagjini",
+      "associationCode": "KOS",
+      "uefaName": "Dukagjini",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "KOS:Malisheva",
+      "associationCode": "KOS",
+      "uefaName": "Malisheva",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LIE:Vaduz",
+      "associationCode": "LIE",
+      "uefaName": "Vaduz",
+      "referenceClubId": "li-vaduz",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LTU:Hegelmann",
+      "associationCode": "LTU",
+      "uefaName": "Hegelmann",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LTU:Kauno Žalgiris",
+      "associationCode": "LTU",
+      "uefaName": "Kauno Žalgiris",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LTU:Panevėžys",
+      "associationCode": "LTU",
+      "uefaName": "Panevėžys",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LTU:Žalgiris",
+      "associationCode": "LTU",
+      "uefaName": "Žalgiris",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LUX:Atert Bissen",
+      "associationCode": "LUX",
+      "uefaName": "Atert Bissen",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LUX:Differdange",
+      "associationCode": "LUX",
+      "uefaName": "Differdange",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LUX:Mondorf",
+      "associationCode": "LUX",
+      "uefaName": "Mondorf",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LUX:UNA Strassen",
+      "associationCode": "LUX",
+      "uefaName": "UNA Strassen",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LVA:Auda",
+      "associationCode": "LVA",
+      "uefaName": "Auda",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LVA:Liepāja",
+      "associationCode": "LVA",
+      "uefaName": "Liepāja",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LVA:RFS",
+      "associationCode": "LVA",
+      "uefaName": "RFS",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "LVA:Riga",
+      "associationCode": "LVA",
+      "uefaName": "Riga",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MDA:Milsami",
+      "associationCode": "MDA",
+      "uefaName": "Milsami",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MDA:Petrocub",
+      "associationCode": "MDA",
+      "uefaName": "Petrocub",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MDA:Sheriff",
+      "associationCode": "MDA",
+      "uefaName": "Sheriff",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MDA:Zimbru",
+      "associationCode": "MDA",
+      "uefaName": "Zimbru",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MKD:Shkëndija",
+      "associationCode": "MKD",
+      "uefaName": "Shkëndija",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MKD:Sileks",
+      "associationCode": "MKD",
+      "uefaName": "Sileks",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MKD:Vardar",
+      "associationCode": "MKD",
+      "uefaName": "Vardar",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MLT:Floriana",
+      "associationCode": "MLT",
+      "uefaName": "Floriana",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MLT:Hamrun Spartans",
+      "associationCode": "MLT",
+      "uefaName": "Hamrun Spartans",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MLT:Marsaxlokk",
+      "associationCode": "MLT",
+      "uefaName": "Marsaxlokk",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MLT:Valletta",
+      "associationCode": "MLT",
+      "uefaName": "Valletta",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MNE:Dečić",
+      "associationCode": "MNE",
+      "uefaName": "Dečić",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MNE:Mornar",
+      "associationCode": "MNE",
+      "uefaName": "Mornar",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MNE:Petrovac",
+      "associationCode": "MNE",
+      "uefaName": "Petrovac",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "MNE:Sutjeska",
+      "associationCode": "MNE",
+      "uefaName": "Sutjeska",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NED:Ajax",
+      "associationCode": "NED",
+      "uefaName": "Ajax",
+      "referenceClubId": "nl-ajax",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NED:AZ Alkmaar",
+      "associationCode": "NED",
+      "uefaName": "AZ Alkmaar",
+      "referenceClubId": "nl-az",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NED:Feyenoord",
+      "associationCode": "NED",
+      "uefaName": "Feyenoord",
+      "referenceClubId": "nl-feyenoord",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NED:N.E.C.",
+      "associationCode": "NED",
+      "uefaName": "N.E.C.",
+      "referenceClubId": "nl-nec-nijmegen",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NED:PSV",
+      "associationCode": "NED",
+      "uefaName": "PSV",
+      "referenceClubId": "nl-psv",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NED:Twente",
+      "associationCode": "NED",
+      "uefaName": "Twente",
+      "referenceClubId": "nl-fc-twente",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NIR:Coleraine",
+      "associationCode": "NIR",
+      "uefaName": "Coleraine",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NIR:Glentoran",
+      "associationCode": "NIR",
+      "uefaName": "Glentoran",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NIR:Larne",
+      "associationCode": "NIR",
+      "uefaName": "Larne",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NIR:Linfield",
+      "associationCode": "NIR",
+      "uefaName": "Linfield",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NOR:Bodø/Glimt",
+      "associationCode": "NOR",
+      "uefaName": "Bodø/Glimt",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NOR:Brann",
+      "associationCode": "NOR",
+      "uefaName": "Brann",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NOR:Lillestrøm",
+      "associationCode": "NOR",
+      "uefaName": "Lillestrøm",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NOR:Tromsø",
+      "associationCode": "NOR",
+      "uefaName": "Tromsø",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "NOR:Viking",
+      "associationCode": "NOR",
+      "uefaName": "Viking",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "POL:Górnik Zabrze",
+      "associationCode": "POL",
+      "uefaName": "Górnik Zabrze",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "POL:Jagiellonia",
+      "associationCode": "POL",
+      "uefaName": "Jagiellonia",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "POL:Katowice",
+      "associationCode": "POL",
+      "uefaName": "Katowice",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "POL:Lech Poznań",
+      "associationCode": "POL",
+      "uefaName": "Lech Poznań",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "POL:Raków",
+      "associationCode": "POL",
+      "uefaName": "Raków",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "POR:Benfica",
+      "associationCode": "POR",
+      "uefaName": "Benfica",
+      "referenceClubId": "pt-benfica",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "POR:Braga",
+      "associationCode": "POR",
+      "uefaName": "Braga",
+      "referenceClubId": "pt-braga",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "POR:Porto",
+      "associationCode": "POR",
+      "uefaName": "Porto",
+      "referenceClubId": "pt-fc-porto",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "POR:Sporting CP",
+      "associationCode": "POR",
+      "uefaName": "Sporting CP",
+      "referenceClubId": "pt-sporting-cp",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "POR:Torreense",
+      "associationCode": "POR",
+      "uefaName": "Torreense",
+      "referenceClubId": "pt-torreense",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ROU:CFR Cluj",
+      "associationCode": "ROU",
+      "uefaName": "CFR Cluj",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ROU:FCSB",
+      "associationCode": "ROU",
+      "uefaName": "FCSB",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ROU:U. Cluj",
+      "associationCode": "ROU",
+      "uefaName": "U. Cluj",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "ROU:Univ. Craiova",
+      "associationCode": "ROU",
+      "uefaName": "Univ. Craiova",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SCO:Celtic",
+      "associationCode": "SCO",
+      "uefaName": "Celtic",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SCO:Hearts",
+      "associationCode": "SCO",
+      "uefaName": "Hearts",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SCO:Hibernian",
+      "associationCode": "SCO",
+      "uefaName": "Hibernian",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SCO:Motherwell",
+      "associationCode": "SCO",
+      "uefaName": "Motherwell",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SCO:Rangers",
+      "associationCode": "SCO",
+      "uefaName": "Rangers",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SMR:La Fiorita",
+      "associationCode": "SMR",
+      "uefaName": "La Fiorita",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SMR:Tre Fiori",
+      "associationCode": "SMR",
+      "uefaName": "Tre Fiori",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SMR:Virtus",
+      "associationCode": "SMR",
+      "uefaName": "Virtus",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SRB:Crvena Zvezda",
+      "associationCode": "SRB",
+      "uefaName": "Crvena Zvezda",
+      "referenceClubId": null,
+      "academyOperatorId": "ref-club-rs-crvena-zvezda",
+      "matchStatus": "ACADEMY_ONLY"
+    },
+    {
+      "key": "SRB:Partizan",
+      "associationCode": "SRB",
+      "uefaName": "Partizan",
+      "referenceClubId": null,
+      "academyOperatorId": "ref-club-rs-partizan",
+      "matchStatus": "ACADEMY_ONLY"
+    },
+    {
+      "key": "SRB:Vojvodina",
+      "associationCode": "SRB",
+      "uefaName": "Vojvodina",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SRB:Ž. Pančevo",
+      "associationCode": "SRB",
+      "uefaName": "Ž. Pančevo",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SUI:Lugano",
+      "associationCode": "SUI",
+      "uefaName": "Lugano",
+      "referenceClubId": "ch-lugano",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SUI:Sion",
+      "associationCode": "SUI",
+      "uefaName": "Sion",
+      "referenceClubId": "ch-sion",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SUI:St. Gallen",
+      "associationCode": "SUI",
+      "uefaName": "St. Gallen",
+      "referenceClubId": "ch-st-gallen",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SUI:Thun",
+      "associationCode": "SUI",
+      "uefaName": "Thun",
+      "referenceClubId": "ch-thun",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SVK:DAC 1904",
+      "associationCode": "SVK",
+      "uefaName": "DAC 1904",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SVK:S. Bratislava",
+      "associationCode": "SVK",
+      "uefaName": "S. Bratislava",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SVK:Spartak Trnava",
+      "associationCode": "SVK",
+      "uefaName": "Spartak Trnava",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SVK:Žilina",
+      "associationCode": "SVK",
+      "uefaName": "Žilina",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SVN:Aluminij",
+      "associationCode": "SVN",
+      "uefaName": "Aluminij",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SVN:Bravo",
+      "associationCode": "SVN",
+      "uefaName": "Bravo",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SVN:Celje",
+      "associationCode": "SVN",
+      "uefaName": "Celje",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SVN:Koper",
+      "associationCode": "SVN",
+      "uefaName": "Koper",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SWE:GAIS",
+      "associationCode": "SWE",
+      "uefaName": "GAIS",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SWE:Hammarby",
+      "associationCode": "SWE",
+      "uefaName": "Hammarby",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SWE:IFK Göteborg",
+      "associationCode": "SWE",
+      "uefaName": "IFK Göteborg",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "SWE:Mjällby",
+      "associationCode": "SWE",
+      "uefaName": "Mjällby",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "TUR:Başakşehir",
+      "associationCode": "TUR",
+      "uefaName": "Başakşehir",
+      "referenceClubId": "tr-basaksehir",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "TUR:Beşiktaş",
+      "associationCode": "TUR",
+      "uefaName": "Beşiktaş",
+      "referenceClubId": "tr-besiktas",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "TUR:Fenerbahçe",
+      "associationCode": "TUR",
+      "uefaName": "Fenerbahçe",
+      "referenceClubId": "tr-fenerbahce",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "TUR:Galatasaray",
+      "associationCode": "TUR",
+      "uefaName": "Galatasaray",
+      "referenceClubId": "tr-galatasaray",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "TUR:Trabzonspor",
+      "associationCode": "TUR",
+      "uefaName": "Trabzonspor",
+      "referenceClubId": "tr-trabzonspor",
+      "academyOperatorId": null,
+      "matchStatus": "PRIMARY_REFERENCE"
+    },
+    {
+      "key": "UKR:Dynamo Kyiv",
+      "associationCode": "UKR",
+      "uefaName": "Dynamo Kyiv",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "UKR:LNZ Cherkasy",
+      "associationCode": "UKR",
+      "uefaName": "LNZ Cherkasy",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "UKR:Polissya",
+      "associationCode": "UKR",
+      "uefaName": "Polissya",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "UKR:Shakhtar",
+      "associationCode": "UKR",
+      "uefaName": "Shakhtar",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "WAL:Caernarfon",
+      "associationCode": "WAL",
+      "uefaName": "Caernarfon",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "WAL:Connah's Quay",
+      "associationCode": "WAL",
+      "uefaName": "Connah's Quay",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "WAL:Penybont",
+      "associationCode": "WAL",
+      "uefaName": "Penybont",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    },
+    {
+      "key": "WAL:The New Saints",
+      "associationCode": "WAL",
+      "uefaName": "The New Saints",
+      "referenceClubId": null,
+      "academyOperatorId": null,
+      "matchStatus": "MISSING_PRIMARY_REFERENCE"
+    }
+  ],
+  "competitions": [
+    {
+      "competitionId": "ucl",
+      "sourceUrl": "https://www.uefa.com/uefachampionsleague/clubs/",
+      "qualifyingSourceUrl": "https://www.uefa.com/uefachampionsleague/news/02a6-20e5a8be4e63-ae971c582f8c-1000--champions-league-qualifying-fixtures-dates-how-it-works/",
+      "groups": [
+        {
+          "stage": "LEAGUE_PHASE",
+          "participantKeys": [
+            "GRE:AEK Athens",
+            "ENG:Arsenal",
+            "ENG:Aston Villa",
+            "ESP:Atleti",
+            "GER:B. Dortmund",
+            "ESP:Barcelona",
+            "GER:Bayern München",
+            "NOR:Bodø/Glimt",
+            "BEL:Club Brugge",
+            "ITA:Como",
+            "TUR:Fenerbahçe",
+            "NED:Feyenoord",
+            "TUR:Galatasaray",
+            "ITA:Inter",
+            "AUT:LASK",
+            "GER:Leipzig",
+            "FRA:Lens",
+            "FRA:Lille",
+            "ENG:Liverpool",
+            "ENG:Man City",
+            "ENG:Man Utd",
+            "ITA:Napoli",
+            "FRA:Paris",
+            "POR:Porto",
+            "NED:PSV",
+            "ESP:Real Betis",
+            "ESP:Real Madrid",
+            "ITA:Roma",
+            "SVK:S. Bratislava",
+            "AZE:Sabah",
+            "UKR:Shakhtar",
+            "CZE:Slavia Praha",
+            "POR:Sporting CP",
+            "GER:Stuttgart",
+            "NOR:Viking",
+            "ESP:Villarreal"
+          ]
+        },
+        {
+          "stage": "PLAY_OFF",
+          "participantKeys": [
+            "SVN:Celje",
+            "SCO:Celtic",
+            "CRO:GNK Dinamo",
+            "ISR:H. Beer-Sheva",
+            "BUL:Levski Sofia",
+            "FRA:Lyon",
+            "NED:N.E.C."
+          ]
+        },
+        {
+          "stage": "Q3",
+          "participantKeys": [
+            "DEN:Aarhus",
+            "ARM:Ararat-Armenia",
+            "SRB:Crvena Zvezda",
+            "KAZ:Kairat Almaty",
+            "LTU:Kauno Žalgiris",
+            "SWE:Mjällby",
+            "GRE:Olympiacos",
+            "CZE:Sparta Praha",
+            "AUT:Sturm Graz",
+            "BEL:Union SG"
+          ]
+        },
+        {
+          "stage": "Q2",
+          "participantKeys": [
+            "ALB:Egnatia",
+            "POL:Górnik Zabrze",
+            "SCO:Hearts",
+            "GEO:Iberia Tbilisi",
+            "FRO:Klaksvík",
+            "FIN:KuPS Kuopio",
+            "GIB:L. Red Imps",
+            "NIR:Larne",
+            "POL:Lech Poznań",
+            "CYP:Omonia",
+            "IRL:Shamrock Rovers",
+            "SUI:Thun",
+            "ROU:Univ. Craiova",
+            "ISL:Víkingur R."
+          ]
+        },
+        {
+          "stage": "Q1",
+          "participantKeys": [
+            "LUX:Atert Bissen",
+            "BIH:Borac",
+            "KOS:Drita",
+            "EST:Flora Tallinn",
+            "MLT:Floriana",
+            "HUN:Győri ETO",
+            "AND:Inter Escaldes",
+            "BLR:ML Vitebsk",
+            "MDA:Petrocub",
+            "LVA:Riga",
+            "MNE:Sutjeska",
+            "WAL:The New Saints",
+            "SMR:Tre Fiori",
+            "MKD:Vardar"
+          ]
+        }
+      ]
+    },
+    {
+      "competitionId": "europa",
+      "sourceUrl": "https://www.uefa.com/uefaeuropaleague/clubs/",
+      "qualifyingSourceUrl": "https://www.uefa.com/uefaeuropaleague/news/02a6-20e5db0029dd-8241a8d00925-1000--europa-league-qualifying-fixtures-results-dates-how-it-works/",
+      "groups": [
+        {
+          "stage": "LEAGUE_PHASE",
+          "participantKeys": [
+            "BEL:Anderlecht",
+            "ARM:Ararat-Armenia",
+            "NED:AZ Alkmaar",
+            "POR:Benfica",
+            "TUR:Beşiktaş",
+            "ENG:Bournemouth",
+            "SVN:Celje",
+            "ESP:Celta",
+            "SCO:Celtic",
+            "ENG:Crystal Palace",
+            "HUN:Ferencváros",
+            "CRO:GNK Dinamo",
+            "ISR:H. Beer-Sheva",
+            "GER:Hoffenheim",
+            "POL:Jagiellonia",
+            "ITA:Juventus",
+            "POL:Lech Poznań",
+            "GER:Leverkusen",
+            "BUL:Levski Sofia",
+            "NOR:Lillestrøm",
+            "FRA:Lyon",
+            "FRA:Marseille",
+            "ITA:Milan",
+            "NED:N.E.C.",
+            "GRE:OFI Crete",
+            "GRE:Olympiacos",
+            "CYP:Omonia",
+            "ESP:Real Sociedad",
+            "FRA:Rennes",
+            "AUT:Salzburg",
+            "CZE:Sparta Praha",
+            "AUT:Sturm Graz",
+            "ENG:Sunderland",
+            "POR:Torreense",
+            "BEL:Union SG",
+            "CZE:Viktoria Plzeň"
+          ]
+        },
+        {
+          "stage": "PLAY_OFF",
+          "participantKeys": [
+            "DEN:Aarhus",
+            "SRB:Crvena Zvezda",
+            "BUL:CSKA Sofia",
+            "ALB:Egnatia",
+            "GEO:Iberia Tbilisi",
+            "KAZ:Kairat Almaty",
+            "LTU:Kauno Žalgiris",
+            "SWE:Mjällby",
+            "BEL:Sint-Truidense",
+            "SUI:Thun",
+            "TUR:Trabzonspor",
+            "ROU:Univ. Craiova"
+          ]
+        },
+        {
+          "stage": "Q3",
+          "participantKeys": [
+            "POL:Górnik Zabrze",
+            "SCO:Hearts",
+            "CZE:Hradec Králové",
+            "FRO:Klaksvík",
+            "FIN:KuPS Kuopio",
+            "GIB:L. Red Imps",
+            "NIR:Larne",
+            "ISR:M. Tel-Aviv",
+            "CYP:Pafos",
+            "GRE:PAOK",
+            "SCO:Rangers",
+            "IRL:Shamrock Rovers",
+            "ISL:Víkingur R."
+          ]
+        },
+        {
+          "stage": "Q2",
+          "participantKeys": [
+            "UKR:Dynamo Kyiv",
+            "CRO:Hajduk Split",
+            "SWE:Hammarby",
+            "DEN:Midtjylland",
+            "AZE:Qarabağ",
+            "MDA:Sheriff",
+            "SUI:St. Gallen",
+            "NOR:Tromsø",
+            "NED:Twente"
+          ]
+        },
+        {
+          "stage": "Q1",
+          "participantKeys": [
+            "SVN:Aluminij",
+            "IRL:Derry",
+            "ROU:U. Cluj",
+            "ISL:Vestri",
+            "SRB:Vojvodina",
+            "SVK:Žilina"
+          ]
+        }
+      ]
+    },
+    {
+      "competitionId": "conference",
+      "sourceUrl": "https://www.uefa.com/uefaconferenceleague/clubs/",
+      "qualifyingSourceUrl": "https://www.uefa.com/uefaconferenceleague/news/02a6-20e5e911587f-cc10425958b3-1000--conference-league-qualifying-all-the-results-and-how-it-w/",
+      "groups": [
+        {
+          "stage": "LEAGUE_PHASE",
+          "participantKeys": [
+            "DEN:Aarhus",
+            "NED:Ajax",
+            "ITA:Atalanta",
+            "BIH:Borac",
+            "POR:Braga",
+            "NOR:Brann",
+            "ENG:Brighton",
+            "DEN:Copenhagen",
+            "SRB:Crvena Zvezda",
+            "BUL:CSKA Sofia",
+            "ALB:Egnatia",
+            "GER:Freiburg",
+            "BEL:Gent",
+            "ESP:Getafe",
+            "CRO:Hajduk Split",
+            "SCO:Hearts",
+            "GEO:Iberia Tbilisi",
+            "AND:Inter Escaldes",
+            "CZE:Jablonec",
+            "KAZ:Kairat Almaty",
+            "LTU:Kauno Žalgiris",
+            "FIN:KuPS Kuopio",
+            "GIB:L. Red Imps",
+            "SUI:Lugano",
+            "DEN:Midtjylland",
+            "SWE:Mjällby",
+            "FRA:Monaco",
+            "DEN:Nordsjælland",
+            "CYP:Pafos",
+            "GRE:Panathinaikos",
+            "LVA:Riga",
+            "BEL:Sint-Truidense",
+            "SUI:Thun",
+            "TUR:Trabzonspor",
+            "NED:Twente",
+            "ROU:Univ. Craiova"
+          ]
+        },
+        {
+          "stage": "PLAY_OFF",
+          "participantKeys": [
+            "AUT:Austria Wien",
+            "ALB:Dinamo City",
+            "KOS:Drita",
+            "POL:Górnik Zabrze",
+            "ISR:H. Tel-Aviv",
+            "SCO:Hibernian",
+            "CZE:Hradec Králové",
+            "FIN:Inter Turku",
+            "FRO:Klaksvík",
+            "NIR:Larne",
+            "ISR:M. Tel-Aviv",
+            "SCO:Motherwell",
+            "GRE:PAOK",
+            "SRB:Partizan",
+            "AZE:Qarabağ",
+            "POL:Raków",
+            "SCO:Rangers",
+            "CRO:Rijeka",
+            "IRL:Shamrock Rovers",
+            "SUI:Sion",
+            "AUT:SK Rapid",
+            "SUI:St. Gallen",
+            "NOR:Tromsø",
+            "ISL:Víkingur R."
+          ]
+        },
+        {
+          "stage": "Q3",
+          "participantKeys": [
+            "CYP:Apollon",
+            "LVA:Auda",
+            "ISR:Beitar",
+            "IRL:Bohemians",
+            "ROU:CFR Cluj",
+            "BUL:CSKA 1948",
+            "SVK:DAC 1904",
+            "HUN:Debrecen",
+            "BLR:Dinamo-Minsk",
+            "UKR:Dynamo Kyiv",
+            "EST:Flora Tallinn",
+            "HUN:Győri ETO",
+            "SWE:Hammarby",
+            "FIN:HJK",
+            "SWE:IFK Göteborg",
+            "FIN:Ilves",
+            "POL:Katowice",
+            "BLR:ML Vitebsk",
+            "ARM:Noah",
+            "EST:Paide",
+            "LVA:RFS",
+            "FRO:Runavík",
+            "IRL:Shelbourne",
+            "MDA:Sheriff",
+            "MKD:Shkëndija",
+            "KAZ:Tobol",
+            "SMR:Tre Fiori",
+            "LIE:Vaduz",
+            "ISL:Valur",
+            "LTU:Žalgiris"
+          ]
+        },
+        {
+          "stage": "Q2",
+          "participantKeys": [
+            "CYP:AEK Larnaca",
+            "ARM:Alashkert",
+            "SVN:Aluminij",
+            "AND:At. Escaldes",
+            "LUX:Atert Bissen",
+            "KOS:Ballkani",
+            "TUR:Başakşehir",
+            "BLR:BATE",
+            "SVN:Bravo",
+            "NIR:Coleraine",
+            "IRL:Derry",
+            "GEO:Dila",
+            "GEO:Dinamo Tbilisi",
+            "KOS:Dukagjini",
+            "AND:FC Santa Coloma",
+            "ROU:FCSB",
+            "MLT:Floriana",
+            "SWE:GAIS",
+            "FRO:H. Bóltfelag",
+            "EST:Kalju",
+            "SVN:Koper",
+            "EST:Levadia Tallinn",
+            "LVA:Liepāja",
+            "UKR:LNZ Cherkasy",
+            "BUL:Ludogorets",
+            "KOS:Malisheva",
+            "AZE:Neftchi",
+            "HUN:Paksi",
+            "LTU:Panevėžys",
+            "MDA:Petrocub",
+            "UKR:Polissya",
+            "ARM:Pyunik",
+            "SVK:Spartak Trnava",
+            "ISL:Stjarnan",
+            "MNE:Sutjeska",
+            "WAL:The New Saints",
+            "ROU:U. Cluj",
+            "LUX:UNA Strassen",
+            "MLT:Valletta",
+            "CRO:Varaždin",
+            "MKD:Vardar",
+            "BIH:Velež",
+            "ISL:Vestri",
+            "SRB:Vojvodina",
+            "SRB:Ž. Pančevo",
+            "SVK:Žilina",
+            "MDA:Zimbru",
+            "AZE:Zire",
+            "BIH:Zrinjski"
+          ]
+        },
+        {
+          "stage": "Q1",
+          "participantKeys": [
+            "KAZ:Astana",
+            "WAL:Caernarfon",
+            "WAL:Connah's Quay",
+            "MNE:Dečić",
+            "LUX:Differdange",
+            "ALB:ElbasanI",
+            "KAZ:Elimai",
+            "GIB:Europa",
+            "NIR:Glentoran",
+            "MLT:Hamrun Spartans",
+            "LTU:Hegelmann",
+            "SMR:La Fiorita",
+            "NIR:Linfield",
+            "MLT:Marsaxlokk",
+            "MDA:Milsami",
+            "LUX:Mondorf",
+            "MNE:Mornar",
+            "WAL:Penybont",
+            "MNE:Petrovac",
+            "BIH:Sarajevo",
+            "MKD:Sileks",
+            "GIB:St Joseph's",
+            "GEO:Torpedo Kutaisi",
+            "FRO:Víkingur",
+            "SMR:Virtus",
+            "ALB:Vllaznia"
+          ]
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "allUnique": {
+      "rows": 237,
+      "primary": 73,
+      "academyOnly": 2,
+      "missing": 162
+    },
+    "leaguePhase": {
+      "rows": 108,
+      "primary": 66,
+      "academyOnly": 1,
+      "missing": 41
+    },
+    "byCompetition": [
+      {
+        "id": "ucl",
+        "rows": 81,
+        "primary": 35,
+        "academyOnly": 1,
+        "missing": 45,
+        "leaguePhase": {
+          "rows": 36,
+          "primary": 29,
+          "academyOnly": 0,
+          "missing": 7
+        }
+      },
+      {
+        "id": "europa",
+        "rows": 76,
+        "primary": 29,
+        "academyOnly": 1,
+        "missing": 46,
+        "leaguePhase": {
+          "rows": 36,
+          "primary": 22,
+          "academyOnly": 0,
+          "missing": 14
+        }
+      },
+      {
+        "id": "conference",
+        "rows": 165,
+        "primary": 22,
+        "academyOnly": 2,
+        "missing": 141,
+        "leaguePhase": {
+          "rows": 36,
+          "primary": 15,
+          "academyOnly": 1,
+          "missing": 20
+        }
+      }
+    ],
+    "associations": 54,
+    "leaguePhaseAssociations": 39,
+    "totalCompetitionRows": 322
+  }
+}
