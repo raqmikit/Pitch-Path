@@ -1,6 +1,6 @@
 import { combinedWorldCalendar } from '../../game/combinedWorldCalendar';
 import { currentCalendarDate } from "../../game/unifiedCalendarEngine";
-import { worldLeagueTable, careerLeagueClubs, europeCareerGroups, worldLeaguePolicy, hasCanonicalEuropeMembership } from '../../game/worldCareerEngine';
+import { worldLeagueTable, careerLeagueClubs, europeCareerGroups, worldLeaguePolicy, worldLeagueStageStatus, hasCanonicalEuropeMembership } from '../../game/worldCareerEngine';
 import React, { useMemo, useState } from 'react';
 import { ContinentId, ManagerCareerState } from '../../types/career';
 import {
@@ -63,6 +63,7 @@ export const WorldDatabaseTab: React.FC<WorldDatabaseTabProps> = ({
     if(activeEuropeGroup.competitionId===career.leagueId)return career.table.map(r=>({id:r.clubId,played:r.played,points:r.points,gf:r.goalsFor,ga:r.goalsAgainst}));
     return worldLeagueTable(career.worldCareer,activeEuropeGroup.competitionId,currentCalendarDate(career),career.board.clock?.hour??8,combinedWorldCalendar(career));
   },[canonical,career,activeEuropeGroup?.competitionId]);
+  const stageStatus=useMemo(()=>canonical&&career.worldCareer&&activeEuropeGroup?worldLeagueStageStatus(career.worldCareer,activeEuropeGroup.competitionId,currentCalendarDate(career),career.board.clock?.hour??8):null,[canonical,career,activeEuropeGroup?.competitionId]);
   const referenceClubNames=useMemo(()=>new Map(europe.clubs.map(c=>[c.id,c.name])),[europe]);
 
 
@@ -156,7 +157,16 @@ export const WorldDatabaseTab: React.FC<WorldDatabaseTabProps> = ({
             {associationGroups.map(g=><option key={g.competitionId} value={g.competitionId}>{europeanCompetitionById.get(g.competitionId)?.nameEn??g.competitionId} · {g.edition} · {g.clubIds.length}</option>)}
           </select>
           {activeEuropeGroup&&<p className="text-xs text-[var(--fcl-muted)]">{activeEuropeGroup.playable?'متاحة للتدريب المباشر':'محاكاة نتائج الأندية دون قوائم لاعبين'} · الدرجة {activeEuropeGroup.tier} · {groupPolicy?groupPolicy.start+' — '+groupPolicy.end:''}</p>}
-          {canonical?<div className="overflow-x-auto"><p className="text-xs text-amber-300">نتائج اللعبة لا نتائج حقيقية. {groupPolicy?.format==='REGULAR_DOUBLE_ROUND_ROBIN'?'عدد الجولات العادية مطابق للجرد المدقق':'نظام ذهاب وإياب للمحاكاة'}؛ {groupPolicy?.rulesStatus==='PARTIAL_SOURCE'?'معايير ترتيب موثقة جزئياً، والحسم النهائي غير معتمد':'ترتيب محاكاة'}؛ {groupPolicy?.calendarStatus==='SOURCED_WINDOW'?'حدود جولات موسمية موثقة، مواعيد مولدة':'تقويم مولد'}. {groupPolicy?.pending&&' توجد قواعد نهائية قيد التدقيق.'}</p>
+          {canonical?<div className="overflow-x-auto"><p className="text-xs text-amber-300">نتائج اللعبة لا نتائج حقيقية. {groupPolicy?.format==='REGULAR_DOUBLE_ROUND_ROBIN'?'عدد الجولات العادية مطابق للجرد المدقق':'نظام ذهاب وإياب للمحاكاة'}؛ {groupPolicy?.rulesStatus==='PARTIAL_SOURCE'?'معايير ترتيب موثقة جزئياً، والحسم النهائي غير معتمد':'ترتيب محاكاة'}؛ {groupPolicy?.calendarStatus==='SOURCED_WINDOW'?'حدود جولات موسمية موثقة، مواعيد مولدة':groupPolicy?.calendarStatus==='PARTIAL_WINDOW'?'حدود موسمية موثقة جزئياً، مواعيد مولدة':'تقويم مولد'}. {groupPolicy?.pending&&' توجد قواعد نهائية قيد التدقيق.'}</p>
+            {stageStatus&&<div className="text-xs border border-[var(--fcl-border)] p-2 rounded space-y-1">
+              <p>{stageStatus.status==='MEMBERSHIP_CONFLICT'?'تعارض عدد الأندية مع اللائحة الرسمية؛ النتائج غير معتمدة للحسم النهائي':stageStatus.complete?'انتهت المرحلة العادية — الحسم النهائي معلق':'المرحلة العادية'}</p>
+              {stageStatus.phase.split&&<p>مرحلة التتويج: 8 أندية / 14 جولة؛ البقاء والهبوط: مجموعتان من 6 / 10 جولات. التنفيذ النهائي معلق.</p>}
+              {stageStatus.phase.playoffRanks&&<p>نطاق الملحق الموثق: {stageStatus.phase.playoffRanks.join('–')} (الأهلية والحسم معلقان).</p>}
+              {stageStatus.phase.periodMatches&&<p>فترات الموسم: {stageStatus.phase.periodMatches.join(' / ')} مباريات؛ نتائج الفترات غير معتمدة.</p>}
+              {stageStatus.phase.directRelegation!==undefined&&<p>عدد الهابطين المباشرين في اللائحة: {stageStatus.phase.directRelegation}</p>}
+              {stageStatus.phase.reserveTopTier==='PROHIBITED'&&<p>الفرق B غير مؤهلة للصعود للدرجة الأولى.</p>}
+              <a href={stageStatus.phase.formatSource} target="_blank" rel="noreferrer" className="underline">مصدر نظام المسابقة</a>
+            </div>}
             <table className="w-full text-xs text-right"><thead><tr><th>م</th><th>النادي</th><th>لعب</th><th>فارق</th><th>نقاط</th></tr></thead><tbody>
               {liveEuropeTable.map((r,i)=><tr key={r.id} className="border-t border-[var(--fcl-border)]"><td>{i+1}</td><td>{referenceClubNames.get(r.id)??r.id}</td><td>{r.played}</td><td>{r.gf-r.ga}</td><td>{r.points}</td></tr>)}
             </tbody></table>

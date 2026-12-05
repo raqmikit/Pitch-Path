@@ -151,3 +151,5 @@ node_modules/.bin/tsx checks/uefa02-membership.ts
 node_modules/.bin/tsx checks/uefa03-leagues.ts
 
 node_modules/.bin/tsx checks/uefa03b-rules.ts
+
+node_modules/.bin/tsx checks/uefa03c-formats.ts

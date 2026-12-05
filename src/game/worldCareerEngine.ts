@@ -68,6 +68,21 @@ export function worldLeaguePolicy(world:WorldCareer|undefined,id:string){
  if(!group)return undefined;
  return europeLeaguePolicy(id,group.edition,group.associationId,divisions.find(d=>d.id===id)?.countryId);
 }
+export function worldLeagueStageStatus(world:WorldCareer,id:string,date:string,hour=17,calendar?:readonly WorldCalendarFixture[]){
+ const policy=worldLeaguePolicy(world,id),phase=policy?.phase;
+ if(!phase)return null;
+ const ids=clubsInWorldLeague(world,id),events=(calendar??worldCalendar(world)).filter(f=>f.competitionId===id);
+ const complete=events.length===ids.length*(ids.length-1)&&events.every(f=>f.date<date||f.date===date&&f.kickoffHour<=hour);
+ const status=phase.phase==='MEMBERSHIP_CONFLICT'?'MEMBERSHIP_CONFLICT':complete?'AWAITING_FINAL_ADJUDICATION':'REGULAR_STAGE';
+ return {status,phase,scheduled:events.length,complete,finalAdjudicationAllowed:false as const,
+  reservePromotion:(clubId:string)=>{
+   if(!ids.includes(clubId))throw Error('Not a member of this group');
+   const club=getClubReference(clubId);
+   if(!club)throw Error('Unknown reference identity');
+   const reserve=!!club.parentClubId||club.teamKind==='RESERVE'||club.teamKind==='FEDERATION_DEVELOPMENT';
+   return reserve&&phase.reserveTopTier==='PROHIBITED'?'BLOCKED_TOP_TIER': 'REVIEW_REQUIRED';
+  }};
+}
 export function worldLeagueRoundDate(world:WorldCareer|undefined,id:string,round:number,totalRounds:number){
  const policy=worldLeaguePolicy(world,id);
  return policy?europeLeagueRoundDate(policy,round,totalRounds):undefined;
