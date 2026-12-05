@@ -4,6 +4,7 @@ import { COMPETITION_REFERENCES, type CompetitionReference } from './competition
 import { COMPETITION_RULES } from './competitionRules';
 import { PRIORITY_1B_NOTES } from './priority1bNotes';
 import { PRIORITY_2A_NOTES } from './priority2aNotes';
+import { PRIORITY_2B_NOTES } from './priority2bNotes';
 
 export const COVERAGE_POLICY_VERSION = 1;
 export const RANKING_SNAPSHOT = Object.freeze({
@@ -50,8 +51,11 @@ export function auditDomesticCoverage(competitions:readonly CompetitionReference
   const associations=FIFA_ASSOCIATIONS.map(a=>{
     const candidates=domestic.filter(c=>c.governingId===a.id);
     const required=requiredSlots(a.fifaCode);
+    // Legacy Greek groups remain available to saves/simulation. Only supersede in this audit when the current identity is actually sourced.
+    const greekCanonical=a.fifaCode==='GRE'&&candidates.some(c=>c.id==='gr-super2'&&matchingSlot(c)==='league-2'&&identitySources(c).length>0);
+    const legacyRepresentationIds=greekCanonical?candidates.filter(c=>c.id==='gr-super2-north'||c.id==='gr-super2-south').map(c=>c.id):[];
     const rows=required.map(slot=>{
-      const matches=candidates.filter(c=>matchingSlot(c)===slot);
+      const matches=candidates.filter(c=>matchingSlot(c)===slot&&!legacyRepresentationIds.includes(c.id));
       const identities=matches.map(c=>({id:c.id,name:c.nameEn,evidence:c.evidence,identitySources:identitySources(c)}));
       const exception=COVERAGE_EXCEPTIONS.find(e=>e.associationId===a.id&&e.slot===slot);
       const status:CoverageStatus=matches.length ?
@@ -59,11 +63,11 @@ export function auditDomesticCoverage(competitions:readonly CompetitionReference
         exception?'NOT_APPLICABLE':'MISSING';
       return {id:a.id+':'+slot,associationId:a.id,fifaCode:a.fifaCode,slot,status,competitions:identities,exception:exception??null,
         exceptionConflict:Boolean(exception&&matches.length),
-        reviewNotes: a.fifaCode==='MEX'&&slot==='national-cup'?[PRIORITY_1B_NOTES['mx-national-cup']]:a.fifaCode==='CAN'&&slot==='league-2'?[PRIORITY_2A_NOTES['ca-league-2']]:identities.flatMap(c=>{const note=PRIORITY_1B_NOTES[c.id as keyof typeof PRIORITY_1B_NOTES]??PRIORITY_2A_NOTES[c.id];return note?[note]:[];})};
+        reviewNotes: a.fifaCode==='MEX'&&slot==='national-cup'?[PRIORITY_1B_NOTES['mx-national-cup']]:a.fifaCode==='CAN'&&slot==='league-2'?[PRIORITY_2A_NOTES['ca-league-2']]:identities.flatMap(c=>{const note=PRIORITY_1B_NOTES[c.id as keyof typeof PRIORITY_1B_NOTES]??PRIORITY_2A_NOTES[c.id]??PRIORITY_2B_NOTES[c.id];return note?[note]:[];})};
     });
     const extraCompetitionIds=candidates.filter(c=>{const s=matchingSlot(c);return s===null||!required.includes(s);}).map(c=>c.id);
     return {associationId:a.id,fifaCode:a.fifaCode,name:a.territoryLabelEn,confederation:a.confederationId,
-      rankBand:top20.includes(a.fifaCode)?'1-20':next20.includes(a.fifaCode)?'21-40':'41-211',rows,extraCompetitionIds};
+      rankBand:top20.includes(a.fifaCode)?'1-20':next20.includes(a.fifaCode)?'21-40':'41-211',rows,extraCompetitionIds,legacyRepresentationIds};
   });
   const rows=associations.flatMap(a=>a.rows);
   const counts={requirements:rows.length,leagueSlots:rows.filter(r=>r.slot!=='national-cup').length,

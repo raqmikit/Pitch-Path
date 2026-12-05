@@ -482,6 +482,174 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
     "Korea Cup",
     null,
     "https://www.kfa.or.kr/competition/korea_cup.php"
+  ],
+  [
+    "py-primera",
+    "PAR",
+    "División de Honor (Copa de Primera)",
+    1,
+    "https://www.apf.org.py/torneo-clausura"
+  ],
+  [
+    "py-intermedia",
+    "PAR",
+    "División Intermedia",
+    2,
+    "https://www.apf.org.py/torneo-clausura"
+  ],
+  [
+    "py-copa",
+    "PAR",
+    "Copa Paraguay",
+    null,
+    "https://www.apf.org.py/copa-paraguay"
+  ],
+  [
+    "dz-ligue2",
+    "ALG",
+    "Ligue 2",
+    2,
+    "https://www.lnfa.dz/files/document/lahkam-lqanwnyh-lkhash-bbtwlat-lhwah-lmt-lqh-balmwsm-lryady-2027-2026_69f8ee6d8f493.pdf#page=3"
+  ],
+  [
+    "dz-coupe",
+    "ALG",
+    "Coupe d’Algérie",
+    null,
+    "https://www.faf.dz/wp-content/uploads/2025/01/STATUTS-2025.pdf#page=35"
+  ],
+  [
+    "se-allsvenskan",
+    "SWE",
+    "Allsvenskan",
+    1,
+    "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-allsvenskan-2026/"
+  ],
+  [
+    "se-superettan",
+    "SWE",
+    "Superettan",
+    2,
+    "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-for-superettan-2026/"
+  ],
+  [
+    "se-svenska-cupen",
+    "SWE",
+    "Svenska Cupen",
+    null,
+    "https://www.svenskfotboll.se/nyheter/cuper/2026/02/svenska-cupen-herr/"
+  ],
+  [
+    "ru-premier-league",
+    "RUS",
+    "Russian Premier League",
+    1,
+    "https://www.rfs.ru/subject/documents/index?cat_id=17&id=1"
+  ],
+  [
+    "ru-first-league",
+    "RUS",
+    "First League",
+    2,
+    "https://www.rfs.ru/subject/documents/index?cat_id=17&id=1"
+  ],
+  [
+    "ru-cup",
+    "RUS",
+    "Russian Cup",
+    null,
+    "https://www.rfs.ru/cup/news/224851"
+  ],
+  [
+    "ua-premier-league",
+    "UKR",
+    "Ukrainian Premier League",
+    1,
+    "https://uaf.ua/news/beton-kubok-ukrayiny-20262027-zerebkuvannia-116-finalu-na-youtube-kanali-uaf"
+  ],
+  [
+    "ua-first-league",
+    "UKR",
+    "Persha Liha",
+    2,
+    "https://uaf.ua/news/beton-kubok-ukrayiny-20262027-zerebkuvannia-116-finalu-na-youtube-kanali-uaf"
+  ],
+  [
+    "ua-cup",
+    "UKR",
+    "Ukrainian Cup",
+    null,
+    "https://uaf.ua/news/beton-kubok-ukrayiny-20262027-zerebkuvannia-116-finalu-na-youtube-kanali-uaf"
+  ],
+  [
+    "hu-nb1",
+    "HUN",
+    "Nemzeti Bajnokság I",
+    1,
+    "https://www.mlsz.hu/hir/elkeszult-a-mol-magyar-kupa-3.-fordulojanak-parositasa"
+  ],
+  [
+    "hu-nb2",
+    "HUN",
+    "Nemzeti Bajnokság II",
+    2,
+    "https://www.mlsz.hu/hir/elkeszult-a-mol-magyar-kupa-3.-fordulojanak-parositasa"
+  ],
+  [
+    "hu-magyar-kupa",
+    "HUN",
+    "Magyar Kupa",
+    null,
+    "https://www.mlsz.hu/hir/elkeszult-a-mol-magyar-kupa-3.-fordulojanak-parositasa"
+  ],
+  [
+    "pl-ekstraklasa",
+    "POL",
+    "Ekstraklasa",
+    1,
+    "https://ekstraklasa.org/aktualnosci/terminarz-pko-bank-polski-ekstraklasy-w-sezonie-2026-27/"
+  ],
+  [
+    "pl-i-liga",
+    "POL",
+    "I liga",
+    2,
+    "https://pzpn.pl/federacja/aktualnosci/2026-04-23/betclic-1-ligi-betclic-2-ligi-i-betclic-3-ligi-w-sezonie-2026-2027"
+  ],
+  [
+    "pl-cup",
+    "POL",
+    "Puchar Polski",
+    null,
+    "https://pzpn.pl/federacja/aktualnosci/2026-04-23/betclic-1-ligi-betclic-2-ligi-i-betclic-3-ligi-w-sezonie-2026-2027"
+  ],
+  [
+    "cd-ligue1",
+    "COD",
+    "Linafoot Ligue 1",
+    1,
+    "https://fecofa.cd/en/news/linafoot-25-clubs-en-l1-championnat-direct-la-saison-prochaine"
+  ],
+  [
+    "cd-ligue2",
+    "COD",
+    "Linafoot Ligue 2",
+    2,
+    "https://fecofa.cd/en/news/linafoot-25-clubs-en-l1-championnat-direct-la-saison-prochaine"
+  ],
+  [
+    "cd-coupe",
+    "COD",
+    "Coupe du Congo",
+    null,
+    "https://fecofa.cd/fr/actualites/coupe-du-congo-le-dc-virunga-vainqueur-de-la-60eme-edition-2"
+  ],
+  [
+    "gr-super2",
+    "GRE",
+    "Super League 2",
+    2,
+    "https://www.epo.gr/el/arthra/apofaseis-protobathmioy-organoy-adeiodotisis-pae-sl2"
   ]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({
@@ -528,7 +696,13 @@ export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.fr
   "es-primera-a": "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627",
   "es-primera-b": "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627",
   "es-copa-del-rey": "https://rfef.es/es/noticias/vuelve-la-copa-comienza-el-camino-hacia-la-cartuja",
-  "eg-premier": "https://efa.com.eg/ar/%D8%A3%D9%86%D8%AF%D9%8A%D8%A9/"
+  "eg-premier": "https://efa.com.eg/ar/%D8%A3%D9%86%D8%AF%D9%8A%D8%A9/",
+  "dz-ligue1": "https://www.cafonline.com/ar/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%85%D9%88%D9%84%D9%88%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-%D8%AA%D8%AA%D9%88%D8%AC-%D8%A8%D9%84%D9%82%D8%A8-%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D8%A9-%D9%84%D9%84%D9%85%D8%B1%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9-%D8%AA%D9%88%D8%A7%D9%84%D9%8A%D8%A7-%D9%88%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1%D8%A9-%D9%81%D9%8A-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%87%D8%A7/",
+  "tr-super": "https://www.tff.org/Default.aspx?macId=156982&pageId=198",
+  "tr-first": "https://www.tff.org/default.aspx?pageID=142",
+  "tr-cup": "https://www.tff.org/default.aspx?1181pg=19&pageID=88",
+  "gr-super": "https://www.epo.gr/el/arthra/apofaseis-protobathmioy-organoy-adeiodotisis-30",
+  "gr-cup": "https://www.epo.gr/el/arthra/h-prokiryxi-toy-superbet-kypelloy-elladas-2026-27"
 });
 
 // Current reference display labels only; legacy playable names and IDs are untouched.

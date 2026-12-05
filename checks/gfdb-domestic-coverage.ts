@@ -61,5 +61,16 @@ assert.equal(getCompetition('eg-premier')?.legacyEngineId,'eg-premier');
 assert.equal(getCompetition('au-championship')?.tier,2);
 assert.ok(report.associations.find(a=>a.fifaCode==='IRN')?.rows.find(r=>r.slot==='league-2')?.reviewNotes.length);
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=69);
+// Priority 2B: verify current identity coverage; preserve both old Greek group IDs.
+for(const code of ['PAR','ALG','TUR','SWE','RUS','UKR','HUN','POL','COD','GRE']) assert.ok(report.associations.find(a=>a.fifaCode===code)?.rows.every(r=>r.status==='VERIFIED_IDENTITY'));
+const greece=report.associations.find(a=>a.fifaCode==='GRE')!;
+assert.deepEqual(greece.rows.find(r=>r.slot==='league-2')?.competitions.map(c=>c.id),['gr-super2']);
+assert.deepEqual([...greece.legacyRepresentationIds].sort(),['gr-super2-north','gr-super2-south']);
+assert.equal(getCompetition('gr-super2-north')?.legacyEngineId,'gr-super2-north');
+assert.equal(getCompetition('gr-super2-south')?.legacyEngineId,'gr-super2-south');
+assert.equal(getCompetition('gr-super2')?.legacyEngineId,null);
+const noGreekCanonical=auditDomesticCoverage(COMPETITION_REFERENCES.filter(c=>c.id!=='gr-super2'));
+assert.equal(noGreekCanonical.associations.find(a=>a.fifaCode==='GRE')?.rows.find(r=>r.slot==='league-2')?.status,'PRESENT_UNVERIFIED');
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=93);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
