@@ -10,7 +10,6 @@ import {
 import {
   HISTORICAL_ERAS,
   WORLD_CONTINENTS,
-  getClubsByLeague,
   getCountriesByContinent,
   getCountryById,
   getDomesticCupDefsByCountry,
@@ -18,7 +17,7 @@ import {
   getLeaguesByCountry,
   getWorldClubById,
 } from '../data/worldDatabase';
-import { HANSI_FLICK_PRESET, NewManagerConfig, formatMoneyAr } from '../game/managerEngine';
+import { HANSI_FLICK_PRESET, NewManagerConfig, formatMoneyAr, setupCareerLeagueClubs } from '../game/managerEngine';
 import { ClubCrest } from './ClubCrest';
 
 interface CareerSetupWizardProps {
@@ -86,7 +85,7 @@ export const CareerSetupWizard: React.FC<CareerSetupWizardProps> = ({
 
   const countries = useMemo(() => getCountriesByContinent(continentId), [continentId]);
   const leagues = useMemo(() => getLeaguesByCountry(countryId), [countryId]);
-  const clubs = useMemo(() => getClubsByLeague(leagueId), [leagueId]);
+  const clubs = useMemo(() => setupCareerLeagueClubs(leagueId,eraId), [leagueId,eraId]);
 
   const selectedCountry = getCountryById(countryId);
   const selectedLeague = getLeagueById(leagueId);
@@ -102,7 +101,7 @@ export const CareerSetupWizard: React.FC<CareerSetupWizardProps> = ({
       if (nextLeagues.length > 0) {
         const lId = nextLeagues[0].id;
         setLeagueId(lId);
-        const nextClubs = getClubsByLeague(lId);
+        const nextClubs = setupCareerLeagueClubs(lId,eraId);
         if (nextClubs.length > 0) setClubId(nextClubs[0].id);
       }
     }
@@ -114,14 +113,14 @@ export const CareerSetupWizard: React.FC<CareerSetupWizardProps> = ({
     if (nextLeagues.length > 0) {
       const lId = nextLeagues[0].id;
       setLeagueId(lId);
-      const nextClubs = getClubsByLeague(lId);
+      const nextClubs = setupCareerLeagueClubs(lId,eraId);
       if (nextClubs.length > 0) setClubId(nextClubs[0].id);
     }
   };
 
   const handleSelectLeague = (lId: string) => {
     setLeagueId(lId);
-    const nextClubs = getClubsByLeague(lId);
+    const nextClubs = setupCareerLeagueClubs(lId,eraId);
     if (nextClubs.length > 0) setClubId(nextClubs[0].id);
   };
 
@@ -140,6 +139,7 @@ export const CareerSetupWizard: React.FC<CareerSetupWizardProps> = ({
   };
 
   const handleConfirm = () => {
+    if(!clubs.some(c=>c.id===clubId))return;
     onComplete({
       firstName: firstName.trim() || 'مدرب',
       lastName: lastName.trim() || 'جديد',
@@ -720,6 +720,7 @@ export const CareerSetupWizard: React.FC<CareerSetupWizardProps> = ({
               <button
                 type="button"
                 onClick={handleConfirm}
+                disabled={!clubs.some(c=>c.id===clubId)}
                 className="h-12 px-7 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#05120B] font-extrabold text-sm shadow-[0_0_24px_rgba(16,185,129,0.3)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 توقيع العقد مع {selectedClub.name}
@@ -727,6 +728,8 @@ export const CareerSetupWizard: React.FC<CareerSetupWizardProps> = ({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {clubs.length===0&&<p className="text-sm text-amber-300">هذه المجموعة مسجلة في قاعدة UEFA، لكنها تحتاج استكمال الملفات التشغيلية وقواعد المحاكاة قبل بدء المسيرة.</p>}
+              {continentId==='europe'&&eraId==='2026'&&<p className="text-sm text-amber-300">العضويات الموسمية الجديدة مفعلة. الكؤوس والمسابقات القارية والانتقال إلى الموسم التالي بانتظار إعادة بناء قواعدها.</p>}
               {clubs.map((club) => {
                 const selected = clubId === club.id;
                 return (
@@ -795,6 +798,7 @@ export const CareerSetupWizard: React.FC<CareerSetupWizardProps> = ({
               <button
                 type="button"
                 onClick={handleConfirm}
+                disabled={!clubs.some(c=>c.id===clubId)}
                 className="h-12 px-8 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#05120B] font-extrabold text-base cursor-pointer"
               >
                 توقيع العقد وبدء المسيرة

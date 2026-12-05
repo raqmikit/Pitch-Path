@@ -657,7 +657,8 @@ export default function App() {
       sound.playUiClick();
       if (auth.currentUser && cloudOwnerReady.current !== auth.currentUser.uid) return;
       if (savedCareerRef.current && !window.confirm("إنشاء مسيرة جديدة سيستبدل المسيرة الحالية. هل أنت متأكد؟")) return;
-      const fresh = createUnifiedManagerCareer(config);
+      let fresh:ManagerCareerState;
+      try{fresh=createUnifiedManagerCareer(config);}catch(error){setFeedbackMsg(error instanceof Error?error.message:'تعذر إنشاء المسيرة.');return;}
       if (!commitCareer(fresh, {
         newCareer: true,
         feedback: `تم توقيع العقد الرسمي! مرحباً بك مدرباً لنادي ${getWorldClubById(fresh.clubId).name}.`,

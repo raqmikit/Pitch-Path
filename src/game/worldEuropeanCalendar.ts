@@ -9,5 +9,6 @@ export function europeanRoundDates(season:number,cup:CareerEuropeanCup):string[]
  return dates;
 }
 export function worldEuropeanCalendar(state:ManagerCareerState){
+ if(state.worldCareer?.membershipSource==='UEFA_2026_REFERENCE')return [];
  return europeanCompetitions.flatMap(cup=>{const c=championsCareer(state,cup);const dates=europeanRoundDates(state.season,cup);return [...c.fixtures,...knockoutFixtures(c,cup)].map(f=>({...f,competitionId:cup,date:f.playedDate??dates[f.round-1],kickoffHour:17}));}).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
 }

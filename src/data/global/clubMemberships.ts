@@ -141,11 +141,12 @@ for(const row of REFERENCE_MEMBERSHIPS){
 }
 export const membershipsForEdition=(id:string,edition:string):readonly ClubSeasonMembership[]=>Object.freeze([...(editionIndex.get(editionKey(id,edition))??[])]);
 export const membershipHistoryForClub=(id:string):readonly ClubSeasonMembership[]=>Object.freeze([...(historyIndex.get(id)??[])]);
-export interface CareerClubMembership {readonly careerId:string;readonly clubId:string;readonly leagueId:string;readonly season:number;readonly tier:number;readonly evidence:'GENERATED'}
+export interface CareerClubMembership {readonly careerId:string;readonly clubId:string;readonly leagueId:string;readonly season:number;readonly tier:number;readonly evidence:'GENERATED'|'VERIFIED'}
 /** Uses existing validation and promotion state, never invents a second career simulation. */
 export function projectCareerMemberships(careerId:string,world:WorldCareer):readonly CareerClubMembership[]{
  if(!careerId.trim())throw Error('Invalid career ID');
  const validated=validateWorldCareer(world);
+ if(world.membershipSource==='UEFA_2026_REFERENCE')return Object.freeze(REFERENCE_MEMBERSHIPS.filter(m=>m.evidence==='VERIFIED'&&m.edition!==null&&world.membership[m.clubId]===m.competitionId).map(m=>Object.freeze({careerId,clubId:m.clubId,leagueId:m.competitionId,season:world.season,tier:m.tier,evidence:'VERIFIED' as const})));
  return Object.freeze(validated.map(c=>{
   const club=getClubReference(c.id),competition=getCompetition(c.leagueId);
   if(!club||!competition||competition.kind!=='league'||competition.governingId!==club.associationId)throw Error('Invalid career reference: '+c.id);

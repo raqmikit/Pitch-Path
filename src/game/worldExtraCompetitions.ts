@@ -10,6 +10,7 @@ export type WorldExtraEdition={id:string;country:string;entrants:string[];events
 // Foreign competition projection uses the same clock gate as the primary cups.
 // No future-round participants are exposed before their prerequisite round finishes.
 export function worldExtraCompetitions(world:WorldCareer,date:string,hour=17,schedule:readonly WorldCalendarFixture[]=[],excludedCountry?:string):WorldExtraEdition[]{
+ if(world.membershipSource==='UEFA_2026_REFERENCE')return [];
  const byId=new Map(schedule.map(f=>[f.id,f]));
  const due=(f:WorldCalendarFixture)=>f.date<date||f.date===date&&f.kickoffHour<=hour;
  const event=(id:string,competitionId:string,round:number,home:string,away:string,base:string):WorldCupEvent=>({id,competitionId,round,home,away,date:world.simulationDates?.[id]??byId.get(id)?.date??base,kickoffHour:byId.get(id)?.kickoffHour??17});

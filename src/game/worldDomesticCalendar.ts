@@ -6,6 +6,7 @@ import type { WorldCalendarFixture } from './worldCalendarEngine';
 export type WorldCupEvent = WorldCalendarFixture & {result?:CupScore;winner?:string;leg?:1|2;tieId?:string};
 // Replay the same random stream as the original season rollover, including other countries.
 export function worldDomesticCalendar(season:number, throughDate:string, hour=17, calendar?:readonly WorldCalendarFixture[],world?:WorldCareer){
+ if(world?.membershipSource==='UEFA_2026_REFERENCE')return [];
  const scheduled=new Map(calendar?.map(f=>[f.id,f]));
  let seed=season>>>0; const rng=()=>seed=(Math.imul(seed,1664525)+1013904223)>>>0;
  return (Object.keys(CUP_NAMES) as CupCountry[]).map(country=>{

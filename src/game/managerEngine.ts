@@ -24,7 +24,7 @@ import { persistCalendarSchedule, advanceCalendar, addDays, leagueDate, weekday,
 import { travelPlan, travelRecord } from "./travelCalendarEngine";
 import { afterMatchFitness, medicalStaffLevel, matchReadiness } from "./medicalEngine";
 import { trainingAbility, rollPlayerLifecycle, progressPlayer, individualAttributes } from './playerEngine';
-import { initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
+import { initialEuropeWorldCareer, hasCanonicalEuropeMembership, canManageEuropeClub, isEuropeCareerLeaguePlayable, initialWorldCareer, finishWorldSeason, clubsInWorldLeague, normalizeCareerResults, careerLeagueClubs, worldClubBudget, worldLeagueResults, validateWorldCareer } from './worldCareerEngine';
 import { repairSavedTactics, ensureAdvancedTactics, getFormationMeta } from './tacticsAndDevEngine';
 import { professionalCareer, trackProfessionalCareer, isUnemployed, endEmployment, reviewEmployment } from './professionalCareer';
 import {
@@ -417,11 +417,11 @@ function buildTransferMarketForClub(_clubId: string, squad: SquadPlayer[]) {
   return GLOBAL_TRANSFER_TARGETS.filter((t) => !ownedNames.has(t.name) && !hasVerifiedDuplicate(squad,t)).slice(0, 25);
 }
 
-export function buildJobOffers(reputation: number, currentClubId: string): JobOffer[] {
+export function buildJobOffers(reputation: number, currentClubId: string, world?:ManagerCareerState['worldCareer']): JobOffer[] {
   const offers: JobOffer[] = [];
 
   // Club offers across continents matched to reputation
-  const candidates = WORLD_CLUBS.filter((c) => c.id !== currentClubId)
+  const candidates = WORLD_CLUBS.filter((c) => c.id !== currentClubId && (!hasCanonicalEuropeMembership(world)||canManageEuropeClub(world!,c.id)))
     .filter((c) => {
       const minRep = Math.max(25, c.strength - 18);
       return reputation + 16 >= minRep;
@@ -434,7 +434,7 @@ export function buildJobOffers(reputation: number, currentClubId: string): JobOf
     if (offers.length >= 4) break;
     if (seenCountries.has(club.countryId) && candidates.length > 6) continue;
     seenCountries.add(club.countryId);
-    const league = getLeagueById(club.leagueId);
+    const league = getLeagueById(world?.membership[club.id]??club.leagueId);
     const country = getCountryById(club.countryId);
     offers.push({
       id: `job-${club.id}`,
@@ -568,18 +568,35 @@ export function createManagerCareer(config: NewManagerConfig): ManagerCareerStat
 // New application careers use one canonical set of domestic editions. The
 // original constructor remains available for legacy import/regression fixtures.
 export function createUnifiedManagerCareer(config:NewManagerConfig):ManagerCareerState{
+ const profile=WORLD_CLUBS.find(c=>c.id===config.clubId);
+ if(!profile)throw Error('لا يوجد ملف تشغيلي لهذا النادي بعد.');
+ if(profile.continentId==='europe'&&(config.eraId??'2026')==='2026'){
+  const world=initialEuropeWorldCareer();
+  if(!canManageEuropeClub(world,profile.id))throw Error('هذا النادي أو مجموعته لا يملك جميع متطلبات المحاكاة بعد.');
+  const state=createManagerCareerBase(config,world);
+  return {...state,worldCareer:world,professional:professionalCareer(state)};
+ }
  const state=createManagerCareer(config);
  return state.worldCareer?{...state,worldCareer:{...state.worldCareer,domesticCupOverrides:initialDomesticEditions(state.season)}}:state;
 }
-function createManagerCareerBase(config: NewManagerConfig): ManagerCareerState {
+// Real new-career club selection uses the same canonical membership as the
+// fixtures and world table. Historical eras retain the legacy path.
+export function setupCareerLeagueClubs(leagueId:string,eraId:HistoricalEraId='2026'){
+ const league=WORLD_LEAGUES.find(l=>l.id===leagueId);
+ if(!league)return [];
+ if(league.continentId!=='europe'||eraId!=='2026')return getClubsByLeague(leagueId);
+ const world=initialEuropeWorldCareer();
+ return careerLeagueClubs(world,leagueId).filter(c=>canManageEuropeClub(world,c.id));
+}
+function createManagerCareerBase(config: NewManagerConfig, world?:ManagerCareerState['worldCareer']): ManagerCareerState {
   const club = getWorldClubById(config.clubId);
-  const league = getLeagueById(club.leagueId);
+  const league = getLeagueById(world?.membership[club.id]??club.leagueId);
   const country = getCountryById(club.countryId);
   const squad = generateClubSquad(club);
-  const leagueClubs = getClubsByLeague(league.id);
+  const leagueClubs = careerLeagueClubs(world,league.id);
   const fixtures = generateLeagueSchedule(leagueClubs.map((c) => c.id));
-  const table = buildInitialTable(league.id);
-  const topScorers = buildInitialTopScorers(league.id, club.id, squad);
+  const table = buildInitialTable(league.id,world);
+  const topScorers = buildInitialTopScorers(league.id, club.id, squad,world);
 
   const isFlick = config.background === 'مدرب محترف — نموذج فليك';
   const isExPro = config.background === 'لاعب دولي سابق';
@@ -701,7 +718,7 @@ function createManagerCareerBase(config: NewManagerConfig): ManagerCareerState {
       ),
       experienceSettings: { ...DEFAULT_EXPERIENCE_SETTINGS },
       xgHistory: [],
-      ...(getDomesticCupDefsByCountry(club.countryId).length > 0
+      ...(!hasCanonicalEuropeMembership(world)&&getDomesticCupDefsByCountry(club.countryId).length > 0
         ? { domesticCups: buildDomesticCupsForCountry(club.countryId, club.id, 1) }
         : {}),
     },
@@ -747,7 +764,7 @@ function createManagerCareerBase(config: NewManagerConfig): ManagerCareerState {
     fixtures,
     topScorers,
     transferMarket: buildTransferMarketForClub(club.id, squad),
-    jobOffers: buildJobOffers(baseReputation, club.id),
+    jobOffers: buildJobOffers(baseReputation, club.id,world),
     news: [
       {
         id: 'welcome-1',
@@ -1494,7 +1511,7 @@ export function recordManagerMatchAndAdvance(
     table: sortedTable,
     fixtures: nextFixtures,
     topScorers: nextTopScorers,
-    jobOffers: buildJobOffers(nextReputation, state.clubId),
+    jobOffers: buildJobOffers(nextReputation, state.clubId,state.worldCareer),
     news: nextNews,
     pressQuestion: generatePressQuestion(state.currentRound + 1, club.name, outcome),
     lastMatch: summary,
@@ -2204,7 +2221,7 @@ export function performPersonalLifeAction(
           bankBalance: pl.bankBalance - cost,
           stress: clamp(pl.stress + 5, 5, 100),
         },
-        jobOffers: buildJobOffers(clamp(state.coach.reputation + 6, 10, 99), state.clubId),
+        jobOffers: buildJobOffers(clamp(state.coach.reputation + 6, 10, 99), state.clubId,state.worldCareer),
         news: prependNews(state.news, {
           id: `lic-${Date.now()}`,
           round: state.currentRound,
@@ -2251,6 +2268,7 @@ export function performPersonalLifeAction(
 
 export function acceptManagerJobOffer(state: ManagerCareerState, offerId: string) {
   const offer = state.jobOffers.find(o => o.id === offerId);
+  if(hasCanonicalEuropeMembership(state.worldCareer)&&offer?.type==='club')return {state,success:false,messageAr:'انتقال المدرب بين الأندية يحتاج استكمال قواعد الموسم الأوروبي الجديد.'};
   if (isUnemployed(state) && offer?.type !== 'club') return {state,success:false,messageAr:'اختر وظيفة في نادٍ أولاً.'};
   if (offer?.type === 'national' && state.nationalTeamName === offer.titleAr) return {state,success:false,messageAr:'تشغل هذا المنصب بالفعل.'};
   const result = acceptManagerJobOfferBase(state, offerId);
@@ -2375,7 +2393,7 @@ function acceptManagerJobOfferBase(
             ? buildDomesticCupsForCountry(newClub.countryId, newClub.id, state.season)
             : undefined),
       },
-      jobOffers: buildJobOffers(state.coach.reputation, newClub.id),
+      jobOffers: buildJobOffers(state.coach.reputation, newClub.id,nextWorld),
       pressQuestion: generatePressQuestion(1, newClub.name),
       lastMatch: null,
       pendingSeasonRecap: null,
@@ -2392,7 +2410,7 @@ function acceptManagerJobOfferBase(
 }
 
 export function advanceManagerSeason(state: ManagerCareerState): ManagerCareerState {
-  if(isUnemployed(state) || !seasonReady(state)) return state;
+  if(hasCanonicalEuropeMembership(state.worldCareer)||isUnemployed(state) || !seasonReady(state)) return state;
   if(state.season >= professionalCareer(state).contract.endSeason) return endEmployment(state,'expired');
   return trackProfessionalCareer(state, advanceManagerSeasonBase(state));
 }
@@ -2496,7 +2514,7 @@ function advanceManagerSeasonBase(state: ManagerCareerState): ManagerCareerState
     fixtures: generateLeagueSchedule(clubIds),
     topScorers: buildInitialTopScorers(nextLeague.id, state.clubId, nextSquad, nextWorld),
     transferMarket: buildTransferMarketForClub(state.clubId, nextSquad),
-    jobOffers: buildJobOffers(state.coach.reputation, state.clubId),
+    jobOffers: buildJobOffers(state.coach.reputation, state.clubId,nextWorld),
     pressQuestion: generatePressQuestion(1, club.name),
     lastMatch: null,
     pendingSeasonRecap: null,

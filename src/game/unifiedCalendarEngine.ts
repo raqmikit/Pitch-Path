@@ -25,7 +25,7 @@ function calendarWindows(state:ManagerCareerState){
  const european={} as Record<EuropeanId,string[]>;
  for(const id of ['ucl','europa','conference'] as const){
   european[id]=europeanRoundDates(state.season,id);
-  if(championsCareer(state,id).entrants.includes(state.clubId))for(const date of european[id])occupied.add(date);
+  if(state.worldCareer?.membershipSource!=='UEFA_2026_REFERENCE'&&championsCareer(state,id).entrants.includes(state.clubId))for(const date of european[id])occupied.add(date);
  }
  const cups: string[][]=Array.from({length:state.board.domesticCups?.length??0},()=>[]);
  const returns: string[][]=cups.map(()=>[]);
@@ -49,7 +49,7 @@ export function unifiedCalendar(state:ManagerCareerState, includePlayed=false) {
  const userLeague=leagueCalendar(state).filter(f=>f.homeClubId===state.clubId||f.awayClubId===state.clubId);
  const lastPendingRound=Math.max(0,...userLeague.filter(f=>!f.played).map(f=>f.round));
  const globalDates=new Map(globalSchedule.map(f=>[f.id,f.date]));
- const unifiedDomestic=!!state.worldCareer?.domesticCupOverrides?.[state.countryId];
+ const unifiedDomestic=state.worldCareer?.membershipSource==='UEFA_2026_REFERENCE'||!!state.worldCareer?.domesticCupOverrides?.[state.countryId];
  const league=userLeague.map(f=>unifiedDomestic&&!f.played?{...f,date:globalDates.get(JSON.stringify([state.season,state.leagueId,f.round,f.homeClubId,f.awayClubId]))??f.date}:f).map(f=>!f.played&&f.round===lastPendingRound&&finalAiDate&&finalAiDate>f.date?{...f,date:finalAiDate}:f).map(f=>({...f,competitionName:'الدوري',cupId:undefined as import('../types/career').DomesticCupId|undefined}));
  const cups=(state.board.domesticCups??[]).flatMap((c,i)=>c.ties.filter(t=>t.played||(t.stage===c.currentStage&&!t.played)).map(t=>({...t,round:t.stage+1,date:t.playedDate??(state.worldCareer?.domesticCupOverrides?.[state.countryId]?globalSchedule.find(f=>f.id===domesticWorldId(c.season,t.id))?.date:undefined)??scheduledCupDate(i,t.stage,t.leg),competitionId:c.id,competitionType:'cup' as const,kickoffHour:17,competitionName:c.nameAr,cupId:c.id})));
  const scheduled=new Map(globalSchedule.filter(f=>["ucl","europa","conference"].includes(f.competitionId)).map(f=>[f.id,f.date]));
@@ -93,7 +93,7 @@ export function worldSeasonCompletionDate(state:ManagerCareerState):string|undef
  const cupDate=schedule.filter(f=>pending.has(f.competitionId as any)&&!f.played).map(f=>f.date).sort().pop();
  return [pendingWorldPromotionDate(state,schedule),cupDate].filter((d):d is string=>!!d).sort().pop();
 }
-export function seasonReady(state:ManagerCareerState):boolean {return Boolean(state.pendingSeasonRecap)&&state.fixtures.every(f=>f.played)&&!nextCalendarEvent(state)&&!worldSeasonCompletionDate(state);}
+export function seasonReady(state:ManagerCareerState):boolean {if(state.worldCareer?.membershipSource==='UEFA_2026_REFERENCE')return false;return Boolean(state.pendingSeasonRecap)&&state.fixtures.every(f=>f.played)&&!nextCalendarEvent(state)&&!worldSeasonCompletionDate(state);}
 
 export function promotionCalendar(state:ManagerCareerState,lastDate?:string){
  const w=state.worldCareer;if(!w||w.season!==state.season||w.membership[state.clubId]!==state.leagueId||!state.fixtures.every(f=>f.played))return [];

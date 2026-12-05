@@ -145,3 +145,5 @@ node_modules/.bin/tsx checks/gfdb-domestic-coverage.ts
 node_modules/.bin/tsx checks/gfdb-uefa01-participants.ts
 node checks/gfdb-europe-release-preflight.cjs
 node_modules/.bin/tsx checks/gfdb-europe-final-audit.ts
+
+node_modules/.bin/tsx checks/uefa02-membership.ts
