@@ -8,6 +8,7 @@ import {BATCH_C_TEAMS} from './europeClubBatchC';
 import {BATCH_D_TEAMS} from './europeClubBatchD';
 import {BATCH_E_TEAMS} from './europeClubBatchE';
 import {BATCH_F_TEAMS} from './europeClubBatchF';
+export {clubHomeGeographyReview,clubIdentityReview,CLUB_HOME_GEOGRAPHY_REVIEWS,CLUB_IDENTITY_REVIEWS} from './europeClubIdentityReviews';
 export interface ClubReference {
  readonly id:string;readonly legacyClubId:string|null;readonly name:string;readonly shortName:string;
  readonly sex:'male';readonly associationId:string;readonly territoryId:string;

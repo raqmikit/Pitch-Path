@@ -9,6 +9,7 @@ import {REFERENCE_MEMBERSHIPS,LEGACY_MEMBERSHIPS,PREMIER_2026_MEMBERSHIPS,EUROPE
 import {BATCH_D_TEAMS,BATCH_D_PENDING_GROUPS} from '../src/data/global/europeClubBatchD';
 import {BATCH_E_TEAMS,BATCH_E_PENDING_GROUPS} from '../src/data/global/europeClubBatchE';
 import {BATCH_F_TEAMS} from '../src/data/global/europeClubBatchF';
+import {CLUB_HOME_GEOGRAPHY_REVIEWS,CLUB_IDENTITY_REVIEWS} from '../src/data/global/europeClubIdentityReviews';
 import {initialWorldCareer,validateWorldCareer} from '../src/game/worldCareerEngine';
 const before=JSON.stringify([WORLD_CLUBS,WORLD_LEAGUES,WORLD_COUNTRIES,CLUB_REFERENCES,REFERENCE_MEMBERSHIPS]);
 assert.equal(WORLD_CLUBS.length,849);assert.equal(LEGACY_CLUB_REFERENCES.length,WORLD_CLUBS.length);assert.equal(IMPORTED_CLUB_REFERENCES.length,82);assert.equal(BATCH_C_CLUB_REFERENCES.length,12);assert.equal(BATCH_D_CLUB_REFERENCES.length,6);assert.equal(BATCH_E_CLUB_REFERENCES.length,13);assert.equal(BATCH_F_CLUB_REFERENCES.length,13);assert.equal(CLUB_REFERENCES.length,975);assert.equal(new Set(CLUB_REFERENCES.map(c=>c.id)).size,CLUB_REFERENCES.length);
@@ -99,6 +100,22 @@ for(const m of BATCH_F_2026_MEMBERSHIPS){assert.equal(m.evidence,'VERIFIED');ass
 assert.equal(BATCH_F_2026_MEMBERSHIPS.find(m=>m.clubId==='it-brescia')?.participantName,'Union Brescia');
 assert.ok(membershipsForEdition('de-liga3','2026/27').some(m=>m.clubId==='de-tsv-havelse'));
 assert.ok(!membershipsForEdition('de-liga3','2026/27').some(m=>m.clubId==='de-tsv-1860-munchen'));
+// Batch G cumulative audit: the reference layer, not a second career simulation.
+const currentVerified=REFERENCE_MEMBERSHIPS.filter(m=>m.evidence==='VERIFIED'&&m.edition==='2026/27');
+assert.equal(currentVerified.length,639);
+assert.equal(new Set(currentVerified.map(m=>m.clubId)).size,639);
+assert.equal(new Set(currentVerified.map(m=>m.competitionId)).size,36);
+assert.equal(REFERENCE_MEMBERSHIPS.filter(m=>m.evidence==='HISTORICAL').length,40);
+assert.equal(REFERENCE_MEMBERSHIPS.filter(m=>m.evidence==='UNKNOWN').length,809);
+assert.deepEqual([1,2,3,4].map(t=>currentVerified.filter(m=>m.tier===t).length),[172,181,262,24]);
+const currentById=new Map(currentVerified.map(m=>[m.clubId,m]));
+const reserveRows=currentVerified.filter(m=>m.parentClubId);
+assert.equal(reserveRows.length,37);
+for(const r of reserveRows){const p=currentById.get(r.parentClubId!);assert.ok(p&&!p.parentClubId&&p.clubId!==r.clubId);assert.equal(getClubReference(p.clubId)?.associationId,getClubReference(r.clubId)?.associationId);}
+assert.equal(CLUB_HOME_GEOGRAPHY_REVIEWS.length,7);
+for(const r of CLUB_HOME_GEOGRAPHY_REVIEWS){assert.equal(getClubReference(r.clubId)?.associationId,r.referenceAssociationId);assert.equal(getCompetition(currentById.get(r.clubId)!.competitionId)?.governingId,r.organizerAssociationId);assert.ok(r.sourceUrl.startsWith('https://'));}
+assert.equal(CLUB_IDENTITY_REVIEWS[0].clubId,'it-brescia');assert.equal(CLUB_IDENTITY_REVIEWS[0].previousLegalName,'Feralpisalò');assert.equal(CLUB_IDENTITY_REVIEWS[0].distinctFrom,'Brescia Calcio');assert.equal(currentById.get('it-brescia')?.participantName,'Union Brescia');
+assert.equal(getClubReference('it-union-brescia'),undefined);
 const prior=membershipsForEdition('en-premier','2025/26');const current=membershipsForEdition('en-premier','2026/27');
 assert.equal(prior.length,20);assert.equal(current.length,20);assert.equal(PREMIER_2026_MEMBERSHIPS.length,20);
 assert.equal(membershipsForEdition('de-liga3','2025/26').length,20);assert.equal(membershipsForEdition('en-premier','2027/28').length,0);

@@ -1,0 +1,307 @@
+{
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "scope": "static cumulative audit and source review; not a new independent row-by-row certification",
+  "sourceNotes": [
+    {
+      "competitionIds": [
+        "fr-ligue2"
+      ],
+      "status": "SUPPLEMENTED",
+      "note": "Training-resumption article lists only 16 clubs in readable text; official LFP calendar and club roster footer cover Annecy, Red Star and other participants.",
+      "urls": [
+        "https://ligue1.com/fr/articles/l1_article_5281-saison-26-27-le-calendrier-des-matchs-de-ligue-2-bkt",
+        "https://ligue1.com/fr/articles/l1_article_5558-historique-les-18-clubs-de-ligue-2-bkt-en-chiffres"
+      ]
+    },
+    {
+      "competitionIds": [
+        "en-league1",
+        "en-league2"
+      ],
+      "status": "SUPPLEMENTED",
+      "note": "Direct EFL league pages sometimes render empty tables; dated official EFL reports supply alternative table evidence.",
+      "urls": [
+        "https://www.efl.com/news/2026/september/27/sky-bet-league-one-results--table---stats/",
+        "https://www.efl.com/news/2026/december/02/sky-bet-league-two-results--table---stats/"
+      ]
+    },
+    {
+      "competitionIds": [
+        "pt-segunda"
+      ],
+      "status": "PARTIAL_RECHECK",
+      "note": "Direct table dynamically renders empty; search index and official season announcement corroborate season, not all 18 rows independently re-extracted.",
+      "urls": [
+        "https://www.ligaportugal.pt/competicao/912/liga-portugal-meu-super/20262027/classificacao",
+        "https://www.ligaportugal.pt/news/28237/schedules-for-the-first-two-rounds-of-liga-meu-super"
+      ]
+    },
+    {
+      "competitionIds": [
+        "nl-eerste"
+      ],
+      "status": "PARTIAL_RECHECK",
+      "note": "KNVB page reports maintenance; official league schedule and table corroborate season, but table labels not available in readable text.",
+      "urls": [
+        "https://keukenkampioendivisie.nl/nieuws/definitief-competitieprogramma-2026-27-vastgesteld",
+        "https://keukenkampioendivisie.nl/klassement"
+      ]
+    },
+    {
+      "competitionIds": [
+        "be-national-vv",
+        "be-national-acff"
+      ],
+      "status": "CLUB_PRIMARY",
+      "note": "Official club websites, not direct federation table.",
+      "urls": [
+        "https://ohleuven.com/teams/u23/kalender/",
+        "https://www.raecmons44.be/table/d1-ffa-2026-2027/"
+      ]
+    }
+  ],
+  "primarySources": [
+    {
+      "competitionId": "ch-super-league",
+      "sourceUrl": "https://sfl.ch/articles/lescalendriersde-la-saison-202627",
+      "participants": 12
+    },
+    {
+      "competitionId": "ch-challenge-league",
+      "sourceUrl": "https://sfl.ch/articles/lescalendriersde-la-saison-202627",
+      "participants": 10
+    },
+    {
+      "competitionId": "ch-promotion-league",
+      "sourceUrl": "https://www.football.ch/fr/asf/breitenfussball/beach-soccer/statistiques-et-resultats.aspx/oid-3/s-2027/ln-0/ls-25789/sg-70226/a-mrr/",
+      "participants": 18
+    },
+    {
+      "competitionId": "hr-hnl",
+      "sourceUrl": "https://semafor.hns.family/natjecanja/114137140/supersport-hnl/",
+      "participants": 10
+    },
+    {
+      "competitionId": "hr-prva-nl",
+      "sourceUrl": "https://semafor.hns.family/en/competitions/114348034/supersport-prva-nl/details/?tab=apps",
+      "participants": 16
+    },
+    {
+      "competitionId": "hr-druga-nl",
+      "sourceUrl": "https://semafor.hns.family/natjecanja/114348039/supersport-druga-nl/detaljno/?tab=apps",
+      "participants": 16
+    },
+    {
+      "competitionId": "es-laliga",
+      "sourceUrl": "https://www.laliga.com/laliga-easports/clubes",
+      "participants": 20
+    },
+    {
+      "competitionId": "es-segunda",
+      "sourceUrl": "https://www.laliga.com/laliga-hypermotion/clubes",
+      "participants": 22
+    },
+    {
+      "competitionId": "es-primera-a",
+      "sourceUrl": "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627",
+      "participants": 20
+    },
+    {
+      "competitionId": "es-primera-b",
+      "sourceUrl": "https://rfef.es/es/noticias/aprobados-los-grupos-de-primera-federacion-para-la-temporada-202627",
+      "participants": 20
+    },
+    {
+      "competitionId": "fr-ligue1",
+      "sourceUrl": "https://ligue1.com/fr/articles/l1_article_5293-les-dates-de-reprise-des-clubs-de-l1-2627",
+      "participants": 18
+    },
+    {
+      "competitionId": "fr-ligue2",
+      "sourceUrl": "https://ligue1.com/fr/articles/l1_article_5343-les-dates-de-reprise-des-clubs-de-ligue-2-bkt-2627",
+      "participants": 18
+    },
+    {
+      "competitionId": "fr-national",
+      "sourceUrl": "https://www.fff.fr/article/17022-le-calendrier-2026-2027-est-servi.html",
+      "participants": 18
+    },
+    {
+      "competitionId": "en-premier",
+      "sourceUrl": "https://www.premierleague.com/en/news/4365156",
+      "participants": 20
+    },
+    {
+      "competitionId": "en-championship",
+      "sourceUrl": "https://www.efl.com/competitions/efl-championship/",
+      "participants": 24
+    },
+    {
+      "competitionId": "en-league1",
+      "sourceUrl": "https://www.efl.com/competitions/efl-league-one/",
+      "participants": 24
+    },
+    {
+      "competitionId": "en-league2",
+      "sourceUrl": "https://www.efl.com/competitions/efl-league-two/",
+      "participants": 24
+    },
+    {
+      "competitionId": "pt-primeira",
+      "sourceUrl": "https://www.ligaportugal.pt/backoffice/assets/LP_Betclic2026_27_c30243d58d.pdf",
+      "participants": 18
+    },
+    {
+      "competitionId": "pt-segunda",
+      "sourceUrl": "https://www.ligaportugal.pt/competicao/912/liga-portugal-meu-super/20262027",
+      "participants": 18
+    },
+    {
+      "competitionId": "pt-liga3-a",
+      "sourceUrl": "https://centroderesultados-as-prd.azurewebsites.net/Competition/Details?competitionId=29442&seasonId=106",
+      "participants": 10
+    },
+    {
+      "competitionId": "pt-liga3-b",
+      "sourceUrl": "https://centroderesultados-as-prd.azurewebsites.net/Competition/Details?competitionId=29442&seasonId=106",
+      "participants": 10
+    },
+    {
+      "competitionId": "be-pro",
+      "sourceUrl": "https://www.proleague.be/jpl-clubs",
+      "participants": 18
+    },
+    {
+      "competitionId": "be-challenger",
+      "sourceUrl": "https://www.proleague.be/cpl-clubs",
+      "participants": 15
+    },
+    {
+      "competitionId": "be-national-vv",
+      "sourceUrl": "https://ohleuven.com/teams/u23/kalender/",
+      "participants": 16
+    },
+    {
+      "competitionId": "be-national-acff",
+      "sourceUrl": "https://www.raecmons44.be/table/d1-ffa-2026-2027/",
+      "participants": 12
+    },
+    {
+      "competitionId": "nl-eredivisie",
+      "sourceUrl": "https://eredivisie.nl/competitie/stand/",
+      "participants": 18
+    },
+    {
+      "competitionId": "nl-eerste",
+      "sourceUrl": "https://www.knvb.nl/competities/keuken-kampioen-divisie/stand",
+      "participants": 20
+    },
+    {
+      "competitionId": "nl-tweede",
+      "sourceUrl": "https://www.knvb.nl/downloads/bestand/30111/indeling-2e-3e-en-4e-divisie-mannen",
+      "participants": 18
+    },
+    {
+      "competitionId": "de-bundesliga",
+      "sourceUrl": "https://www.bundesliga.com/en/bundesliga/clubs",
+      "participants": 18
+    },
+    {
+      "competitionId": "de-bundesliga2",
+      "sourceUrl": "https://www.bundesliga.com/en/2bundesliga/clubs",
+      "participants": 18
+    },
+    {
+      "competitionId": "de-liga3",
+      "sourceUrl": "https://www.dfb.de/news/teilnehmerfeld-der-3-liga-steht-fest-havelse-rueckt-fuer-1860-nach/",
+      "participants": 20
+    },
+    {
+      "competitionId": "it-seriea",
+      "sourceUrl": "https://www.legaseriea.it/serie-a?lang=en",
+      "participants": 20
+    },
+    {
+      "competitionId": "it-serieb",
+      "sourceUrl": "https://www.legab.it/news/serie-bkt-2026-2027-curiosita-e-statistiche-delle-20-squadre",
+      "participants": 20
+    },
+    {
+      "competitionId": "it-seriec-a",
+      "sourceUrl": "https://www.seriec.com/clubs",
+      "participants": 20
+    },
+    {
+      "competitionId": "it-seriec-b",
+      "sourceUrl": "https://www.seriec.com/clubs",
+      "participants": 20
+    },
+    {
+      "competitionId": "it-seriec-c",
+      "sourceUrl": "https://www.seriec.com/clubs",
+      "participants": 20
+    }
+  ],
+  "identityReviews": [
+    "https://unionbrescia.com/articolo/nasce-lunion-brescia",
+    "https://figc.dev/media/279304/elenco-club_ast_2025_2026.pdf",
+    "https://www.seriec.com/storage/app/media/comunicati/2026-2027/Lega/2627-30L.pdf"
+  ],
+  "counts": {
+    "legacy": 849,
+    "reference": 975,
+    "newSinceBaseline": 126,
+    "verifiedCurrent": 639,
+    "historical": 40,
+    "unknown": 809,
+    "totalMemberships": 1488,
+    "groups": 36,
+    "reserveRows": 37,
+    "byTier": {
+      "1": 172,
+      "2": 181,
+      "3": 262,
+      "4": 24
+    },
+    "byConfederation": {
+      "UEFA": 863,
+      "CAF": 56,
+      "AFC": 32,
+      "CONMEBOL": 16,
+      "CONCACAF": 8,
+      "OFC": 0
+    },
+    "byLegacyAssociationPrefix": {
+      "gr": 106,
+      "tr": 75,
+      "nl": 58,
+      "be": 72,
+      "pt": 60,
+      "fr": 56,
+      "it": 109,
+      "es": 91,
+      "de": 60,
+      "en": 94,
+      "ma": 32,
+      "eg": 8,
+      "dz": 8,
+      "tn": 8,
+      "br": 8,
+      "ar": 8,
+      "us": 8,
+      "sa": 16,
+      "jp": 8,
+      "qa": 8,
+      "ch": 39,
+      "li": 1,
+      "hr": 42
+    },
+    "associationsRepresented": 23
+  },
+  "limitations": [
+    "Static reconstruction of legacy ID rules and seasonal JSON; no TypeScript runtime or full regression executed.",
+    "Previous VERIFIED status retained; source review not complete individual certification for all rows, and dynamic sources require additional evidence where noted.",
+    "Academy-only operators outside primary registry not included; no player or engine change."
+  ]
+}

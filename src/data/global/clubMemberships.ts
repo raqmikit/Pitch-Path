@@ -39,7 +39,7 @@ export const PREMIER_2026_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.fre
 export const EUROPE_2026_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze(IMPORTED_EUROPEAN_TEAMS.map(t=>{
  const c=getClubReference(t.id);
  if(!c||c.associationId!==t.associationId)throw Error('Missing imported club reference: '+t.id);
- return Object.freeze({clubId:t.id,competitionId:t.competitionId,edition:t.edition,tier:t.tier,evidence:'VERIFIED' as const,source:t.sourceUrl,checkedOn:t.checkedOn,organizerAssociationId:t.organizerAssociationId,crossAssociationSourceUrl:t.crossAssociationSourceUrl});
+ return Object.freeze({clubId:t.id,competitionId:t.competitionId,edition:t.edition,tier:t.tier,evidence:'VERIFIED' as const,source:t.sourceUrl,checkedOn:t.checkedOn,organizerAssociationId:t.organizerAssociationId,crossAssociationSourceUrl:t.crossAssociationSourceUrl,participantName:t.name,parentClubId:t.parentClubId});
 }));
 export const BATCH_C_2026_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze(BATCH_C_TEAMS.map(t=>{
  const c=getClubReference(t.id);
@@ -64,6 +64,14 @@ export const BATCH_F_2026_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.fre
  return Object.freeze({clubId:t.id,competitionId:t.competitionId,edition:t.edition,tier:t.tier,evidence:'VERIFIED' as const,source:t.sourceUrl,checkedOn:t.checkedOn,organizerAssociationId:t.associationId,seasonCompetitionName:t.seasonName,participantName:t.name,parentClubId:t.parentClubId});
 }));
 export const REFERENCE_MEMBERSHIPS:readonly ClubSeasonMembership[]=Object.freeze([...LEGACY_MEMBERSHIPS,...PREMIER_2026_MEMBERSHIPS,...EUROPE_2026_MEMBERSHIPS,...BATCH_C_2026_MEMBERSHIPS,...BATCH_D_2026_MEMBERSHIPS,...BATCH_E_2026_MEMBERSHIPS,...BATCH_F_2026_MEMBERSHIPS]);
+// A current verified team may participate in exactly one division/group in the same league edition.
+const verifiedSeasonKeys=new Set<string>();
+for(const row of REFERENCE_MEMBERSHIPS){
+ if(row.evidence!=='VERIFIED'||row.edition===null)continue;
+ const key=JSON.stringify([row.clubId,row.edition]);
+ if(verifiedSeasonKeys.has(key))throw Error('Duplicate verified seasonal league participant: '+row.clubId+' '+row.edition);
+ verifiedSeasonKeys.add(key);
+}
 const editionKey=(competitionId:string,edition:string|null)=>JSON.stringify([competitionId,edition]);
 const editionIndex=new Map<string,ClubSeasonMembership[]>();
 const historyIndex=new Map<string,ClubSeasonMembership[]>();
