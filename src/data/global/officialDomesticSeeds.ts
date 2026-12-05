@@ -1147,6 +1147,237 @@ export const OFFICIAL_DOMESTIC_SEEDS = [
     "Coupe Nationale",
     null,
     "https://www.cafonline.com/caf-champions-league/news/djoliba-complete-double-horoya-nouadhibou-and-bo-rangers-among-champions-as-wafu-a-clubs-prepare-for-caf-competitions/"
+  ],
+  [
+    "cw-ffk-championship",
+    "CUW",
+    "FFK Championship (Sekshon Pagá)",
+    1,
+    "https://ffk.cw/ffk-championship/"
+  ],
+  [
+    "om-elite-league",
+    "OMA",
+    "Oman Elite League (Jindal League)",
+    1,
+    "https://ofa.om/37890/%D8%A8%D9%8A%D8%A7%D9%86-%D9%85%D8%B4%D8%AA%D8%B1%D9%83-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%B9%D9%8F%D9%85%D8%A7%D9%86%D9%8A-%D9%84%D9%83%D8%B1%D8%A9-%D8%A7/"
+  ],
+  [
+    "om-sultan-cup",
+    "OMA",
+    "Sultan Qaboos Cup",
+    null,
+    "https://ofa.om/his-cup/"
+  ],
+  [
+    "ao-girabola",
+    "ANG",
+    "Girabola",
+    1,
+    "https://www.cafonline.com/caf-champions-league/news/mabululu-fires-wiliete-into-sundowns-showdown-in-totalenergies-caf-champions-league/"
+  ],
+  [
+    "ao-taca",
+    "ANG",
+    "Taça de Angola",
+    null,
+    "https://www.cafonline.com/caf-champions-league/news/mabululu-fires-wiliete-into-sundowns-showdown-in-totalenergies-caf-champions-league/"
+  ],
+  [
+    "nz-national-league",
+    "NZL",
+    "National League Championship",
+    1,
+    "https://www.nzfootball.co.nz/newsarticle/170010?newsfeedId=671503"
+  ],
+  [
+    "nz-chatham-cup",
+    "NZL",
+    "Chatham Cup",
+    null,
+    "https://www.nzfootball.co.nz/newsarticle/170010?newsfeedId=671503"
+  ],
+  [
+    "bj-ligue1",
+    "BEN",
+    "Ligue 1",
+    1,
+    "https://febefoot.org/retour-au-format-traditionnel-la-saison-2024-2025-de-football-beninois-en-mode-transition/"
+  ],
+  [
+    "ht-championnat-lhf",
+    "HAI",
+    "Championnat LHF",
+    1,
+    "https://www.haitilibre.com/docs/Championnat-LHF-calendrier-ouverture-Groupe-A-2026-2027.pdf#page=1"
+  ],
+  [
+    "ga-national-foot1",
+    "GAB",
+    "National Foot 1",
+    1,
+    "https://fegafoot.ga/wp-content/uploads/2026/03/FEGAFOOT_-Statuts_Travail-A5.pdf#page=63"
+  ],
+  [
+    "sy-premier-league",
+    "SYR",
+    "Syrian Premier League",
+    1,
+    "https://www.the-afc.com/en/livescores/asian_leagues/association/MA37"
+  ],
+  [
+    "sy-cup",
+    "SYR",
+    "Syrian Cup",
+    null,
+    "https://assets.the-afc.com/downloads/member-associations/Statutes__Electoral_Codes/Syria/20250914-Syrian-FA-Statutes-%28ENG%29.pdf#page=32"
+  ],
+  [
+    "ug-premier-league",
+    "UGA",
+    "Uganda Premier League",
+    1,
+    "https://fufa.co.ug/competitions/uganda-premier-league/"
+  ],
+  [
+    "ug-cup",
+    "UGA",
+    "Uganda Cup",
+    null,
+    "https://fufa.co.ug/fufa-sets-entry-requirements-for-53rd-edition-of-uganda-cup/"
+  ],
+  [
+    "th-league1",
+    "THA",
+    "Thai League 1",
+    1,
+    "https://fathailand.org/news-detail/P_osx?language=th"
+  ],
+  [
+    "th-fa-cup",
+    "THA",
+    "Chang FA Cup",
+    null,
+    "https://www.fathailand.org/news-detail/BDYcx"
+  ],
+  [
+    "zm-super-league",
+    "ZAM",
+    "Zambia Super League",
+    1,
+    "https://www.cafonline.com/news/african-club-round-up-power-dynamos-are-champions-of-zambia/"
+  ],
+  [
+    "zm-absa-cup",
+    "ZAM",
+    "ABSA Cup",
+    null,
+    "https://www.cafonline.com/caf-champions-league/news/top-clubs-on-the-continent-set-to-represent-southern-africa-in-caf-interclub-competitions/"
+  ],
+  [
+    "bg-first-league",
+    "BUL",
+    "First Professional Football League",
+    1,
+    "https://bfunion.bg/uploads/2026-06-24/naredba-za-parvenstavata-26-27.pdf#page=95"
+  ],
+  [
+    "bg-cup",
+    "BUL",
+    "Bulgarian Cup",
+    null,
+    "https://bfunion.bg/uploads/2026-06-24/naredba-za-parvenstavata-26-27.pdf#page=95"
+  ],
+  [
+    "by-premier-league",
+    "BLR",
+    "Belarusian Premier League",
+    1,
+    "https://www.uefa.com/nationalassociations/blr/domestic/league/1078/"
+  ],
+  [
+    "by-cup",
+    "BLR",
+    "Belarusian Cup",
+    null,
+    "https://www.uefa.com/nationalassociations/blr/domestic/cup/5078/"
+  ],
+  [
+    "cn-super-league",
+    "CHN",
+    "Chinese Super League",
+    1,
+    "https://www.thecfa.cn/lstz/20251120/37089.html"
+  ],
+  [
+    "cn-fa-cup",
+    "CHN",
+    "Chinese FA Cup",
+    null,
+    "https://www.thecfa.cn/xinwenzixun/20260305/37379.html"
+  ],
+  [
+    "bh-premier-league",
+    "BHR",
+    "Bahraini Premier League",
+    1,
+    "https://bfa.bh/leagues"
+  ],
+  [
+    "bh-king-cup",
+    "BHR",
+    "King's Cup",
+    null,
+    "https://bfa.bh/leagues"
+  ],
+  [
+    "gt-liga-nacional",
+    "GUA",
+    "Liga Nacional de Fútbol de Guatemala",
+    1,
+    "https://ligagt.org/"
+  ],
+  [
+    "mz-mocambola",
+    "MOZ",
+    "Moçambola",
+    1,
+    "https://fmf.co.mz/index.php/news/details/1043"
+  ],
+  [
+    "mz-taca",
+    "MOZ",
+    "Taça de Moçambique",
+    null,
+    "https://www.fmf.co.mz/index.php/news/details/1162"
+  ],
+  [
+    "vn-vleague1",
+    "VIE",
+    "V.League 1",
+    1,
+    "https://vpf.vn/season/v-league-2027/?action=calendar"
+  ],
+  [
+    "vn-national-cup",
+    "VIE",
+    "Vietnamese National Cup",
+    null,
+    "https://vpf.vn/tin-tuc/tin-cup-quoc-gia/dieu-le-giai-bong-da-cup-quoc-gia-2026-27/"
+  ],
+  [
+    "tj-higher-league",
+    "TJK",
+    "Tajikistan Higher League",
+    1,
+    "https://fft.tj/kalendar-igr-chempionata-tadzhikistana-2026-sredi-komand-vysshej-ligi/"
+  ],
+  [
+    "tj-cup",
+    "TJK",
+    "Tajikistan Cup",
+    null,
+    "https://fft.tj/final-parimatch-kubka-tadzhikistana-2026-sardor-hudzhand-komu-dostanetsya-trofej/"
   ]
 ] as const;
 export const LEGACY_IDENTITY_SOURCES:Readonly<Record<string,string>> = Object.freeze({

@@ -99,5 +99,17 @@ assert.ok(report.associations.find(a=>a.fifaCode==='BOL')?.extraCompetitionIds.i
 assert.equal(getCompetition('qa-qsl')?.legacyEngineId,'qa-qsl');
 assert.equal(getCompetition('tn-ligue1')?.legacyEngineId,'tn-ligue1');
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=164);
+// Priority 3C: sourced identities, explicit gaps and separately classified revival tournament.
+const batch3C=["CUW","OMA","ANG","NZL","BEN","HAI","GAB","SYR","UGA","THA","ZAM","PLE","BUL","BLR","CHN","BHR","GUA","MOZ","VIE","TJK"];
+const batch3CRows=report.associations.filter(a=>batch3C.includes(a.fifaCode)).flatMap(a=>a.rows);
+assert.equal(batch3CRows.length,40);
+assert.equal(batch3CRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,33);
+assert.deepEqual(batch3CRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),["CUW:national-cup","GAB:national-cup","GUA:national-cup","HAI:national-cup","PLE:league-1","PLE:national-cup"]);
+assert.deepEqual(batch3CRows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode),['BEN']);
+assert.ok(batch3CRows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.reviewNotes.length>0));
+assert.equal(getCompetition('bj-coupe')?.evidence,'UNKNOWN');
+assert.equal(getCompetition('ps-thousand-martyrs-cup')?.kind,'regional');
+assert.ok(report.associations.find(a=>a.fifaCode==='PLE')?.extraCompetitionIds.includes('ps-thousand-martyrs-cup'));
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=197);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
