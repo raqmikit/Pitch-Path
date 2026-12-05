@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "edition": "2026/27",
+  "checkedOn": "2026-12-05",
+  "stage": "REFERENCE_IMPORT_PENDING",
+  "scope": "UEFA top ten: batch A, Swiss and Croatian league participants; verified seasonal membership only",
+  "baseCommit": "1e09258746eecbf075f3feefb846592a8784ac95",
+  "notes": [
+    "Reference staging only; no WORLD_CLUBS or save changes. Not yet included in CLUB_REFERENCES or playable careers.",
+    "IDs proposed for integration; keep existing IDs and reconcile identity before import. Club legal identity, finances, stadiums, squads and licensing not verified by this dataset.",
+    "Reserve teams are separate competition participants linked to parent clubs; FC Vaduz is a Liechtenstein club in the Swiss pyramid."
+  ],
+  "counts": {
+    "participants": 82,
+    "firstTeams": 76,
+    "reserveTeams": 6,
+    "leagueCounts": {
+      "SUI": 40,
+      "CRO": 42
+    },
+    "associationCounts": {
+      "SUI": 39,
+      "CRO": 42,
+      "LIE": 1
+    }
+  },
+  "leagues": [
+    {
+      "competitionId": "ch-super-league",
+      "organizerFifaCode": "SUI",
+      "tier": 1,
+      "sourceUrl": "https://sfl.ch/articles/lescalendriersde-la-saison-202627",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "ch-lausanne-sport",
+          "name": "FC Lausanne-Sport",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-grasshopper",
+          "name": "Grasshopper Club Zürich",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-servette",
+          "name": "Servette FC",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-basel",
+          "name": "FC Basel",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-luzern",
+          "name": "FC Luzern",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-thun",
+          "name": "FC Thun",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-young-boys",
+          "name": "BSC Young Boys",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-sion",
+          "name": "FC Sion",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-lugano",
+          "name": "FC Lugano",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "li-vaduz",
+          "name": "FC Vaduz",
+          "associationFifaCode": "LIE",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED",
+          "associationSourceUrl": "https://www.lfv.li/breitenfussball/vereinsfussball/erwachsenenfussball"
+        },
+        {
+          "id": "ch-st-gallen",
+          "name": "FC St. Gallen",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-zurich",
+          "name": "FC Zürich",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "competitionId": "ch-challenge-league",
+      "organizerFifaCode": "SUI",
+      "tier": 2,
+      "sourceUrl": "https://sfl.ch/articles/lescalendriersde-la-saison-202627",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "ch-neuchatel-xamax",
+          "name": "Neuchâtel Xamax FCS",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-kriens",
+          "name": "SC Kriens",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-rapperswil-jona",
+          "name": "FC Rapperswil-Jona",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-wil",
+          "name": "FC Wil 1900",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-stade-lausanne-ouchy",
+          "name": "FC Stade-Lausanne-Ouchy",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-stade-nyonnais",
+          "name": "FC Stade Nyonnais",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-etoile-carouge",
+          "name": "Étoile Carouge FC",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-aarau",
+          "name": "FC Aarau",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-winterthur",
+          "name": "FC Winterthur",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-yverdon",
+          "name": "Yverdon Sport FC",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "competitionId": "ch-promotion-league",
+      "organizerFifaCode": "SUI",
+      "tier": 3,
+      "sourceUrl": "https://www.football.ch/fr/asf/breitenfussball/beach-soccer/statistiques-et-resultats.aspx/oid-3/s-2027/ln-0/ls-25789/sg-70226/a-mrr/",
+      "expectedTeams": 18,
+      "teams": [
+        {
+          "id": "ch-biel-bienne",
+          "name": "FC Biel-Bienne 1896",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-schaffhausen",
+          "name": "FC Schaffhausen",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-cham",
+          "name": "SC Cham",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-grand-saconnex",
+          "name": "FC Grand-Saconnex",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-bulle",
+          "name": "FC Bulle",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-paradiso",
+          "name": "FC Paradiso",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-yf-juventus",
+          "name": "SC YF Juventus",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-amical-saint-prex",
+          "name": "FC Amical Saint-Prex",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-basel-u21",
+          "name": "FC Basel 1893 U-21",
+          "associationFifaCode": "SUI",
+          "parentClubId": "ch-basel",
+          "kind": "RESERVE",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-bruhl",
+          "name": "SC Brühl SG",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-breitenrain",
+          "name": "FC Breitenrain",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-young-boys-u21",
+          "name": "BSC Young Boys U-21",
+          "associationFifaCode": "SUI",
+          "parentClubId": "ch-young-boys",
+          "kind": "RESERVE",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-zurich-u21",
+          "name": "FC Zürich U-21",
+          "associationFifaCode": "SUI",
+          "parentClubId": "ch-zurich",
+          "kind": "RESERVE",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-kreuzlingen",
+          "name": "FC Kreuzlingen",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-lugano-u21",
+          "name": "FC Lugano U-21",
+          "associationFifaCode": "SUI",
+          "parentClubId": "ch-lugano",
+          "kind": "RESERVE",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-bavois",
+          "name": "FC Bavois",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-luzern-u21",
+          "name": "FC Luzern U-21",
+          "associationFifaCode": "SUI",
+          "parentClubId": "ch-luzern",
+          "kind": "RESERVE",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "ch-bellinzona",
+          "name": "AC Bellinzona",
+          "associationFifaCode": "SUI",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "competitionId": "hr-hnl",
+      "organizerFifaCode": "CRO",
+      "tier": 1,
+      "sourceUrl": "https://semafor.hns.family/natjecanja/114137140/supersport-hnl/",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "hr-dinamo-zagreb",
+          "name": "GNK Dinamo",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-slaven-belupo",
+          "name": "NK Slaven Belupo",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-istra-1961",
+          "name": "NK Istra 1961",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-lokomotiva-zagreb",
+          "name": "NK Lokomotiva (Z)",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-gorica",
+          "name": "HNK Gorica s.d.d.",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-osijek",
+          "name": "NK Osijek",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-varazdin",
+          "name": "NK Varaždin",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-hajduk-split",
+          "name": "HNK Hajduk",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-rijeka",
+          "name": "HNK Rijeka",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-rudes",
+          "name": "NK Rudeš",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "competitionId": "hr-prva-nl",
+      "organizerFifaCode": "CRO",
+      "tier": 2,
+      "sourceUrl": "https://semafor.hns.family/en/competitions/114348034/supersport-prva-nl/details/?tab=apps",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "hr-mladost-zdralovi",
+          "name": "NK Mladost Ždralovi",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-croatia-zmijavci",
+          "name": "NK Croatia Zmijavci",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-jadran-lp",
+          "name": "NK Jadran-LP",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-vukovar-1991",
+          "name": "HNK Vukovar 1991",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-cibalia",
+          "name": "HNK Cibalia",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-kustosija",
+          "name": "NK Kustošija",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-sesvete",
+          "name": "NK Sesvete",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-segesta",
+          "name": "HNK Segesta",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-dinamo-zagreb-ii",
+          "name": "GNK Dinamo II",
+          "associationFifaCode": "CRO",
+          "parentClubId": "hr-dinamo-zagreb",
+          "kind": "RESERVE",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-opatija",
+          "name": "NK Opatija",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-orijent",
+          "name": "HNK Orijent",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-bsk-bijelo-brdo",
+          "name": "NK BSK Bijelo Brdo",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-karlovac-1919",
+          "name": "NK Karlovac 1919",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-hrvace",
+          "name": "NK Hrvace",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-dubrava-zagreb",
+          "name": "NK Dubrava Zagreb",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-dugopolje",
+          "name": "NK Dugopolje",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "competitionId": "hr-druga-nl",
+      "organizerFifaCode": "CRO",
+      "tier": 3,
+      "sourceUrl": "https://semafor.hns.family/natjecanja/114348039/supersport-druga-nl/detaljno/?tab=apps",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "hr-uskok",
+          "name": "NK Uskok",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-solin",
+          "name": "NK Solin",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-radnik-krizevci",
+          "name": "NK Radnik Križevci",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-dugo-selo",
+          "name": "NK Dugo Selo",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-jarun",
+          "name": "NK Jarun",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-zagora",
+          "name": "NK Zagora",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-bjelovar",
+          "name": "NK Bjelovar",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-slavonija-pozega",
+          "name": "NK Slavonija Požega",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-uljanik",
+          "name": "NK Uljanik (P)",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-trnje",
+          "name": "NK Trnje (Z)",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-hrvatski-dragovoljac",
+          "name": "NK Hrvatski dragovoljac (Z)",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-lucko",
+          "name": "NK Lučko",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-inker",
+          "name": "NK Inker",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-grobnican",
+          "name": "NK Grobničan",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-varteks",
+          "name": "NK Varteks",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        },
+        {
+          "id": "hr-koprivnica",
+          "name": "NK Koprivnica",
+          "associationFifaCode": "CRO",
+          "parentClubId": null,
+          "kind": "FIRST_TEAM",
+          "membershipEvidence": "VERIFIED"
+        }
+      ]
+    }
+  ]
+}
