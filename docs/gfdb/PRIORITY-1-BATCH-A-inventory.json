@@ -1,0 +1,3041 @@
+{
+  "method": "independent read-only static source inventory; not runtime acceptance",
+  "counts": {
+    "MISSING": 418,
+    "VERIFIED_IDENTITY": 20,
+    "PRESENT_UNVERIFIED": 43,
+    "NOT_APPLICABLE": 1
+  },
+  "topCounts": {
+    "VERIFIED_IDENTITY": 20,
+    "MISSING": 28,
+    "PRESENT_UNVERIFIED": 32
+  },
+  "rows": [
+    {
+      "code": "AFG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AFG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AUS",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AUS",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AUS",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BHR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BHR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BAN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BAN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BHU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BHU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BRU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BRU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CHN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CHN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TPE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TPE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PRK",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PRK",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HKG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HKG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IND",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IND",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IDN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IDN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IRN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IRN",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IRN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IRQ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IRQ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "JPN",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jp-j1"
+      ]
+    },
+    {
+      "code": "JPN",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jp-j2"
+      ]
+    },
+    {
+      "code": "JPN",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jp-j3"
+      ]
+    },
+    {
+      "code": "JPN",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "jp-emperors-cup"
+      ]
+    },
+    {
+      "code": "JOR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "JOR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KOR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KOR",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KOR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KUW",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KUW",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KGZ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KGZ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LAO",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LAO",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAC",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAC",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAS",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAS",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MDV",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MDV",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MNG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MNG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MYA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MYA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NEP",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NEP",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "OMA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "OMA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PAK",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PAK",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PLE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PLE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PHI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PHI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "QAT",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "qa-qsl"
+      ]
+    },
+    {
+      "code": "QAT",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KSA",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "sa-roshn"
+      ]
+    },
+    {
+      "code": "KSA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SGP",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SGP",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SRI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SRI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SYR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SYR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TJK",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TJK",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "THA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "THA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TLS",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TLS",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TKM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TKM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "UAE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "UAE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "UZB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "UZB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "YEM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "YEM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ALG",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "dz-ligue1"
+      ]
+    },
+    {
+      "code": "ALG",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ALG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ANG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ANG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BEN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BEN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BOT",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BOT",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BFA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BFA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BDI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BDI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CPV",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CPV",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CMR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CMR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CTA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CTA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CHA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CHA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CGO",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CGO",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COD",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COD",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COD",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CIV",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CIV",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CIV",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DJI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DJI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "EGY",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "eg-premier"
+      ]
+    },
+    {
+      "code": "EGY",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "EGY",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "EQG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "EQG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ERI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ERI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SWZ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SWZ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ETH",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ETH",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GAB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GAB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GHA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GHA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GNB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GNB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KEN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KEN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LES",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LES",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBY",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LBY",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAD",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAD",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MWI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MWI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MLI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MLI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MTN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MTN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MRI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MRI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MAR",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ma-botola1"
+      ]
+    },
+    {
+      "code": "MAR",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ma-botola2"
+      ]
+    },
+    {
+      "code": "MAR",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ma-national-amateur"
+      ]
+    },
+    {
+      "code": "MAR",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ma-coupe-du-trone"
+      ]
+    },
+    {
+      "code": "MOZ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MOZ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NIG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NIG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NGA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NGA",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NGA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "RWA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "RWA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "STP",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "STP",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SEN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SEN",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SEN",
+      "slot": "league-3",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SEN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SEY",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SEY",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SLE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SLE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SOM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SOM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "RSA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "RSA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SSD",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SSD",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SDN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SDN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TAN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TAN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TOG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TOG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TUN",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "tn-ligue1"
+      ]
+    },
+    {
+      "code": "TUN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "UGA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "UGA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ZAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ZAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ZIM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ZIM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AIA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AIA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ATG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ATG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ARU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ARU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BAH",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BAH",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BRB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BRB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BLZ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BLZ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BER",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BER",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VGB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VGB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAN",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAY",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CAY",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CRC",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CRC",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CUB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CUB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CUW",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CUW",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DMA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DMA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DOM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DOM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SLV",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SLV",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GRN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GRN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUY",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GUY",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HAI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HAI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HON",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HON",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "JAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "JAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MEX",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MEX",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MEX",
+      "slot": "league-3",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MEX",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MSR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MSR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NCA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NCA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PAN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PAN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PUR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PUR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SKN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SKN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LCA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LCA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SUR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SUR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TRI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TRI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TCA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TCA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VIR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "USA",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "us-mls"
+      ]
+    },
+    {
+      "code": "USA",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "us-usl-championship"
+      ]
+    },
+    {
+      "code": "USA",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "us-usl-league-one"
+      ]
+    },
+    {
+      "code": "USA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "us-open-cup"
+      ]
+    },
+    {
+      "code": "ARG",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ar-primera"
+      ]
+    },
+    {
+      "code": "ARG",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ar-primera-nacional"
+      ]
+    },
+    {
+      "code": "ARG",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ar-primera-b",
+        "ar-federal-a"
+      ]
+    },
+    {
+      "code": "ARG",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "ar-copa-argentina"
+      ]
+    },
+    {
+      "code": "BOL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BOL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BRA",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "br-seriea"
+      ]
+    },
+    {
+      "code": "BRA",
+      "slot": "league-2",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "br-serieb"
+      ]
+    },
+    {
+      "code": "BRA",
+      "slot": "league-3",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "br-seriec"
+      ]
+    },
+    {
+      "code": "BRA",
+      "slot": "national-cup",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "br-copa-do-brasil"
+      ]
+    },
+    {
+      "code": "CHI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CHI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COL",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COL",
+      "slot": "league-3",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ECU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ECU",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ECU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PAR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PAR",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PAR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PER",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PER",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "URU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "URU",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "URU",
+      "slot": "league-3",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "URU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VEN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VEN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ASA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ASA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COK",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "COK",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FIJ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FIJ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NCL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NCL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NZL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NZL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PNG",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "PNG",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SAM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SAM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SOL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SOL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TAH",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TAH",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TGA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TGA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VAN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "VAN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ALB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ALB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AND",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AND",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ARM",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ARM",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AUT",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AUT",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AUT",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AZE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "AZE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BLR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BLR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BEL",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "be-pro"
+      ]
+    },
+    {
+      "code": "BEL",
+      "slot": "league-2",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "be-challenger"
+      ]
+    },
+    {
+      "code": "BEL",
+      "slot": "league-3",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "be-national-vv",
+        "be-national-acff"
+      ]
+    },
+    {
+      "code": "BEL",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "be-cup"
+      ]
+    },
+    {
+      "code": "BIH",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BIH",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BUL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "BUL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CRO",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CRO",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CRO",
+      "slot": "league-3",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CRO",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CYP",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CYP",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CZE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "CZE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DEN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DEN",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "DEN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ENG",
+      "slot": "league-1",
+      "status": "VERIFIED_IDENTITY",
+      "ids": [
+        "en-premier"
+      ]
+    },
+    {
+      "code": "ENG",
+      "slot": "league-2",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "en-championship"
+      ]
+    },
+    {
+      "code": "ENG",
+      "slot": "league-3",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "en-league1"
+      ]
+    },
+    {
+      "code": "ENG",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "en-fa-cup"
+      ]
+    },
+    {
+      "code": "EST",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "EST",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FRO",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FRO",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FIN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FIN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "FRA",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "fr-ligue1"
+      ]
+    },
+    {
+      "code": "FRA",
+      "slot": "league-2",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "fr-ligue2"
+      ]
+    },
+    {
+      "code": "FRA",
+      "slot": "league-3",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "fr-national"
+      ]
+    },
+    {
+      "code": "FRA",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "fr-coupe-de-france"
+      ]
+    },
+    {
+      "code": "GEO",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GEO",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GER",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "de-bundesliga"
+      ]
+    },
+    {
+      "code": "GER",
+      "slot": "league-2",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "de-bundesliga2"
+      ]
+    },
+    {
+      "code": "GER",
+      "slot": "league-3",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "de-liga3"
+      ]
+    },
+    {
+      "code": "GER",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "de-dfb-pokal"
+      ]
+    },
+    {
+      "code": "GIB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GIB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "GRE",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "gr-super"
+      ]
+    },
+    {
+      "code": "GRE",
+      "slot": "league-2",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "gr-super2-north",
+        "gr-super2-south"
+      ]
+    },
+    {
+      "code": "GRE",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "gr-cup"
+      ]
+    },
+    {
+      "code": "HUN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HUN",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "HUN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ISL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ISL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ISR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ISR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ITA",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "it-seriea"
+      ]
+    },
+    {
+      "code": "ITA",
+      "slot": "league-2",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "it-serieb"
+      ]
+    },
+    {
+      "code": "ITA",
+      "slot": "league-3",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "it-seriec-a",
+        "it-seriec-b",
+        "it-seriec-c"
+      ]
+    },
+    {
+      "code": "ITA",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "it-coppa-italia"
+      ]
+    },
+    {
+      "code": "KAZ",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KAZ",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KOS",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "KOS",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LVA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LVA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LIE",
+      "slot": "league-1",
+      "status": "NOT_APPLICABLE",
+      "ids": []
+    },
+    {
+      "code": "LIE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LTU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LTU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LUX",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "LUX",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MLT",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MLT",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MDA",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MDA",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MNE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MNE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NED",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "nl-eredivisie"
+      ]
+    },
+    {
+      "code": "NED",
+      "slot": "league-2",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "nl-eerste"
+      ]
+    },
+    {
+      "code": "NED",
+      "slot": "league-3",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "nl-tweede"
+      ]
+    },
+    {
+      "code": "NED",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "nl-knvb"
+      ]
+    },
+    {
+      "code": "MKD",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "MKD",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NIR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NIR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NOR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NOR",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NOR",
+      "slot": "league-3",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "NOR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "POL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "POL",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "POL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "POR",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "pt-primeira"
+      ]
+    },
+    {
+      "code": "POR",
+      "slot": "league-2",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "pt-segunda"
+      ]
+    },
+    {
+      "code": "POR",
+      "slot": "league-3",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "pt-liga3-a",
+        "pt-liga3-b"
+      ]
+    },
+    {
+      "code": "POR",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "pt-taca"
+      ]
+    },
+    {
+      "code": "IRL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "IRL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ROU",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ROU",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "RUS",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "RUS",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "RUS",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SMR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SMR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SCO",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SCO",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SRB",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SRB",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SVK",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SVK",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SVN",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SVN",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "ESP",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "es-laliga"
+      ]
+    },
+    {
+      "code": "ESP",
+      "slot": "league-2",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "es-segunda"
+      ]
+    },
+    {
+      "code": "ESP",
+      "slot": "league-3",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "es-primera-a",
+        "es-primera-b"
+      ]
+    },
+    {
+      "code": "ESP",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "es-copa-del-rey"
+      ]
+    },
+    {
+      "code": "SWE",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SWE",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SWE",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SUI",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SUI",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SUI",
+      "slot": "league-3",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "SUI",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "TUR",
+      "slot": "league-1",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "tr-super"
+      ]
+    },
+    {
+      "code": "TUR",
+      "slot": "league-2",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "tr-first"
+      ]
+    },
+    {
+      "code": "TUR",
+      "slot": "national-cup",
+      "status": "PRESENT_UNVERIFIED",
+      "ids": [
+        "tr-cup"
+      ]
+    },
+    {
+      "code": "UKR",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "UKR",
+      "slot": "league-2",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "UKR",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "WAL",
+      "slot": "league-1",
+      "status": "MISSING",
+      "ids": []
+    },
+    {
+      "code": "WAL",
+      "slot": "national-cup",
+      "status": "MISSING",
+      "ids": []
+    }
+  ]
+}

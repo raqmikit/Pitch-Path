@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { COMPETITION_REFERENCES } from '../src/data/global/competitions';
+import { COMPETITION_REFERENCES, OFFICIAL_DOMESTIC_REFERENCES, getCompetition } from '../src/data/global/competitions';
 import { auditDomesticCoverage, requiredSlots } from '../src/data/global/domesticCoverage';
 const before=JSON.stringify(COMPETITION_REFERENCES);
 const report=auditDomesticCoverage();
@@ -27,5 +27,11 @@ assert.equal(report.associations.find(a=>a.fifaCode==='LIE')?.rows.find(r=>r.slo
 assert.deepEqual(report.unmappedDomesticIds,[]);
 assert.deepEqual(report.duplicateIds,[]);
 assert.equal(JSON.stringify(COMPETITION_REFERENCES),before);
+
+// Priority-one reference additions must never masquerade as playable legacy competitions.
+for(const c of OFFICIAL_DOMESTIC_REFERENCES){assert.equal(c.legacyEngineId,null);assert.equal(c.evidence,'VERIFIED');assert.ok(c.sourceUrl?.startsWith('https://'));assert.ok(getCompetition(c.id)===c);}
+assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=14);
+for(const code of ['MAR','BRA','ARG','USA','JPN']) assert.ok(report.associations.find(a=>a.fifaCode===code)?.rows.every(r=>r.status!=='MISSING'));
+assert.equal(report.associations.find(a=>a.fifaCode==='ARG')?.rows.find(r=>r.slot==='league-3')?.competitions.length,2);
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
