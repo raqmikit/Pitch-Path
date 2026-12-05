@@ -23,3 +23,10 @@ if(provisional.rows.length!==55||new Set(provisional.rows.map(r=>r.association))
 for(const r of provisional.rows){const n=r.rank===26?0:r.rank<=5?7:r.rank===6?6:r.rank<=15?5:r.rank===44?1:r.rank<=50?4:3;if(r.slots.length!==n)throw Error('Provisional association count mismatch '+r.association);}
 if(provisional.rows.flatMap(r=>r.slots).length!==Object.values(provisional.totals).reduce((a,b)=>a+b,0))throw Error('Provisional totals mismatch');
 console.log('PASS 55 provisional access rows');
+
+const rebalanced=JSON.parse(readFileSync(new URL('../src/data/global/uefaAccessRebalanced2026.json',import.meta.url),'utf8'));
+const participantInventory=JSON.parse(readFileSync(new URL('../src/data/global/uefa2026ParticipantInventory.json',import.meta.url),'utf8'));
+if(rebalanced.rows.length!==55||rebalanced.finalReady!==false||rebalanced.uniqueSlots!==237||participantInventory.clubs.length!==237)throw Error('Rebalanced reference invalid');
+const actualCounts={};for(const r of rebalanced.rows)for(const s of r.slots){const k=[s.competition,s.stage,s.path].join(':');actualCounts[k]=(actualCounts[k]??0)+1;}
+for(const [k,v] of Object.entries(rebalanced.counts))if(actualCounts[k]!==v)throw Error('Rebalanced route mismatch '+k);
+console.log('PASS 237 rebalanced reference entries (secondary source, not official admission)');

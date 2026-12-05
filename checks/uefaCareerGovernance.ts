@@ -20,4 +20,6 @@ assert.equal(access.rows.find(r=>r.association==='fa-rus')?.slots.length,0);
 assert.deepEqual(access.rows.find(r=>r.association==='fa-lie')?.slots.map(s=>s.selector),['CW']);
 assert.equal(status.accessSlots,access.rows.flatMap(r=>r.slots).length);
 assert.equal(access.finalReady,false);
+assert.equal(status.rebalancedSlots,237);
+assert.equal(status.participantCountDifferences,0);
 console.log('PASS UEFA career governance integration gate and provisional access');
