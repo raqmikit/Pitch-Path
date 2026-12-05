@@ -1,5 +1,8 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["ee-esiliiga","EST","Esiliiga",2,"https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"],
+  ["lv-first-league","LVA","LVBET līga",2,"https://lff.lv/sacensibas/viriesi/lvbet-liga/"],
+  ["lt-first-league","LTU","I lyga, kurią remia TOPsport",2,"https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"],
   ["ge-erovnuli2","GEO","Erovnuli Liga 2",2,"https://erovnuliliga.ge/en/clubs"],
   ["am-first-league","ARM","Armenian First League",2,"https://www.fcurartu.am/en/news/urartu-2-/"],
   ["az-first-league","AZE","I Liqa",2,"https://evezediciler.pfl.az/x%C9%99b%C9%99rl%C9%99r/15664"],

@@ -1,0 +1,584 @@
+{
+  "edition": "2026",
+  "checkedOn": "2026-12-05",
+  "baseCommit": "04151ca95e48278e88eb2256563ba0c241063c81",
+  "leagues": [
+    {
+      "competitionId": "ee-premium-liiga",
+      "associationId": "fa-est",
+      "tier": 1,
+      "seasonName": "A. Le Coq Premium liiga",
+      "edition": "2026",
+      "sourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "ee-flora-tallinn",
+          "name": "Tallinna FC Flora",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+        },
+        {
+          "id": "ee-levadia-tallinn",
+          "name": "Tallinna FCI Levadia",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+        },
+        {
+          "id": "ee-nomme-kalju",
+          "name": "Nõmme Kalju FC",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+        },
+        {
+          "id": "ee-paide",
+          "name": "Paide Linnameeskond",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+        },
+        {
+          "id": "ee-narva-trans",
+          "name": "JK Narva Trans",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+        },
+        {
+          "id": "ee-parnu-vaprus",
+          "name": "Pärnu JK Vaprus",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+        },
+        {
+          "id": "ee-harju",
+          "name": "Harju JK Laagri",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+        },
+        {
+          "id": "ee-tammeka",
+          "name": "Tartu JK Tammeka",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+        },
+        {
+          "id": "ee-kuressaare",
+          "name": "FC Kuressaare",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+        },
+        {
+          "id": "ee-nomme-united",
+          "name": "FC Nõmme United",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus"
+        }
+      ]
+    },
+    {
+      "competitionId": "ee-esiliiga",
+      "associationId": "fa-est",
+      "tier": 2,
+      "seasonName": "Esiliiga",
+      "edition": "2026",
+      "sourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "ee-fc-tallinn",
+          "name": "FC Tallinn",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+        },
+        {
+          "id": "ee-flora-u21",
+          "name": "Tallinna FC Flora U21",
+          "parentClubId": "ee-flora-tallinn",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+        },
+        {
+          "id": "ee-levadia-u21",
+          "name": "Tallinna FCI Levadia U21",
+          "parentClubId": "ee-levadia-tallinn",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+        },
+        {
+          "id": "ee-nomme-united-u21",
+          "name": "FC Nõmme United U21",
+          "parentClubId": "ee-nomme-united",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+        },
+        {
+          "id": "ee-viimsi",
+          "name": "Viimsi JK",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+        },
+        {
+          "id": "ee-maardu",
+          "name": "Maardu Linnameeskond",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+        },
+        {
+          "id": "ee-tartu-welco",
+          "name": "Tartu JK Welco",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+        },
+        {
+          "id": "ee-nomme-kalju-u21",
+          "name": "Nõmme Kalju FC U21",
+          "parentClubId": "ee-nomme-kalju",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+        },
+        {
+          "id": "ee-elva",
+          "name": "FC Elva",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+        },
+        {
+          "id": "ee-tallinna-kalev",
+          "name": "JK Tallinna Kalev",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+        }
+      ]
+    },
+    {
+      "competitionId": "lv-virsliga",
+      "associationId": "fa-lva",
+      "tier": 1,
+      "seasonName": "Tonybet Virslīga",
+      "edition": "2026",
+      "sourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "lv-rfs",
+          "name": "FC RFS",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+        },
+        {
+          "id": "lv-riga",
+          "name": "Riga FC",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+        },
+        {
+          "id": "lv-auda",
+          "name": "FK Auda",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+        },
+        {
+          "id": "lv-daugavpils",
+          "name": "BFC Daugavpils",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+        },
+        {
+          "id": "lv-liepaja",
+          "name": "FK Liepāja",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+        },
+        {
+          "id": "lv-super-nova",
+          "name": "SK Super Nova",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+        },
+        {
+          "id": "lv-jelgava",
+          "name": "FS Jelgava",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+        },
+        {
+          "id": "lv-grobina",
+          "name": "FK Grobiņa",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+        },
+        {
+          "id": "lv-tukums-2000",
+          "name": "FK Tukums 2000",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+        },
+        {
+          "id": "lv-ogre-united",
+          "name": "Ogre United",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/virsliga/?p=2026"
+        }
+      ]
+    },
+    {
+      "competitionId": "lv-first-league",
+      "associationId": "fa-lva",
+      "tier": 2,
+      "seasonName": "LVBET līga",
+      "edition": "2026",
+      "sourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/",
+      "expectedTeams": 14,
+      "teams": [
+        {
+          "id": "lv-metta",
+          "name": "FK Metta",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-valmiera",
+          "name": "Valmiera FC",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-riga-mariners",
+          "name": "Riga Mariners",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-leevon-ppk",
+          "name": "Leevon PPK",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-jdfs-alberts",
+          "name": "JDFS Alberts",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-riga-2",
+          "name": "Riga FC-2",
+          "parentClubId": "lv-riga",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-marupe",
+          "name": "Mārupes SC",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-super-nova-2",
+          "name": "SK Super Nova-2",
+          "parentClubId": "lv-super-nova",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-smiltene",
+          "name": "FK Smiltene/BJSS",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-skanstes",
+          "name": "Skanstes SK",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-rfs-2",
+          "name": "FC RFS-2",
+          "parentClubId": "lv-rfs",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-tukums-2000-2",
+          "name": "FK Tukums 2000-2 / TSS",
+          "parentClubId": "lv-tukums-2000",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-ventspils",
+          "name": "JFK Ventspils",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        },
+        {
+          "id": "lv-rezekne",
+          "name": "Rēzekne",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://lff.lv/sacensibas/viriesi/lvbet-liga/"
+        }
+      ]
+    },
+    {
+      "competitionId": "lt-a-lyga",
+      "associationId": "fa-ltu",
+      "tier": 1,
+      "seasonName": "TOPLYGA",
+      "edition": "2026",
+      "sourceUrl": "https://www.lff.lt/lygos/a-lyga/",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "lt-kauno-zalgiris",
+          "name": "FK Kauno Žalgiris",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/a-lyga/"
+        },
+        {
+          "id": "lt-suduva",
+          "name": "FK Sūduva",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/a-lyga/"
+        },
+        {
+          "id": "lt-zalgiris-vilnius",
+          "name": "FK Žalgiris",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/a-lyga/"
+        },
+        {
+          "id": "lt-transinvest",
+          "name": "FK TransINVEST",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/a-lyga/"
+        },
+        {
+          "id": "lt-banga",
+          "name": "FK Banga",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/a-lyga/"
+        },
+        {
+          "id": "lt-dziugas",
+          "name": "FC Džiugas",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/a-lyga/"
+        },
+        {
+          "id": "lt-panevezys",
+          "name": "FK Panevėžys",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/a-lyga/"
+        },
+        {
+          "id": "lt-hegelmann",
+          "name": "FC Hegelmann",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/a-lyga/"
+        },
+        {
+          "id": "lt-siauliai",
+          "name": "FA Šiauliai",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/a-lyga/"
+        },
+        {
+          "id": "lt-riteriai",
+          "name": "FK Riteriai",
+          "parentClubId": null,
+          "participationStatus": "EXPELLED",
+          "effectiveDate": "2026-06-14",
+          "evidenceSourceUrl": "https://www.lff.lt/priimtas-sprendimas-del-fk-riteriai-tolimesnio-dalyvavimo-toplygos-pirmenybese/",
+          "initialSourceUrl": "https://www.lff.lt/i-kova-del-fpro-lff-taures-siais-metais-stos-56-komandos/",
+          "resultsAnnulled": true
+        }
+      ]
+    },
+    {
+      "competitionId": "lt-first-league",
+      "associationId": "fa-ltu",
+      "tier": 2,
+      "seasonName": "I lyga, kurią remia TOPsport",
+      "edition": "2026",
+      "sourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "lt-babrungas",
+          "name": "FK Babrungas",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-minija",
+          "name": "FK Minija",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-be1",
+          "name": "FK Be1",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-zalgiris-vilnius-b",
+          "name": "FK Žalgiris B",
+          "parentClubId": "lt-zalgiris-vilnius",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-tauras",
+          "name": "Tauras",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-vilniaus-bfa",
+          "name": "Vilniaus BFA",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-dainava",
+          "name": "DFK Dainava",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-neptunas",
+          "name": "FC Neptūnas",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-atmosfera",
+          "name": "FK Atmosfera",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-garliava",
+          "name": "FK Garliava",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-jonava",
+          "name": "FK Jonava",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-kauno-zalgiris-b",
+          "name": "FK Kauno Žalgiris B",
+          "parentClubId": "lt-kauno-zalgiris",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-transinvest-b",
+          "name": "FK TransINVEST B",
+          "parentClubId": "lt-transinvest",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-hegelmann-b",
+          "name": "FC Hegelmann B",
+          "parentClubId": "lt-hegelmann",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-ekranas",
+          "name": "FK Ekranas",
+          "parentClubId": null,
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        },
+        {
+          "id": "lt-siauliai-b",
+          "name": "FA Šiauliai B",
+          "parentClubId": "lt-siauliai",
+          "participationStatus": "SEASON_COMPLETED",
+          "evidenceSourceUrl": "https://www.lff.lt/lygos/i-lyga-kuri-remia-topsport-2026/"
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "EST:Flora Tallinn": "ee-flora-tallinn",
+    "EST:Kalju": "ee-nomme-kalju",
+    "EST:Levadia Tallinn": "ee-levadia-tallinn",
+    "EST:Paide": "ee-paide",
+    "LTU:Hegelmann": "lt-hegelmann",
+    "LTU:Kauno Žalgiris": "lt-kauno-zalgiris",
+    "LTU:Panevėžys": "lt-panevezys",
+    "LTU:Žalgiris": "lt-zalgiris-vilnius",
+    "LVA:Auda": "lv-auda",
+    "LVA:Liepāja": "lv-liepaja",
+    "LVA:RFS": "lv-rfs",
+    "LVA:Riga": "lv-riga"
+  },
+  "notes": [
+    "All six official federation participant lists for calendar-year 2026. Lithuania top tier 10 initial entrants, 9 completing the season; Riteriai expelled 14 June 2026, results annulled, retained as historical seasonal participation rather than a current verified member. Initial list corroborated by official cup participant announcement. Lithuanian federation league pages display several seasons; only first table for 2026 used. Latvia table explicitly season 2026. No inferred 2027 membership.",
+    "13 reserve sides linked to first teams: Estonia 4, Latvia 4, Lithuania 5. FK Tukums 2000-2 / TSS linked to FK Tukums 2000. Distinguish Vilnius Žalgiris and Kauno Žalgiris, Riga FC and Riga Mariners, and Nõmme United and Nõmme Kalju. UEFA reconciliation against existing inventory only, not independent verification of continental stage allocation."
+  ]
+}

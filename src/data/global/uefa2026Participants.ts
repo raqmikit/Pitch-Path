@@ -12,10 +12,11 @@ import {EUROPE_REMAINING_F_UEFA_MAP} from './europeRemainingF';
 import {EUROPE_REMAINING_G_UEFA_MAP} from './europeRemainingG';
 import {EUROPE_REMAINING_H_UEFA_MAP,EUROPE_REMAINING_H_CONTINENTAL_STATUS} from './europeRemainingH';
 import {EUROPE_REMAINING_I_UEFA_MAP} from './europeRemainingI';
+import {EUROPE_REMAINING_J_UEFA_MAP} from './europeRemainingJ';
 export const UEFA_2026_ASSOCIATION_STATUS=EUROPE_REMAINING_H_CONTINENTAL_STATUS;
 export const UEFA_2026_ORIGINAL_INVENTORY=raw;
 const reconciled=raw.clubs.map(c=>{
- const id=EUROPE_REMAINING_A_UEFA_MAP[c.key]??EUROPE_REMAINING_B_UEFA_MAP[c.key]??EUROPE_REMAINING_C_UEFA_MAP[c.key]??EUROPE_REMAINING_D_UEFA_MAP[c.key]??EUROPE_REMAINING_F_UEFA_MAP[c.key]??EUROPE_REMAINING_G_UEFA_MAP[c.key]??EUROPE_REMAINING_H_UEFA_MAP[c.key]??EUROPE_REMAINING_I_UEFA_MAP[c.key];
+ const id=EUROPE_REMAINING_A_UEFA_MAP[c.key]??EUROPE_REMAINING_B_UEFA_MAP[c.key]??EUROPE_REMAINING_C_UEFA_MAP[c.key]??EUROPE_REMAINING_D_UEFA_MAP[c.key]??EUROPE_REMAINING_F_UEFA_MAP[c.key]??EUROPE_REMAINING_G_UEFA_MAP[c.key]??EUROPE_REMAINING_H_UEFA_MAP[c.key]??EUROPE_REMAINING_I_UEFA_MAP[c.key]??EUROPE_REMAINING_J_UEFA_MAP[c.key];
  if(!id)return Object.freeze({...c});
  if(c.matchStatus!=='MISSING_PRIMARY_REFERENCE'&&!(c.matchStatus==='ACADEMY_ONLY'&&c.academyOperatorId===id))throw Error('UEFA reconciliation conflicts '+c.key);
  return Object.freeze({...c,referenceClubId:id,academyOperatorId:null,matchStatus:'PRIMARY_REFERENCE'});
