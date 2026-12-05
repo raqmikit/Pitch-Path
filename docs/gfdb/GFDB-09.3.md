@@ -29,3 +29,19 @@ Sources:
 
 ## Expected inventory (asserted, not a test result)
 36 physical records (30 VERIFIED, 6 HISTORICAL); 10 academy programmes; 28 usage relations; 6 academy-facility links; 16 sourced addresses; one sourced navigation coordinate pair. No safe-capacity certification inferred. The existing browser workflow retains all four gates and real 2D, 3D, Squad/Mobile screenshots. Full acceptance remains contingent on a successful run on this exact revision. Earlier run 47389142355 failed five attempts without executable job steps or downloadable logs; root cause is not established.
+
+## Batch 2 — 2026-12-05 (pending CI)
+Adds four stadiums, four technical centres, one historical joint medical centre and two academy programmes. Aspetar current hospital evidence refreshed using June 2026 institutional notice. Inventory expected: 45 facilities (39 VERIFIED, 6 HISTORICAL), 12 academies, 32 usage links, 19 sourced addresses and four navigation coordinates. Qatar capacities use QFA rather than conflicting tourism figures; coordinates use official tourism directions only. Malaysia field-width discrepancy stays null. No new academy-campus link inferred from event attendance. No new safety certification. Prior 211-row coverage audit retained. No manual Actions retry.
+
+Sources:
+- https://www.qfa.qa/en/stadium-venue/khalifa-international-stadium ; https://visitqatar.com/intl-en/things-to-do/adventure-sports/stadiums/khalifa-international
+- https://www.qfa.qa/en/stadium-venue/al-bayt-stadium ; https://visitqatar.com/intl-en/things-to-do/adventure-sports/stadiums/al-bayt
+- https://www.qfa.qa/en/stadium-venue/ahmad-bin-ali-stadium ; https://visitqatar.com/intl-en/things-to-do/adventure-sports/stadiums/ahmad-bin-ali
+- https://stadium.gov.my/venues/kuala-lumpur-sports-city/tm-stadium-nasional?format=html
+- https://inside.fifa.com/advancing-football/fifa-forward/news/nicaragua-new-national-training-centre-diriamba-fifa-forward-support
+- https://inside.fifa.com/organisation/president/news/british-virgin-islands-technical-centre-gianni-infantino
+- https://inside.fifa.com/talent-development/news/kyrgyz-republic-talent-academy-bishkek-gianni-infantino
+- https://legal.fifa.com/organisation/president/news/fifa-president-gianni-infantino-helps-algeria-celebrate-milestone-development
+- https://inside.fifa.com/news/inauguration-of-the-fifa-medical-centre-of-excellence-in-bangkok-thail-2770792
+- https://www.aspetar.com/en/about-us/press-room/news/medical-support-to-arab-fifa-world-cup-2026
+- https://inside.fifa.com/organisation/president/news/gianni-infantino-inaugurates-arena-pitches-renovated-facilities-anguilla

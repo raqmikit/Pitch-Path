@@ -13,15 +13,15 @@ import {
 
 const legacyBefore=JSON.stringify([WORLD_CLUBS,CLUB_REFERENCES]);
 assert.equal(validateFacilityRegistry(),true);
-assert.equal(FACILITY_REFERENCES.length,36);
-assert.equal(FACILITY_PROFILES.length,36);
-assert.equal(FACILITY_USAGES.length,28);
-assert.equal(ACADEMY_REFERENCES.length,10);
+assert.equal(FACILITY_REFERENCES.length,45);
+assert.equal(FACILITY_PROFILES.length,45);
+assert.equal(FACILITY_USAGES.length,32);
+assert.equal(ACADEMY_REFERENCES.length,12);
 assert.equal(ACADEMY_FACILITY_LINKS.length,6);
-assert.equal(new Set(FACILITY_REFERENCES.map(x=>x.id)).size,36);
-assert.equal(new Set(FACILITY_PROFILES.map(x=>x.facilityId)).size,36);
-assert.equal(new Set(FACILITY_USAGES.map(x=>x.id)).size,28);
-assert.equal(new Set(ACADEMY_REFERENCES.map(x=>x.id)).size,10);
+assert.equal(new Set(FACILITY_REFERENCES.map(x=>x.id)).size,45);
+assert.equal(new Set(FACILITY_PROFILES.map(x=>x.facilityId)).size,45);
+assert.equal(new Set(FACILITY_USAGES.map(x=>x.id)).size,32);
+assert.equal(new Set(ACADEMY_REFERENCES.map(x=>x.id)).size,12);
 assert.equal(new Set(ACADEMY_FACILITY_LINKS.map(x=>x.id)).size,6);
 
 for(const f of FACILITY_REFERENCES){
@@ -135,11 +135,12 @@ assert.ok(getFacilityProfile('medical-centre-psg-campus')?.medicalServices?.incl
 assert.ok(getFacilityProfile('medical-centre-ciutat-esportiva-unit')?.medicalServices?.includes('treatment room'));
 const historicalMedical=FACILITY_REFERENCES.filter(f=>f.kind==='medical-centre'&&f.evidence==='HISTORICAL');
 assert.equal(historicalMedical.length,5);
-assert.ok(historicalMedical.every(f=>f.sourceUrl.includes('inside.fifa.com')&&f.sourceNote?.includes('2017')));
+assert.ok(historicalMedical.every(f=>f.sourceUrl.includes('inside.fifa.com')&&f.sourceNote?.length));
+assert.ok(historicalMedical.every(f=>f.id!=='medical-centre-aspetar-doha'));
 const regions=new Set(FACILITY_REFERENCES.map(f=>getTerritory(f.territoryId)?.geographicRegion));
 assert.deepEqual([...regions].sort(),['africa','asia','europe','north-america','oceania','south-america']);
 assert.ok(FACILITY_REFERENCES.filter(f=>f.address!==null).every(f=>f.addressSourceUrl?.startsWith('https://')));
-assert.ok(FACILITY_REFERENCES.filter(f=>f.id!=='stadium-lusail').every(f=>f.latitude===null&&f.longitude===null&&f.coordinatesSourceUrl===null));
+assert.ok(FACILITY_REFERENCES.filter(f=>!['stadium-lusail','stadium-khalifa-international','stadium-al-bayt','stadium-ahmad-bin-ali'].includes(f.id)).every(f=>f.latitude===null&&f.longitude===null&&f.coordinatesSourceUrl===null));
 assert.ok(FACILITY_PROFILES.filter(p=>p.pitchSurfaceCounts!==null).every(p=>Object.isFrozen(p.pitchSurfaceCounts)));
 assert.ok(FACILITY_PROFILES.filter(p=>p.medicalServices!==null).every(p=>Object.isFrozen(p.medicalServices)));
 const psgAcademy=getAcademyReference('academy-psg-campus')!;
@@ -178,9 +179,9 @@ const walesProjection=projectAssociationFacilities('fa-wal','2026-12-04');
 assert.deepEqual(walesProjection.trainingFacilityIds,['training-centre-dragon-park']);
 assert.deepEqual(walesProjection.academyIds,[]);
 assert.equal(FACILITY_REFERENCES.filter(f=>f.evidence==='HISTORICAL').length,6);
-assert.equal(FACILITY_REFERENCES.filter(f=>f.evidence==='VERIFIED').length,30);
-assert.equal(FACILITY_REFERENCES.filter(f=>f.address!==null).length,16);
-assert.equal(FACILITY_REFERENCES.filter(f=>f.latitude!==null&&f.longitude!==null).length,1);
+assert.equal(FACILITY_REFERENCES.filter(f=>f.evidence==='VERIFIED').length,39);
+assert.equal(FACILITY_REFERENCES.filter(f=>f.address!==null).length,19);
+assert.equal(FACILITY_REFERENCES.filter(f=>f.latitude!==null&&f.longitude!==null).length,4);
 for(const id of ['medical-centre-hss-new-york','medical-centre-home-hospital-brasilia','medical-centre-kobe-university-hospital'])assert.equal(getFacilityReference(id)?.evidence,'VERIFIED');
 const usaProjection=projectAssociationFacilities('fa-usa','2026-12-04');
 assert.deepEqual(usaProjection.trainingFacilityIds,['training-centre-us-soccer-national-training-centre','training-centre-dhsp-us-soccer']);
@@ -214,7 +215,7 @@ assert.equal(calculateMaximumSafeCapacity({holdingCapacity:80000,entryCapacity:n
 assert.throws(()=>calculateMaximumSafeCapacity({holdingCapacity:-1,entryCapacity:60000,exitCapacity:65000,emergencyEvacuationCapacity:55000}));
 assert.equal(FACILITY_GUIDELINE_SOURCES.stadiumGuidelines.startsWith('https://'),true);
 assert.equal(FACILITY_GUIDELINE_SOURCES.safeCapacityRegulations.startsWith('https://'),true);
-assert.equal(FACILITY_REFERENCES.filter(x=>x.kind==='medical-centre'||x.kind==='first-aid-room').length,11);
+assert.equal(FACILITY_REFERENCES.filter(x=>x.kind==='medical-centre'||x.kind==='first-aid-room').length,12);
 assert.ok(FACILITY_PROFILES.every(x=>x.firstAidRoomCount===null&&x.venueOperationsCentre===null&&x.emergencyVehicleAccess===null&&x.safetyCertificateStatus==='unknown'));
 assert.ok(FACILITY_PROFILES.every(x=>x.certifiedSafeCapacity===null));
 assert.ok(FACILITY_REFERENCES.every(f=>f.sourceUrl.startsWith('https://')&&['2026-12-04','2026-12-05'].includes(f.checkedOn)));
@@ -255,7 +256,7 @@ assert.deepEqual([lusailLocation.latitude,lusailLocation.longitude,lusailLocatio
 assert.equal(lusailLocation.coordinatesSourceUrl,'https://visitqatar.com/intl-en/things-to-do/adventure-sports/stadiums/lusail');
 assert.equal(getFacilityReference('stadium-allianz-arena')?.address,'Franz-Beckenbauer-Platz 5, 80939 München, Germany');
 assert.equal(getFacilityReference('stadium-eden-park')?.address,'42 Reimers Ave, Kingsland, Auckland 1024, New Zealand');
-assert.equal(getFacilityReference('medical-centre-aspetar-doha')?.evidence,'HISTORICAL');
+assert.equal(getFacilityReference('medical-centre-aspetar-doha')?.evidence,'VERIFIED');
 assert.equal(getFacilityProfile('training-centre-hkfa-jockey-club')?.pitchCount,6);
 assert.equal(getFacilityProfile('training-centre-st-georges-park')?.pitchCount,13);
 assert.equal(getFacilityProfile('training-centre-carion-madagascar')?.pitchCount,null);
@@ -267,6 +268,24 @@ for(const [associationId,facilityId] of [['fa-hkg','training-centre-hkfa-jockey-
 assert.deepEqual(projectAssociationFacilities('fa-dma','2026-12-05').academyIds,['academy-fifa-talent-dominica']);
 assert.equal(getAcademyReference('academy-fifa-talent-dominica')?.sexScope,'mixed');
 assert.ok(!ACADEMY_FACILITY_LINKS.some(x=>x.academyId==='academy-fifa-talent-dominica'));
+for(const [id,capacity,lat,lon] of [["stadium-khalifa-international",45857,25.2635242,51.4479198],["stadium-al-bayt",68895,25.652146,51.487813],["stadium-ahmad-bin-ali",45032,25.3296079,51.3423104]] as const){
+ const f=getFacilityReference(id)!;const p=getFacilityProfile(id)!;
+ assert.deepEqual([f.latitude,f.longitude,f.coordinatesScope],[lat,lon,'official-navigation-destination']);
+ assert.equal(p.publishedSpectatorCapacity,capacity);
+ assert.equal(p.certifiedSafeCapacity,null);
+}
+assert.equal(getFacilityProfile('stadium-bukit-jalil-national')?.publishedSpectatorCapacity,85500);
+assert.equal(getFacilityProfile('stadium-bukit-jalil-national')?.pitchWidthM,null);
+assert.equal(getFacilityReference('stadium-bukit-jalil-national')?.latitude,null);
+for(const [code,id] of [["nca","training-centre-diriamba"],["vgb","training-centre-bvi-greenland"],["kgz","training-centre-kfu-bishkek"],["alg","training-centre-tlemcen"]] as const){
+ assert.equal(territoryForAssociation('fa-'+code)?.id,getFacilityReference(id)?.territoryId);
+ assert.ok(projectAssociationFacilities('fa-'+code,'2026-12-05').trainingFacilityIds.includes(id));
+}
+assert.equal(getFacilityReference('medical-centre-fifa-bangkok')?.evidence,'HISTORICAL');
+assert.equal(getFacilityProfile('medical-centre-aspetar-doha')?.evidence,'VERIFIED');
+assert.ok(projectAssociationFacilities('fa-aia','2026-12-05').academyIds.includes('academy-fifa-talent-anguilla'));
+assert.ok(projectAssociationFacilities('fa-kgz','2026-12-05').academyIds.includes('academy-fifa-talent-kyrgyz'));
+
 const coverage=auditAssociationFacilityCoverage('2026-12-05');
 assert.equal(coverage.length,FIFA_ASSOCIATIONS.length);
 assert.equal(coverage.length,211);
@@ -277,4 +296,4 @@ assert.ok(Object.isFrozen(coverage)&&coverage.every(r=>Object.isFrozen(r)));
 assert.throws(()=>auditAssociationFacilityCoverage('2026-02-31'));
 
 assert.equal(JSON.stringify([WORLD_CLUBS,CLUB_REFERENCES]),legacyBefore);
-console.log(JSON.stringify({phase:'GFDB-09.3',facilityRecords:FACILITY_REFERENCES.length,verifiedFacilityRecords:FACILITY_REFERENCES.filter(x=>x.evidence==='VERIFIED').length,historicalFacilityRecords:FACILITY_REFERENCES.filter(x=>x.evidence==='HISTORICAL').length,stadiums:FACILITY_REFERENCES.filter(x=>x.kind==='stadium').length,trainingSites:FACILITY_REFERENCES.filter(x=>x.kind==='training-centre'||x.kind==='training-ground'||x.kind==='multi-sport-centre').length,academies:ACADEMY_REFERENCES.length,facilityUsages:FACILITY_USAGES.length,academyFacilityLinks:ACADEMY_FACILITY_LINKS.length,legacyVenueCandidates:LEGACY_VENUE_CANDIDATES.length,verifiedLegacyVenueResolutions:resolved.length,unknownLegacyVenueCandidates:LEGACY_VENUE_CANDIDATES.length-resolved.length,certifiedSafeCapacities: FACILITY_PROFILES.filter(x=>x.certifiedSafeCapacity!==null).length,medicalFacilities:11,historicalMedicalDirectoryEntries:FACILITY_REFERENCES.filter(x=>x.kind==='medical-centre'&&x.evidence==='HISTORICAL').length,officialAddresses:FACILITY_REFERENCES.filter(x=>x.address!==null&&x.addressSourceUrl!==null).length,verifiedCoordinates:FACILITY_REFERENCES.filter(x=>x.latitude!==null&&x.longitude!==null).length,geographicRegions:[...new Set(FACILITY_REFERENCES.map(x=>getTerritory(x.territoryId)?.geographicRegion))].sort(),sharedTahitiFacility:true,sharedRabatFacility:true,associationCoverageRows:coverage.length,associationsWithVerifiedLinks:coverage.filter(r=>r.associationLinkEvidence==='VERIFIED').length,associationCoverage:coverage,capacityMinRule:true,referenceMutation:false,legacySaveMutation:false},null,2));
+console.log(JSON.stringify({phase:'GFDB-09.3',facilityRecords:FACILITY_REFERENCES.length,verifiedFacilityRecords:FACILITY_REFERENCES.filter(x=>x.evidence==='VERIFIED').length,historicalFacilityRecords:FACILITY_REFERENCES.filter(x=>x.evidence==='HISTORICAL').length,stadiums:FACILITY_REFERENCES.filter(x=>x.kind==='stadium').length,trainingSites:FACILITY_REFERENCES.filter(x=>x.kind==='training-centre'||x.kind==='training-ground'||x.kind==='multi-sport-centre').length,academies:ACADEMY_REFERENCES.length,facilityUsages:FACILITY_USAGES.length,academyFacilityLinks:ACADEMY_FACILITY_LINKS.length,legacyVenueCandidates:LEGACY_VENUE_CANDIDATES.length,verifiedLegacyVenueResolutions:resolved.length,unknownLegacyVenueCandidates:LEGACY_VENUE_CANDIDATES.length-resolved.length,certifiedSafeCapacities: FACILITY_PROFILES.filter(x=>x.certifiedSafeCapacity!==null).length,medicalFacilities:12,historicalMedicalDirectoryEntries:FACILITY_REFERENCES.filter(x=>x.kind==='medical-centre'&&x.evidence==='HISTORICAL').length,officialAddresses:FACILITY_REFERENCES.filter(x=>x.address!==null&&x.addressSourceUrl!==null).length,verifiedCoordinates:FACILITY_REFERENCES.filter(x=>x.latitude!==null&&x.longitude!==null).length,geographicRegions:[...new Set(FACILITY_REFERENCES.map(x=>getTerritory(x.territoryId)?.geographicRegion))].sort(),sharedTahitiFacility:true,sharedRabatFacility:true,associationCoverageRows:coverage.length,associationsWithVerifiedLinks:coverage.filter(r=>r.associationLinkEvidence==='VERIFIED').length,associationCoverage:coverage,capacityMinRule:true,referenceMutation:false,legacySaveMutation:false},null,2));
