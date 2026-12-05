@@ -1,5 +1,8 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["ad-segona-divisio","AND","Lliga Grup Pirineu",2,"https://www.faf.ad/pnfg/NPcd/NFG_CmpPrevio?CodActa=33782&cod_primaria=1000120"],
+  ["fo-first-division","FRO","1. deild menn",2,"https://www.fsf.fo/so-rullar-bolturin-av-alvara/"],
+  ["lu-promotion-honneur","LUX","Promotion d'Honneur",2,"https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220"],
   ["cy-second-division","CYP","Cypriot Second Division",2,"https://www.cfa.com.cy/En/competitions/68156043"],
   ["il-liga-leumit","ISR","Liga Leumit",2,"https://www.football.org.il/en/leagues/games/?league_id=45&season_id=28"],
   ["mt-challenge-league","MLT","BOV Challenge League",2,"https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"],

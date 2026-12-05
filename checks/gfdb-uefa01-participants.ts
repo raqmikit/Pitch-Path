@@ -3,13 +3,13 @@ import {UEFA_2026_INVENTORY as data,UEFA_2026_MISSING_PRIMARY,UEFA_2026_ASSOCIAT
 import {CLUB_REFERENCES} from '../src/data/global/clubs';
 import {REFERENCE_MEMBERSHIPS} from '../src/data/global/clubMemberships';
 import {WORLD_CLUBS} from '../src/data/worldDatabase';
-assert.equal(CLUB_REFERENCES.length,2096);assert.equal(REFERENCE_MEMBERSHIPS.length,2744);assert.equal(WORLD_CLUBS.length,849);
+assert.equal(CLUB_REFERENCES.length,2192);assert.equal(REFERENCE_MEMBERSHIPS.length,2840);assert.equal(WORLD_CLUBS.length,849);
 assert.equal(data.clubs.length,237);
 assert.equal(UEFA_2026_ASSOCIATION_STATUS[0]?.associationId,'fa-rus');
 assert.equal(UEFA_2026_ASSOCIATION_STATUS[0]?.status,'SUSPENDED_UNTIL_FURTHER_NOTICE');
-assert.equal(UEFA_2026_MISSING_PRIMARY.length,17);
-assert.equal(data.counts.allUnique.primary,220);assert.equal(data.counts.allUnique.academyOnly,0);
-assert.equal(data.counts.leaguePhase.primary,106);
+assert.equal(UEFA_2026_MISSING_PRIMARY.length,0);
+assert.equal(data.counts.allUnique.primary,237);assert.equal(data.counts.allUnique.academyOnly,0);
+assert.equal(data.counts.leaguePhase.primary,108);
 assert.equal(getUefa2026Participant("EST:Flora Tallinn")?.referenceClubId,"ee-flora-tallinn");
 assert.equal(getUefa2026Participant("EST:Kalju")?.referenceClubId,"ee-nomme-kalju");
 assert.equal(getUefa2026Participant("EST:Levadia Tallinn")?.referenceClubId,"ee-levadia-tallinn");
@@ -77,3 +77,6 @@ assert.notEqual(getUefa2026Participant('FRO:Víkingur')?.key,getUefa2026Particip
 console.log('UEFA-01 reference inventory PASS');
 
 for(const [key,id] of [["CYP:AEK Larnaca","cy-aek-larnaca"],["CYP:Apollon","cy-apollon-limassol"],["CYP:Omonia","cy-omonia-nicosia"],["CYP:Pafos","cy-pafos"],["ISR:Beitar","il-beitar-jerusalem"],["ISR:H. Beer-Sheva","il-hapoel-beer-sheva"],["ISR:H. Tel-Aviv","il-hapoel-tel-aviv"],["ISR:M. Tel-Aviv","il-maccabi-tel-aviv"],["MLT:Floriana","mt-floriana"],["MLT:Hamrun Spartans","mt-hamrun-spartans"],["MLT:Marsaxlokk","mt-marsaxlokk"],["MLT:Valletta","mt-valletta"]] as const)assert.equal(getUefa2026Participant(key)?.referenceClubId,id);
+
+for(const [key,id] of [["AND:At. Escaldes","ad-atletic-escaldes"],["AND:FC Santa Coloma","ad-fc-santa-coloma"],["AND:Inter Escaldes","ad-inter-escaldes"],["FRO:H. Bóltfelag","fo-hb-torshavn"],["FRO:Klaksvík","fo-ki-klaksvik"],["FRO:Runavík","fo-nsi-runavik"],["FRO:Víkingur","fo-vikingur"],["GIB:Europa","gi-europa"],["GIB:L. Red Imps","gi-lincoln-red-imps"],["GIB:St Joseph's","gi-st-josephs"],["LUX:Atert Bissen","lu-atert-bissen"],["LUX:Differdange","lu-differdange-03"],["LUX:Mondorf","lu-mondorf"],["LUX:UNA Strassen","lu-una-strassen"],["SMR:La Fiorita","sm-la-fiorita"],["SMR:Tre Fiori","sm-tre-fiori"],["SMR:Virtus","sm-virtus"]] as const)assert.equal(getUefa2026Participant(key)?.referenceClubId,id);
+assert.ok(data.clubs.every(c=>c.matchStatus==='PRIMARY_REFERENCE'&&c.referenceClubId));

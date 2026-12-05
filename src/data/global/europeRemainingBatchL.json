@@ -1,0 +1,1159 @@
+{
+  "checkedOn": "2026-12-05",
+  "baseCommit": "b9934d6da42bbe4d9ebec9d506c76f990befa901",
+  "leagues": [
+    {
+      "competitionId": "ad-primera-divisio",
+      "associationId": "fa-and",
+      "tier": 1,
+      "seasonName": "Lliga Multisegur Assegurances",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "ad-fc-santa-coloma",
+          "name": "FC Santa Coloma",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "ad-inter-escaldes",
+          "name": "Inter Club d'Escaldes",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "ad-esperanca",
+          "name": "CF Esperança",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "ad-atletic-escaldes",
+          "name": "Atlètic Club d'Escaldes",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "ad-penya-encarnada",
+          "name": "Penya Encarnada d'Andorra",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "ad-ordino",
+          "name": "FC Ordino",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "ad-rangers",
+          "name": "Ranger's FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "ad-casa-de-portugal",
+          "name": "CE Casa de Portugal",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "ad-sporting-escaldes",
+          "name": "Sporting Club d'Escaldes",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "ad-carroi",
+          "name": "CE Carroi",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        }
+      ]
+    },
+    {
+      "competitionId": "ad-segona-divisio",
+      "associationId": "fa-and",
+      "tier": 2,
+      "seasonName": "Lliga Grup Pirineu",
+      "edition": "2026/27",
+      "sourceUrl": "https://orcascore.com/en/league/segona-divisio?tab=standings",
+      "expectedTeams": 7,
+      "teams": [
+        {
+          "id": "ad-pirineus-united",
+          "name": "Pirineus United FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_CmpPrevio?CodActa=33782&cod_primaria=1000120",
+          "sourceBasis": "OFFICIAL_MATCH_AND_FULL_SECONDARY_TABLE",
+          "supportingSourceUrls": [
+            "https://orcascore.com/en/league/segona-divisio?tab=standings",
+            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768"
+          ]
+        },
+        {
+          "id": "ad-la-massana",
+          "name": "FS la Massana",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_CmpPrevio?CodActa=33796&cod_primaria=1000120",
+          "sourceBasis": "OFFICIAL_MATCH_AND_FULL_SECONDARY_TABLE",
+          "supportingSourceUrls": [
+            "https://orcascore.com/en/league/segona-divisio?tab=standings",
+            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768"
+          ]
+        },
+        {
+          "id": "ad-ue-santa-coloma",
+          "name": "UE Santa Coloma",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_CmpPrevio?CodActa=33804&cod_primaria=1000120",
+          "sourceBasis": "OFFICIAL_MATCH_AND_FULL_SECONDARY_TABLE",
+          "supportingSourceUrls": [
+            "https://orcascore.com/en/league/segona-divisio?tab=standings",
+            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768"
+          ]
+        },
+        {
+          "id": "ad-sant-julia",
+          "name": "UE Sant Julià",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_CmpPrevio?CodActa=33782&cod_primaria=1000120",
+          "sourceBasis": "OFFICIAL_MATCH_AND_FULL_SECONDARY_TABLE",
+          "supportingSourceUrls": [
+            "https://orcascore.com/en/league/segona-divisio?tab=standings",
+            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768"
+          ]
+        },
+        {
+          "id": "ad-city-escaldes",
+          "name": "City Escaldes FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://orcascore.com/en/league/segona-divisio?tab=standings",
+          "sourceBasis": "OFFICIAL_CUP_IDENTITY_AND_FULL_SECONDARY_TABLE",
+          "supportingSourceUrls": [
+            "https://orcascore.com/en/league/segona-divisio?tab=standings",
+            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768"
+          ]
+        },
+        {
+          "id": "ad-fc-santa-coloma-b",
+          "name": "FC Santa Coloma B",
+          "parentClubId": "ad-fc-santa-coloma",
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.faf.ad/pnfg/NPcd/NFG_CmpPrevio?CodActa=33804&cod_primaria=1000120",
+          "sourceBasis": "OFFICIAL_MATCH_AND_FULL_SECONDARY_TABLE",
+          "supportingSourceUrls": [
+            "https://orcascore.com/en/league/segona-divisio?tab=standings",
+            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768"
+          ]
+        },
+        {
+          "id": "ad-atletic-america",
+          "name": "CF Atlètic Amèrica",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://orcascore.com/en/league/segona-divisio?tab=standings",
+          "sourceBasis": "OFFICIAL_CUP_IDENTITY_AND_FULL_SECONDARY_TABLE",
+          "supportingSourceUrls": [
+            "https://orcascore.com/en/league/segona-divisio?tab=standings",
+            "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768"
+          ]
+        }
+      ]
+    },
+    {
+      "competitionId": "fo-premier-league",
+      "associationId": "fa-fro",
+      "tier": 1,
+      "seasonName": "MeistaraDeildin menn",
+      "edition": "2026",
+      "sourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "fo-nsi-runavik",
+          "name": "NSÍ Runavík",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-ki-klaksvik",
+          "name": "KÍ Klaksvík",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-hb-torshavn",
+          "name": "HB Tórshavn",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-vikingur",
+          "name": "Víkingur",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-b36-torshavn",
+          "name": "B36 Tórshavn",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-skala",
+          "name": "Skála ÍF",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-ab-argir",
+          "name": "AB Argir",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-eb-streymur",
+          "name": "EB/Streymur",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-07-vestur",
+          "name": "07 Vestur",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-b68-toftir",
+          "name": "B68 Toftir",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        }
+      ]
+    },
+    {
+      "competitionId": "fo-first-division",
+      "associationId": "fa-fro",
+      "tier": 2,
+      "seasonName": "1. deild menn",
+      "edition": "2026",
+      "sourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "fo-b71-sandoy",
+          "name": "B71 Sandoy",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-vikingur-2",
+          "name": "Víkingur II",
+          "parentClubId": "fo-vikingur",
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-fc-suduroy",
+          "name": "FC Suðuroy",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-if-fuglafjordur",
+          "name": "ÍF Fuglafjørður",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-b36-2",
+          "name": "B36 II",
+          "parentClubId": "fo-b36-torshavn",
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-tb-tvoroyri",
+          "name": "TB Tvøroyri",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-fc-hoyvik",
+          "name": "FC Hoyvík",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-nsi-2",
+          "name": "NSÍ II",
+          "parentClubId": "fo-nsi-runavik",
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-hb-2",
+          "name": "HB II",
+          "parentClubId": "fo-hb-torshavn",
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        },
+        {
+          "id": "fo-eb-streymur-2",
+          "name": "EB/Streymur II",
+          "parentClubId": "fo-eb-streymur",
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+            "https://www.rsssf.org/tablesf/far2026.html"
+          ]
+        }
+      ]
+    },
+    {
+      "competitionId": "gi-football-league",
+      "associationId": "fa-gib",
+      "tier": 1,
+      "seasonName": "Gibraltar Football League",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+      "expectedTeams": 11,
+      "teams": [
+        {
+          "id": "gi-lincoln-red-imps",
+          "name": "Lincoln Red Imps FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "gi-st-josephs",
+          "name": "St Joseph's FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "gi-magpies",
+          "name": "FC Magpies",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "gi-glacis-united",
+          "name": "Glacis United FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "gi-mons-calpe",
+          "name": "Mons Calpe FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "gi-lions-gibraltar",
+          "name": "Lions Gibraltar FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "gi-europa",
+          "name": "Europa FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "gi-europa-point",
+          "name": "Europa Point FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "gi-lynx",
+          "name": "Lynx FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "gi-college-1975",
+          "name": "College 1975 FC",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "gi-hound-dogs",
+          "name": "FC Hound Dogs",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        }
+      ]
+    },
+    {
+      "competitionId": "lu-national-division",
+      "associationId": "fa-lux",
+      "tier": 1,
+      "seasonName": "BGL Ligue",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "lu-una-strassen",
+          "name": "UNA Strassen",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-differdange-03",
+          "name": "FC Differdange 03",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-mondorf",
+          "name": "US Mondorf-les-Bains",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-atert-bissen",
+          "name": "Atert Bissen",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-progres-niederkorn",
+          "name": "Progrès Niederkorn",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-racing-union",
+          "name": "Racing FC Union Luxembourg",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-kaerjeng-97",
+          "name": "UN Käerjeng 97",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-residence-walferdange",
+          "name": "Résidence Walferdange",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-f91-dudelange",
+          "name": "F91 Dudelange",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-jeunesse-esch",
+          "name": "AS La Jeunesse d'Esch/Alzette",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-victoria-rosport",
+          "name": "Victoria Rosport",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-us-hostert",
+          "name": "US Hostert",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-us-rumelange",
+          "name": "US Rumelange",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-wiltz-71",
+          "name": "FC Wiltz 71",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-etzella-ettelbruck",
+          "name": "Etzella Ettelbruck",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-swift-hesperange",
+          "name": "Swift Hesperange",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        }
+      ]
+    },
+    {
+      "competitionId": "lu-promotion-honneur",
+      "associationId": "fa-lux",
+      "tier": 2,
+      "seasonName": "Promotion d'Honneur",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "lu-mamer-32",
+          "name": "FC Mamer 32",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-fola-esch",
+          "name": "CS Fola Esch-Alzette",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-rodange-91",
+          "name": "FC Rodange 91",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-lorentzweiler",
+          "name": "FC Lorentzweiler",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-union-titus-petange",
+          "name": "Union Titus Pétange",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-bettembourg",
+          "name": "SC Bettembourg",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-belval-belvaux",
+          "name": "FC The Belval Belvaux",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-jeunesse-canach",
+          "name": "Jeunesse Canach",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-mondercange",
+          "name": "FC Mondercange",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-us-feulen",
+          "name": "US Feulen",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-berdenia-berbourg",
+          "name": "Berdenia Berbourg",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-luxembourg-city",
+          "name": "FC Luxembourg City",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-avenir-beggen",
+          "name": "Avenir Beggen",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-koeppchen-wormeldange",
+          "name": "Koeppchen Wormeldange",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-union-remich-bous",
+          "name": "Union Remich/Bous",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "lu-marisca-mersch",
+          "name": "Marisca Mersch",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        }
+      ]
+    },
+    {
+      "competitionId": "sm-campionato",
+      "associationId": "fa-smr",
+      "tier": 1,
+      "seasonName": "Campionato Sammarinese",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "sm-folgore",
+          "name": "Folgore",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-murata",
+          "name": "Murata",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-cailungo",
+          "name": "Cailungo",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-domagnano",
+          "name": "Domagnano",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-san-marino-academy-u22",
+          "name": "San Marino Academy Under-22",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": "fa-smr",
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": [
+            "https://www.fsgc.sm/en/single-news/fsgc-curtain-raised-on-the-san-marino-academy-under-22/643"
+          ]
+        },
+        {
+          "id": "sm-fiorentino",
+          "name": "Fiorentino",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-juvenes-dogana",
+          "name": "Juvenes Dogana",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-faetano",
+          "name": "Faetano",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-san-giovanni",
+          "name": "San Giovanni",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-tre-penne",
+          "name": "Tre Penne",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-cosmos",
+          "name": "Cosmos",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-libertas",
+          "name": "Libertas",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-virtus",
+          "name": "Virtus",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-la-fiorita",
+          "name": "La Fiorita",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-tre-fiori",
+          "name": "Tre Fiori",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        },
+        {
+          "id": "sm-pennarossa",
+          "name": "Pennarossa",
+          "parentClubId": null,
+          "developmentOperatorAssociationId": null,
+          "evidenceSourceUrl": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+          "sourceBasis": "OFFICIAL_LEAGUE_OR_FIXTURE_LIST",
+          "supportingSourceUrls": []
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "AND:At. Escaldes": "ad-atletic-escaldes",
+    "AND:FC Santa Coloma": "ad-fc-santa-coloma",
+    "AND:Inter Escaldes": "ad-inter-escaldes",
+    "FRO:H. Bóltfelag": "fo-hb-torshavn",
+    "FRO:Klaksvík": "fo-ki-klaksvik",
+    "FRO:Runavík": "fo-nsi-runavik",
+    "FRO:Víkingur": "fo-vikingur",
+    "GIB:Europa": "gi-europa",
+    "GIB:L. Red Imps": "gi-lincoln-red-imps",
+    "GIB:St Joseph's": "gi-st-josephs",
+    "LUX:Atert Bissen": "lu-atert-bissen",
+    "LUX:Differdange": "lu-differdange-03",
+    "LUX:Mondorf": "lu-mondorf",
+    "LUX:UNA Strassen": "lu-una-strassen",
+    "SMR:La Fiorita": "sm-la-fiorita",
+    "SMR:Tre Fiori": "sm-tre-fiori",
+    "SMR:Virtus": "sm-virtus"
+  },
+  "scopeExceptions": [
+    {
+      "associationId": "fa-gib",
+      "missingTier": 2,
+      "status": "NOT_APPLICABLE",
+      "reason": "Separate development Reserve League, not second senior tier.",
+      "sourceUrl": "https://gibraltarfa.com/competitions"
+    },
+    {
+      "associationId": "fa-smr",
+      "missingTier": 2,
+      "status": "NOT_APPLICABLE",
+      "reason": "Single senior championship, separate knockout cup and other categories; no second senior division.",
+      "sourceUrl": "https://www.fsgc.sm/en/league/national-activity/1"
+    },
+    {
+      "associationId": "fa-lie",
+      "missingTier": null,
+      "status": "NO_DOMESTIC_LEAGUE",
+      "reason": "Clubs compete in Swiss pyramid; preserve existing li-vaduz cross-association record; no new domestic league.",
+      "sourceUrl": "https://www.uefa.com/nationalassociations/lie/"
+    }
+  ],
+  "stageRules": [
+    {
+      "competitionId": "gi-football-league",
+      "edition": "2026/27",
+      "stage": "Post-regular-season",
+      "groupNames": [
+        "Championship Group",
+        "Challenge Group"
+      ],
+      "expectedSizes": [
+        6,
+        5
+      ],
+      "assignmentStatus": "PENDING",
+      "clubIds": null,
+      "sourceUrl": "https://gibraltarfa.com/index.php/news/introducing-the-gfl-european-playoffs-869"
+    }
+  ],
+  "specialCases": [
+    {
+      "clubId": "ad-ue-santa-coloma",
+      "note": "Administrative relegation to second tier; keep separate from FC Santa Coloma and its B side. Sporting Club d'Escaldes admitted to first tier.",
+      "sourceUrls": [
+        "https://scescaldes.com/som-de-primera/",
+        "https://www.faf.ad/pnfg/NPcd/NFG_CmpPrevio?CodActa=33804&cod_primaria=1000120",
+        "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada="
+      ]
+    },
+    {
+      "clubId": "ad-fc-santa-coloma-b",
+      "note": "Reserve of FC Santa Coloma, not UE Santa Coloma. Separate senior second-tier entry.",
+      "sourceUrls": [
+        "https://www.faf.ad/pnfg/NPcd/NFG_CmpPrevio?CodActa=33804&cod_primaria=1000120",
+        "https://www.faf.ad/pnfg/NPcd/NFG_VisGrupos_Vis?cod_primaria=1000123&codgrupo=768768"
+      ]
+    },
+    {
+      "clubId": "sm-san-marino-academy-u22",
+      "note": "Federation-operated Under-22 development team competing in senior league; not a reserve of a domestic club; distinct from ordinary clubs and no fabricated parent.",
+      "sourceUrls": [
+        "https://www.fsgc.sm/en/single-news/fsgc-curtain-raised-on-the-san-marino-academy-under-22/643",
+        "https://www.fsgc.sm/en/single-news/league-hassler-masterclass-and-murata-win-after-almost-a-year-academy-halt-la-fiorita/2317"
+      ]
+    },
+    {
+      "clubId": "fo-vikingur-2",
+      "note": "Reserve in second tier; no promotion to division containing first team. 2026 B71 and FC Suðuroy promoted per final table; no inferred 2027 membership.",
+      "sourceUrls": [
+        "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+        "https://www.fsf.fo/kappingar-og-urslit/fm-og-steypavinnarar/2026-2/",
+        "https://www.rsssf.org/tablesf/far2026.html",
+        "https://www.fsf.fo/fsf/logir-og-reglur-2/kappingarreglur/kappingarreglugerdin/"
+      ]
+    },
+    {
+      "clubId": "gi-europa",
+      "note": "Europa FC and Europa Point FC are separate entries, not aliases.",
+      "sourceUrls": [
+        "https://www.gibraltarfa.com/competitions/gibraltar-football-league-26-27-3395567"
+      ]
+    },
+    {
+      "clubId": "lu-jeunesse-esch",
+      "note": "Jeunesse Esch and Fola Esch are separate clubs; Jeunesse Canach separate.",
+      "sourceUrls": [
+        "https://www.flf.lu/tabellen-80253v4/leagues/10",
+        "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220"
+      ]
+    }
+  ],
+  "notes": [
+    "As of 2026-12-05, all five remaining association rosters located. 7 of 8 leagues backed by complete official tables/fixture lists. Andorra second tier full seven-team table is from OrcaScore; five participants directly confirmed by FAF senior second-tier match sheets, City Escaldes and Atlètic Amèrica corroborated as official 2026/27 cup entries plus full secondary league standings; federation league table redirects to login in this retrieval. No claim of complete official-only second-tier verification. All seven identities and reserve relationship documented; mark two remaining direct league confirmations explicitly for audit.",
+    "Faroe Islands uses calendar season 2026 (not 2026/27). FSF opening fixtures list both divisions in full; second-tier reserve suffixes and completed-season table corroborated by RSSSF. Five reserves in Faroese second tier, one in Andorra second tier.",
+    "Gibraltar post-split championship six/challenge five only assigned after twenty regular-season matches; no guessed group membership. San Marino single league includes federation development side; no second senior tier invented. Liechtenstein has no domestic league. All five associations geographically Europe, sporting UEFA.",
+    "UEFA mappings reconcile the existing immutable 237-club inventory, including 17 previously missing keys; 108 league-phase identities fully linked. No claim of re-verifying all historic UEFA stage allocations. Identity reference coverage is distinct from playable teams and from full world football club coverage."
+  ]
+}
