@@ -57,7 +57,747 @@
     "fa-ukr",
     "fa-wal"
   ],
-  "records": [],
-  "status": "UNVERIFIED_NATIONAL_DOCUMENTS",
-  "source": "https://www.uefa.com/nationalassociations/"
+  "records": [
+    {
+      "association": "fa-alb",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+      "supportingSources": [
+        "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+        "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-se-miraton-ndryshimin-e-formatit-te-kampionatit-abissnet-superiore-per-sezonet-2026-2027-2027-2028-dhe-2028-2029/",
+        "https://fshf.org/sq/kategoria-e-pare-2026-2027-nis-te-shtunen-risia-e-edicionit-te-ri-premton-me-shume-emocione-gare/"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-and",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+      "supportingSources": [
+        "https://www.faf.ad/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codcompeticion=729968&codgrupo=729972&codjornada=",
+        "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&codgrupo=732800&fecha_filtrada=2026-11-22+12%3A00%3A00&id_evento=732799&jornada=9&tipo=3&ver_evento=1"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-arm",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://fcpyunik.am/en/article/2380",
+      "supportingSources": [
+        "https://fcpyunik.am/en/article/2380",
+        "https://www.ffa.am/hy/first-league/table"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-aut",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.bundesliga.at/de/news/artikel/rahmenterminplan-fuer-die-saison-2026-27",
+      "supportingSources": [
+        "https://www.bundesliga.at/de/news/artikel/rahmenterminplan-fuer-die-saison-2026-27",
+        "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+        "https://cdn.bundesliga.at/downloads/2026-10-08/BL2-Spielbetriebsrichtlinien_ab%2001072026.pdf"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-aze",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.affa.az/index.php/news/apl-fantasy-d-12-ci-turun-qalibi-myynlib/81895",
+      "supportingSources": [
+        "https://www.affa.az/index.php/news/apl-fantasy-d-12-ci-turun-qalibi-myynlib/81895",
+        "https://www.affa.az/index.php/yarlar/topaz-premyer-liqas/tqvim/i-dvr/2436",
+        "https://evezediciler.pfl.az/x%C9%99b%C9%99rl%C9%99r/15664"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-bel",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+      "supportingSources": [
+        "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+        "https://www.proleague.be/nieuws/vanaf-seizoen-26-27-met-18-clubs-in-de-jupiler-pro-league",
+        "https://www.proleague.be/nieuws/kalender-2026-2027-nieuwkomers-treffen-elkaar-meteen-in-challenger-pro-league"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-bih",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.nfsbih.ba/takmicenja/nogomet-muskarci/wwin-liga-bih?view=standings",
+      "supportingSources": [
+        "https://www.nfsbih.ba/takmicenja/nogomet-muskarci/wwin-liga-bih?view=standings",
+        "https://nsfbih.ba/takmicenja/wwin-prva-liga-fbih",
+        "https://fsrs.org/prva-liga?prikaz=tabela"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-blr",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://t.me/s/abffby?after=18667",
+      "supportingSources": [
+        "https://t.me/s/abffby?after=18667",
+        "https://t.me/s/abffby/19459"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-bul",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://bpfl.bg/teams/efbet-liga",
+      "supportingSources": [
+        "https://bpfl.bg/teams/efbet-liga",
+        "https://bpfl.bg/news/vazni-promeni-viev-vtora-liga-ot-sezon-20262027"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-cro",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://hns.family/files/documents/33080/Propozicije%20natjecanja%20SuperSport%20HNL%2026-27.pdf",
+      "supportingSources": [
+        "https://hns.family/files/documents/33080/Propozicije%20natjecanja%20SuperSport%20HNL%2026-27.pdf",
+        "https://hns.family/files/documents/31661/Odluka%20o%20sustavu%20%20stalnih%20natjecanja%20.pdf"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-cyp",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.cfa.com.cy/Gr/news/53532",
+      "supportingSources": [
+        "https://www.cfa.com.cy/Gr/news/53532",
+        "https://www.cfa.com.cy/En/competitions/68156043"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-cze",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.chanceliga.cz/text/122-herni-model-ligy",
+      "supportingSources": [
+        "https://www.chanceliga.cz/text/122-herni-model-ligy",
+        "https://www.chnliga.cz/text/3-o-fortuna-narodni-lize"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-den",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://divisionsforeningen.dk/datoplaner-herre-dm/",
+      "supportingSources": [
+        "https://divisionsforeningen.dk/datoplaner-herre-dm/",
+        "https://cms.divisionsforeningen.dk/assets/34cac0fc-4df5-4650-aa74-4022a138638a"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-eng",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.premierleague.com/en/news/4468487",
+      "supportingSources": [
+        "https://www.premierleague.com/en/news/4468487",
+        "https://www.premierleague.com/en/news/58905",
+        "https://www.efl.com/competitions/key-dates/"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-esp",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.laliga.com/calendar-2026-2027/laliga-easports",
+      "supportingSources": [
+        "https://www.laliga.com/calendar-2026-2027/laliga-easports",
+        "https://rfef.es/sites/default/files/pdf/circulares/1._Circular_84_-_CNL_Primera_y_Segunda_Division___Anexo.pdf?cb=6df81e55",
+        "https://www.laliga.com/calendar-2026-2027/laliga-hypermotion"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-est",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus",
+      "supportingSources": [
+        "https://jalgpall.ee/voistlused/premium-liiga/premium-liiga-tutvustus",
+        "https://jalgpall.ee/voistlused/esiliiga/esiliiga-tutvustus"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-fin",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.veikkausliiga.com/uutiset/2025/12/19/veikkausliigan-runkosarjan-2026-otteluohjelma-julkaistaan-ennatyksellisen-varhain-avauspaiva-44-aivan-taynna-otteluita",
+      "supportingSources": [
+        "https://www.veikkausliiga.com/uutiset/2025/12/19/veikkausliigan-runkosarjan-2026-otteluohjelma-julkaistaan-ennatyksellisen-varhain-avauspaiva-44-aivan-taynna-otteluita",
+        "https://www.veikkausliiga.com/veikkausliiga/sarjajarjestelma",
+        "https://www-assets.palloliitto.fi/62562/1774195903-ykkosliiga2026.pdf"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-fra",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.lfp.fr/article/ligue-1-mc-donald-s-le-calendrier-de-la-saison-2026-2027",
+      "supportingSources": [
+        "https://www.lfp.fr/article/ligue-1-mc-donald-s-le-calendrier-de-la-saison-2026-2027",
+        "https://www.lfp.fr/article/ligue-2-bkt-le-calendrier-de-la-saison-2026-2027"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-fro",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+      "supportingSources": [
+        "https://www.fsf.fo/so-rullar-bolturin-av-alvara/",
+        "https://www.fsf.fo/fsf/logir-og-reglur-2/kappingarreglur/kappingarreglugerdin/"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-geo",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://erovnuliliga.ge/ge/calendar",
+      "supportingSources": [
+        "https://erovnuliliga.ge/ge/calendar",
+        "https://www.erovnuliliga.ge/en/tables",
+        "https://erovnuliliga.ge/en/tables?league=2"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-ger",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.dfb.de/news/rahmenterminkalender-fuer-saison-2026/2027-festgelegt/",
+      "supportingSources": [
+        "https://www.dfb.de/news/rahmenterminkalender-fuer-saison-2026/2027-festgelegt/",
+        "https://www.bundesliga.com/en/2bundesliga/table-predictor/"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-gib",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.gibraltarfa.com/news/introducing-the-gfl-european-playoffs-869",
+      "supportingSources": [
+        "https://www.gibraltarfa.com/news/introducing-the-gfl-european-playoffs-869"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-gre",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.olympiacos.org/2026/07/16/i-klirosi-tou-olympiakou-sti-stoiximan-super-league/",
+      "supportingSources": [
+        "https://www.olympiacos.org/2026/07/16/i-klirosi-tou-olympiakou-sti-stoiximan-super-league/",
+        "https://www.sl2.gr/teams"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-hun",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://dokumentumtar.mlsz.hu/file/dokumentumtar/4752/file/2026-2027--evi-nemzetkozi-es-hazai-ferfi-felnott-nb-s-versenyprogram-2026-04-14.pdf",
+      "supportingSources": [
+        "https://dokumentumtar.mlsz.hu/file/dokumentumtar/4752/file/2026-2027--evi-nemzetkozi-es-hazai-ferfi-felnott-nb-s-versenyprogram-2026-04-14.pdf",
+        "https://www.mlsz.hu/hir/elkeszult-a-merkantil-bank-liga-sorsolasa-39687"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-irl",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.leagueofireland.ie/news/key-dates-schedule-confirmed-2026-loi-season/",
+      "supportingSources": [
+        "https://www.leagueofireland.ie/news/key-dates-schedule-confirmed-2026-loi-season/",
+        "https://www.leagueofireland.ie/download_file/view/302b0d77-4331-4cce-b977-0a207a7a7700/",
+        "https://www.leagueofireland.ie/mens/first-division/tables/"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-isl",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ksi.is/oll-mot/mot?id=7025510",
+      "supportingSources": [
+        "https://www.ksi.is/oll-mot/mot?id=7025510",
+        "https://www.ksi.is/oll-mot/mot?id=7025540"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-isr",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.football.org.il/leagues/league/?league_id=40",
+      "supportingSources": [
+        "https://www.football.org.il/leagues/league/?league_id=40",
+        "https://www.football.org.il/leagues/league/?league_id=45"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-ita",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.legaseriea.it/serie-a/news/le-date-della-stagione-2026-2027",
+      "supportingSources": [
+        "https://www.legaseriea.it/serie-a/news/le-date-della-stagione-2026-2027",
+        "https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf",
+        "https://www.legab.it/news/ecco-le-date-della-serie-bkt-2026-2027"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-kaz",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://kffleague.kz/premier-league",
+      "supportingSources": [
+        "https://kffleague.kz/premier-league",
+        "https://kffleague.kz/news/466"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-kvx",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://ffk-kosova.com/garat/Albi-Mall-superliga",
+      "supportingSources": [
+        "https://ffk-kosova.com/garat/Albi-Mall-superliga",
+        "https://prishtinaere.com/"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-ltu",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.lff.lt/lygos/a-lyga/",
+      "supportingSources": [
+        "https://www.lff.lt/lygos/a-lyga/",
+        "https://www.lff.lt/varzybos/i-lyga-kuri-remia-topsport-2026-23198632/"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-lux",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.flf.lu/tabellen-80253v4/leagues/10",
+      "supportingSources": [
+        "https://www.flf.lu/tabellen-80253v4/leagues/10",
+        "https://www.flf.lu/tabellen-80253v4/leagues/11/seasons/220"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-lva",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://lff.lv/files/documents/2310/Virsligas_reglaments_2026_.pdf",
+      "supportingSources": [
+        "https://lff.lv/files/documents/2310/Virsligas_reglaments_2026_.pdf",
+        "https://lff.lv/files/documents/2311/1_ligas_reglaments_2026_.pdf"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-mda",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://fmf.md/noutate/17655/liga-7777-a-fost-stabilit-programul-meciurilor-din-faza-i-editia-202627",
+      "supportingSources": [
+        "https://fmf.md/noutate/17655/liga-7777-a-fost-stabilit-programul-meciurilor-din-faza-i-editia-202627",
+        "https://fmf.md/noutate/17917/liga-1-sa-stabilit-programul-meciurilor-din-faza-i-editia-20262027"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-mkd",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ffm.mk/wp-content/uploads/2026/07/propozicii-prva-mfl-sezona-2026-2027.pdf",
+      "supportingSources": [
+        "https://www.ffm.mk/wp-content/uploads/2026/07/propozicii-prva-mfl-sezona-2026-2027.pdf",
+        "https://www.ffm.mk/wp-content/uploads/2026/07/propozicii-vtora-mfl-sezona-2026-2027.pdf"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-mlt",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://matchcentre.mfa.com.mt/",
+      "supportingSources": [
+        "https://matchcentre.mfa.com.mt/",
+        "https://matchcentre.mfa.com.mt/articles/general-category/bov-challenge-league-md9-review-santa-lucia-break-their-duck-fgura-inflict-tarxien-s-first-defeat-as-victoria-hotspurs-secure-vital-win/"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-mne",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://fscg.me/files/documents/7209/Propozicije%20Meridianbet%201CFL.pdf",
+      "supportingSources": [
+        "https://fscg.me/files/documents/7209/Propozicije%20Meridianbet%201CFL.pdf",
+        "https://fscg.me/files/documents/7207/Propozicije%20Meridianbet%202CFL.pdf"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-ned",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.knvb.nl/node/71361",
+      "supportingSources": [
+        "https://www.knvb.nl/node/71361"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-nir",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.nifootballleague.com/news/2026/june/back-for-the-boyle-sports-premiership/",
+      "supportingSources": [
+        "https://www.nifootballleague.com/news/2026/june/back-for-the-boyle-sports-premiership/",
+        "https://www.nifootballleague.com/news/2026/may/championship-format-confirmed-for-202627-season/"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-nor",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotball.no/turneringer/eliteserien/2025/slik-spilles-eliteserien-2026/",
+      "supportingSources": [
+        "https://www.fotball.no/turneringer/eliteserien/2025/slik-spilles-eliteserien-2026/",
+        "https://www.fotball.no/tema/nff-nyheter/2026/slik-spilles-kvalifiseringskampene/",
+        "https://www.fotball.no/turneringer/obosligaen/2025/slik-spilles-obos-ligaen-2026/"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-pol",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://ekstraklasa.org/aktualnosci/ramowy-terminarz-pko-bank-polski-ekstraklasy-na-sezon-2026-27/",
+      "supportingSources": [
+        "https://ekstraklasa.org/aktualnosci/ramowy-terminarz-pko-bank-polski-ekstraklasy-na-sezon-2026-27/",
+        "https://www.pzpn.pl/federacja/aktualnosci/2026-06-19/ramowy-terminarz-rozgrywek-betclic-1-ligi-2026-2027"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-por",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ligaportugal.pt/news/27682/definido-o-arranque-das-competicoes-profissionais-2026-27",
+      "supportingSources": [
+        "https://www.ligaportugal.pt/news/27682/definido-o-arranque-das-competicoes-profissionais-2026-27",
+        "https://www.ligaportugal.pt/competicao/915/liga-portugal-betclic/20262027/calendario",
+        "https://www.ligaportugal.pt/competicao/912/liga-portugal-meu-super/20262027/calendario"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-rou",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://lpf.ro/liga-1",
+      "supportingSources": [
+        "https://lpf.ro/liga-1",
+        "https://www.frf.ro/recomandate/modificari-in-sistemul-competitional-al-ligii-2-casa-pariurilor-numarul-de-echipe-creste-la-22/"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-rus",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.rfs.ru/subject/documents/index?cat_id=17&id=1",
+      "supportingSources": [
+        "https://www.rfs.ru/subject/documents/index?cat_id=17&id=1",
+        "https://tv.fnl.pro/pari"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-sco",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://spfl.co.uk/news/key-dates-for-202627",
+      "supportingSources": [
+        "https://spfl.co.uk/news/key-dates-for-202627",
+        "https://spfl.co.uk/league/premiership/table",
+        "https://spfl.co.uk/pages/key-dates"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-smr",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+      "supportingSources": [
+        "https://www.fsgc.sm/it/campionato/campionato-sammarinese/1",
+        "https://www.fsgc.sm/it/notizia/campionato-esame-di-maturit-per-la-folgore-c-la-fiorita-danticipo/2486"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-srb",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://fss.rs/wp-content/uploads/2019/07/Odluka-o-planu-reorganizacije-sistema-takmicenja-FSS.pdf",
+      "supportingSources": [
+        "https://fss.rs/wp-content/uploads/2019/07/Odluka-o-planu-reorganizacije-sistema-takmicenja-FSS.pdf"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-sui",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://sfl.ch/articles/lescalendriersde-la-saison-202627",
+      "supportingSources": [
+        "https://sfl.ch/articles/lescalendriersde-la-saison-202627"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-svk",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.nikeliga.sk/clanok/4505-novy-rocnik-nike-ligy-2026-2027-odstartuje-na-konci-jula",
+      "supportingSources": [
+        "https://www.nikeliga.sk/clanok/4505-novy-rocnik-nike-ligy-2026-2027-odstartuje-na-konci-jula",
+        "https://www.nikeliga.sk/text/56-herny-model",
+        "https://futbalsfz.sk/nastal-cas-na-odvety-monacobet-liga-vstupuje-do-svojej-druhej-polovice/"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-svn",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.nzs.si/podrocja/novinarji/novice/zreb-plt-celje-zacenja-proti-muri-380152",
+      "supportingSources": [
+        "https://www.nzs.si/podrocja/novinarji/novice/zreb-plt-celje-zacenja-proti-muri-380152",
+        "https://www.nzs.si/klubi/moski/2-slovenska-nogometna-liga"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-swe",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-allsvenskan-2026",
+      "supportingSources": [
+        "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-allsvenskan-2026",
+        "https://www.svenskfotboll.se/serier-cuper/kvalspel/kval",
+        "https://www.svenskfotboll.se/nyheter/serier/2025/12/spelordning-for-superettan-2026/"
+      ],
+      "edition": "2026",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-tur",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.tff.org/default.aspx?ftxtID=50517&pageID=687",
+      "supportingSources": [
+        "https://www.tff.org/default.aspx?ftxtID=50517&pageID=687",
+        "https://www.tff.org/Resources/TFF/Documents/STATULER/2026-2027/2026-2027-sezonu-super-lig-musabakalari-statusu.pdf",
+        "https://www.tff.org/Resources/TFF/Documents/STATULER/2026-2027/2026-2027-sezonu-tff-1-lig-musabakalari-statusu.pdf"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-ukr",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://upl.ua/ua/news/view/11646",
+      "supportingSources": [
+        "https://upl.ua/ua/news/view/11646",
+        "https://www.pfl.ua/news/1699"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-wal",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-season-dates-confirmed/",
+      "supportingSources": [
+        "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-season-dates-confirmed/",
+        "https://faw.cymru/cymru-leagues/news/the-new-structure-how-the-novira-cymru-premier-will-work/",
+        "https://faw.cymru/cymru-leagues/news/jd-cymru-leagues-2026-27-composition-confirmed/"
+      ],
+      "edition": "2026/27",
+      "scope": "Existing league-policy evidence; not full national regulations. Prior gaps retained."
+    },
+    {
+      "association": "fa-lie",
+      "kind": "competition",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.lfv.li/nationale-wettbewerbe/interum-fl-cup/spielplan-2026/2027",
+      "scope": "National cup only; no domestic league."
+    },
+    {
+      "association": "fa-lie",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.lfv.li/news?cHash=dcd0ce03c9827ccc9c0a53fc82250ebb&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=2628",
+      "scope": "Two licensing levels: national cup and UEFA; individual club evidence must be separately recorded."
+    }
+  ],
+  "status": "PARTIAL_NATIONAL_EVIDENCE",
+  "source": "https://www.uefa.com/nationalassociations/",
+  "coverage": {
+    "associationCount": 55,
+    "categorySlots": 330,
+    "partial": 56,
+    "missing": 274,
+    "verifiedComplete": 0
+  }
 }
