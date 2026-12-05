@@ -18,6 +18,33 @@ import { PRIORITY_3I_CODES, PRIORITY_3I_SLOT_NOTES } from './priority3iNotes';
 
 import { PRIORITY_3J_GAP_REVIEWS } from './priority3jGapReviews';
 
+// Tombstone IDs are audit metadata only, never competition references.
+const REMOVED_UNVERIFIED_SLOT_IDS:Readonly<Record<string,readonly string[]|undefined>>=Object.freeze({
+  "PRK:league-1": [
+    "kp-premier-league"
+  ],
+  "SRI:national-cup": [
+    "lk-fa-cup"
+  ],
+  "BEN:national-cup": [
+    "bj-coupe"
+  ],
+  "AIA:national-cup": [
+    "ai-presidents-cup"
+  ],
+  "CUB:league-1": [
+    "cu-campeonato-nacional"
+  ],
+  "JAM:national-cup": [
+    "jm-challenge-cup"
+  ],
+  "TCA:national-cup": [
+    "tc-ppl-cup"
+  ],
+  "VIR:national-cup": [
+    "vi-presidents-cup"
+  ]
+});
 export const COVERAGE_POLICY_VERSION = 1;
 export const RANKING_SNAPSHOT = Object.freeze({
   edition: '2026-11-25', checkedOn: '2026-12-05',
@@ -96,6 +123,7 @@ export function auditDomesticCoverage(competitions:readonly CompetitionReference
       return {id:a.id+':'+slot,associationId:a.id,fifaCode:a.fifaCode,slot,status,competitions:identities,exception:exception??null,
         exceptionConflict:Boolean(exception&&matches.length),
         gapReview: PRIORITY_3J_GAP_REVIEWS[a.fifaCode+':'+slot]??null,
+        removedUnverifiedIds: REMOVED_UNVERIFIED_SLOT_IDS[a.fifaCode+':'+slot]??[],
         reviewNotes: PRIORITY_3I_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3I_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3H_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3H_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3G_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3G_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3F_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3F_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3E_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3E_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3D_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3D_SLOT_NOTES[a.fifaCode+':'+slot]!]:PRIORITY_3C_SLOT_NOTES[a.fifaCode+':'+slot]?[PRIORITY_3C_SLOT_NOTES[a.fifaCode+':'+slot]!]:slot==='national-cup'&&PRIORITY_3B_CUP_NOTES[a.fifaCode]?[PRIORITY_3B_CUP_NOTES[a.fifaCode]!]:slot==='national-cup'&&PRIORITY_3A_CUP_NOTES[a.fifaCode]?[PRIORITY_3A_CUP_NOTES[a.fifaCode]!]:a.fifaCode==='MEX'&&slot==='national-cup'?[PRIORITY_1B_NOTES['mx-national-cup']]:a.fifaCode==='CAN'&&slot==='league-2'?[PRIORITY_2A_NOTES['ca-league-2']]:identities.flatMap(c=>{const note=PRIORITY_1B_NOTES[c.id as keyof typeof PRIORITY_1B_NOTES]??PRIORITY_2A_NOTES[c.id]??PRIORITY_2B_NOTES[c.id];return note?[note]:[];})};
     });
     const extraCompetitionIds=candidates.filter(c=>{const s=matchingSlot(c);return s===null||!required.includes(s);}).map(c=>c.id);

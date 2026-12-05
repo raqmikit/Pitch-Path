@@ -88,12 +88,12 @@ const batch3BRows=report.associations.filter(a=>batch3B.includes(a.fifaCode)).fl
 assert.equal(batch3BRows.length,40);
 assert.ok(batch3BRows.filter(r=>r.slot==='league-1').every(r=>r.status==='VERIFIED_IDENTITY'));
 assert.equal(batch3BRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,37);
-assert.deepEqual(batch3BRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode).sort(),['BOL','HON']);
-assert.deepEqual(batch3BRows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode),['JAM']);
+assert.deepEqual(batch3BRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode).sort(),["BOL","HON","JAM"]);
+assert.equal(batch3BRows.filter(r=>r.status==='PRESENT_UNVERIFIED').length,0);
 assert.ok(batch3BRows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.reviewNotes.length>0));
 assert.equal(getCompetition('xk-superliga')?.governingId,'fa-kvx');
 assert.equal(getCompetition('xk-cup')?.governingId,'fa-kvx');
-assert.equal(getCompetition('jm-challenge-cup')?.evidence,'UNKNOWN');
+assert.equal(getCompetition('jm-challenge-cup'),undefined);
 assert.equal(getCompetition('bo-copa-division-profesional')?.kind,'league-cup');
 assert.ok(report.associations.find(a=>a.fifaCode==='BOL')?.extraCompetitionIds.includes('bo-copa-division-profesional'));
 assert.equal(getCompetition('qa-qsl')?.legacyEngineId,'qa-qsl');
@@ -104,10 +104,10 @@ const batch3C=["CUW","OMA","ANG","NZL","BEN","HAI","GAB","SYR","UGA","THA","ZAM"
 const batch3CRows=report.associations.filter(a=>batch3C.includes(a.fifaCode)).flatMap(a=>a.rows);
 assert.equal(batch3CRows.length,40);
 assert.equal(batch3CRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,33);
-assert.deepEqual(batch3CRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),["CUW:national-cup","GAB:national-cup","GUA:national-cup","HAI:national-cup","PLE:league-1","PLE:national-cup"]);
-assert.deepEqual(batch3CRows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode),['BEN']);
+assert.deepEqual(batch3CRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),["BEN:national-cup","CUW:national-cup","GAB:national-cup","GUA:national-cup","HAI:national-cup","PLE:league-1","PLE:national-cup"]);
+assert.equal(batch3CRows.filter(r=>r.status==='PRESENT_UNVERIFIED').length,0);
 assert.ok(batch3CRows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.reviewNotes.length>0));
-assert.equal(getCompetition('bj-coupe')?.evidence,'UNKNOWN');
+assert.equal(getCompetition('bj-coupe'),undefined);
 assert.equal(getCompetition('ps-thousand-martyrs-cup')?.kind,'regional');
 assert.ok(report.associations.find(a=>a.fifaCode==='PLE')?.extraCompetitionIds.includes('ps-thousand-martyrs-cup'));
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=197);
@@ -127,13 +127,13 @@ const batch3E=["PRK","SDN","FRO","AZE","RWA","ZIM","CYP","SUR","NAM","MWI","SLE"
 const batch3ERows=report.associations.filter(a=>batch3E.includes(a.fifaCode)).flatMap(a=>a.rows);
 assert.equal(batch3ERows.length,40);
 assert.equal(batch3ERows.filter(r=>r.status==='VERIFIED_IDENTITY').length,35);
-assert.deepEqual(batch3ERows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),['DOM:national-cup','PHI:national-cup','PRK:national-cup','SDN:national-cup']);
-assert.deepEqual(batch3ERows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode+':'+r.slot),['PRK:league-1']);
+assert.deepEqual(batch3ERows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),["DOM:national-cup","PHI:national-cup","PRK:league-1","PRK:national-cup","SDN:national-cup"]);
+assert.equal(batch3ERows.filter(r=>r.status==='PRESENT_UNVERIFIED').length,0);
 assert.ok(batch3ERows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.reviewNotes.length>0));
-assert.equal(getCompetition('kp-premier-league')?.evidence,'UNKNOWN');
+assert.equal(getCompetition('kp-premier-league'),undefined);
 assert.equal(getCompetition('mw-premiership')?.tier,1);
 assert.equal(getCompetition('mw-presidential-fa-cup')?.kind,'national-cup');
-for(const [code,id] of [['PRK','kp-fa-cup-top-four'],['ZIM','zw-chibuku-super-cup'],['DOM','do-copa-ldf'],['GUY','gy-elite-league-cup']]) {
+for(const [code,id] of [['ZIM','zw-chibuku-super-cup'],['DOM','do-copa-ldf'],['GUY','gy-elite-league-cup']]) {
  assert.equal(getCompetition(id)?.kind,'league-cup');
  assert.ok(report.associations.find(a=>a.fifaCode===code)?.extraCompetitionIds.includes(id));
 }
@@ -157,10 +157,10 @@ const batch3G=["MLT","CUB","LCA","ATG","VIN","SWZ","PNG","GRN","AFG","SSD","BER"
 const batch3GRows=report.associations.filter(a=>batch3G.includes(a.fifaCode)).flatMap(a=>a.rows);
 assert.equal(batch3GRows.length,40);
 assert.equal(batch3GRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,29);
-assert.deepEqual(batch3GRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),["AFG:national-cup","CHA:national-cup","CUB:national-cup","GRN:national-cup","LCA:national-cup","MSR:league-1","MSR:national-cup","NEP:national-cup","PNG:national-cup","VIN:national-cup"]);
-assert.deepEqual(batch3GRows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode+':'+r.slot),['CUB:league-1']);
+assert.deepEqual(batch3GRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),["AFG:national-cup","CHA:national-cup","CUB:league-1","CUB:national-cup","GRN:national-cup","LCA:national-cup","MSR:league-1","MSR:national-cup","NEP:national-cup","PNG:national-cup","VIN:national-cup"]);
+assert.equal(batch3GRows.filter(r=>r.status==='PRESENT_UNVERIFIED').length,0);
 assert.ok(batch3GRows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.reviewNotes.length>0));
-assert.equal(getCompetition('cu-campeonato-nacional')?.evidence,'UNKNOWN');
+assert.equal(getCompetition('cu-campeonato-nacional'),undefined);
 assert.equal(getCompetition('tw-presidents-cup')?.kind,'national-cup');
 assert.equal(getCompetition('np-national-league')?.tier,1);
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=332);
@@ -169,22 +169,22 @@ const batch3H=["BLZ","BAN","ARU","DMA","SRI","ERI","LAO","COK","SAM","MNG","ASA"
 const batch3HRows=report.associations.filter(a=>batch3H.includes(a.fifaCode)).flatMap(a=>a.rows);
 assert.equal(batch3HRows.length,40);
 assert.equal(batch3HRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,31);
-assert.deepEqual(batch3HRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),["ASA:national-cup","BHU:national-cup","BLZ:national-cup","DMA:national-cup","ERI:national-cup","MNG:national-cup","PAK:league-1","SAM:national-cup"]);
-assert.deepEqual(batch3HRows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode+':'+r.slot),['SRI:national-cup']);
+assert.deepEqual(batch3HRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),["ASA:national-cup","BHU:national-cup","BLZ:national-cup","DMA:national-cup","ERI:national-cup","MNG:national-cup","PAK:league-1","SAM:national-cup","SRI:national-cup"]);
+assert.equal(batch3HRows.filter(r=>r.status==='PRESENT_UNVERIFIED').length,0);
 assert.ok(batch3HRows.filter(r=>r.status!=='VERIFIED_IDENTITY').every(r=>r.reviewNotes.length>0));
-assert.equal(getCompetition('lk-fa-cup')?.evidence,'UNKNOWN');
+assert.equal(getCompetition('lk-fa-cup'),undefined);
 assert.equal(getCompetition('ck-round-cup')?.kind,'league');
 assert.equal(getCompetition('ck-knockout-cup')?.kind,'national-cup');
 assert.equal(getCompetition('er-club-championship')?.tier,1);
 assert.equal(getCompetition('pk-challenge-cup')?.kind,'national-cup');
 assert.ok(OFFICIAL_DOMESTIC_REFERENCES.length>=363);
-// Priority 3I: final research partition, 18 verified identities, 3 provisional cups, one documented exception.
+// Priority 3I: final research partition, 18 verified identities, 3 removed provisional cups, one documented exception.
 const batch3I=["CAY","TLS","GUM","TCA","SEY","VIR","LIE","BAH","VGB","AIA","SMR"];
 const batch3IRows=report.associations.filter(a=>batch3I.includes(a.fifaCode)).flatMap(a=>a.rows);
 assert.equal(batch3IRows.length,22);
 assert.equal(batch3IRows.filter(r=>r.status==='VERIFIED_IDENTITY').length,18);
-assert.equal(batch3IRows.filter(r=>r.status==='MISSING').length,0);
-assert.deepEqual(batch3IRows.filter(r=>r.status==='PRESENT_UNVERIFIED').map(r=>r.fifaCode+':'+r.slot).sort(),['AIA:national-cup','TCA:national-cup','VIR:national-cup']);
+assert.deepEqual(batch3IRows.filter(r=>r.status==='MISSING').map(r=>r.fifaCode+':'+r.slot).sort(),['AIA:national-cup','TCA:national-cup','VIR:national-cup']);
+assert.equal(batch3IRows.filter(r=>r.status==='PRESENT_UNVERIFIED').length,0);
 assert.equal(batch3IRows.filter(r=>r.status==='NOT_APPLICABLE').length,1);
 assert.ok(batch3IRows.every(r=>r.reviewNotes.length>0));
 assert.equal(getCompetition('li-cup')?.kind,'national-cup');
@@ -195,11 +195,17 @@ const unresolved3J=report.associations.flatMap(a=>a.rows).filter(r=>r.status==='
 assert.equal(unresolved3J.length,52);
 assert.equal(report.gapResolution.reviewed,52);
 assert.deepEqual(report.gapResolution.unreviewed,[]);
-assert.ok(unresolved3J.every(r=>r.gapReview&&r.gapReview.baselineStatus===r.status&&r.gapReview.priorSourceUrls.length>0&&r.gapReview.nextEvidence.length>0));
+assert.ok(unresolved3J.every(r=>r.gapReview&&(r.gapReview.baselineStatus===r.status||r.gapReview.baselineStatus==='PRESENT_UNVERIFIED'&&r.status==='MISSING'&&r.removedUnverifiedIds.length===1)&&r.gapReview.priorSourceUrls.length>0&&r.gapReview.nextEvidence.length>0));
 assert.deepEqual(report.gapResolution.dispositions,{"HISTORICAL_OR_INTERRUPTED":16,"CLASSIFICATION_PENDING":14,"RESTART_OR_SUSPENSION":5,"PRIMARY_EVIDENCE_PENDING":4,"NO_CURRENT_COMPETITION_EVIDENCE":13});
 assert.equal(report.counts.verified,429);
 assert.equal(report.counts.notApplicable,1);
 assert.equal(report.complete,false);
 assert.equal(empty.counts.missing,481);
+// User-directed cleanup: previously unresolved non-playable identities must be absent.
+for(const id of ["kp-premier-league","lk-fa-cup","bj-coupe","ai-presidents-cup","cu-campeonato-nacional","jm-challenge-cup","tc-ppl-cup","vi-presidents-cup","kp-fa-cup-top-four"]) assert.equal(getCompetition(id),undefined);
+assert.equal(report.counts.missing,52);
+assert.equal(report.counts.unverified,0);
+assert.equal(report.associations.flatMap(a=>a.rows).filter(r=>r.removedUnverifiedIds.length>0&&r.status==='MISSING'&&r.competitions.length===0).length,8);
+assert.ok(!report.associations.find(a=>a.fifaCode==='PRK')?.extraCompetitionIds.includes('kp-fa-cup-top-four'));
 console.log(JSON.stringify(report,null,2));
 if(process.argv.includes('--require-complete')&&!report.complete) process.exitCode=1;
