@@ -227,8 +227,8 @@
       "tier": 3,
       "associationId": "fa-bel",
       "seasonName": "Nationale 1 VV",
-      "sourceUrl": "https://www.voetbalexpress.be/seizoen2026-2027/reeksindelingen.html",
-      "status": "SECONDARY_PENDING",
+      "sourceUrl": "https://ohleuven.com/teams/u23/kalender/",
+      "status": "VERIFIED",
       "expectedTeams": 16,
       "officialUrl": "https://www.voetbalvlaanderen.be/competitie/CHP_134760/overzicht",
       "corroboratingSourceUrl": "https://newikis.com/fr/Championnat_de_Belgique_de_football_de_troisi%C3%A8me_division_2026-2027",
@@ -329,15 +329,40 @@
           "parentClubId": null,
           "newReference": false
         }
-      ]
+      ],
+      "priorSecondarySourceUrl": "https://www.voetbalexpress.be/seizoen2026-2027/reeksindelingen.html",
+      "officialEvidenceType": "CLUB_PUBLISHED_SEASON_COMPETITION",
+      "officialNamesById": {
+        "be-heist": "KSK Heist",
+        "be-mandel-united": "Mandel United Izegem",
+        "be-harelbeke": "Racing Club Harelbeke",
+        "be-oh-leuven-b": "OH Leuven U23",
+        "be-lyra-lierse": "Lyra-Lierse",
+        "be-knokke": "R Knokke FC",
+        "be-tienen": "KVK Tienen",
+        "be-dessel-sport": "Dessel Sport",
+        "be-cercle-brugge-b": "Cercle Brugge",
+        "be-hoogstraten": "Hoogstraten VV",
+        "be-merelbeke": "KFC Merelbeke",
+        "be-thes-sport": "Thes Sport",
+        "be-houtvenne": "KFC Houtvenne",
+        "be-belisia-bilzen": "Belisia Bilzen",
+        "be-roeselare": "Sportkring Roeselare",
+        "be-zelzate": "KVV Zelzate"
+      },
+      "officialSupportingUrls": [
+        "https://ohleuven.com/teams/u23/wedstrijden-en-resultaten/",
+        "https://cerclebrugge.be/news/articles/jongcercle2627"
+      ],
+      "officialCheckedOn": "2026-12-05"
     },
     {
       "competitionId": "be-national-acff",
       "tier": 3,
       "associationId": "fa-bel",
       "seasonName": "Nationale 1 FFA",
-      "sourceUrl": "https://www.voetbalexpress.be/seizoen2026-2027/ffapagina.html",
-      "status": "SECONDARY_PENDING",
+      "sourceUrl": "https://www.raecmons44.be/table/d1-ffa-2026-2027/",
+      "status": "VERIFIED",
       "expectedTeams": 12,
       "officialUrl": "https://www.ffa.be/competition/CHP_130625/apercu",
       "corroboratingSourceUrl": "https://newikis.com/fr/Championnat_de_Belgique_de_football_de_troisi%C3%A8me_division_2026-2027",
@@ -414,7 +439,28 @@
           "parentClubId": null,
           "newReference": true
         }
-      ]
+      ],
+      "priorSecondarySourceUrl": "https://www.voetbalexpress.be/seizoen2026-2027/ffapagina.html",
+      "officialEvidenceType": "CLUB_PUBLISHED_SEASON_COMPETITION",
+      "officialNamesById": {
+        "be-onhaye": "RCS Onhaye",
+        "be-rwdm-brussels": "RWDM",
+        "be-rochefort": "Union Rochefortoise",
+        "be-standard-liege-b": "R. Standard de Liège B",
+        "be-mons": "RAEC Mons",
+        "be-union-saint-gilloise-b": "R. Union Saint-Gilloise B",
+        "be-habay-la-neuve": "RSC Habay-La-Neuve",
+        "be-olympic-charleroi": "R. Olympic Club Charleroi",
+        "be-tubize-braine": "RU Tubize-Braine",
+        "be-flenu": "FC Flénu",
+        "be-charleroi-b": "SP du Pays de Charleroi B",
+        "be-meux": "RFC Meux"
+      },
+      "officialSupportingUrls": [
+        "https://www.rwdm.be/classement",
+        "https://standard.be/fr/equipes/sl16-fc"
+      ],
+      "officialCheckedOn": "2026-12-05"
     },
     {
       "competitionId": "nl-eredivisie",
@@ -788,6 +834,7 @@
   ],
   "notes": [
     "Official Pro League current club lists, Eredivisie standings, KNVB Eerste Divisie standings and KNVB Tweede Divisie season allocation PDF (page 1) reviewed. Belgian tier 3 official pages inaccessible or empty, so 28 candidates remain secondary pending and are not admitted.",
-    "RKAV Volendam and FC Volendam are separate clubs. Existing IDs retained; reserve parents are explicit."
+    "RKAV Volendam and FC Volendam are separate clubs. Existing IDs retained; reserve parents are explicit.",
+    "Batch E.2 supersedes the earlier pending status: club-published primary evidence verifies all 28 participants. OH Leuven U23 official season fixtures cover the team and 15 opponents in Eerste Nationale; Cercle Brugge explicitly identifies Jong Cercle in 2026/27. RAEC Mons and RWDM publish matching 12-team D1 FFA 2026/27 tables. Direct federation competition pages remained inaccessible; evidence is club-published, not federation-direct. No standings or results imported. Existing team IDs and staged team arrays retained."
   ]
 }
