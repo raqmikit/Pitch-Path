@@ -1,0 +1,650 @@
+{
+  "checkedOn": "2026-12-05",
+  "baseCommit": "e8a7473d3f63fb023c493c32fcb5ea89603f8431",
+  "leagues": [
+    {
+      "competitionId": "ge-erovnuli",
+      "associationId": "fa-geo",
+      "tier": 1,
+      "seasonName": "Erovnuli Liga",
+      "edition": "2026",
+      "sourceUrl": "https://erovnuliliga.ge/en/clubs",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "ge-gagra",
+          "name": "Gagra",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-dila-gori",
+          "name": "Dila",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-dinamo-batumi",
+          "name": "Dinamo BT",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-dinamo-tbilisi",
+          "name": "Dinamo TB",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-iberia-1999",
+          "name": "Iberia 1999",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-meshakhte",
+          "name": "Meshakhte",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-rustavi",
+          "name": "Rustavi",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-samgurali",
+          "name": "Samgurali",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-spaeri",
+          "name": "Spaeri",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-torpedo-kutaisi",
+          "name": "Torpedo",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "ge-erovnuli2",
+      "associationId": "fa-geo",
+      "tier": 2,
+      "seasonName": "Erovnuli Liga 2",
+      "edition": "2026",
+      "sourceUrl": "https://erovnuliliga.ge/en/clubs",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "ge-aragvi",
+          "name": "Aragvi",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-gareji",
+          "name": "Gareji",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-gori",
+          "name": "Gori",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-telavi",
+          "name": "Telavi",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-kolkheti-1913",
+          "name": "Kolkheti 1913",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-merani-martvili",
+          "name": "Merani",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-odishi-1919",
+          "name": "Odishi 1919",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-samtredia",
+          "name": "Samtredia",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-sioni",
+          "name": "Sioni",
+          "parentClubId": null
+        },
+        {
+          "id": "ge-shturmi",
+          "name": "Shturmi",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "am-premier-league",
+      "associationId": "fa-arm",
+      "tier": 1,
+      "seasonName": "Armenian Premier League",
+      "edition": "2026/27",
+      "sourceUrl": "https://fcpyunik.am/en/article/2380",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "am-pyunik",
+          "name": "Pyunik",
+          "parentClubId": null
+        },
+        {
+          "id": "am-urartu",
+          "name": "Urartu",
+          "parentClubId": null
+        },
+        {
+          "id": "am-van",
+          "name": "Van",
+          "parentClubId": null
+        },
+        {
+          "id": "am-sardarapat",
+          "name": "Sardarapat",
+          "parentClubId": null
+        },
+        {
+          "id": "am-ararat",
+          "name": "Ararat",
+          "parentClubId": null
+        },
+        {
+          "id": "am-ararat-armenia",
+          "name": "Ararat-Armenia",
+          "parentClubId": null
+        },
+        {
+          "id": "am-syunik",
+          "name": "Syunik",
+          "parentClubId": null
+        },
+        {
+          "id": "am-shirak",
+          "name": "Shirak",
+          "parentClubId": null
+        },
+        {
+          "id": "am-alashkert",
+          "name": "Alashkert",
+          "parentClubId": null
+        },
+        {
+          "id": "am-bkma",
+          "name": "BKMA",
+          "parentClubId": null
+        },
+        {
+          "id": "am-noah",
+          "name": "Noah",
+          "parentClubId": null
+        },
+        {
+          "id": "am-gandzasar",
+          "name": "Gandzasar",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "am-first-league",
+      "associationId": "fa-arm",
+      "tier": 2,
+      "seasonName": "Armenian First League",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/",
+      "expectedTeams": 14,
+      "teams": [
+        {
+          "id": "am-urartu-2",
+          "name": "Urartu-2",
+          "parentClubId": "am-urartu",
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-shirak-2",
+          "name": "Shirak-2",
+          "parentClubId": "am-shirak",
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-ararat-2",
+          "name": "Ararat-2",
+          "parentClubId": "am-ararat",
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-avshar-ararat",
+          "name": "FC Avshar Ararat",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-andranik",
+          "name": "Andranik",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-sardarapat-2",
+          "name": "Sardarapat-2",
+          "parentClubId": "am-sardarapat",
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-bentonit",
+          "name": "Bentonit",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-mika",
+          "name": "Mika",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-ararat-armenia-2",
+          "name": "Ararat-Armenia-2",
+          "parentClubId": "am-ararat-armenia",
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-lernayin-artsakh",
+          "name": "Lernayin Artsakh",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-bkma-2",
+          "name": "BKMA-2",
+          "parentClubId": "am-bkma",
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/news/urartu-2-/"
+        },
+        {
+          "id": "am-pyunik-academy",
+          "name": "Pyunik Academy",
+          "parentClubId": "am-pyunik",
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/home"
+        },
+        {
+          "id": "am-noah-2",
+          "name": "Noah-2",
+          "parentClubId": "am-noah",
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/home"
+        },
+        {
+          "id": "am-olympia",
+          "name": "Olympia",
+          "parentClubId": null,
+          "evidenceSourceUrl": "https://www.fcurartu.am/en/home"
+        }
+      ],
+      "supportingSourceUrls": [
+        "https://www.fcurartu.am/en/home",
+        "https://fcpyunik.am/en/article/2408",
+        "https://www.fcpyunik.am/en/article/2449",
+        "https://fcpyunik.am/en/articles/pyunik-two",
+        "https://www.rsssf.org/tablesa/arme2027.html"
+      ]
+    },
+    {
+      "competitionId": "az-premier-league",
+      "associationId": "fa-aze",
+      "tier": 1,
+      "seasonName": "Misli Premyer Liqası",
+      "edition": "2026/27",
+      "sourceUrl": "https://www.affa.az/index.php/yarlar/topaz-premyer-liqas/tqvim/i-dvr/2436",
+      "expectedTeams": 12,
+      "teams": [
+        {
+          "id": "az-turan-tovuz",
+          "name": "Turan Tovuz",
+          "parentClubId": null
+        },
+        {
+          "id": "az-gabala",
+          "name": "Qəbələ",
+          "parentClubId": null
+        },
+        {
+          "id": "az-araz-nakhchivan",
+          "name": "Araz-Naxçıvan",
+          "parentClubId": null
+        },
+        {
+          "id": "az-imishli",
+          "name": "İmişli",
+          "parentClubId": null
+        },
+        {
+          "id": "az-sabah",
+          "name": "Sabah",
+          "parentClubId": null
+        },
+        {
+          "id": "az-kapaz",
+          "name": "Kəpəz",
+          "parentClubId": null
+        },
+        {
+          "id": "az-sumgayit",
+          "name": "Sumqayıt",
+          "parentClubId": null
+        },
+        {
+          "id": "az-neftchi",
+          "name": "Neftçi",
+          "parentClubId": null
+        },
+        {
+          "id": "az-zira",
+          "name": "Zirə",
+          "parentClubId": null
+        },
+        {
+          "id": "az-shafa",
+          "name": "Şəfa",
+          "parentClubId": null
+        },
+        {
+          "id": "az-qarabag",
+          "name": "Qarabağ",
+          "parentClubId": null
+        },
+        {
+          "id": "az-shamakhi",
+          "name": "Şamaxı",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "az-first-league",
+      "associationId": "fa-aze",
+      "tier": 2,
+      "seasonName": "I Liqa",
+      "edition": "2026/27",
+      "sourceUrl": "https://evezediciler.pfl.az/x%C9%99b%C9%99rl%C9%99r/15664",
+      "expectedTeams": 10,
+      "teams": [
+        {
+          "id": "az-moik",
+          "name": "MOİK",
+          "parentClubId": null
+        },
+        {
+          "id": "az-shahdag-gusar",
+          "name": "Şahdağ Qusar",
+          "parentClubId": null
+        },
+        {
+          "id": "az-baku-sporting",
+          "name": "Baku Sportinq",
+          "parentClubId": null
+        },
+        {
+          "id": "az-karvan-yevlakh",
+          "name": "Karvan-Yevlax",
+          "parentClubId": null
+        },
+        {
+          "id": "az-xankendi",
+          "name": "Xankəndi",
+          "parentClubId": null
+        },
+        {
+          "id": "az-sabail",
+          "name": "Səbail",
+          "parentClubId": null
+        },
+        {
+          "id": "az-shimal",
+          "name": "Şimal",
+          "parentClubId": null
+        },
+        {
+          "id": "az-gencabasar",
+          "name": "Gəncəbasar",
+          "parentClubId": null
+        },
+        {
+          "id": "az-mingachevir",
+          "name": "Mingəçevir",
+          "parentClubId": null
+        },
+        {
+          "id": "az-zaqatala",
+          "name": "Zaqatala",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "kz-premier-league",
+      "associationId": "fa-kaz",
+      "tier": 1,
+      "seasonName": "Kazakhstan Premier League",
+      "edition": "2026",
+      "sourceUrl": "https://kffleague.kz/premier-league",
+      "expectedTeams": 16,
+      "teams": [
+        {
+          "id": "kz-ordabasy",
+          "name": "Ordabasy",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-kairat-almaty",
+          "name": "Kairat",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-astana",
+          "name": "Astana",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-okzhetpes",
+          "name": "Okzhetpes",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-aktobe",
+          "name": "Aktobe",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-elimai",
+          "name": "Elimai",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-tobol",
+          "name": "Tobol",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-zhenis",
+          "name": "Zhenis",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-ulytau",
+          "name": "Ulytau",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-kyzylzhar",
+          "name": "Kyzylzhar",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-caspi",
+          "name": "Caspi",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-irtysh",
+          "name": "Irtysh",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-atyrau",
+          "name": "Atyrau",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-altay",
+          "name": "Altay Oskemen",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-zhetysu",
+          "name": "Zhetysu",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-kaisar",
+          "name": "Kaisar",
+          "parentClubId": null
+        }
+      ]
+    },
+    {
+      "competitionId": "kz-first-league",
+      "associationId": "fa-kaz",
+      "tier": 2,
+      "seasonName": "Kazakhstan First League",
+      "edition": "2026",
+      "sourceUrl": "https://kffleague.kz/news/466",
+      "expectedTeams": 14,
+      "teams": [
+        {
+          "id": "kz-arys",
+          "name": "Arys",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-zhaiyk",
+          "name": "Zhaiyk",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-khan-tengri",
+          "name": "Khan Tengri",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-caspi-youth",
+          "name": "Caspi-Zh",
+          "parentClubId": "kz-caspi"
+        },
+        {
+          "id": "kz-turan",
+          "name": "Turan",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-ontustik-academy",
+          "name": "Ontustik Academy",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-tobol-youth",
+          "name": "Tobol-Zh",
+          "parentClubId": "kz-tobol"
+        },
+        {
+          "id": "kz-elimai-youth",
+          "name": "Elimai-Zh",
+          "parentClubId": "kz-elimai"
+        },
+        {
+          "id": "kz-kairat-zhastar",
+          "name": "Kairat-Zhastar",
+          "parentClubId": "kz-kairat-almaty"
+        },
+        {
+          "id": "kz-shakhter-karagandy",
+          "name": "Shakhter",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-taraz",
+          "name": "Taraz",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-batyr",
+          "name": "Batyr",
+          "parentClubId": null
+        },
+        {
+          "id": "kz-astana-youth",
+          "name": "Astana-Zh",
+          "parentClubId": "kz-astana"
+        },
+        {
+          "id": "kz-aktobe-youth",
+          "name": "Aktobe-Zh",
+          "parentClubId": "kz-aktobe"
+        }
+      ]
+    }
+  ],
+  "uefaMappings": {
+    "GEO:Dila": "ge-dila-gori",
+    "GEO:Dinamo Tbilisi": "ge-dinamo-tbilisi",
+    "GEO:Iberia Tbilisi": "ge-iberia-1999",
+    "GEO:Torpedo Kutaisi": "ge-torpedo-kutaisi",
+    "ARM:Alashkert": "am-alashkert",
+    "ARM:Ararat-Armenia": "am-ararat-armenia",
+    "ARM:Noah": "am-noah",
+    "ARM:Pyunik": "am-pyunik",
+    "AZE:Neftchi": "az-neftchi",
+    "AZE:Qarabağ": "az-qarabag",
+    "AZE:Sabah": "az-sabah",
+    "AZE:Zire": "az-zira",
+    "KAZ:Astana": "kz-astana",
+    "KAZ:Elimai": "kz-elimai",
+    "KAZ:Kairat Almaty": "kz-kairat-almaty",
+    "KAZ:Tobol": "kz-tobol"
+  },
+  "geographyPolicy": {
+    "sourceUrl": "https://unstats.un.org/unsd/methodology/m49/overview/",
+    "referenceRegion": "asia",
+    "footballConfederation": "UEFA",
+    "associationIds": [
+      "fa-geo",
+      "fa-arm",
+      "fa-aze",
+      "fa-kaz"
+    ],
+    "note": "Preserve existing UN M49 country-level geography classification independently of football confederation; no assertion that every individual club or city lies wholly in Asia."
+  },
+  "excludedCandidates": [
+    {
+      "name": "Hayq",
+      "associationId": "fa-arm",
+      "edition": "2026/27",
+      "status": "REPORTED_EXCLUDED_NOT_ADMITTED",
+      "sourceUrl": "https://sportaran.com/en/post/fk-ajk-isklyuchen-iz-pervoj-ligi-armenii-na-dva-sezona-iz-za-neyavok-na-matchi/",
+      "corroboratingSourceUrl": "https://www.rsssf.org/tablesa/arme2027.html",
+      "note": "Secondary reports quote FFA exclusion; direct decision not retrieved. Not in active 14-team roster."
+    }
+  ],
+  "notes": [
+    "Georgia official 2026 club directory, corroborated by Georgian labels https://erovnuliliga.ge/ge/clubs. Merani is Martvili. Armenia tier 1 official Pyunik season schedule and current table https://fcpyunik.am/en/standings; tier 2 combines Urartu-2 official news archive and August gallery with Pyunik official match reports; all 14 active participants corroborated by RSSSF, not a direct FFA table. Olympia label kept without city assumption; Avshar Ararat distinct from Ararat. Azerbaijan AFFA opening-round fixture calendar and PFL opening round announcement for I Liqa (hosted on reserves subdomain but title and fixtures explicitly I Liqa). Kazakhstan official KFF league indexed final 2026 table and official round-one results (all 14 second-tier teams); Batyr renamed from Ekibastuz per league. No 2027 membership inferred.",
+    "UEFA mappings reconcile identities against existing UEFA-01 snapshot only; not independent revalidation of continental competition allocations. All clubs use existing national associations and territory records. Six Kazakh and eight Armenian reserve sides linked to first teams."
+  ]
+}

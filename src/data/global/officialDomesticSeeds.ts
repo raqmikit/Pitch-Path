@@ -1,5 +1,9 @@
 /** Official identity-only additions; no fixtures, clubs, or engine IDs are generated. */
 export const OFFICIAL_DOMESTIC_SEEDS = [
+  ["ge-erovnuli2","GEO","Erovnuli Liga 2",2,"https://erovnuliliga.ge/en/clubs"],
+  ["am-first-league","ARM","Armenian First League",2,"https://www.fcurartu.am/en/news/urartu-2-/"],
+  ["az-first-league","AZE","I Liqa",2,"https://evezediciler.pfl.az/x%C9%99b%C9%99rl%C9%99r/15664"],
+  ["kz-first-league","KAZ","Kazakhstan First League",2,"https://kffleague.kz/news/466"],
   ["by-first-league","BLR","MAXLINE Pershaya Liga",2,"https://t.me/s/abffby/19459"],
   ["md-liga1-a","MDA","Liga 1 — Group A",2,"https://fmf.md/noutate/17917/liga-1-sa-stabilit-programul-meciurilor-din-faza-i-editia-20262027"],
   ["md-liga1-b","MDA","Liga 1 — Group B",2,"https://fmf.md/noutate/17917/liga-1-sa-stabilit-programul-meciurilor-din-faza-i-editia-20262027"],
