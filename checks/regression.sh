@@ -180,3 +180,5 @@ node_modules/.bin/tsx checks/uefaAccessSimulationPolicy.ts
 node_modules/.bin/tsx checks/uefaQualificationSimulation.ts
 
 node_modules/.bin/tsx checks/uefaQualificationCalendar.ts
+
+node_modules/.bin/tsx checks/uefaQualificationRuntime.ts

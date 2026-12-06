@@ -1,3 +1,4 @@
+import {createQualificationRuntime,qualificationRuntimeView,type QualificationRuntime,type CareerQualificationAssignment} from './uefaQualificationRuntime';
 import {simulationQualificationWindows,simulationQualificationCalendar,type DatedQualificationWave} from './uefaQualificationCalendar';
 import {simulationQualificationPlan,replaySimulationQualification,type QualificationAssignment,type QualificationWave} from './uefaQualificationSimulation';
 import {potentialSimulationAccessSlots} from './uefaAccessSimulationPolicy';
@@ -26,7 +27,7 @@ import { worldDomesticCalendar } from './worldDomesticCalendar';
 const divisions= WORLD_LEAGUES.filter(d=>Object.prototype.hasOwnProperty.call(CUP_NAMES,d.countryId));
 const base= WORLD_CLUBS.filter(c=>divisions.some(d=>d.id===c.leagueId));
 export const UEFA_MEMBERSHIP_SOURCE='UEFA_2026_REFERENCE' as const;
-export type WorldCareer={version:1;season:number;membershipSource?:typeof UEFA_MEMBERSHIP_SOURCE;membership:Record<string,string>;competitionBudgets?:Record<string,number>;simulationDates?:Record<string,string>; leagueScoreOverrides?:Record<string,[number,number]>; worldPromotionScores?:import("./promotionEngine").PromotionScores; domesticCupOverrides?:Record<string,import("../types/career").DomesticCupState[]>; superCupOverrides?:Record<string,import("./superCupEngine").SuperCup>;lastSeason?:{champions:Record<string,string>;cups:Record<string,string>;moves:number; promotionPlayoffs?:ReturnType<typeof seasonPromotion>["playoffs"]; rankings?:Record<string,string[]>; cupFinalists?:Record<string,string[]>; europeanQualified?:Qualified[]; europeanChampions?:QualificationOptions["titleHolders"]}};
+export type WorldCareer={version:1;season:number;membershipSource?:typeof UEFA_MEMBERSHIP_SOURCE;membership:Record<string,string>;qualificationRuntime?:QualificationRuntime;competitionBudgets?:Record<string,number>;simulationDates?:Record<string,string>; leagueScoreOverrides?:Record<string,[number,number]>; worldPromotionScores?:import("./promotionEngine").PromotionScores; domesticCupOverrides?:Record<string,import("../types/career").DomesticCupState[]>; superCupOverrides?:Record<string,import("./superCupEngine").SuperCup>;lastSeason?:{champions:Record<string,string>;cups:Record<string,string>;moves:number; promotionPlayoffs?:ReturnType<typeof seasonPromotion>["playoffs"]; rankings?:Record<string,string[]>; cupFinalists?:Record<string,string[]>; europeanQualified?:Qualified[]; europeanChampions?:QualificationOptions["titleHolders"]}};
 // Canonical membership is the actual world membership of new 2026 careers.
 // Reference rows retain their own season, evidence and group identity. A group
 // is playable only when the old match engine already has EVERY club profile
@@ -171,6 +172,19 @@ export function previewCanonicalQualificationCalendar(world:WorldCareer,assignme
  });
  return simulationQualificationCalendar(2025+world.season,assignments,records,seed,domestic,asOf,hour);
 }
+/** Attach only a fully sourced 242-slot field, before any regular match has been recorded. */
+export function activateCanonicalQualification(world:WorldCareer,assignments:readonly (CareerQualificationAssignment&{entry:EntryEvidence})[],seed:string):WorldCareer{
+ if(!hasCanonicalEuropeMembership(world)||world.qualificationRuntime||Object.keys(world.simulationDates??{}).length||Object.keys(world.leagueScoreOverrides??{}).length)throw Error('Qualification must start in a pristine canonical career');
+ previewCanonicalQualification(world,assignments,[]);
+ return {...world,qualificationRuntime:createQualificationRuntime(assignments,seed)};
+}
+export function validateCanonicalQualificationRuntime(world:WorldCareer,date:string,hour:number){
+ const runtime=world.qualificationRuntime;if(!runtime)return;
+ if(!hasCanonicalEuropeMembership(world)||runtime.edition!==2025+world.season)throw Error('Invalid career qualification edition');
+ const assignments=runtime.assignments.map(a=>{if(!a.entry)throw Error('Missing admission evidence');return {...a,entry:a.entry};});
+ previewCanonicalQualification(world,assignments,[]);
+ qualificationRuntimeView(runtime,date,hour);
+}
 export function worldEuropeanAccessProfile(world:WorldCareer,association:string){
  if(!hasCanonicalEuropeMembership(world))return null;
  validateWorldCareer(world);
@@ -280,6 +294,7 @@ export function validateWorldCareer(world:WorldCareer){
  if(!world || !world.membership || typeof world.membership!=="object" || Array.isArray(world.membership)|| world.version!==1||!Number.isSafeInteger(world.season)||world.season<1)throw Error('Invalid world');
  const canonical=hasCanonicalEuropeMembership(world);
  if(world.membershipSource!==undefined&&!canonical)throw Error('Unknown world membership source');
+ if(world.qualificationRuntime!==undefined&&(!canonical||world.qualificationRuntime.version!==1||world.qualificationRuntime.edition!==2026))throw Error('Invalid world qualification state');
  if(canonical){
   const expected=initialEuropeWorldCareer().membership;
   if(world.season!==1||Object.keys(world.membership).length!==Object.keys(expected).length||Object.entries(expected).some(([id,league])=>!Object.prototype.hasOwnProperty.call(world.membership,id)||world.membership[id]!==league))throw Error('Invalid UEFA reference membership');
@@ -314,6 +329,7 @@ export function validateWorldCareer(world:WorldCareer){
  * Pre-sync snapshots may lack overrides; if present they must agree exactly. */
 export function validateCanonicalCareerSnapshot(state:import('../types/career').ManagerCareerState):void {
  const world=state.worldCareer;if(!world||!hasCanonicalEuropeMembership(world))return;
+ if(world.qualificationRuntime){if(!state.board.clock)throw Error('Qualification clock missing');validateCanonicalQualificationRuntime(world,state.board.clock.date,state.board.clock.hour);}
  if(state.season!==world.season||world.membership[state.clubId]!==state.leagueId||!canManageEuropeClub(world,state.clubId))throw Error('Invalid canonical managed club');
  const expected=canonicalRegularFixtures(world,state.leagueId),ids=clubsInWorldLeague(world,state.leagueId);
  if(!Array.isArray(state.fixtures)||state.fixtures.length!==expected.size||!Array.isArray(state.table)||state.table.length!==ids.length)throw Error('Invalid canonical managed schedule');
