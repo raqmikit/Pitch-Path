@@ -1,3 +1,4 @@
+import {planEnglandMovement,ENGLAND_DIVISIONS,type EnglandRankings,type EnglandPlayoffLedgers,type EnglandBoundaryAdmission,type EnglandDivision} from './uefaEnglandMovement';
 import {replayEnglandPlayoffs,type EnglandPlayoffDivision,type EnglandPlayoffScore} from './uefaEnglandPlayoffs';
 import {createQualificationRuntime,qualificationRuntimeView,type QualificationRuntime,type CareerQualificationAssignment} from './uefaQualificationRuntime';
 import {simulationQualificationWindows,simulationQualificationCalendar,type DatedQualificationWave} from './uefaQualificationCalendar';
@@ -127,6 +128,28 @@ export function previewCanonicalEnglandPlayoffs(world:WorldCareer,id:EnglandPlay
  const limit=id==='en-championship'?8:id==='en-league2'?7:6;
  for(let i=0;i<limit&&i+1<table.length;i++){const a=table[i],b=table[i+1];if(a.points===b.points&&a.gf-a.ga===b.gf-b.ga&&a.gf===b.gf)return null;}
  return replayEnglandPlayoffs(2026,id,table.map(r=>r.id),scores);
+}
+/** England season movement projection. No world rollover or live membership mutation. */
+export function previewCanonicalEnglandMovement(world:WorldCareer,date:string,ledgers:EnglandPlayoffLedgers,boundary:readonly EnglandBoundaryAdmission[]=[],hour=17,calendar?:readonly WorldCalendarFixture[],managedByLeague:Partial<Record<EnglandDivision,readonly ManagedResult[]>>={}){
+ if(!hasCanonicalEuropeMembership(world)||world.season!==1)return null;
+ validateWorldCareer(world);
+ const schedule=calendar??worldCalendar(world),rankings={} as Record<EnglandDivision,string[]>;
+ for(const [i,id] of ENGLAND_DIVISIONS.entries()){
+  const events=schedule.filter(f=>f.competitionId===id),managed=managedByLeague[id];
+  if(!regularStageComplete(world.season,id,[...canonicalRegularFixtures(world,id).values()],events,date,hour,world.simulationDates,managed))return null;
+  if(managed&&managed.some(f=>{const k=regularKey(world.season,id,f.round,f.homeClubId,f.awayClubId),s=world.leagueScoreOverrides?.[k];return !s||s[0]!==f.homeGoals||s[1]!==f.awayGoals;}))return null;
+  const table=worldLeagueTable(world,id,date,hour,events),drops=[3,3,4,2][i],cut=table.length-drops;
+  if(table.length!==(i===0?20:24))return null;
+  const tied=(a:typeof table[number],b:typeof table[number])=>a.points===b.points&&a.gf-a.ga===b.gf-b.ga&&a.gf===b.gf;
+  if(tied(table[cut-1],table[cut]))return null;
+  if(id!=='en-premier'&&!previewCanonicalEnglandPlayoffs(world,id,date,hour,events,managed,ledgers[id]??[]))return null;
+  rankings[id]=table.map(r=>r.id);
+ }
+ for(const row of boundary){
+  const c=getClubReference(row.clubId);
+  if(!c||c.teamKind!=='FIRST_TEAM'||c.parentClubId||!REFERENCE_MEMBERSHIPS.some(m=>m.clubId===row.clubId&&m.tier===5&&m.edition==='2026/27'&&m.evidence==='VERIFIED'&&(m.organizerAssociationId==='fa-eng'||getCompetition(m.competitionId)?.governingId==='fa-eng')))throw Error('External boundary club identity or membership unverified');
+ }
+ return planEnglandMovement(2026,world.membership,rankings as EnglandRankings,ledgers,boundary);
 }
 /** Canonical read-only phase projection. No fixture or save mutations. */
 export function previewCanonicalFinalStage(world:WorldCareer,id:string,date:string,hour=17,calendar?:readonly WorldCalendarFixture[],managed?:readonly ManagedResult[]){

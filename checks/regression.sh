@@ -190,3 +190,5 @@ node checks/uefaEnglandPlayoffs.cjs "$out"
 node_modules/.bin/tsx checks/uefaEnglandCareerProjection.ts
 
 node checks/uefaEnglandTrophyRuntime.mjs
+
+node checks/uefaEnglandMovement.cjs "$out"

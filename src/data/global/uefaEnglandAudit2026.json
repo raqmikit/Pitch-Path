@@ -143,6 +143,13 @@
       "executedAssertions": 78,
       "fixtures": 127,
       "scope": "Actual stored 64 entrant slots, synthetic scores and draws; no official academy squad identities or live career calendar. Residual qualification ties blocked. Regional quarter-final decision explicitly supplied; conflicting organizer summaries retained."
+    },
+    "movement": {
+      "status": "MOVEMENT_PROJECTION_ONLY",
+      "executedAssertions": 27,
+      "internalMoves": 20,
+      "boundaryMoves": 4,
+      "scope": "Synthetic rankings and playoff results, two synthetic boundary admissions used only in unit test; current edition only. Existing world rollover and persistence blocked. Real tier-5 identities and admission criteria missing."
     }
   }
 }
