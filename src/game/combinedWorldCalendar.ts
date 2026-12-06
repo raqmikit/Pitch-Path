@@ -28,6 +28,16 @@ export function resolveDomesticCupRounds<T extends Reservation & {competitionId:
 export function combinedWorldCalendar(state:ManagerCareerState){
  const world=state.worldCareer??initialWorldCareer(state.season);if(!world||world.season!==state.season)return [];
  const locks=world.simulationDates??{};
+ // Active qualification events are immutable reservations; domestic league events yield.
+ if(world.qualificationRuntime){
+  const european=worldEuropeanCalendar(state).map(f=>({id:f.id,competitionId:f.competitionId,round:f.round,home:f.homeClubId,away:f.awayClubId,date:f.date,kickoffHour:f.kickoffHour,played:f.played}));
+  const league=worldCalendar(world).map(f=>({...f,date:locks[f.id]??f.date,played:!!locks[f.id]}));
+  const fixed=league.filter(f=>f.played),occupied=new Map<string,Set<string>>();
+  for(const d of fixed)for(const club of [d.home,d.away]){const dates=occupied.get(club)??new Set<string>();dates.add(d.date);occupied.set(club,dates);}
+  for(const f of european)for(const club of [f.home,f.away])if([-1,0,1].some(n=>occupied.get(club)?.has(addDays(f.date,n))))throw Error('Locked domestic match conflicts with qualification');
+  const scheduled=resolveGlobalConflicts(league.filter(f=>!f.played),[...fixed,...european]);
+  return [...fixed,...scheduled,...european].sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+ }
  const playedPromotion=Object.entries(world.worldPromotionScores??{}).flatMap(([id,m])=>m.playedDate?[{id,competitionId:'promotion:'+id.split(':')[2],round:id.endsWith(':3')?2:1,home:m.home,away:m.away,date:m.playedDate,kickoffHour:17,played:true}]:[]);
  const superLocks=new Map(Object.values(world.superCupOverrides??{}).flatMap(c=>[...(c.history??[]),...c.matches].filter(m=>m.winner&&m.playedDate).map(m=>[JSON.stringify([world.season,'super',m.id]),m.playedDate!] as const)));
  const domesticLocks=new Map(Object.entries({...world.domesticCupOverrides,...(world.domesticCupOverrides?.[state.countryId]&&state.board.domesticCups?.length?{[state.countryId]:state.board.domesticCups}:{})}).flatMap(([,cups])=>cups.flatMap(c=>c.ties.filter(t=>t.played&&t.playedDate).map(t=>[domesticWorldId(c.season,t.id),t.playedDate!] as const))));

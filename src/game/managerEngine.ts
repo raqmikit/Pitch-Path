@@ -1,3 +1,7 @@
+import {activateCanonicalQualification} from './worldCareerEngine';
+import type {CareerQualificationAssignment} from './uefaQualificationRuntime';
+import type {EntryEvidence} from './uefaCareerAdmission';
+import {worldEuropeanCalendar} from './worldEuropeanCalendar';
 import { CONFEDERATIONS, FIFA_ASSOCIATIONS } from '../data/global/governance';
 import { CLUB_REFERENCES } from '../data/global/clubs';
 import { REFERENCE_MEMBERSHIPS } from '../data/global/clubMemberships';
@@ -567,6 +571,13 @@ export function createManagerCareer(config: NewManagerConfig): ManagerCareerStat
 }
 // New application careers use one canonical set of domestic editions. The
 // original constructor remains available for legacy import/regression fixtures.
+/** Explicit activation with the complete admitted field; no invented initial entrants. */
+export function startManagerQualification(state:ManagerCareerState,assignments:readonly (CareerQualificationAssignment&{entry:EntryEvidence})[],seed:string):ManagerCareerState{
+ if(!state.worldCareer||state.fixtures.some(f=>f.played)||state.coach.careerMatches!==0)throw Error('Qualification must be activated before the first career match');
+ const world=activateCanonicalQualification(state.worldCareer,assignments,seed);
+ const old=currentCalendarDate(state),date=old<'2026-06-29'?old:'2026-06-29';
+ return {...state,worldCareer:world,board:{...state.board,calendarSchedule:undefined,clock:{...(state.board.clock??DEFAULT_CLOCK),date,dayIndex:weekday(date),hour:8,completedSlots:[]}}};
+}
 export function createUnifiedManagerCareer(config:NewManagerConfig):ManagerCareerState{
  const profile=WORLD_CLUBS.find(c=>c.id===config.clubId);
  if(!profile)throw Error('لا يوجد ملف تشغيلي لهذا النادي بعد.');
@@ -2654,9 +2665,11 @@ export function advanceInGameTime(
 ): { state: ManagerCareerState; messageAr: string; readyForMatch: boolean } {
   const prevClock = state.board.clock ?? DEFAULT_CLOCK;
   const fixture = nextCalendarEvent(state);
-  const target = fixture?.date ?? worldSeasonCompletionDate(state);
+  const qualification=state.worldCareer?.qualificationRuntime?worldEuropeanCalendar(state).find(f=>!f.played):undefined;
+  const next=qualification&&(!fixture||qualification.date<fixture.date||qualification.date===fixture.date&&qualification.kickoffHour<fixture.kickoffHour)?qualification:fixture;
+  const target = next?.date ?? worldSeasonCompletionDate(state);
   if (!target) return {state, messageAr:'لا توجد مباراة قادمة.', readyForMatch:false};
-  const {date, hour, dayIndex, changed} = advanceCalendar(state, mode, target);
+  const {date, hour, dayIndex, changed} = advanceCalendar(state, mode, target,next?.kickoffHour??17);
   const weatherPool = ['صحو معتدل', 'مشمس ومنعش', 'غائم جزئياً', 'نسيم بارد'];
   const weatherAr = weatherPool[(dayIndex + state.currentRound) % weatherPool.length];
   const tempC = 18 + ((dayIndex * 2 + state.currentRound) % 9);
@@ -2687,7 +2700,7 @@ export function advanceInGameTime(
     state: advanced,
     readyForMatch,
     messageAr: readyForMatch
-      ? `وصلنا إلى موعد المباراة ${date} الساعة 17:00!`
+      ? `وصلنا إلى موعد المباراة ${date} الساعة ${String(upcoming?.kickoffHour??17).padStart(2,'0')}:00!`
       : `تقدم الوقت إلى ${DAY_NAMES_AR[dayIndex]} الساعة ${String(hour).padStart(2, '0')}:00 (${weatherAr} · ${tempC}°C).`,
   };
 }
