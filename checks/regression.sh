@@ -170,3 +170,5 @@ node checks/uefaGovernance.mjs
 node_modules/.bin/tsx checks/uefaCareerGovernance.ts
 
 node_modules/.bin/tsx checks/uefaGovernanceV4.ts
+
+node checks/uefaNationalRules.mjs

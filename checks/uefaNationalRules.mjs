@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {nationalRuleIndex} from '../src/game/uefaNationalRules.mjs';
+const d=JSON.parse(readFileSync(new URL('../src/data/global/uefaNationalRuleInventory2026.json',import.meta.url),'utf8'));
+const catalog=JSON.parse(readFileSync(new URL('../src/data/global/uefaNationalProvisions2026.json',import.meta.url),'utf8'));
+const index=nationalRuleIndex(d,catalog);
+assert.equal(index.matrix.length,55);
+assert.equal(index.coverage.partial,d.coverage.partial);
+assert.deepEqual(index.query('fa-aze','appeals',2026).provisions.map(p=>p.value.days),[10,5]);
+assert.equal(index.query('fa-aze','appeals',2027).status,'missing');
+assert.equal(index.query('fa-esp','licensing',2026).operational,false);
+assert.equal(index.query('fa-svk','appeals',2026).provisions.length,2);
+assert.throws(()=>index.query('fa-unknown','appeals',2026));
+assert.throws(()=>nationalRuleIndex({...d,records:[...d.records,d.records[0]]},catalog));
+assert.throws(()=>nationalRuleIndex(d,{...catalog,rules:[...catalog.rules,catalog.rules[0]]}));
+assert.throws(()=>nationalRuleIndex({...d,coverage:{...d.coverage,partial:0}},catalog));
+console.log('PASS national rule matrix and explicit provision references');

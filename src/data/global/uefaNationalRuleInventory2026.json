@@ -1101,6 +1101,456 @@
       "status": "partial",
       "source": "https://www.thefa.com/football-rules-governance/policies/financial-regulation",
       "scope": "Official men's UEFA licensing manual 2026/27 for entry 2027/28 indexed; not a 2026/27 licence grant."
+    },
+    {
+      "association": "fa-cro",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://hns.family/dokumenti/propisi-i-dokumenti/",
+      "scope": "Official index lists statute, disciplinary code effective 2026-07-01 and player status/registration regulation.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cro",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://hns.family/dokumenti/propisi-i-dokumenti/",
+      "scope": "Official index lists statute, disciplinary code effective 2026-07-01 and player status/registration regulation.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cro",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://hns.family/dokumenti/propisi-i-dokumenti/",
+      "scope": "Official index lists statute, disciplinary code effective 2026-07-01 and player status/registration regulation.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cro",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://hns.family/vijesti/31197/zavrsen-sredisnji-postupak-licenciranja-klubova-za-sezonu-202627/",
+      "scope": "2026/27 licensing procedure announcement; licensing and review bodies, withdrawal possibility; detailed clauses remain pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cro",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://hns.family/vijesti/31197/zavrsen-sredisnji-postupak-licenciranja-klubova-za-sezonu-202627/",
+      "scope": "2026/27 licensing procedure announcement; licensing and review bodies, withdrawal possibility; detailed clauses remain pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-esp",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://rfef.es/es/federacion/normativas-y-circulares/reglamentos",
+      "scope": "Men's UEFA licence requirement and early cancellation procedure for player licences; not full registration framework.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-esp",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://rfef.es/es/federacion/normativas-y-circulares/reglamentos",
+      "scope": "Men's UEFA licence requirement and early cancellation procedure for player licences; not full registration framework.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-esp",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://rfef.es/es/federacion/comites/comites-de-disciplina-deportiva",
+      "scope": "Current appeal committee for professional/nonprofessional competitions.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-ita",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.figc.it/it/full-html?path=%2Ffederazione%2Fnorme%2Fnorme-organizzative-interne",
+      "scope": "Official NOIF directory, registration articles.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-ita",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.figc.it/it/full-html?path=%2Ffederazione%2Fnorme%2Fcodice-di-giustizia-sportiva",
+      "scope": "Sports justice code directory; operative consolidated appeals provisions pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-sui",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://org.football.ch/fr/controle-des-joueurs/informations.aspx",
+      "scope": "Official qualification/registration information referring to Article 178; complete procedures pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-alb",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://fshf.org/rregulloret/",
+      "scope": "Men's club licensing and financial sustainability regulation listed October 2026; disciplinary and ethics code listed 2023.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-alb",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://fshf.org/rregulloret/",
+      "scope": "Men's club licensing and financial sustainability regulation listed October 2026; disciplinary and ethics code listed 2023.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-aze",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.affa.az/index.php/news/the-meeting-of-the-licensing-commission-held/80843",
+      "scope": "2026 licensing decisions and notification-based appeal periods; Edition 2025 used for this procedure.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-aze",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.affa.az/index.php/news/the-meeting-of-the-licensing-commission-held/80843",
+      "scope": "2026 licensing decisions and notification-based appeal periods; Edition 2025 used for this procedure.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cyp",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.cfa.com.cy/En/downloads",
+      "scope": "UEFA licensing manual Edition 2025 and player registration/transfer regulation 2024/25 listed; current registration edition not confirmed.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cyp",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.cfa.com.cy/En/downloads",
+      "scope": "UEFA licensing manual Edition 2025 and player registration/transfer regulation 2024/25 listed; current registration edition not confirmed.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cyp",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://cfa.com.cy/Gr/news/53652",
+      "scope": "2026-08-31 notice of published disciplinary regulations.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-bih",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.nfsbih.ba/savez/propisi/",
+      "scope": "Official directory names statutes, disciplinary and licensing regulations, player status and transfers, remedy fees; 2026 registration period decisions.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-bih",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.nfsbih.ba/savez/propisi/",
+      "scope": "Official directory names statutes, disciplinary and licensing regulations, player status and transfers, remedy fees; 2026 registration period decisions.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-bih",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.nfsbih.ba/savez/propisi/",
+      "scope": "Official directory names statutes, disciplinary and licensing regulations, player status and transfers, remedy fees; 2026 registration period decisions.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-bih",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.nfsbih.ba/savez/propisi/",
+      "scope": "Official directory names statutes, disciplinary and licensing regulations, player status and transfers, remedy fees; 2026 registration period decisions.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-bih",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.nfsbih.ba/savez/propisi/",
+      "scope": "Official directory names statutes, disciplinary and licensing regulations, player status and transfers, remedy fees; 2026 registration period decisions.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-isl",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ksi.is/um-ksi/log-og-reglugerdir/reglugerdir/",
+      "scope": "Official directory: disciplinary March 2026, appeals March 2025, transfers and licensing November 2025.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-isl",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ksi.is/um-ksi/log-og-reglugerdir/reglugerdir/",
+      "scope": "Official directory: disciplinary March 2026, appeals March 2025, transfers and licensing November 2025.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-isl",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ksi.is/um-ksi/log-og-reglugerdir/reglugerdir/",
+      "scope": "Official directory: disciplinary March 2026, appeals March 2025, transfers and licensing November 2025.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-isl",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ksi.is/um-ksi/log-og-reglugerdir/reglugerdir/",
+      "scope": "Official directory: disciplinary March 2026, appeals March 2025, transfers and licensing November 2025.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-isl",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ksi.is/um-ksi/log-og-reglugerdir/log-ksi/",
+      "scope": "Official statutes, Article 40.1 identifies judicial bodies.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-isr",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.football.org.il/association/aboutassociation/rules/",
+      "scope": "Official dated regulations directory: statutes October 2024; supreme tribunal July 2026, discipline August 2026; men's registration and licensing November 2026.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-isr",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.football.org.il/association/aboutassociation/rules/",
+      "scope": "Official dated regulations directory: statutes October 2024; supreme tribunal July 2026, discipline August 2026; men's registration and licensing November 2026.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-isr",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.football.org.il/association/aboutassociation/rules/",
+      "scope": "Official dated regulations directory: statutes October 2024; supreme tribunal July 2026, discipline August 2026; men's registration and licensing November 2026.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-isr",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.football.org.il/association/aboutassociation/rules/",
+      "scope": "Official dated regulations directory: statutes October 2024; supreme tribunal July 2026, discipline August 2026; men's registration and licensing November 2026.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-isr",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.football.org.il/association/aboutassociation/rules/",
+      "scope": "Official dated regulations directory: statutes October 2024; supreme tribunal July 2026, discipline August 2026; men's registration and licensing November 2026.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-hun",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://dokumentumtar.mlsz.hu/doc/szabalyzatok",
+      "scope": "Indexed official document catalogue; direct page inaccessible, edition validity not fully checked.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-hun",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://dokumentumtar.mlsz.hu/doc/szabalyzatok",
+      "scope": "Indexed official document catalogue; direct page inaccessible, edition validity not fully checked.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-hun",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://dokumentumtar.mlsz.hu/doc/szabalyzatok",
+      "scope": "Indexed official document catalogue; direct page inaccessible, edition validity not fully checked.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-hun",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://dokumentumtar.mlsz.hu/doc/szabalyzatok",
+      "scope": "Indexed official document catalogue; direct page inaccessible, edition validity not fully checked.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cze",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotbal.cz/urednideska/uredni-deska-predpisy?category=1",
+      "scope": "Indexed official disciplinary and registration document directory; current consolidated text pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cze",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotbal.cz/urednideska/uredni-deska-predpisy?category=1",
+      "scope": "Indexed official disciplinary and registration document directory; current consolidated text pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-svk",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://futbalsfz.sk/legislativa-predpisy-sfz-poriadky/",
+      "scope": "Disciplinary rules from 2025-07-01; registration and transfer rules from 2026-06-01 listed.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-svk",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://futbalsfz.sk/legislativa-predpisy-sfz-poriadky/",
+      "scope": "Disciplinary rules from 2025-07-01; registration and transfer rules from 2026-06-01 listed.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-svk",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://futbalsfz.sk/legislativa-sportove-spory-organy-na-riesenie-sporov/",
+      "scope": "Official appeal and licensing body descriptions, statutory Article 61(2); not full regulations.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-svk",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://futbalsfz.sk/legislativa-sportove-spory-organy-na-riesenie-sporov/",
+      "scope": "Official appeal and licensing body descriptions, statutory Article 61(2); not full regulations.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-svk",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://futbalsfz.sk/legislativa-sportove-spory-organy-na-riesenie-sporov/",
+      "scope": "Official appeal and licensing body descriptions, statutory Article 61(2); not full regulations.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-mkd",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ffm.mk/pravilnici/",
+      "scope": "Official list of disciplinary amendments, UEFA licensing v8, registration consolidated text; exact latest consolidated versions pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-mkd",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ffm.mk/pravilnici/",
+      "scope": "Official list of disciplinary amendments, UEFA licensing v8, registration consolidated text; exact latest consolidated versions pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-mkd",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.ffm.mk/pravilnici/",
+      "scope": "Official list of disciplinary amendments, UEFA licensing v8, registration consolidated text; exact latest consolidated versions pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-srb",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://fss.rs/dokumentacija/opsti-propisi/?script=cir",
+      "scope": "Official index includes 2017 disciplinary code and amendments, 2022 player registration rules and 2023 amendment; 2026 version not established.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-srb",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://fss.rs/dokumentacija/opsti-propisi/?script=cir",
+      "scope": "Official index includes 2017 disciplinary code and amendments, 2022 player registration rules and 2023 amendment; 2026 version not established.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-rou",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.frf.ro/recomandate/informare-privind-solutionarea-cererilor-de-acordare-a-licentei-pentru-participarea-la-campionatul-national-liga-i/",
+      "scope": "2026/27 Liga I licensing decision, national licensing regulation Edition 2025.",
+      "checkedOn": "2026-12-06"
     }
   ],
   "status": "PARTIAL_NATIONAL_EVIDENCE",
@@ -1108,8 +1558,8 @@
   "coverage": {
     "associationCount": 55,
     "categorySlots": 330,
-    "partial": 95,
-    "missing": 235,
+    "partial": 145,
+    "missing": 185,
     "verifiedComplete": 0
   }
 }

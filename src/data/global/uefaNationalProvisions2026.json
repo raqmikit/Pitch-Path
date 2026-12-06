@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "checkedOn": "2026-12-06",
+  "scope": "Selected explicitly evidenced provisions, not a complete national regulation or authority decision. No automatic effect on career saves or eligibility.",
+  "rules": [
+    {
+      "id": "aze-licensing-appeal-2026-uefa",
+      "association": "fa-aze",
+      "kind": "appeals",
+      "season": 2026,
+      "topic": "licensing-appeal-period",
+      "scope": "UEFA licence application",
+      "value": {
+        "days": 10,
+        "trigger": "receipt-of-licensing-commission-decision",
+        "dayCounting": "not-established"
+      },
+      "source": "https://www.affa.az/index.php/news/the-meeting-of-the-licensing-commission-held/80843",
+      "basis": "2026 licensing procedure notice, Edition 2025 rules",
+      "application": "reference-only"
+    },
+    {
+      "id": "aze-licensing-appeal-2026-other",
+      "association": "fa-aze",
+      "kind": "appeals",
+      "season": 2026,
+      "topic": "licensing-appeal-period",
+      "scope": "other licence applications",
+      "value": {
+        "days": 5,
+        "trigger": "receipt-of-licensing-commission-decision",
+        "dayCounting": "not-established"
+      },
+      "source": "https://www.affa.az/index.php/news/the-meeting-of-the-licensing-commission-held/80843",
+      "basis": "2026 licensing procedure notice, Edition 2025 rules",
+      "application": "reference-only"
+    },
+    {
+      "id": "aze-licence-lower-division-2026",
+      "association": "fa-aze",
+      "kind": "licensing",
+      "season": 2026,
+      "topic": "lower-division-licence",
+      "scope": "Domestic competitions below current league",
+      "value": {
+        "automaticLowerDivisionLicence": true,
+        "uefaLicenceInferred": false
+      },
+      "source": "https://www.affa.az/index.php/news/the-meeting-of-the-licensing-commission-held/80843",
+      "basis": "Article 14, Edition 2025, as cited in 2026 notice",
+      "application": "reference-only"
+    },
+    {
+      "id": "esp-uefa-licence-required-2026",
+      "association": "fa-esp",
+      "kind": "licensing",
+      "season": 2026,
+      "topic": "uefa-licence-requirement",
+      "scope": "Spanish clubs entering UEFA club competitions",
+      "value": {
+        "licensor": "RFEF",
+        "specialUefaLicenceRequired": true,
+        "sportingQualificationSufficient": false
+      },
+      "source": "https://rfef.es/es/federacion/normativas-y-circulares/reglamentos",
+      "basis": "Official RFEF licensing regulations explanation",
+      "application": "reference-only"
+    },
+    {
+      "id": "svk-appeal-commission-art61-2026",
+      "association": "fa-svk",
+      "kind": "appeals",
+      "season": 2026,
+      "topic": "disciplinary-appeal-authority",
+      "scope": "Appealable first-instance SFZ decisions",
+      "value": {
+        "body": "SFZ Appeal Commission",
+        "instance": 2,
+        "exceptions": "Statutes and applicable procedural rules"
+      },
+      "source": "https://futbalsfz.sk/legislativa-sportove-spory-organy-na-riesenie-sporov/",
+      "basis": "Statutes Article 61(2), official body description",
+      "application": "reference-only"
+    },
+    {
+      "id": "svk-licensing-appeal-authority-2026",
+      "association": "fa-svk",
+      "kind": "appeals",
+      "season": 2026,
+      "topic": "licensing-appeal-authority",
+      "scope": "First-instance club licensing decisions",
+      "value": {
+        "body": "SFZ licensing appeal body",
+        "instance": 2,
+        "independent": true
+      },
+      "source": "https://futbalsfz.sk/legislativa-sportove-spory-organy-na-riesenie-sporov/",
+      "basis": "Official licensing body description",
+      "application": "reference-only"
+    }
+  ]
+}
