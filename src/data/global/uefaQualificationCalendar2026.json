@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "edition": 2026,
+  "start": "2026-06-30",
+  "waveSpacingDays": 11,
+  "windowDays": 9,
+  "restDays": 1,
+  "minLegGap": 3,
+  "maxLegGap": 7,
+  "kickoffHour": 20,
+  "deadline": "2026-09-12",
+  "maxDomesticDelay": 21,
+  "algorithm": "SEEDED_ASSOCIATION_BALANCED_V1",
+  "scope": "Game simulation dates; not the official UEFA calendar. Fixed/played domestic fixtures immutable. Future domestic fixtures may move later, up to 21 days in this projection. A stable reservation snapshot is required for replay; no live persistence."
+}

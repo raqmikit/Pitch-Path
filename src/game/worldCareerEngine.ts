@@ -1,3 +1,4 @@
+import {simulationQualificationWindows,simulationQualificationCalendar,type DatedQualificationWave} from './uefaQualificationCalendar';
 import {simulationQualificationPlan,replaySimulationQualification,type QualificationAssignment,type QualificationWave} from './uefaQualificationSimulation';
 import {potentialSimulationAccessSlots} from './uefaAccessSimulationPolicy';
 import {associationAccessSimulation} from './uefaAccessSimulationPolicy';
@@ -150,6 +151,25 @@ export function previewCanonicalQualification(world:WorldCareer,assignments:read
   if(!identity||identity.associationId!==a.association||assessCareerClubEntry(identity,edition,slot.competition as EntryCompetition,a.entry).status!=='EVIDENCE_COMPLETE')throw Error('Career qualification admission evidence incomplete');
  }
  return replaySimulationQualification(edition,assignments,ledger);
+}
+/** Calendar projection for the explicit, user-defined access simulation.
+ * This API neither persists qualifying records nor changes the manager clock. */
+export function worldEuropeanQualificationWindows(world:WorldCareer){
+ if(!hasCanonicalEuropeMembership(world))return null;
+ validateWorldCareer(world);
+ return simulationQualificationWindows(2025+world.season);
+}
+export function previewCanonicalQualificationCalendar(world:WorldCareer,assignments:readonly (QualificationAssignment&{entry:EntryEvidence})[],records:readonly DatedQualificationWave[],seed:string,asOf:string,hour=23){
+ if(!hasCanonicalEuropeMembership(world))return null;
+ // Reuse the canonical membership/admission check before scheduling.
+ previewCanonicalQualification(world,assignments,[]);
+ const domestic=worldCalendar(world).map(f=>{
+  const lockedDate=world.simulationDates?.[f.id];
+  // Previously due regular fixtures are immutable in this read-only projection.
+  const due=(lockedDate??f.date)<asOf||(lockedDate??f.date)===asOf&&f.kickoffHour<=hour;
+  return {...f,date:lockedDate??f.date,locked:!!lockedDate||due,played:!!lockedDate};
+ });
+ return simulationQualificationCalendar(2025+world.season,assignments,records,seed,domestic,asOf,hour);
 }
 export function worldEuropeanAccessProfile(world:WorldCareer,association:string){
  if(!hasCanonicalEuropeMembership(world))return null;
