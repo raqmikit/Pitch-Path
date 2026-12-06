@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "edition": 2026,
+  "mode": "TOP20_RANK21_SIMULATION",
+  "individualThrough": 20,
+  "templateRank": 21,
+  "templateAssociation": "fa-cro",
+  "cupOnlyAssociations": [
+    "fa-lie"
+  ],
+  "referenceFile": "uefaAccessRebalanced2026.json",
+  "scope": "Game-only entry entitlements; original historical access list untouched. No automatic reuse for future seasons. Same rule for ranks 21–55; separate eligibility overlays for suspensions and absence of domestic league. Qualifying routes not yet recalibrated."
+}

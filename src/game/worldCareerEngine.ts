@@ -1,3 +1,4 @@
+import {associationAccessSimulation} from './uefaAccessSimulationPolicy';
 import {nationalSimulationProfile} from './uefaNationalSimulationPolicy';
 import {planAustriaFinalStage,resolveAustriaFinalStage,type SplitScore} from './uefaAustriaFinalStage';
 import {assessCareerClubEntry,type EntryCompetition,type EntryEvidence} from './uefaCareerAdmission';
@@ -125,6 +126,12 @@ export function previewCanonicalFinalResults(world:WorldCareer,id:string,date:st
  const events=(calendar??worldCalendar(world)).filter(f=>f.competitionId===id);
  const last=events.map(f=>world.simulationDates?.[f.id]??f.date).sort().pop();
  return resolveAustriaFinalStage(world.season,clubsInWorldLeague(world,id),worldLeagueResults(world,id,date,hour,events),scores,last);
+}
+/** Game-only starting access entitlements, never an actual admission. */
+export function worldEuropeanAccessProfile(world:WorldCareer,association:string){
+ if(!hasCanonicalEuropeMembership(world))return null;
+ validateWorldCareer(world);
+ return associationAccessSimulation(association,2025+world.season);
 }
 export function previewCanonicalEuropeanAdmission(world:WorldCareer,clubId:string,competition:EntryCompetition,entry?:EntryEvidence){
  if(!hasCanonicalEuropeMembership(world))return null;
