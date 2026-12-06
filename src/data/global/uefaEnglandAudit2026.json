@@ -150,6 +150,25 @@
       "internalMoves": 20,
       "boundaryMoves": 4,
       "scope": "Synthetic rankings and playoff results, two synthetic boundary admissions used only in unit test; current edition only. Existing world rollover and persistence blocked. Real tier-5 identities and admission criteria missing."
+    },
+    "knockoutReplay": {
+      "status": "SIMULATION_REPLAY_NOT_CAREER_ACTIVATION",
+      "executedAssertions": 60,
+      "fixtures": [
+        {
+          "cup": "en-fa-cup",
+          "fixtures": 743
+        },
+        {
+          "cup": "en-efl-cup",
+          "fixtures": 93
+        },
+        {
+          "cup": "super-england",
+          "fixtures": 1
+        }
+      ],
+      "scope": "FA Cup 651 synthetic external IDs for test only, actual 92 professional IDs; EFL Cup actual 92 IDs and 9 UEFA refs, Shield actual entrants. Draws, regional grouping, scores simulated. Full FA external admissions, current detailed EFL/Shield rules, live calendar, player eligibility and persistence not certified."
     }
   }
 }

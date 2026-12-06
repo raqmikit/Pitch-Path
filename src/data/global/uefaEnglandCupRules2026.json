@@ -1,0 +1,114 @@
+{
+  "edition": 2026,
+  "mode": "SIMULATION_REFERENCE_NOT_RELEASED",
+  "faCup": {
+    "accepted": 743,
+    "professional": 92,
+    "external": 651,
+    "source": "https://www.thefa.com/news/2026/jun/26/clubs-accepted-exemptions-mens-fa-cup-fa-youth-fa-trophy-fa-vase-2026-27",
+    "rules": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/rules/rules-of-the-fa-challenge-cup-2026-27.ashx",
+    "countsSource": "https://www.thefa.com/competitions/thefacup/prize-fund",
+    "datesSource": "https://www.thefa.com/TheFACup/News/2012/Jun/~/link.aspx?_id=AEE9B17D3D764EA2B9F96C5EDFDB19A9&_z=z",
+    "externalEntryCounts": [
+      438,
+      53,
+      88,
+      48,
+      0,
+      24
+    ],
+    "ties": [
+      219,
+      136,
+      112,
+      80,
+      40,
+      32,
+      40,
+      20,
+      32,
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "dates": [
+      "2026-08-08",
+      "2026-08-22",
+      "2026-09-05",
+      "2026-09-19",
+      "2026-10-03",
+      "2026-10-17",
+      "2026-11-07",
+      "2026-12-05",
+      "2027-01-09",
+      "2027-02-13",
+      "2027-03-06",
+      "2027-04-03",
+      "2027-04-24",
+      "2027-05-22"
+    ]
+  },
+  "eflCup": {
+    "source": "https://www.efl.com/news/2026/june/03/carabao-cup-2026-27-preliminary-round-draw/",
+    "datesSource": "https://www.efl.com/competitions/key-dates/",
+    "regionSource": "https://www.efl.com/news/2026/august/10/carabao-cup-round-two-draw-confirmed/",
+    "preliminary": [
+      [
+        "en-tranmere-rovers",
+        "en-rochdale"
+      ],
+      [
+        "en-york-city",
+        "en-crawley-town"
+      ]
+    ],
+    "europeanEntrants": [
+      "en-arsenal",
+      "en-astonvilla",
+      "en-bournemouth",
+      "en-brighton-hove-albion",
+      "en-crystal-palace",
+      "en-liverpool",
+      "en-mancity",
+      "en-manutd",
+      "en-sunderland"
+    ],
+    "ties": [
+      2,
+      35,
+      23,
+      16,
+      8,
+      4,
+      2,
+      1
+    ],
+    "dates": [
+      "2026-08-01",
+      "2026-08-07",
+      "2026-08-24",
+      "2026-09-07",
+      "2026-10-26",
+      "2026-12-14",
+      "2027-01-11",
+      "2027-03-21"
+    ],
+    "secondLegDate": "2027-02-01"
+  },
+  "shield": {
+    "source": "https://www.thefa.com/news/2026/jun/04/2026-fa-community-shield",
+    "entrants": [
+      "en-arsenal",
+      "en-mancity"
+    ],
+    "date": "2026-08-16"
+  },
+  "limitations": [
+    "FA external entrant identities and exemptions not imported; counts only",
+    "Draws and geographical assignments are explicit simulation inputs, not official draws",
+    "EFL Cup and Shield detailed 2026/27 tiebreak rules not independently retrieved; standard shootout/extra time simulation, not release certification",
+    "No live calendar, player eligibility, sanctions or save activation"
+  ]
+}
