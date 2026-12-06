@@ -39,3 +39,6 @@ export function associationAccessSimulation(association:string,edition:number){
  const row=scoped.rows.find(r=>r.association===association);if(!row)throw Error('Unknown UEFA association');
  return JSON.parse(JSON.stringify(row)) as typeof row;
 }
+
+/** Independent copies; blocked slots never enter qualification. */
+export const potentialSimulationAccessSlots=()=>JSON.parse(JSON.stringify(scoped.rows.flatMap(r=>r.slots).filter(s=>s.availability==='POTENTIAL'))) as typeof scoped.rows[number]['slots'];

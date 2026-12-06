@@ -1,3 +1,5 @@
+import {simulationQualificationPlan,replaySimulationQualification,type QualificationAssignment,type QualificationWave} from './uefaQualificationSimulation';
+import {potentialSimulationAccessSlots} from './uefaAccessSimulationPolicy';
 import {associationAccessSimulation} from './uefaAccessSimulationPolicy';
 import {nationalSimulationProfile} from './uefaNationalSimulationPolicy';
 import {planAustriaFinalStage,resolveAustriaFinalStage,type SplitScore} from './uefaAustriaFinalStage';
@@ -128,6 +130,27 @@ export function previewCanonicalFinalResults(world:WorldCareer,id:string,date:st
  return resolveAustriaFinalStage(world.season,clubsInWorldLeague(world,id),worldLeagueResults(world,id,date,hour,events),scores,last);
 }
 /** Game-only starting access entitlements, never an actual admission. */
+/** Game-only qualifying routing, independent of historical UEFA field. */
+export function worldEuropeanQualificationPlan(world:WorldCareer){
+ if(!hasCanonicalEuropeMembership(world))return null;
+ validateWorldCareer(world);
+ return simulationQualificationPlan(2025+world.season);
+}
+/** Replay supplied slot assignments only after identity and admission evidence checks.
+ * No official assignment, calendar insertion, managed matches or save mutation. */
+export function previewCanonicalQualification(world:WorldCareer,assignments:readonly (QualificationAssignment&{entry:EntryEvidence})[],ledger:readonly QualificationWave[]){
+ if(!hasCanonicalEuropeMembership(world))return null;
+ validateWorldCareer(world);
+ const edition=2025+world.season;
+ const slots=new Map(potentialSimulationAccessSlots().map(s=>[s.id,s]));
+ for(const a of assignments){
+  const slot=slots.get(a.slotId);
+  if(!slot||slot.association!==a.association||!Object.prototype.hasOwnProperty.call(world.membership,a.clubId))throw Error('Invalid career qualification assignment');
+  const identity=getClubReference(a.clubId);
+  if(!identity||identity.associationId!==a.association||assessCareerClubEntry(identity,edition,slot.competition as EntryCompetition,a.entry).status!=='EVIDENCE_COMPLETE')throw Error('Career qualification admission evidence incomplete');
+ }
+ return replaySimulationQualification(edition,assignments,ledger);
+}
 export function worldEuropeanAccessProfile(world:WorldCareer,association:string){
  if(!hasCanonicalEuropeMembership(world))return null;
  validateWorldCareer(world);

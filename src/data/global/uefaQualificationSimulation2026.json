@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "edition": 2026,
+  "mode": "TOP20_RANK21_QUALIFYING_SIMULATION",
+  "scope": "Game-only routing; ranks 1–20 retain their starting rounds, 21–55 share the rank-21 template subject to existing exceptions. Extra waves within entry stages; not official UEFA. Draw order supplied independently per wave; no byes assigned by nationality or rank group. UCL champions and league paths separate; UEL/UECL merged simulation paths. Two legs and aggregate, penalties on tied aggregate; no away-goal rule.",
+  "stages": [
+    {
+      "id": "ucl-cp-q2-pre",
+      "competition": "ucl",
+      "stage": "q2",
+      "path": "champions",
+      "inputs": [
+        "start:ucl:q2:champions"
+      ],
+      "target": 32
+    },
+    {
+      "id": "ucl-cp-q2",
+      "competition": "ucl",
+      "stage": "q2",
+      "path": "champions",
+      "inputs": [
+        "win:ucl-cp-q2-pre"
+      ],
+      "target": 16
+    },
+    {
+      "id": "ucl-lp-q2",
+      "competition": "ucl",
+      "stage": "q2",
+      "path": "league",
+      "inputs": [
+        "start:ucl:q2:league"
+      ],
+      "target": 2
+    },
+    {
+      "id": "ucl-cp-q3",
+      "competition": "ucl",
+      "stage": "q3",
+      "path": "champions",
+      "inputs": [
+        "win:ucl-cp-q2"
+      ],
+      "target": 8
+    },
+    {
+      "id": "ucl-lp-q3",
+      "competition": "ucl",
+      "stage": "q3",
+      "path": "league",
+      "inputs": [
+        "start:ucl:q3:league",
+        "win:ucl-lp-q2"
+      ],
+      "target": 4
+    },
+    {
+      "id": "ucl-cp-po",
+      "competition": "ucl",
+      "stage": "playoff",
+      "path": "champions",
+      "inputs": [
+        "start:ucl:playoff:champions",
+        "win:ucl-cp-q3"
+      ],
+      "target": 6
+    },
+    {
+      "id": "ucl-lp-po",
+      "competition": "ucl",
+      "stage": "playoff",
+      "path": "league",
+      "inputs": [
+        "win:ucl-lp-q3"
+      ],
+      "target": 2
+    },
+    {
+      "id": "uel-q1",
+      "competition": "uel",
+      "stage": "q1",
+      "path": "main",
+      "inputs": [
+        "start:uel:q1:main"
+      ],
+      "target": 17
+    },
+    {
+      "id": "uel-q2",
+      "competition": "uel",
+      "stage": "q2",
+      "path": "main",
+      "inputs": [
+        "start:uel:q2:main",
+        "win:uel-q1"
+      ],
+      "target": 15
+    },
+    {
+      "id": "uel-q3-pre",
+      "competition": "uel",
+      "stage": "q3",
+      "path": "main",
+      "inputs": [
+        "start:uel:q3:main",
+        "win:uel-q2",
+        "loss:ucl-cp-q2-pre",
+        "loss:ucl-cp-q2",
+        "loss:ucl-lp-q2"
+      ],
+      "target": 32
+    },
+    {
+      "id": "uel-q3",
+      "competition": "uel",
+      "stage": "q3",
+      "path": "main",
+      "inputs": [
+        "win:uel-q3-pre"
+      ],
+      "target": 16
+    },
+    {
+      "id": "uel-po-pre",
+      "competition": "uel",
+      "stage": "playoff",
+      "path": "main",
+      "inputs": [
+        "start:uel:playoff:main",
+        "win:uel-q3",
+        "loss:ucl-cp-q3"
+      ],
+      "target": 22
+    },
+    {
+      "id": "uel-po",
+      "competition": "uel",
+      "stage": "playoff",
+      "path": "main",
+      "inputs": [
+        "win:uel-po-pre"
+      ],
+      "target": 11
+    },
+    {
+      "id": "uecl-q2",
+      "competition": "uecl",
+      "stage": "q2",
+      "path": "main",
+      "inputs": [
+        "start:uecl:q2:main",
+        "loss:uel-q1"
+      ],
+      "target": 53
+    },
+    {
+      "id": "uecl-q3",
+      "competition": "uecl",
+      "stage": "q3",
+      "path": "main",
+      "inputs": [
+        "win:uecl-q2",
+        "loss:uel-q2"
+      ],
+      "target": 34
+    },
+    {
+      "id": "uecl-po-pre",
+      "competition": "uecl",
+      "stage": "playoff",
+      "path": "main",
+      "inputs": [
+        "start:uecl:playoff:main",
+        "win:uecl-q3",
+        "loss:uel-q3-pre",
+        "loss:uel-q3",
+        "loss:uel-po-pre"
+      ],
+      "target": 50
+    },
+    {
+      "id": "uecl-po",
+      "competition": "uecl",
+      "stage": "playoff",
+      "path": "main",
+      "inputs": [
+        "win:uecl-po-pre"
+      ],
+      "target": 25
+    }
+  ],
+  "sinks": {
+    "ucl": [
+      "start:ucl:league-phase:direct",
+      "win:ucl-cp-po",
+      "win:ucl-lp-po"
+    ],
+    "uel": [
+      "start:uel:league-phase:direct",
+      "loss:ucl-cp-po",
+      "loss:ucl-lp-q3",
+      "loss:ucl-lp-po",
+      "win:uel-po"
+    ],
+    "uecl": [
+      "loss:uel-po",
+      "win:uecl-po"
+    ],
+    "eliminated": [
+      "loss:uecl-q2",
+      "loss:uecl-q3",
+      "loss:uecl-po-pre",
+      "loss:uecl-po"
+    ]
+  },
+  "calendarReady": false
+}
