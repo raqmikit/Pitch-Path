@@ -129,7 +129,9 @@ export const PRIORITY_3H_ADDITIONAL_REFERENCES:readonly CompetitionReference[]=O
 ]);
 export const PRIORITY_3I_ADDITIONAL_REFERENCES:readonly CompetitionReference[]=Object.freeze([
 ]);
-export const COMPETITION_REFERENCES:readonly CompetitionReference[]=admitCompetitionCatalogue([...DOMESTIC_LEAGUE_REFERENCES,...DOMESTIC_CUP_REFERENCES,...DOMESTIC_SUPER_CUP_REFERENCES,...OFFICIAL_DOMESTIC_REFERENCES,...PRIORITY_3B_ADDITIONAL_REFERENCES,...PRIORITY_3C_ADDITIONAL_REFERENCES,...PRIORITY_3D_ADDITIONAL_REFERENCES,...PRIORITY_3E_ADDITIONAL_REFERENCES,...PRIORITY_3F_ADDITIONAL_REFERENCES,...PRIORITY_3G_ADDITIONAL_REFERENCES,...PRIORITY_3H_ADDITIONAL_REFERENCES,...PRIORITY_3I_ADDITIONAL_REFERENCES,...GLOBAL_COMPETITION_REFERENCES]);
+// Mixed-age invitational cup; senior competition with academy guests. No legacy engine ID.
+export const ENGLAND_TROPHY_REFERENCE:CompetitionReference=Object.freeze({id:'en-efl-trophy',nameEn:'EFL Trophy',nameAr:null,sex:'male',category:'senior',kind:'league-cup',governingScope:'national',governingId:'fa-eng',territoryIdLegacy:null,tier:null,legacyEngineId:null,evidence:'VERIFIED',sourceUrl:'https://www.efl.com/news/2026/june/23/under-21-teams-and-group-stage-draw-confirmed-for-2026-27-efl-trophy/',checkedOn:'2026-12-06',qualifiesFor:Object.freeze([])});
+export const COMPETITION_REFERENCES:readonly CompetitionReference[]=admitCompetitionCatalogue([...DOMESTIC_LEAGUE_REFERENCES,...DOMESTIC_CUP_REFERENCES,...DOMESTIC_SUPER_CUP_REFERENCES,...OFFICIAL_DOMESTIC_REFERENCES,...PRIORITY_3B_ADDITIONAL_REFERENCES,...PRIORITY_3C_ADDITIONAL_REFERENCES,...PRIORITY_3D_ADDITIONAL_REFERENCES,...PRIORITY_3E_ADDITIONAL_REFERENCES,...PRIORITY_3F_ADDITIONAL_REFERENCES,...PRIORITY_3G_ADDITIONAL_REFERENCES,...PRIORITY_3H_ADDITIONAL_REFERENCES,...PRIORITY_3I_ADDITIONAL_REFERENCES,ENGLAND_TROPHY_REFERENCE,...GLOBAL_COMPETITION_REFERENCES]);
 const byId=new Map(COMPETITION_REFERENCES.map(c=>[c.id,c]));
 export const getCompetition=(id:string)=>byId.get(id);
 export const competitionsForAssociation=(id:string)=>getAssociation(id)?COMPETITION_REFERENCES.filter(c=>c.governingScope==='national'&&c.governingId===id):[];

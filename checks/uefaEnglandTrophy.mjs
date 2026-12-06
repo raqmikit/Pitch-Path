@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const trophy=read('src/data/global/uefaEnglandTrophy2026.json');
+const leagues=read('src/data/global/europeClubMembershipBatchD.json').leagues.filter(l=>l.associationId==='fa-eng');
+const senior=trophy.groups.flatMap(g=>g.seniorClubIds),parents=trophy.groups.map(g=>g.invitedAcademyParentId);
+assert.equal(trophy.groups.length,16);
+assert.equal(new Set(trophy.groups.map(g=>g.id)).size,16);
+assert.ok(trophy.groups.every(g=>g.seniorClubIds.length===3));
+assert.equal(new Set(senior).size,48);
+assert.deepEqual([...senior].sort(),leagues.filter(l=>l.tier===3||l.tier===4).flatMap(l=>l.teams.map(t=>t.id)).sort());
+assert.equal(new Set(parents).size,16);
+assert.ok(parents.every(id=>leagues.find(l=>l.tier===1).teams.some(t=>t.id===id)));
+assert.equal(trophy.status,'REFERENCE_DRAW_NOT_PLAYABLE');
+console.log('England trophy field checks PASS');

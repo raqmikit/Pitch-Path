@@ -1,0 +1,162 @@
+{
+  "edition": 2026,
+  "competitionId": "en-efl-trophy",
+  "status": "REFERENCE_DRAW_NOT_PLAYABLE",
+  "source": "https://www.efl.com/news/2026/june/23/under-21-teams-and-group-stage-draw-confirmed-for-2026-27-efl-trophy/",
+  "drawSource": "https://www.efl.com/news/2026/june/25/efl-trophy-group-stage-draw-confirmed/",
+  "transcriptionSource": "https://www.theleaguepaper.com/latest-news/efl-trophy/463408/carabao-cup-first-round-and-efl-trophy-group-stage-draws-confirmed-for-2026-27-campaign/",
+  "scope": "Senior IDs matched to tiers 3–4. Invited academy parent IDs are NOT senior participants or new club IDs. Academy squad identity, player eligibility, official fixtures and runtime still pending.",
+  "groups": [
+    {
+      "id": "north-A",
+      "seniorClubIds": [
+        "en-sheffield-wednesday",
+        "en-salford",
+        "en-accrington-stanley"
+      ],
+      "invitedAcademyParentId": "en-sunderland"
+    },
+    {
+      "id": "north-B",
+      "seniorClubIds": [
+        "en-blackpool",
+        "en-wigan",
+        "en-crewe-alexandra"
+      ],
+      "invitedAcademyParentId": "en-astonvilla"
+    },
+    {
+      "id": "north-C",
+      "seniorClubIds": [
+        "en-bradford-city",
+        "en-york-city",
+        "en-rotherham-united"
+      ],
+      "invitedAcademyParentId": "en-newcastle"
+    },
+    {
+      "id": "north-D",
+      "seniorClubIds": [
+        "en-mansfield-town",
+        "en-chesterfield",
+        "en-port-vale"
+      ],
+      "invitedAcademyParentId": "en-mancity"
+    },
+    {
+      "id": "north-E",
+      "seniorClubIds": [
+        "en-stockport-county",
+        "en-tranmere-rovers",
+        "en-shrewsbury-town"
+      ],
+      "invitedAcademyParentId": "en-everton"
+    },
+    {
+      "id": "north-F",
+      "seniorClubIds": [
+        "en-burton-albion",
+        "en-nottscounty",
+        "en-grimsby-town"
+      ],
+      "invitedAcademyParentId": "en-nottingham-forest"
+    },
+    {
+      "id": "north-G",
+      "seniorClubIds": [
+        "en-barnsley",
+        "en-oldham-athletic",
+        "en-fleetwood-town"
+      ],
+      "invitedAcademyParentId": "en-leeds"
+    },
+    {
+      "id": "north-H",
+      "seniorClubIds": [
+        "en-huddersfield",
+        "en-doncaster-rovers",
+        "en-rochdale"
+      ],
+      "invitedAcademyParentId": "en-liverpool"
+    },
+    {
+      "id": "south-A",
+      "seniorClubIds": [
+        "en-oxford-united",
+        "en-cheltenham-town",
+        "en-exeter-city"
+      ],
+      "invitedAcademyParentId": "en-tottenham"
+    },
+    {
+      "id": "south-B",
+      "seniorClubIds": [
+        "en-leicester-city",
+        "en-walsall",
+        "en-stevenage"
+      ],
+      "invitedAcademyParentId": "en-fulham"
+    },
+    {
+      "id": "south-C",
+      "seniorClubIds": [
+        "en-reading",
+        "en-bristol-rovers",
+        "en-wycombe-wanderers"
+      ],
+      "invitedAcademyParentId": "en-chelsea"
+    },
+    {
+      "id": "south-D",
+      "seniorClubIds": [
+        "en-luton-town",
+        "en-peterborough-united",
+        "en-colchester-united"
+      ],
+      "invitedAcademyParentId": "en-ipswich-town"
+    },
+    {
+      "id": "south-E",
+      "seniorClubIds": [
+        "en-plymouth-argyle",
+        "en-swindon-town",
+        "en-newport-county"
+      ],
+      "invitedAcademyParentId": "en-crystal-palace"
+    },
+    {
+      "id": "south-F",
+      "seniorClubIds": [
+        "en-afc-wimbledon",
+        "en-leyton-orient",
+        "en-barnet"
+      ],
+      "invitedAcademyParentId": "en-arsenal"
+    },
+    {
+      "id": "south-G",
+      "seniorClubIds": [
+        "en-cambridge",
+        "en-gillingham",
+        "en-northampton-town"
+      ],
+      "invitedAcademyParentId": "en-brighton-hove-albion"
+    },
+    {
+      "id": "south-H",
+      "seniorClubIds": [
+        "en-bromley",
+        "en-crawley-town",
+        "en-mkdons"
+      ],
+      "invitedAcademyParentId": "en-brentford"
+    }
+  ],
+  "roundWindows": {
+    "roundOf32": "2026-12-07",
+    "roundOf16": "2027-01-11",
+    "quarterFinal": "2027-02-15",
+    "semiFinal": "2027-03-08",
+    "final": "2027-04-11"
+  }
+}

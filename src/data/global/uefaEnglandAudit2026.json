@@ -84,7 +84,7 @@
     {
       "id": "en-efl-trophy",
       "name": "EFL Trophy",
-      "status": "MISSING_REFERENCE_CANDIDATE",
+      "status": "REFERENCE_DRAW_ADDED_RUNTIME_PENDING",
       "kind": "mixed-age-invitational",
       "teams": 64,
       "seniorTeams": 48,
@@ -123,5 +123,20 @@
     "DOMESTIC_PROMOTION_RELEGATION_AND_BOUNDARY_TIER5_NOT_VALIDATED",
     "FULL_TYPESCRIPT_BUILD_REGRESSION_NOT_RUN"
   ],
-  "boundary": "League Two relegation to tier 5 and promotion from tier 5 need a documented external membership mechanism, not activation of tier 5. No invented replacement clubs."
+  "boundary": "League Two relegation to tier 5 and promotion from tier 5 need a documented external membership mechanism, not activation of tier 5. No invented replacement clubs.",
+  "development": {
+    "playoffReplay": "STRICT_LOCAL_COMPILE_41_ASSERTIONS_PASS",
+    "careerProjection": "ADDED_NOT_INTEGRATION_TESTED",
+    "trophyDraw": "48_SENIOR_AND_16_PARENT_IDS_RECONCILED",
+    "remaining": [
+      "playoff clock and score persistence",
+      "full FA Cup field and runtime",
+      "EFL Cup and Community Shield runtime",
+      "Trophy academy identity and runtime",
+      "tier 5 boundary and season rollover",
+      "players and national teams eligibility",
+      "UEFA admission and coefficient runtime",
+      "full TypeScript regression build and multi-season tests"
+    ]
+  }
 }

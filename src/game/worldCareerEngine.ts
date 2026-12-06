@@ -1,3 +1,4 @@
+import {replayEnglandPlayoffs,type EnglandPlayoffDivision,type EnglandPlayoffScore} from './uefaEnglandPlayoffs';
 import {createQualificationRuntime,qualificationRuntimeView,type QualificationRuntime,type CareerQualificationAssignment} from './uefaQualificationRuntime';
 import {simulationQualificationWindows,simulationQualificationCalendar,type DatedQualificationWave} from './uefaQualificationCalendar';
 import {simulationQualificationPlan,replaySimulationQualification,type QualificationAssignment,type QualificationWave} from './uefaQualificationSimulation';
@@ -111,6 +112,20 @@ export function worldLeagueStageStatus(world:WorldCareer,id:string,date:string,h
    if(reserve&&phase.reserveTopTier==='PARENT_IN_TARGET'&&club.parentClubId&&phase.destinationLeague&&world.membership[club.parentClubId]===phase.destinationLeague)return 'BLOCKED_TOP_TIER';
    return 'REVIEW_REQUIRED';
   }};
+}
+/** England 2026/27 projection only: no clock, fixture, save or rollover mutation. */
+export function previewCanonicalEnglandPlayoffs(world:WorldCareer,id:EnglandPlayoffDivision,date:string,hour=17,calendar?:readonly WorldCalendarFixture[],managed?:readonly ManagedResult[],scores:readonly EnglandPlayoffScore[]=[]){
+ if(!hasCanonicalEuropeMembership(world)||world.season!==1||!['en-championship','en-league1','en-league2'].includes(id))return null;
+ validateWorldCareer(world);
+ const events=(calendar??worldCalendar(world)).filter(f=>f.competitionId===id);
+ if(!regularStageComplete(world.season,id,[...canonicalRegularFixtures(world,id).values()],events,date,hour,world.simulationDates,managed))return null;
+ if(managed&&managed.some(f=>{const k=regularKey(world.season,id,f.round,f.homeClubId,f.awayClubId),s=world.leagueScoreOverrides?.[k];return !s||s[0]!==f.homeGoals||s[1]!==f.awayGoals;}))return null;
+ const table=worldLeagueTable(world,id,date,hour,events);
+ // Aggregate ties involving a playoff or automatic promotion position need
+ // separately verified EFL tie-break evidence; never promote on alphabetical order.
+ const limit=id==='en-championship'?8:id==='en-league2'?7:6;
+ for(let i=0;i<limit&&i+1<table.length;i++){const a=table[i],b=table[i+1];if(a.points===b.points&&a.gf-a.ga===b.gf-b.ga&&a.gf===b.gf)return null;}
+ return replayEnglandPlayoffs(2026,id,table.map(r=>r.id),scores);
 }
 /** Canonical read-only phase projection. No fixture or save mutations. */
 export function previewCanonicalFinalStage(world:WorldCareer,id:string,date:string,hour=17,calendar?:readonly WorldCalendarFixture[],managed?:readonly ManagedResult[]){
