@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "edition": 2026,
+  "rankingBasis": "UEFA 2026/27 access-list association order already pinned in repository (not live coefficient ranking)",
+  "rankingSource": "src/data/global/uefaAccessProvisional2026.json",
+  "individualRanks": {
+    "from": 1,
+    "to": 20
+  },
+  "sharedRanks": {
+    "from": 21,
+    "to": 55
+  },
+  "sharedReferenceAssociation": "fa-cro",
+  "sharedReferenceRank": 21,
+  "scope": "National governance simulation reference only",
+  "preserve": [
+    "association-identity",
+    "league-and-cup-formats",
+    "club-membership",
+    "national-team-identity",
+    "UEFA-coefficients",
+    "UEFA-access-slots",
+    "UEFA-sanctions",
+    "official-club-licence-and-admission-decisions"
+  ],
+  "futureEditionPolicy": "Pinned 2026/27 scope; future editions require explicit migration, never remap active saves from live rankings."
+}

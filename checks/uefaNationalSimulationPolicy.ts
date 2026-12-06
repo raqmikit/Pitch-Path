@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import access from '../src/data/global/uefaAccessProvisional2026.json';
+import national from '../src/data/global/uefaNationalRuleInventory2026.json';
+import catalog from '../src/data/global/uefaNationalProvisions2026.json';
+import config from '../src/data/global/uefaNationalSimulationPolicy2026.json';
+import {createNationalSimulationScope,nationalSimulationScopeSummary,nationalSimulationProfile,nationalSimulationRule} from '../src/game/uefaNationalSimulationPolicy';
+import {inspectCareerGovernance} from '../src/game/uefaCareerGovernance';
+import {initialEuropeWorldCareer,initialWorldCareer,worldNationalRuleProfile,worldLeagueStageStatus,worldLeaguePolicy,previewCanonicalEuropeanAdmission,finishWorldSeason} from '../src/game/worldCareerEngine';
+const scope=createNationalSimulationScope(access,national,catalog,config);
+assert.deepEqual(scope.summary,{"edition":2026,"associations":55,"individualAssociations":20,"sharedAssociations":35,"requiredProfiles":21,"requiredCategories":126,"partial":80,"verifiedComplete":0,"missing":46,"removedResearchCategories":204});
+for(const r of access.rows){
+ const p=scope.profile(r.association,2026);
+ assert.equal(p.referenceAssociation,r.rank<=20?r.association:'fa-cro');
+ assert.equal(p.association,r.association);
+ assert.equal(Object.keys(p.fields).length,6);
+ assert.equal(p.operational,false);
+}
+assert.equal(nationalSimulationRule('fa-aze','appeals',2026).officialRuleOfAssociation,false);
+assert.deepEqual(nationalSimulationRule('fa-aze','appeals',2026).provisions,nationalSimulationRule('fa-cro','appeals',2026).provisions);
+assert.equal(nationalSimulationRule('fa-esp','licensing',2026).provisions[0].id,'esp-uefa-licence-required-2026');
+assert.throws(()=>nationalSimulationProfile('fa-unknown',2026));
+assert.throws(()=>nationalSimulationProfile('fa-cro',2027));
+assert.throws(()=>createNationalSimulationScope({...access,rows:access.rows.slice(1)},national,catalog,config));
+assert.throws(()=>createNationalSimulationScope(access,national,catalog,{...config,sharedReferenceAssociation:'fa-srb'}));
+const world=initialEuropeWorldCareer(), before=JSON.stringify(world);
+assert.equal(worldNationalRuleProfile(world,'fa-irl')?.referenceAssociation,'fa-cro');
+assert.equal(worldNationalRuleProfile(world,'fa-ger')?.referenceAssociation,'fa-ger');
+assert.equal(worldNationalRuleProfile(initialWorldCareer(),'fa-irl'),null);
+assert.deepEqual(inspectCareerGovernance(world).nationalScope,nationalSimulationScopeSummary());
+assert.ok(inspectCareerGovernance(world).blockers.includes('NATIONAL_REGULATIONS_INCOMPLETE'));
+assert.equal(worldLeagueStageStatus(world,'ie-premier-division','2025-01-01')?.nationalGovernance?.referenceAssociation,'fa-cro');
+assert.equal(worldLeaguePolicy(world,'ie-premier-division')?.expectedRounds,36);
+assert.equal(access.rows.find(r=>r.association==='fa-rus')?.slots.length,0);
+assert.equal(access.rows.find(r=>r.association==='fa-lie')?.slots.length,1);
+assert.equal(previewCanonicalEuropeanAdmission(world,'ie-bohemians','uel')?.referenceLicence?.decision,'granted');
+assert.throws(()=>finishWorldSeason(world),/UEFA season rollover requires canonical promotion and qualification rules/);
+assert.equal(JSON.stringify(world),before);
+console.log('PASS scoped domestic national rule simulation and career gate');

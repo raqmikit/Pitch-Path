@@ -97,6 +97,43 @@
       "source": "https://futbalsfz.sk/legislativa-sportove-spory-organy-na-riesenie-sporov/",
       "basis": "Official licensing body description",
       "application": "reference-only"
+    },
+    {
+      "id": "cro-licensing-appeal-authorities-2026",
+      "association": "fa-cro",
+      "kind": "appeals",
+      "season": 2026,
+      "topic": "licensing-appeal-authority",
+      "scope": "HNS central licensing process for 2026/27",
+      "value": {
+        "firstInstanceRole": "licensing-commission",
+        "secondInstanceRole": "licensing-appeal-body",
+        "appealDeadlineDays": null
+      },
+      "source": "https://hns.family/vijesti/31197/zavrsen-sredisnji-postupak-licenciranja-klubova-za-sezonu-202627/",
+      "basis": "Official HNS 2026/27 central licensing completion notice, expressly identifies first and second instance bodies.",
+      "application": "reference-only"
+    },
+    {
+      "id": "cro-licensing-financial-monitoring-2026",
+      "association": "fa-cro",
+      "kind": "licensing",
+      "season": 2026,
+      "topic": "financial-monitoring-after-licensing",
+      "scope": "Reporting by clubs subject to the 2026/27 HNS notice; exact licence-specific obligations not generalized",
+      "value": {
+        "checks": [
+          "employee-obligations",
+          "tax-and-social-contribution-obligations",
+          "transfer-related-club-obligations",
+          "UEFA-and-licensor-obligations"
+        ],
+        "reportingFrequency": "quarterly",
+        "automaticLicenceGranted": false
+      },
+      "source": "https://hns.family/vijesti/31197/zavrsen-sredisnji-postupak-licenciranja-klubova-za-sezonu-202627/",
+      "basis": "Official HNS 2026/27 licensing completion notice and its financial reporting provisions.",
+      "application": "reference-only"
     }
   ]
 }

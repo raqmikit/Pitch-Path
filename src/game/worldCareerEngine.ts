@@ -1,3 +1,4 @@
+import {nationalSimulationProfile} from './uefaNationalSimulationPolicy';
 import {planAustriaFinalStage,resolveAustriaFinalStage,type SplitScore} from './uefaAustriaFinalStage';
 import {assessCareerClubEntry,type EntryCompetition,type EntryEvidence} from './uefaCareerAdmission';
 import {assertCareerGovernanceRollover} from './uefaCareerGovernance';
@@ -90,6 +91,7 @@ export function worldLeagueStageStatus(world:WorldCareer,id:string,date:string,h
  const status=phase.phase==='MEMBERSHIP_CONFLICT'?'MEMBERSHIP_CONFLICT':complete?'AWAITING_FINAL_ADJUDICATION':'REGULAR_STAGE';
  return {status,phase,scheduled:events.length,complete,finalAdjudicationAllowed:false as const,
   finalStagePlan:complete&&id==='at-bundesliga'?previewCanonicalFinalStage(world,id,date,hour,calendar,managed):null,
+  nationalGovernance:worldNationalRuleProfile(world,getCompetition(id)?.governingId??''),
   reserveRelegation:(clubId:string)=>{
    if(!ids.includes(clubId))throw Error('Not a member of this group');
    const club=getClubReference(clubId);if(!club)throw Error('Unknown reference identity');
@@ -132,6 +134,12 @@ export function previewCanonicalEuropeanAdmission(world:WorldCareer,clubId:strin
  return assessCareerClubEntry(identity,2025+world.season,competition,entry);
 }
 
+/** National administrative rule profile only; league formats and UEFA eligibility remain separate. */
+export function worldNationalRuleProfile(world:WorldCareer,associationId:string){
+ if(!hasCanonicalEuropeMembership(world))return null;
+ if(!Number.isSafeInteger(world.season)||world.season<1||getAssociation(associationId)?.confederationId!=='UEFA')throw Error('Invalid career national governance query');
+ return nationalSimulationProfile(associationId,2025+world.season);
+}
 export function worldLeagueRoundDate(world:WorldCareer|undefined,id:string,round:number,totalRounds:number){
  const policy=worldLeaguePolicy(world,id);
  return policy?europeLeagueRoundDate(policy,round,totalRounds):undefined;
