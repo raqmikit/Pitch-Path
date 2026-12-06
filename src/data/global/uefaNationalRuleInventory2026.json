@@ -1551,6 +1551,420 @@
       "source": "https://www.frf.ro/recomandate/informare-privind-solutionarea-cererilor-de-acordare-a-licentei-pentru-participarea-la-campionatul-national-liga-i/",
       "scope": "2026/27 Liga I licensing decision, national licensing regulation Edition 2025.",
       "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-eng",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://thefa.com/football-rules-governance/lawsandrules/fa-handbook",
+      "scope": "FA Handbook 2026/27 official publication; articles and association rules identified, full consolidated articles not audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-eng",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://thefa.com/football-rules-governance/discipline",
+      "scope": "FA discipline directory lists county and league appeal outcomes in October 2026; applicable appeal procedures not fully reviewed.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-ger",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://media.dfl.de/sites/2/2026/03/Lizenzierungsordnung-LO-2026-03-04-Stand.pdf#page=1",
+      "scope": "DFL licensing order dated 4 March 2026; contents visually verified, criteria and procedure §§1–13. Later amendments and annexes not fully audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-ger",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.dfb.de/ueber-uns/der-dfb/internationale-transfers/internationale-transfers",
+      "scope": "DFB international transfer guidance, references Spielordnung and waiting periods; complete professional/domestic registration rules not audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-fra",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fff.fr/11-les-reglements/151-les-statuts-et-reglements-de-la-fff.html",
+      "scope": "2026/27 FFF general regulations and disciplinary annex 2 published 29 June 2026. Current appeal authorities also identified at https://www.fff.fr/7-la-gouvernance/134-les-commissions.html; no deadline imported from 2025/26.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-ned",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.knvb.nl/themas/reglementen-en-besluiten/reglementen-en-besluiten",
+      "scope": "Federation regulation bundles and governance decisions index; consolidated association statutes still need exact extraction.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-ned",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.knvb.nl/assist-wedstrijdsecretarissen/veldvoetbal/overschrijvingen/nationale-overschrijvingen",
+      "scope": "National transfers and dispensation guidance with 2027/28 window dates; amateur scope, professional rules still pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-por",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fpf.pt/DesktopModules/MVC/DocumentBanner/DownloadDocumentBanner.ashx?id=40#page=33",
+      "scope": "Official FPF statutes text includes Article 56 on judicial organs; PDF screenshot unavailable, amendment status needs confirmation.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-por",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fpf.pt/DownloadDocument.ashx?id=710#page=125",
+      "scope": "Indexed disciplinary regulation text and appeal effects; direct PDF fetch unavailable, exact consolidated version not visually confirmed.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-por",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fpf.pt/pt/DownloadDocument.ashx?id=31699#page=8",
+      "scope": "Official FPF UEFA licensing rules implementing UEFA 2025 edition, approved 7 October 2025 per parsed preamble; screenshot unavailable, subsequent amendments not audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-por",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fpf.pt/DownloadDocument.ashx?id=710#page=125",
+      "scope": "Indexed FPF disciplinary appeal provisions; ordinary and suspensive effects distinguished in snippet, direct PDF unavailable. No operational deadline encoded.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-por",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fpf.pt/DownloadDocument.ashx?id=30969#page=2",
+      "scope": "Official player status, category, registration and transfer regulation amended 30 June 2025; page 2 visually inspected. 2026 amendments not yet established.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-bel",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.rbfa.be/fr/propos-de-nous/qui-sommes-nous/structure",
+      "scope": "Official structure page lists association statutes published 19 December 2024; current consolidated amendments not audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-bel",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.rbfa.be/nl/competities/bondsreglement",
+      "scope": "Official regulation index dated 12 October 2026 lists men's UEFA licence and annex; full text not extracted.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-bel",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.rbfa.be/nl/competities/bondsreglement",
+      "scope": "Book B Title 11 disputes and procedures, Book P professional regulations indexed as 12 October 2026; appeal clauses not extracted.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cze",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotbal.cz/facr/subjekty/subjekt/documents/248",
+      "scope": "FAČR official documents index lists statutes; effective date and consolidated articles still require inspection.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cze",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotbal.cz/klc/rozhodnuti-klubove-licencni-rizeni-pro-soutezni-rocnik-2026-2027/a24215",
+      "scope": "FAČR 2026/27 club licensing tribunal announcement 2 June 2026; confirms eligibility categories, full licensing rules not audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cze",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fotbal.cz/facr/uredni-deska-predpisy/431",
+      "scope": "Official 2026 procedural rules index; full appeal powers, deadlines and exceptions not extracted.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-tur",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.tff.org/Resources/TFF/Documents/TFF-KANUN-STATU/TFF-Statusu.pdf#page=35",
+      "scope": "TFF statutes historical consolidated text; Article 61 visually confirmed. Latest consolidated version for 2026 unverified.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-tur",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.tff.org/Default.aspx?pageID=686",
+      "scope": "Official TFF announcements include 20 October 2026 disciplinary amendment; consolidated rules not audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-tur",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.tff.org/default.aspx?ftxtID=50882&pageID=687",
+      "scope": "19 June 2026 TFF amendment to club licensing/financial sustainability and professional player transfer rules; later changes not consolidated.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-tur",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.tff.org/Default.aspx?2319pg=1&pageId=445",
+      "scope": "TFF Arbitration Board decisions through December 2026; current procedural rules and deadlines still pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-tur",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.tff.org/default.aspx?ftxtID=50882&pageID=687",
+      "scope": "19 June 2026 amendment to professional player status and transfers; exact consolidated registration text pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-gre",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.epo.gr/el/kanonismoi-kai-dikaio",
+      "scope": "EPO official regulations index links codified registered statutes; full text not audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-gre",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.epo.gr/el/arthra/peitharhikos-kodikas-2026-27",
+      "scope": "EPO announcement dated 2 July 2026 for 2026/27 disciplinary code; full clauses not extracted.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-gre",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.epo.gr/el/apofaseis-dikaiodotikon-organon-adeiodotisis",
+      "scope": "Official first-instance and appellate licensing decisions index; edition-specific licensing criteria not fully established.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-gre",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.epo.gr/el/kanonismoi-kai-dikaio",
+      "scope": "EPO judicial procedure and arbitration rules listed; jurisdiction and time limits not extracted.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-gre",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.epo.gr/el/arthra/kanonismos-idiotitas-kai-meteggrafon-podosfairiston-kimp-2026",
+      "scope": "Official EPO player status and transfer regulation publication 30 June 2026; full clauses pending.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-aut",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.oefb.at/oefb/Verband/Oesterreichischer-Fussball-Bund/Bestimmungen-Regulativ",
+      "scope": "Official ÖFB index lists statutes 2025; latest amendments not audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-aut",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.oefbl.at/de/news/artikel/senat-5-urteile-des-lizenz-und-zulassungsverfahrens-fuer-die-saison-2025-26-2",
+      "scope": "2026/27 Bundesliga licensing and admission decisions; minimum criteria and first instance Senate 5 explained.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-aut",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.oefbl.at/de/news/artikel/senat-5-urteile-des-lizenz-und-zulassungsverfahrens-fuer-die-saison-2025-26-2",
+      "scope": "2026/27 licensing notice names protest committee and neutral arbitration court; eight-day post-notification arbitration period for this process only.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-aut",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.oefb.at/oefb/Verband/Oesterreichischer-Fussball-Bund/Bestimmungen-Regulativ",
+      "scope": "ÖFB Regulativ effective 1 July 2026 listed; transfer and registration clauses not individually audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-sco",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.scottishfa.co.uk/en/football-governance/disciplinary/judicial-panel-protocol",
+      "scope": "Scottish FA Judicial Panel Protocol 2026/27 official publication; appeal rules and deadlines not extracted.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-sco",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.scottishfa.co.uk/en/football-governance/registrations",
+      "scope": "Official registration system covers professional and amateur players at all levels; detailed registration and transfer rules not fully audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-pol",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://pzpn.pl/federacja/dokumenty",
+      "scope": "PZPN official documents index lists player status and club affiliation resolution VIII.124, consolidated 23 October 2026; full text not extracted.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-den",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.dbu.dk/media/ritjhjdc/dbu-s-love-2026.pdf#page=34",
+      "scope": "DBU statutes amended 8 March 2026; last page visually checked including CAS jurisdiction §37.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-den",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.dbu.dk/media/pcsobjlh/danish-superliga-manual-2026-2027-off.pdf#page=21",
+      "scope": "Superliga licensing manual 2026/27 indexed and parsed; section 3.2 disciplinary provisions; PDF screenshot unavailable.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-den",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.dbu.dk/turneringer-og-resultater/love-og-regler/landsdaekkende-turneringer/fodboldens-disciplinaere-system/fodboldens-appelinstans/",
+      "scope": "Official DBU appeals body guidance identifies appealable disciplinary decisions; exceptions and deadline details not fully audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-den",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://dbu.dk/turneringer-og-resultater/love-og-regler/faelles-turneringsregler/",
+      "scope": "DBU common competition rules VI.5.4 describe electronic player certificates and club transfers; professional transfer rules need independent review.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-sui",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://sfl.ch/commissions-swiss-football-league",
+      "scope": "Official SFL licensing commission description, conditional licence process and five-day appeal statement; 2026/27 licensing regulations still need full audit.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-sui",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://sfl.ch/commissions-swiss-football-league",
+      "scope": "Official SFL licensing appeal authority, standing limited to concerned applicant; other appeal types and special season deadlines not audited.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cyp",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://cfa.com.cy/Gr/downloads",
+      "scope": "CFA official downloads include statutes/general regulations; current consolidated edition not established.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-cyp",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://cfa.com.cy/Gr/downloads",
+      "scope": "CFA downloads include Court of Appeal decisions; consolidated procedural rules and time limits not established.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-swe",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://svff.svenskfotboll.se/om-svff/organisation/forbundsmote-och-repskap/",
+      "scope": "SvFF official statutes and 2026 meeting minutes index; published extract identifies decision-making bodies.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-swe",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://svff.svenskfotboll.se/om-svff/organisation/",
+      "scope": "SvFF official organization description states disciplinary board remit; complete sanction rules not extracted.",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "association": "fa-swe",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://svff.svenskfotboll.se/om-svff/organisation/",
+      "scope": "Official description distinguishes national sports appeals and federation appeals board for competition sanctions; precise procedural rules not audited.",
+      "checkedOn": "2026-12-06"
     }
   ],
   "status": "PARTIAL_NATIONAL_EVIDENCE",
@@ -1558,8 +1972,8 @@
   "coverage": {
     "associationCount": 55,
     "categorySlots": 330,
-    "partial": 145,
-    "missing": 185,
+    "partial": 191,
+    "missing": 139,
     "verifiedComplete": 0
   }
 }

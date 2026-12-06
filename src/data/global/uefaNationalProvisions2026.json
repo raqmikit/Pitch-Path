@@ -134,6 +134,93 @@
       "source": "https://hns.family/vijesti/31197/zavrsen-sredisnji-postupak-licenciranja-klubova-za-sezonu-202627/",
       "basis": "Official HNS 2026/27 licensing completion notice and its financial reporting provisions.",
       "application": "reference-only"
+    },
+    {
+      "id": "aut-licence-arbitration-window-2026",
+      "association": "fa-aut",
+      "kind": "appeals",
+      "season": 2026,
+      "topic": "licensing-arbitration-period",
+      "scope": "Bundesliga 2026/27 licensing and admission procedure only",
+      "value": {
+        "days": 8,
+        "trigger": "service-of-protest-committee-decision",
+        "dayCounting": "not-established",
+        "body": "Permanent Neutral Arbitration Court"
+      },
+      "source": "https://www.oefbl.at/de/news/artikel/senat-5-urteile-des-lizenz-und-zulassungsverfahrens-fuer-die-saison-2025-26-2",
+      "basis": "Official 2026/27 licensing announcement.",
+      "application": "reference-only"
+    },
+    {
+      "id": "aut-licence-first-instance-2026",
+      "association": "fa-aut",
+      "kind": "licensing",
+      "season": 2026,
+      "topic": "licensing-first-instance",
+      "scope": "Bundesliga 2026/27 licensing and admission procedure",
+      "value": {
+        "body": "Senate 5",
+        "instance": 1,
+        "sportingQualificationSufficient": false,
+        "criteria": [
+          "financial",
+          "sporting",
+          "infrastructure",
+          "legal",
+          "personnel-administrative",
+          "CSR"
+        ]
+      },
+      "source": "https://www.oefbl.at/de/news/artikel/senat-5-urteile-des-lizenz-und-zulassungsverfahrens-fuer-die-saison-2025-26-2",
+      "basis": "Official 2026/27 licensing announcement.",
+      "application": "reference-only"
+    },
+    {
+      "id": "swe-disciplinary-appeal-bodies-2026",
+      "association": "fa-swe",
+      "kind": "appeals",
+      "season": 2026,
+      "topic": "disciplinary-appeal-authorities",
+      "scope": "Decisions of the SvFF Disciplinary Board; precise appeal conditions not encoded",
+      "value": {
+        "sportsStatutes": "Riksidrottsnämnden",
+        "competitionRules": "Överklagandenämnden"
+      },
+      "source": "https://svff.svenskfotboll.se/om-svff/organisation/",
+      "basis": "Official organization description.",
+      "application": "reference-only"
+    },
+    {
+      "id": "sui-licence-appeal-standing-2026",
+      "association": "fa-sui",
+      "kind": "appeals",
+      "season": 2026,
+      "topic": "licensing-appeal-standing",
+      "scope": "SFL licence appeal; general published authority description, season-specific deadlines separate",
+      "value": {
+        "concernedApplicantOnly": true,
+        "thirdPartyApplicantAllowed": false,
+        "body": "SFL licensing appeal authority"
+      },
+      "source": "https://sfl.ch/commissions-swiss-football-league",
+      "basis": "Official SFL commission description.",
+      "application": "reference-only"
+    },
+    {
+      "id": "den-cas-jurisdiction-2026",
+      "association": "fa-den",
+      "kind": "statutes",
+      "season": 2026,
+      "topic": "cas-jurisdiction",
+      "scope": "FIFA and UEFA dispute resolution appeals subject to governing regulations",
+      "value": {
+        "casRecognized": true,
+        "priorCompetentFifaUefaProceedingsRequired": true
+      },
+      "source": "https://www.dbu.dk/media/ritjhjdc/dbu-s-love-2026.pdf#page=34",
+      "basis": "DBU statutes §37.1, amended 8 March 2026; page visually inspected.",
+      "application": "reference-only"
     }
   ]
 }

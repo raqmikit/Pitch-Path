@@ -7,13 +7,14 @@ import {createNationalSimulationScope,nationalSimulationScopeSummary,nationalSim
 import {inspectCareerGovernance} from '../src/game/uefaCareerGovernance';
 import {initialEuropeWorldCareer,initialWorldCareer,worldNationalRuleProfile,worldLeagueStageStatus,worldLeaguePolicy,previewCanonicalEuropeanAdmission,finishWorldSeason} from '../src/game/worldCareerEngine';
 const scope=createNationalSimulationScope(access,national,catalog,config);
-assert.deepEqual(scope.summary,{"edition":2026,"associations":55,"individualAssociations":20,"sharedAssociations":35,"requiredProfiles":21,"requiredCategories":126,"partial":80,"verifiedComplete":0,"missing":46,"removedResearchCategories":204});
+assert.deepEqual(scope.summary,{"edition":2026,"associations":55,"individualAssociations":20,"sharedAssociations":35,"requiredProfiles":21,"requiredCategories":126,"partial":126,"verifiedComplete":0,"missing":0,"removedResearchCategories":204});
 for(const r of access.rows){
  const p=scope.profile(r.association,2026);
  assert.equal(p.referenceAssociation,r.rank<=20?r.association:'fa-cro');
  assert.equal(p.association,r.association);
  assert.equal(Object.keys(p.fields).length,6);
  assert.equal(p.operational,false);
+ for(const field of Object.values(p.fields)){assert.equal(field.status,'partial');assert.ok(field.source);assert.equal(field.operational,false);}
 }
 assert.equal(nationalSimulationRule('fa-aze','appeals',2026).officialRuleOfAssociation,false);
 assert.deepEqual(nationalSimulationRule('fa-aze','appeals',2026).provisions,nationalSimulationRule('fa-cro','appeals',2026).provisions);
@@ -22,6 +23,11 @@ assert.throws(()=>nationalSimulationProfile('fa-unknown',2026));
 assert.throws(()=>nationalSimulationProfile('fa-cro',2027));
 assert.throws(()=>createNationalSimulationScope({...access,rows:access.rows.slice(1)},national,catalog,config));
 assert.throws(()=>createNationalSimulationScope(access,national,catalog,{...config,sharedReferenceAssociation:'fa-srb'}));
+assert.equal(national.coverage.partial,191);
+assert.equal(national.coverage.missing,139);
+assert.equal(catalog.rules.length,13);
+assert.equal(nationalSimulationRule('fa-aut','appeals',2026).provisions.find(r=>r.id==='aut-licence-arbitration-window-2026')?.value.days,8);
+assert.equal(nationalSimulationRule('fa-swe','appeals',2026).provisions.some(r=>r.id==='swe-disciplinary-appeal-bodies-2026'),true);
 const world=initialEuropeWorldCareer(), before=JSON.stringify(world);
 assert.equal(worldNationalRuleProfile(world,'fa-irl')?.referenceAssociation,'fa-cro');
 assert.equal(worldNationalRuleProfile(world,'fa-ger')?.referenceAssociation,'fa-ger');
