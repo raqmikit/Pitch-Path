@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { FIFA_ASSOCIATIONS,getAssociationByFifaCode } from '../src/data/global/governance';
 import { TERRITORIES,ASSOCIATION_TERRITORIES,territoryForAssociation,territoryForLegacyCountry,getTerritory } from '../src/data/global/territories';
-import { SENIOR_NATIONAL_TEAMS,SUPPORTED_MALE_TEAM_CATEGORIES,seniorTeamForAssociation,nationalTeamForLegacyJob,selectNationalSquad } from '../src/data/global/nationalTeams';
+import { SENIOR_NATIONAL_TEAMS,ENGLAND_DEVELOPMENT_TEAMS,SUPPORTED_MALE_TEAM_CATEGORIES,seniorTeamForAssociation,nationalTeamForLegacyJob,selectNationalSquad } from '../src/data/global/nationalTeams';
 import { LEGACY_CITY_REFERENCES,cityForLegacyClub } from '../src/data/global/legacyCities';
 import { WORLD_COUNTRIES,WORLD_CLUBS,WORLD_LEAGUES,NATIONAL_TEAM_JOBS } from '../src/data/worldDatabase';
 const before=JSON.stringify([WORLD_COUNTRIES,WORLD_CLUBS,WORLD_LEAGUES,NATIONAL_TEAM_JOBS,TERRITORIES,SENIOR_NATIONAL_TEAMS]);
@@ -31,4 +31,4 @@ assert.throws(()=>selectNationalSquad('career-a',team,['p1','p1'],()=> 'eligible
 assert.throws(()=>selectNationalSquad('career-a',team,['p1'],()=> 'eligible','p2'));
 assert.throws(()=>selectNationalSquad('career-a','missing',[],()=> 'eligible'));
 assert.equal(JSON.stringify([WORLD_COUNTRIES,WORLD_CLUBS,WORLD_LEAGUES,NATIONAL_TEAM_JOBS,TERRITORIES,SENIOR_NATIONAL_TEAMS]),before);
-console.log(JSON.stringify({phase:'GFDB-03',territories:TERRITORIES.length,seniorMenTeams:SENIOR_NATIONAL_TEAMS.length,legacyCityCandidates:LEGACY_CITY_REFERENCES.length,legacyNationalJobAliases:NATIONAL_TEAM_JOBS.length,supportedCategories:SUPPORTED_MALE_TEAM_CATEGORIES,geographyCandidateRows:TERRITORIES.filter(t=>t.geographicQuality==='UNKNOWN').length,verifiedRankings:0,verifiedYouthTeams:0,careerSelectionIsolation:true,referenceMutation:false},null,2));
+console.log(JSON.stringify({phase:'GFDB-03',territories:TERRITORIES.length,seniorMenTeams:SENIOR_NATIONAL_TEAMS.length,legacyCityCandidates:LEGACY_CITY_REFERENCES.length,legacyNationalJobAliases:NATIONAL_TEAM_JOBS.length,supportedCategories:SUPPORTED_MALE_TEAM_CATEGORIES,geographyCandidateRows:TERRITORIES.filter(t=>t.geographicQuality==='UNKNOWN').length,verifiedRankings:0,verifiedYouthTeams:ENGLAND_DEVELOPMENT_TEAMS.length,careerSelectionIsolation:true,referenceMutation:false},null,2));

@@ -194,3 +194,6 @@ node checks/uefaEnglandTrophyRuntime.mjs
 node checks/uefaEnglandMovement.cjs "$out"
 
 node checks/uefaEnglandKnockoutRuntime.mjs
+
+node checks/uefaEnglandEligibility.mjs
+node_modules/.bin/tsx checks/uefaEnglandNational.ts
