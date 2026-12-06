@@ -1,3 +1,5 @@
+import {qualificationRuntimeView} from './uefaQualificationRuntime';
+import {potentialSimulationAccessSlots} from './uefaAccessSimulationPolicy';
 import {getSimulationReferee} from '../data/global/simulationProfessionals';
 import {generatedMatchOfficial} from '../data/global/careerOfficials';
 import {count,resultKey,detailKey,validMetrics,type MatchDetail,type PlayerMatchStat} from './competitionMatchDetails';
@@ -27,7 +29,9 @@ export function careerCompetitionResults(s:ManagerCareerState):CompetitionResult
  };
  for(const f of s.fixtures)add(s.leagueId,'league',f);
  for(const c of s.board.domesticCups??[])if(c.season===s.season)for(const f of c.ties)add(c.id,'knockout',{...f,round:f.stage},f.winnerClubId??undefined);
- if(s.continentId==='europe')for(const id of ['ucl','europa','conference'] as const){const c=championsCareer(s,id);for(const f of c.fixtures)add(id,'league-phase',f);for(const f of knockoutFixtures(c,id))add(id,'knockout',f);}
+ if(s.worldCareer?.qualificationRuntime){
+  for(const f of qualificationRuntimeView(s.worldCareer.qualificationRuntime).fixtures)add(f.competitionId,'qualification',{id:f.id,round:f.round,homeClubId:f.home,awayClubId:f.away,homeGoals:f.score?.[0]??null,awayGoals:f.score?.[1]??null,played:f.played,playedDate:f.played?f.date:undefined});
+ }else if(s.continentId==='europe')for(const id of ['ucl','europa','conference'] as const){const c=championsCareer(s,id);for(const f of c.fixtures)add(id,'league-phase',f);for(const f of knockoutFixtures(c,id))add(id,'knockout',f);}
  const sc=s.board.superCup;if(sc?.season===s.season)for(const f of [...(sc.history??[]),...sc.matches])add('super-'+sc.country,'knockout',{id:f.id,round:0,homeClubId:f.home,awayClubId:f.away,homeGoals:f.homeGoals??null,awayGoals:f.awayGoals??null,played:!!f.winner,playedDate:f.playedDate},f.winner);
  for(const [id,f] of Object.entries(s.board.promotionScores??{}))if(id.startsWith(`promotion:${s.season}:`))add('promotion','playoff',{id,round:0,homeClubId:f.home,awayClubId:f.away,homeGoals:f.homeGoals,awayGoals:f.awayGoals,played:true,playedDate:f.playedDate},f.homeGoals===f.awayGoals&&f.penalties?(f.penalties[0]>f.penalties[1]?f.home:f.away):undefined);
  return [...rows.values()];
@@ -64,6 +68,12 @@ export function teamCompetitionStatistics(results:readonly CompetitionResult[],e
 export function competitionEntrants(s:ManagerCareerState,id:string):string[]{
  if(id===s.leagueId)return s.table.map(t=>t.clubId);
  const cup=s.board.domesticCups?.find(c=>c.id===id&&c.season===s.season);if(cup)return [...new Set([...(cup.entrantIds??[]),...cup.ties.flatMap(f=>[f.homeClubId,f.awayClubId])])];
+ if(s.worldCareer?.qualificationRuntime&&(id==='ucl'||id==='europa'||id==='conference')){
+  const runtime=s.worldCareer.qualificationRuntime,competition=id==='europa'?'uel':id==='conference'?'uecl':'ucl';
+  const startingSlots=new Set(potentialSimulationAccessSlots().filter(slot=>slot.competition===competition).map(slot=>slot.id));
+  const view=qualificationRuntimeView(runtime);
+  return [...new Set([...runtime.assignments.filter(a=>startingSlots.has(a.slotId)).map(a=>a.clubId),...view.fixtures.filter(f=>f.competitionId===id).flatMap(f=>[f.home,f.away]),...(view.fields?.[competition]??[]).map(a=>a.clubId)])];
+ }
  if(s.continentId==='europe'&&(id==='ucl'||id==='europa'||id==='conference'))return championsCareer(s,id).entrants;
  if(s.board.superCup&&id==='super-'+s.board.superCup.country&&s.board.superCup.season===s.season)return s.board.superCup.entrants;
  if(s.worldCareer&&(s.worldCareer.membershipSource==='UEFA_2026_REFERENCE'||WORLD_LEAGUES.some(l=>l.id===id))){const ids=clubsInWorldLeague(s.worldCareer,id);if(ids.length)return ids;}
