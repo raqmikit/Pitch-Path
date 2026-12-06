@@ -1,0 +1,803 @@
+{
+  "version": 1,
+  "association": "fa-eng",
+  "rank": 1,
+  "edition": "2026/27",
+  "checkedOn": "2026-12-06",
+  "baseCommit": "7e3a8807cecf63e71266db9a0bf13e10a7d26eff",
+  "mode": "INDIVIDUAL",
+  "status": "AUDIT_CANDIDATE_NOT_RELEASED",
+  "scope": "Male first-team pyramid through tier 10; development references separate; below tier 10 and county cups require additional inventories. FA allocation 14 May is provisional and may change after appeals; conditional clubs must not be imported as confirmed memberships.",
+  "sources": {
+    "allocation": "https://www.thefa.com/news/2026/may/14/nls-club-allocations-2026-27",
+    "steps1to4": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx",
+    "steps5to6": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx"
+  },
+  "sums": [
+    {
+      "tier": 1,
+      "groups": 1,
+      "teams": 20
+    },
+    {
+      "tier": 2,
+      "groups": 1,
+      "teams": 24
+    },
+    {
+      "tier": 3,
+      "groups": 1,
+      "teams": 24
+    },
+    {
+      "tier": 4,
+      "groups": 1,
+      "teams": 24
+    },
+    {
+      "tier": 5,
+      "groups": 1,
+      "teams": 24
+    },
+    {
+      "tier": 6,
+      "groups": 2,
+      "teams": 48
+    },
+    {
+      "tier": 7,
+      "groups": 4,
+      "teams": 88
+    },
+    {
+      "tier": 8,
+      "groups": 8,
+      "teams": 176
+    },
+    {
+      "tier": 9,
+      "groups": 16,
+      "teams": 320
+    },
+    {
+      "tier": 10,
+      "groups": 17,
+      "teams": 340
+    }
+  ],
+  "totals": {
+    "existingGroups": 4,
+    "existingTeams": 92,
+    "missingGroups": 48,
+    "provisionalAllocatedTeams": 996,
+    "combinedGroups": 52,
+    "combinedAllocationEntries": 1088
+  },
+  "leagues": [
+    {
+      "tier": 1,
+      "id": "en-premier",
+      "name": "Premier League",
+      "allocatedTeams": 20,
+      "status": "EXISTING_REFERENCE",
+      "sourceUrl": "https://www.premierleague.com/en/news/4365156"
+    },
+    {
+      "tier": 2,
+      "id": "en-championship",
+      "name": "Championship",
+      "allocatedTeams": 24,
+      "status": "EXISTING_REFERENCE",
+      "sourceUrl": "https://www.efl.com/competitions/efl-championship/"
+    },
+    {
+      "tier": 3,
+      "id": "en-league1",
+      "name": "League One",
+      "allocatedTeams": 24,
+      "status": "EXISTING_REFERENCE",
+      "sourceUrl": "https://www.efl.com/competitions/efl-league-one/"
+    },
+    {
+      "tier": 4,
+      "id": "en-league2",
+      "name": "League Two",
+      "allocatedTeams": 24,
+      "status": "EXISTING_REFERENCE",
+      "sourceUrl": "https://www.efl.com/competitions/efl-league-two/"
+    },
+    {
+      "tier": 5,
+      "id": "en-national-league",
+      "name": "National League",
+      "allocatedTeams": 24,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=1",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 6,
+      "id": "en-national-league-north",
+      "name": "National League North",
+      "allocatedTeams": 24,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=1",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 6,
+      "id": "en-national-league-south",
+      "name": "National League South",
+      "allocatedTeams": 24,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=1",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 7,
+      "id": "en-isthmian-premier",
+      "name": "Isthmian League Premier Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=1",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 7,
+      "id": "en-northern-premier",
+      "name": "Northern Premier League Premier Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=1",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 7,
+      "id": "en-southern-premier-central",
+      "name": "Southern League Premier Central",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=1",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 7,
+      "id": "en-southern-premier-south",
+      "name": "Southern League Premier South",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=1",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 8,
+      "id": "en-isthmian-north",
+      "name": "Isthmian League North Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 8,
+      "id": "en-isthmian-south-central",
+      "name": "Isthmian League South Central Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 8,
+      "id": "en-isthmian-south-east",
+      "name": "Isthmian League South East Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 8,
+      "id": "en-northern-premier-east",
+      "name": "Northern Premier League East Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 8,
+      "id": "en-northern-premier-west",
+      "name": "Northern Premier League West Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 8,
+      "id": "en-northern-premier-midlands",
+      "name": "Northern Premier League Midlands Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 8,
+      "id": "en-southern-central",
+      "name": "Southern League Central Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 8,
+      "id": "en-southern-south",
+      "name": "Southern League South Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-1-to-4-club-allocations-2026-27---v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-combined-counties-premier-north",
+      "name": "Combined Counties League Premier North",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=1",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-combined-counties-premier-south",
+      "name": "Combined Counties League Premier South",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=1",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-eastern-counties-premier",
+      "name": "Eastern Counties League Premier Division",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-essex-senior",
+      "name": "Essex Senior League Premier Division",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-hellenic-premier",
+      "name": "Hellenic League Premier Division",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=3",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-midland-premier",
+      "name": "Midland League Premier Division",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=3",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-north-west-counties-premier",
+      "name": "North West Counties League Premier Division",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=4",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-northern-counties-east-premier",
+      "name": "Northern Counties East League Premier Division",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=5",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-northern-league-one",
+      "name": "Northern League Division One",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=5",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-southern-combination-premier",
+      "name": "Southern Combination Premier Division",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=7",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-southern-counties-east-premier",
+      "name": "Southern Counties East League Premier Division",
+      "allocatedTeams": 18,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=7",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-spartan-south-midlands-premier",
+      "name": "Spartan South Midlands League Premier Division",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=8",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-united-counties-premier-north",
+      "name": "United Counties League Premier North",
+      "allocatedTeams": 18,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=8",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-united-counties-premier-south",
+      "name": "United Counties League Premier South",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=9",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-wessex-premier",
+      "name": "Wessex League Premier Division",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=9",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 9,
+      "id": "en-western-premier",
+      "name": "Western League Premier Division",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=10",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-combined-counties-one",
+      "name": "Combined Counties League Division One",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=1",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-eastern-counties-one-north",
+      "name": "Eastern Counties League Division One North",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-eastern-counties-one-south",
+      "name": "Eastern Senior League (Eastern Counties Division One South)",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=2",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-hellenic-one",
+      "name": "Hellenic League Division One",
+      "allocatedTeams": 18,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=3",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-midland-one",
+      "name": "Midland League Division One",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=3",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-north-west-counties-one-north",
+      "name": "North West Counties League Division One North",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=4",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-north-west-counties-one-south",
+      "name": "North West Counties League Division One South",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=4",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-northern-counties-east-one",
+      "name": "Northern Counties East League Division One",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=5",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-northern-league-two",
+      "name": "Northern League Division Two",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=5",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-south-west-peninsula-west",
+      "name": "South West Peninsula League Premier West",
+      "allocatedTeams": 18,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=6",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-south-west-peninsula-east",
+      "name": "South West Peninsula League Premier East",
+      "allocatedTeams": 17,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=6",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-southern-combination-one",
+      "name": "Southern Combination Division One",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=7",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-southern-counties-east-one",
+      "name": "Southern Counties East League Division One",
+      "allocatedTeams": 18,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=7",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-spartan-south-midlands-one",
+      "name": "Spartan South Midlands League Division One",
+      "allocatedTeams": 19,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=8",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-united-counties-one",
+      "name": "United Counties League Division One",
+      "allocatedTeams": 22,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=8",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-wessex-one",
+      "name": "Wessex League Division One",
+      "allocatedTeams": 20,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=9",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    },
+    {
+      "tier": 10,
+      "id": "en-western-one",
+      "name": "Western League Division One (WL1; allocation heading says Premier)",
+      "allocatedTeams": 18,
+      "sourceUrl": "https://www.thefa.com/-/media/thefacom-new/files/competitions/2026-27/nls/nls-56-club-allocations-202627-v1-140526.ashx#page=10",
+      "status": "PROVISIONAL_REFERENCE_ONLY",
+      "playable": false
+    }
+  ],
+  "cups": [
+    {
+      "id": "en-fa-cup",
+      "name": "FA Cup",
+      "status": "EXISTING_NEEDS_FULL_FIELD_AND_RUNTIME",
+      "source": "https://www.thefa.com/news/2026/jun/26/clubs-accepted-exemptions-mens-fa-cup-fa-youth-fa-trophy-fa-vase-2026-27"
+    },
+    {
+      "id": "en-efl-cup",
+      "name": "EFL Cup",
+      "status": "EXISTING_NEEDS_RUNTIME",
+      "teams": 92,
+      "source": "https://www.premierleague.com/en/news/4687523/efl-cup-second-round-premier-league-clubs-fixtures-revealed"
+    },
+    {
+      "id": "super-england",
+      "name": "FA Community Shield",
+      "status": "EXISTING_NEEDS_RUNTIME",
+      "teams": 2,
+      "source": "https://www.thefa.com/news/2026/aug/16/fa-community-shield-2026-report-16082026"
+    },
+    {
+      "id": "en-fa-trophy",
+      "name": "FA Trophy",
+      "status": "MISSING_REFERENCE_CANDIDATE",
+      "kind": "restricted-knockout",
+      "source": "https://www.thefa.com/news/2026/jun/26/clubs-accepted-exemptions-mens-fa-cup-fa-youth-fa-trophy-fa-vase-2026-27"
+    },
+    {
+      "id": "en-fa-vase",
+      "name": "FA Vase",
+      "status": "MISSING_REFERENCE_CANDIDATE",
+      "kind": "restricted-knockout",
+      "source": "https://www.thefa.com/news/2026/jun/26/clubs-accepted-exemptions-mens-fa-cup-fa-youth-fa-trophy-fa-vase-2026-27"
+    },
+    {
+      "id": "en-efl-trophy",
+      "name": "EFL Trophy",
+      "status": "MISSING_REFERENCE_CANDIDATE",
+      "kind": "mixed-age-invitational",
+      "teams": 64,
+      "seniorTeams": 48,
+      "academyTeams": 16,
+      "source": "https://www.efl.com/news/2026/june/23/under-21-teams-and-group-stage-draw-confirmed-for-2026-27-efl-trophy/"
+    },
+    {
+      "id": "en-fa-youth-cup",
+      "name": "FA Youth Cup",
+      "status": "MISSING_REFERENCE_CANDIDATE",
+      "kind": "youth-club",
+      "source": "https://www.thefa.com/news/2026/jun/26/clubs-accepted-exemptions-mens-fa-cup-fa-youth-fa-trophy-fa-vase-2026-27"
+    }
+  ],
+  "development": {
+    "source": "https://www.englandfootball.com/articles/2026/Sep/09/england-mens-national-coaches-confirmed-for-26-27-20260909",
+    "nationalTeams": [
+      "U15",
+      "U16",
+      "U17",
+      "U18",
+      "U19",
+      "U20",
+      "U21"
+    ],
+    "existingSeniorId": "nt-eng-senior",
+    "clubLeagues": [
+      "Premier League 2",
+      "Under-18 Premier League"
+    ],
+    "clubSource": "https://www.premierleague.com/en/news/4687383/young-lions-discover-league-fixtures",
+    "status": "REFERENCE_CANDIDATES_ONLY"
+  },
+  "governance": {
+    "existingCategories": [
+      {
+        "kind": "competition",
+        "status": "partial",
+        "source": "https://www.premierleague.com/en/news/4468487"
+      },
+      {
+        "kind": "discipline",
+        "status": "partial",
+        "source": "https://www.thefa.com/football-rules-governance?la=en"
+      },
+      {
+        "kind": "registration",
+        "status": "partial",
+        "source": "https://www.thefa.com/football-rules-governance?la=en"
+      },
+      {
+        "kind": "licensing",
+        "status": "partial",
+        "source": "https://www.thefa.com/football-rules-governance/policies/financial-regulation"
+      },
+      {
+        "kind": "statutes",
+        "status": "partial",
+        "source": "https://thefa.com/football-rules-governance/lawsandrules/fa-handbook"
+      },
+      {
+        "kind": "appeals",
+        "status": "partial",
+        "source": "https://thefa.com/football-rules-governance/discipline"
+      }
+    ],
+    "verifiedComplete": 0,
+    "clubLicenceDecisions": "NOT_IMPORTED",
+    "coefficientSeasonClose": "NOT_VALIDATED_IN_FULL_CAREER",
+    "discipline": "PARTIAL",
+    "registration": "PARTIAL"
+  },
+  "access": {
+    "provisional": [
+      {
+        "id": "fa-eng:ucl:CH",
+        "competition": "ucl",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "CH"
+      },
+      {
+        "id": "fa-eng:ucl:N2",
+        "competition": "ucl",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "N2"
+      },
+      {
+        "id": "fa-eng:ucl:N3",
+        "competition": "ucl",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "N3"
+      },
+      {
+        "id": "fa-eng:ucl:N4",
+        "competition": "ucl",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "N4"
+      },
+      {
+        "id": "fa-eng:uel:CW",
+        "competition": "uel",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "CW"
+      },
+      {
+        "id": "fa-eng:uel:N5",
+        "competition": "uel",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "N5"
+      },
+      {
+        "id": "fa-eng:uecl:N6",
+        "competition": "uecl",
+        "stage": "playoff",
+        "path": "main",
+        "selector": "N6"
+      }
+    ],
+    "rebalanced": [
+      {
+        "id": "fa-eng:ucl:CH",
+        "competition": "ucl",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "CH"
+      },
+      {
+        "id": "fa-eng:ucl:N2",
+        "competition": "ucl",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "N2"
+      },
+      {
+        "id": "fa-eng:ucl:N3",
+        "competition": "ucl",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "N3"
+      },
+      {
+        "id": "fa-eng:ucl:N4",
+        "competition": "ucl",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "N4"
+      },
+      {
+        "id": "fa-eng:uel:CW",
+        "competition": "uel",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "CW"
+      },
+      {
+        "id": "fa-eng:uel:N6",
+        "competition": "uel",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "N6"
+      },
+      {
+        "id": "fa-eng:uecl:N7",
+        "competition": "uecl",
+        "stage": "playoff",
+        "path": "main",
+        "selector": "N7"
+      },
+      {
+        "competition": "ucl",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "N5",
+        "reason": "performance",
+        "id": "fa-eng:ucl:N5"
+      },
+      {
+        "competition": "uel",
+        "stage": "league-phase",
+        "path": "direct",
+        "selector": "CO-TH",
+        "reason": "title",
+        "id": "fa-eng:uel:CO-TH"
+      }
+    ],
+    "confirmedPublicFieldSource": "https://www.premierleague.com/en/news/4671961/does-arsenals-champions-league-final-affect-european-qualification",
+    "confirmedPublicField": {
+      "ucl": [
+        "Arsenal",
+        "Manchester City",
+        "Manchester United",
+        "Aston Villa",
+        "Liverpool"
+      ],
+      "uel": [
+        "Bournemouth",
+        "Sunderland",
+        "Crystal Palace"
+      ],
+      "uecl": [
+        "Brighton & Hove Albion"
+      ]
+    },
+    "note": "Historical selectors need cup overlap resolution, EFL Cup winner route and confirmed UEFA admissions; no season-independent EPS or titleholder guarantee."
+  },
+  "blockers": [
+    "FULL_ROSTERS_TIER_5_TO_10_NOT_ADMITTED",
+    "FINAL_ALLOCATION_APPEALS_NOT_RECONCILED",
+    "TIER_11_PLUS_AND_COUNTY_CUPS_UNAUDITED",
+    "CUP_PARTICIPANTS_AND_FIXTURE_RULES_NOT_IMPORTED",
+    "NATIONAL_RULES_PARTIAL",
+    "PLAYER_IDENTITY_AND_REGISTRATION_INCOMPLETE",
+    "NATIONAL_TEAM_RUNTIME_NOT_VALIDATED",
+    "DOMESTIC_FINAL_STAGES_AND_ROLLOVER_NOT_VALIDATED",
+    "FULL_TYPESCRIPT_BUILD_REGRESSION_NOT_RUN"
+  ]
+}

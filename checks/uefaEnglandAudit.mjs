@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>JSON.parse(readFileSync(new URL('../'+p,import.meta.url),'utf8'));
+const a=read('src/data/global/uefaEnglandAudit2026.json');
+const ranking=read('src/data/global/uefaAccessProvisional2026.json');
+const members=read('src/data/global/europeClubMembershipBatchD.json');
+assert.equal(ranking.rows.find(r=>r.rank===1).association,a.association);
+assert.equal(a.mode,'INDIVIDUAL');
+assert.equal(a.status,'AUDIT_CANDIDATE_NOT_RELEASED');
+assert.equal(a.leagues.length,52);
+assert.equal(new Set(a.leagues.map(r=>r.id)).size,52);
+assert.equal(a.leagues.filter(r=>r.status==='PROVISIONAL_REFERENCE_ONLY').length,48);
+assert.equal(a.leagues.filter(r=>r.status==='PROVISIONAL_REFERENCE_ONLY').reduce((n,r)=>n+r.allocatedTeams,0),996);
+assert.ok(a.leagues.filter(r=>r.tier>=5).every(r=>r.playable===false&&r.sourceUrl.startsWith('https://www.thefa.com/')));
+assert.deepEqual(a.sums.map(r=>r.groups),[1,1,1,1,1,2,4,8,16,17]);
+assert.deepEqual(a.sums.map(r=>r.teams),[20,24,24,24,24,48,88,176,320,340]);
+for(const r of a.leagues.filter(r=>r.tier<=4)){const actual=members.leagues.find(x=>x.competitionId===r.id);assert.equal(actual.teams.length,r.allocatedTeams);assert.equal(actual.associationId,a.association);}
+assert.equal(a.access.provisional.length,7);assert.equal(a.access.rebalanced.length,9);
+assert.deepEqual(Object.values(a.access.confirmedPublicField).map(r=>r.length),[5,3,1]);
+assert.equal(a.governance.existingCategories.length,6);assert.equal(a.governance.verifiedComplete,0);
+assert.equal(a.cups.filter(c=>c.status==='MISSING_REFERENCE_CANDIDATE').length,4);
+assert.equal(a.development.nationalTeams.length,7);
+assert.ok(a.blockers.length>0);
+console.log('England reference audit PASS');
