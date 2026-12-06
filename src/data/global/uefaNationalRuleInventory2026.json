@@ -997,6 +997,110 @@
       "status": "partial",
       "source": "https://www.dbu.dk/turneringer-og-resultater/love-og-regler/regler/",
       "scope": "Disciplinary provisions directory."
+    },
+    {
+      "association": "fa-bel",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.rbfa.be/nl/competities/bondsreglement",
+      "scope": "Indexed 2026 federation regulation catalogue; direct page is JS-only; no operative clauses certified."
+    },
+    {
+      "association": "fa-bel",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.rbfa.be/nl/competities/bondsreglement",
+      "scope": "Indexed 2026 federation regulation catalogue; direct page is JS-only; no operative clauses certified."
+    },
+    {
+      "association": "fa-sui",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://org.football.ch/fr/documents/statuts-et-domaine-disciplinaire.aspx",
+      "scope": "Indexed statutes and disciplinary document directory, including July 2026; direct open unavailable."
+    },
+    {
+      "association": "fa-sui",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://org.football.ch/fr/documents/statuts-et-domaine-disciplinaire.aspx",
+      "scope": "Indexed statutes and disciplinary document directory, including July 2026; direct open unavailable."
+    },
+    {
+      "association": "fa-swe",
+      "kind": "registration",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.svenskfotboll.se/serier-cuper/tavlingsdokument/",
+      "scope": "Indexed competition and representation/licensing documents; direct page unavailable; no individual clauses certified."
+    },
+    {
+      "association": "fa-swe",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.svenskfotboll.se/serier-cuper/tavlingsdokument/",
+      "scope": "Indexed competition and representation/licensing documents; direct page unavailable; no individual clauses certified."
+    },
+    {
+      "association": "fa-pol",
+      "kind": "statutes",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.pzpn.pl/federacja/dokumenty",
+      "scope": "Official document directory inspected; statutory, disciplinary and licensing documents, including appeal decision forms."
+    },
+    {
+      "association": "fa-pol",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.pzpn.pl/federacja/dokumenty",
+      "scope": "Official document directory inspected; statutory, disciplinary and licensing documents, including appeal decision forms."
+    },
+    {
+      "association": "fa-pol",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.pzpn.pl/federacja/dokumenty",
+      "scope": "Official document directory inspected; statutory, disciplinary and licensing documents, including appeal decision forms."
+    },
+    {
+      "association": "fa-pol",
+      "kind": "appeals",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.pzpn.pl/federacja/dokumenty",
+      "scope": "Official document directory inspected; statutory, disciplinary and licensing documents, including appeal decision forms."
+    },
+    {
+      "association": "fa-aut",
+      "kind": "discipline",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.oefb.at/oefb/Verband/Oesterreichischer-Fussball-Bund/Bestimmungen-Regulativ",
+      "scope": "Indexed official regulations directory including July 2026 justice rules; details pending."
+    },
+    {
+      "association": "fa-irl",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.fai.ie/about/governance/club-licensing/",
+      "scope": "2026 licensing manual directory and six criterion categories, directly opened."
+    },
+    {
+      "association": "fa-eng",
+      "kind": "licensing",
+      "season": 2026,
+      "status": "partial",
+      "source": "https://www.thefa.com/football-rules-governance/policies/financial-regulation",
+      "scope": "Official men's UEFA licensing manual 2026/27 for entry 2027/28 indexed; not a 2026/27 licence grant."
     }
   ],
   "status": "PARTIAL_NATIONAL_EVIDENCE",
@@ -1004,8 +1108,8 @@
   "coverage": {
     "associationCount": 55,
     "categorySlots": 330,
-    "partial": 82,
-    "missing": 248,
+    "partial": 95,
+    "missing": 235,
     "verifiedComplete": 0
   }
 }

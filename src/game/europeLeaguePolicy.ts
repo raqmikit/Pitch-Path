@@ -959,11 +959,11 @@ export const UEFA03E_AUDIT:readonly (AuditEntry&PhaseAudit)[]=[
     "clubs": 12,
     "rounds": 22,
     "start": "2026-07-31",
-    "end": null,
-    "calendarSource": "https://www.bundesliga.at/de/news/artikel/rahmenterminplan-fuer-die-saison-2026-27",
+    "end": "2027-02-27",
+    "calendarSource": "https://cdn.bundesliga.at/downloads/2026-06-25/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27.pdf",
     "rank": "austria",
     "rankingSource": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
-    "pending": "Regular stage 22 rounds; 6+6 each play ten more, all points retained from 2026/27. Exact regular-stage last date, final split fixtures and licensing conditional relegation unresolved.",
+    "pending": "Official nominal regular-round windows; final-stage execution, disciplinary decisions and promotion licensing remain pending.",
     "formatSource": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
     "phase": "SPLIT_CHAMPIONSHIP_RELEGATION",
     "split": {
@@ -979,7 +979,9 @@ export const UEFA03E_AUDIT:readonly (AuditEntry&PhaseAudit)[]=[
       "relegationRounds": 10
     },
     "carryover": "FULL",
-    "externalPlayoffRank": 12
+    "externalPlayoffRank": 12,
+    "nominalRoundDates": ["2026-07-31","2026-08-07","2026-08-14","2026-08-21","2026-08-28","2026-09-11","2026-09-18","2026-10-10","2026-10-16","2026-10-23","2026-10-30","2026-11-06","2026-11-21","2026-11-27","2026-12-04","2026-12-11","2027-01-22","2027-01-29","2027-02-05","2027-02-12","2027-02-20","2027-02-27"],
+    "formatVerified": true
   },
   {
     "id": "at-2-liga",

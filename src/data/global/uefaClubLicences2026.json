@@ -1,0 +1,80 @@
+{
+  "edition": 2026,
+  "source": "https://www.fai.ie/run-my-club/club-licensing-and-monitoring/club-licensing-news/",
+  "checkedOn": "2026-12-05",
+  "scope": "FAI published men's UEFA licence awards listed under 2026. Not UEFA admission and not a 2027/28 award. Published women's award omitted. Non-listed clubs are UNKNOWN, not refused.",
+  "records": [
+    {
+      "clubId": "ie-bohemians",
+      "association": "fa-irl",
+      "season": 2026,
+      "scope": "UEFA_MEN",
+      "decision": "granted",
+      "licensor": "FAI Independent Licensing Committee",
+      "source": "https://www.fai.ie/run-my-club/club-licensing-and-monitoring/club-licensing-news/"
+    },
+    {
+      "clubId": "ie-cork-city",
+      "association": "fa-irl",
+      "season": 2026,
+      "scope": "UEFA_MEN",
+      "decision": "granted",
+      "licensor": "FAI Independent Licensing Committee",
+      "source": "https://www.fai.ie/run-my-club/club-licensing-and-monitoring/club-licensing-news/"
+    },
+    {
+      "clubId": "ie-derry-city",
+      "association": "fa-irl",
+      "season": 2026,
+      "scope": "UEFA_MEN",
+      "decision": "granted",
+      "licensor": "FAI Independent Licensing Committee",
+      "source": "https://www.fai.ie/run-my-club/club-licensing-and-monitoring/club-licensing-news/"
+    },
+    {
+      "clubId": "ie-drogheda-united",
+      "association": "fa-irl",
+      "season": 2026,
+      "scope": "UEFA_MEN",
+      "decision": "granted",
+      "licensor": "FAI Independent Licensing Committee",
+      "source": "https://www.fai.ie/run-my-club/club-licensing-and-monitoring/club-licensing-news/"
+    },
+    {
+      "clubId": "ie-dundalk",
+      "association": "fa-irl",
+      "season": 2026,
+      "scope": "UEFA_MEN",
+      "decision": "granted",
+      "licensor": "FAI Independent Licensing Committee",
+      "source": "https://www.fai.ie/run-my-club/club-licensing-and-monitoring/club-licensing-news/"
+    },
+    {
+      "clubId": "ie-shamrock-rovers",
+      "association": "fa-irl",
+      "season": 2026,
+      "scope": "UEFA_MEN",
+      "decision": "granted",
+      "licensor": "FAI Independent Licensing Committee",
+      "source": "https://www.fai.ie/run-my-club/club-licensing-and-monitoring/club-licensing-news/"
+    },
+    {
+      "clubId": "ie-shelbourne",
+      "association": "fa-irl",
+      "season": 2026,
+      "scope": "UEFA_MEN",
+      "decision": "granted",
+      "licensor": "FAI Independent Licensing Committee",
+      "source": "https://www.fai.ie/run-my-club/club-licensing-and-monitoring/club-licensing-news/"
+    },
+    {
+      "clubId": "ie-st-patricks-athletic",
+      "association": "fa-irl",
+      "season": 2026,
+      "scope": "UEFA_MEN",
+      "decision": "granted",
+      "licensor": "FAI Independent Licensing Committee",
+      "source": "https://www.fai.ie/run-my-club/club-licensing-and-monitoring/club-licensing-news/"
+    }
+  ]
+}

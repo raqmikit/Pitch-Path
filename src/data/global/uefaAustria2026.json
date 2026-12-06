@@ -1,0 +1,69 @@
+{
+  "edition": 2026,
+  "leagueId": "at-bundesliga",
+  "source": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+  "formatSource": "https://www.oefbl.at/de/die-liga/derspielmodus",
+  "regularCalendarSource": "https://cdn.bundesliga.at/downloads/2026-06-25/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27.pdf",
+  "finalCalendarSource": "https://cdn.bundesliga.at/downloads/2026-06-09/Bundesliga-Rahmenterminplan_2026-27_Neue-Variante.pdf",
+  "regularDates": [
+    "2026-07-31",
+    "2026-08-07",
+    "2026-08-14",
+    "2026-08-21",
+    "2026-08-28",
+    "2026-09-11",
+    "2026-09-18",
+    "2026-10-10",
+    "2026-10-16",
+    "2026-10-23",
+    "2026-10-30",
+    "2026-11-06",
+    "2026-11-21",
+    "2026-11-27",
+    "2026-12-04",
+    "2026-12-11",
+    "2027-01-22",
+    "2027-01-29",
+    "2027-02-05",
+    "2027-02-12",
+    "2027-02-20",
+    "2027-02-27"
+  ],
+  "finalDates": [
+    "2027-03-05",
+    "2027-03-12",
+    "2027-03-19",
+    "2027-04-03",
+    "2027-04-09",
+    "2027-04-16",
+    "2027-04-23",
+    "2027-05-07",
+    "2027-05-15",
+    "2027-05-21"
+  ],
+  "datesMeaning": "Nominal start of round windows, not official pairing/kickoff times. Generated final pairings are simulation, not imported draws.",
+  "nextEntry": {
+    "edition": 2027,
+    "champion": {
+      "competition": "ucl",
+      "stage": "q2",
+      "path": "champions"
+    },
+    "runnerUp": {
+      "competition": "uecl",
+      "stage": "q2",
+      "path": "main"
+    },
+    "cupWinner": {
+      "competition": "uel",
+      "stage": "q1",
+      "path": "main"
+    },
+    "playoffWinner": {
+      "competition": "uecl",
+      "stage": "q2",
+      "path": "main"
+    },
+    "scope": "Organizer-published domestic sporting routes. Overlap, licences, UEFA access rebalancing and final decisions still required."
+  }
+}
