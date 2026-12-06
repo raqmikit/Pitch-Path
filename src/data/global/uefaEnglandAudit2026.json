@@ -137,6 +137,12 @@
       "players and national teams eligibility",
       "UEFA admission and coefficient runtime",
       "full TypeScript regression build and multi-season tests"
-    ]
+    ],
+    "trophyReplay": {
+      "status": "SIMULATION_REPLAY_NOT_CAREER_ACTIVATION",
+      "executedAssertions": 78,
+      "fixtures": 127,
+      "scope": "Actual stored 64 entrant slots, synthetic scores and draws; no official academy squad identities or live career calendar. Residual qualification ties blocked. Regional quarter-final decision explicitly supplied; conflicting organizer summaries retained."
+    }
   }
 }
