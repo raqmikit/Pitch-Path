@@ -97,6 +97,7 @@ export function worldLeagueStageStatus(world:WorldCareer,id:string,date:string,h
  const status=phase.phase==='MEMBERSHIP_CONFLICT'?'MEMBERSHIP_CONFLICT':complete?'AWAITING_FINAL_ADJUDICATION':'REGULAR_STAGE';
  return {status,phase,scheduled:events.length,complete,finalAdjudicationAllowed:false as const,
   finalStagePlan:complete&&id==='at-bundesliga'?previewCanonicalFinalStage(world,id,date,hour,calendar,managed):null,
+  englandPlayoffPlan:complete&&(id==='en-championship'||id==='en-league1'||id==='en-league2')?previewCanonicalEnglandPlayoffs(world,id,date,hour,calendar,managed):null,
   nationalGovernance:worldNationalRuleProfile(world,getCompetition(id)?.governingId??''),
   reserveRelegation:(clubId:string)=>{
    if(!ids.includes(clubId))throw Error('Not a member of this group');

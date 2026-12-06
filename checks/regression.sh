@@ -186,3 +186,5 @@ node_modules/.bin/tsx checks/uefaQualificationRuntime.ts
 node checks/uefaEnglandAudit.mjs
 node checks/uefaEnglandTrophy.mjs
 node checks/uefaEnglandPlayoffs.cjs "$out"
+
+node_modules/.bin/tsx checks/uefaEnglandCareerProjection.ts
