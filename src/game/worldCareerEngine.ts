@@ -1,3 +1,5 @@
+import {planAustriaFinalStage,resolveAustriaFinalStage,type SplitScore} from './uefaAustriaFinalStage';
+import {assessCareerClubEntry,type EntryCompetition,type EntryEvidence} from './uefaCareerAdmission';
 import {assertCareerGovernanceRollover} from './uefaCareerGovernance';
 import {validateDomesticOverrides} from './unifiedDomesticCup';
 import { resolveGlobalConflicts } from "./globalConflictEngine";
@@ -87,6 +89,7 @@ export function worldLeagueStageStatus(world:WorldCareer,id:string,date:string,h
  const complete=regularStageComplete(world.season,id,[...canonicalRegularFixtures(world,id).values()],events,date,hour,world.simulationDates,managed);
  const status=phase.phase==='MEMBERSHIP_CONFLICT'?'MEMBERSHIP_CONFLICT':complete?'AWAITING_FINAL_ADJUDICATION':'REGULAR_STAGE';
  return {status,phase,scheduled:events.length,complete,finalAdjudicationAllowed:false as const,
+  finalStagePlan:complete&&id==='at-bundesliga'?previewCanonicalFinalStage(world,id,date,hour,calendar,managed):null,
   reserveRelegation:(clubId:string)=>{
    if(!ids.includes(clubId))throw Error('Not a member of this group');
    const club=getClubReference(clubId);if(!club)throw Error('Unknown reference identity');
@@ -102,6 +105,33 @@ export function worldLeagueStageStatus(world:WorldCareer,id:string,date:string,h
    return 'REVIEW_REQUIRED';
   }};
 }
+/** Canonical read-only phase projection. No fixture or save mutations. */
+export function previewCanonicalFinalStage(world:WorldCareer,id:string,date:string,hour=17,calendar?:readonly WorldCalendarFixture[],managed?:readonly ManagedResult[]){
+ if(!hasCanonicalEuropeMembership(world)||id!=='at-bundesliga')return null;
+ validateWorldCareer(world);
+ const events=(calendar??worldCalendar(world)).filter(f=>f.competitionId===id),expected=[...canonicalRegularFixtures(world,id).values()];
+ if(!regularStageComplete(world.season,id,expected,events,date,hour,world.simulationDates,managed))return null;
+ if(managed&&managed.some(f=>{const k=regularKey(world.season,id,f.round,f.homeClubId,f.awayClubId),s=world.leagueScoreOverrides?.[k];return !s||s[0]!==f.homeGoals||s[1]!==f.awayGoals;}))return null;
+ const last=events.map(f=>world.simulationDates?.[f.id]??f.date).sort().pop();
+ return planAustriaFinalStage(world.season,clubsInWorldLeague(world,id),worldLeagueResults(world,id,date,hour,events),last);
+}
+export function previewCanonicalFinalResults(world:WorldCareer,id:string,date:string,scores:readonly SplitScore[],hour=17,calendar?:readonly WorldCalendarFixture[],managed?:readonly ManagedResult[]){
+ const plan=previewCanonicalFinalStage(world,id,date,hour,calendar,managed);
+ if(!plan||plan.status!=='SPLIT_PLAN_READY')throw Error('Canonical final stage unavailable');
+ const byId=new Map(plan.fixtures.map(f=>[f.id,f]));
+ if(scores.some(s=>{const f=byId.get(s.id);return !f||f.date>date||f.date===date&&hour<17;}))throw Error('Future or invalid final fixture');
+ const events=(calendar??worldCalendar(world)).filter(f=>f.competitionId===id);
+ const last=events.map(f=>world.simulationDates?.[f.id]??f.date).sort().pop();
+ return resolveAustriaFinalStage(world.season,clubsInWorldLeague(world,id),worldLeagueResults(world,id,date,hour,events),scores,last);
+}
+export function previewCanonicalEuropeanAdmission(world:WorldCareer,clubId:string,competition:EntryCompetition,entry?:EntryEvidence){
+ if(!hasCanonicalEuropeMembership(world))return null;
+ validateWorldCareer(world);
+ if(!Object.prototype.hasOwnProperty.call(world.membership,clubId))throw Error('Club not in canonical career membership');
+ const identity=getClubReference(clubId);if(!identity)throw Error('Unknown club identity');
+ return assessCareerClubEntry(identity,2025+world.season,competition,entry);
+}
+
 export function worldLeagueRoundDate(world:WorldCareer|undefined,id:string,round:number,totalRounds:number){
  const policy=worldLeaguePolicy(world,id);
  return policy?europeLeagueRoundDate(policy,round,totalRounds):undefined;
